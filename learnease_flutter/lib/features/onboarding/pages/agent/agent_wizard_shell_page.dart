@@ -10,7 +10,6 @@ import '../../../../core/navigation/app_router.gr.dart';
 import '../../../../core/resources/app_colors.dart';
 
 import '../../providers/agent/agent_wizard_provider.dart';
-import '../../services/i_agent_join_service.dart';
 import '../../widgets/wizard_step_progress.dart';
 import '../../widgets/wizard_top_bar.dart';
 
@@ -22,7 +21,7 @@ class AgentWizardShellPage extends StatelessWidget
   @override
   Widget wrappedRoute(BuildContext context) {
     return ChangeNotifierProvider(
-      create: (_) => AgentWizardProvider(GetIt.instance<IAgentJoinService>()),
+      create: (_) => GetIt.instance<AgentWizardProvider>(),
       child: this,
     );
   }
