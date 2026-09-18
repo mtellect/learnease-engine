@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 
 import 'client.dart';
+import 'screens/demo_screen.dart';
 import 'screens/greetings_screen.dart';
+import 'screens/join_agent_screen.dart';
+import 'screens/join_tutor_screen.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -25,11 +28,20 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Serverpod Demo',
+      title: 'Learnease',
       theme: _buildTheme(Brightness.light),
       darkTheme: _buildTheme(Brightness.dark),
       themeMode: ThemeMode.system,
-      home: const MyHomePage(title: 'Serverpod Example'),
+      // Served under /app (base-href /app/). The public landing page lives
+      // at / (server-rendered). Funnel routes below are phase-0 stubs —
+      // Sprint 1 builds the real Step 1-3 funnel here (F0-F6).
+      initialRoute: '/',
+      routes: {
+        '/': (context) => const MyHomePage(title: 'Learnease'),
+        '/demo': (context) => const DemoScreen(),
+        '/join/tutor': (context) => const JoinTutorScreen(),
+        '/join/agent': (context) => const JoinAgentScreen(),
+      },
     );
   }
 }

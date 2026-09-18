@@ -7,7 +7,13 @@
 }
 
 # Flutter web (webServer 8082) + API prefix passthrough.
+# The server routes by path: / = public landing, /app = Flutter app,
+# /api-style traffic goes straight to the API server. Both hosts serve both
+# paths; use www.* for marketing/ads links and app.* for product links.
 http://app.localhost {
+	reverse_proxy serverpod:8082
+}
+http://www.localhost {
 	reverse_proxy serverpod:8082
 }
 http://api.localhost {
@@ -29,11 +35,14 @@ http://livekit.localhost {
 }
 
 # ── Production (real domains + auto-TLS). Replace the block above with: ──
-# api.learnease.example.com {
-# 	reverse_proxy serverpod:8080
+# www.learnease.example.com {
+# 	reverse_proxy serverpod:8082
 # }
 # app.learnease.example.com {
 # 	reverse_proxy serverpod:8082
+# }
+# api.learnease.example.com {
+# 	reverse_proxy serverpod:8080
 # }
 # storage.learnease.example.com {
 # 	reverse_proxy minio:9000

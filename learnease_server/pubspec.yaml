@@ -27,13 +27,13 @@ serverpod:
       windows: >-
         (if exist web\app rmdir /S /Q web\app)
         & cd /D ..\learnease_flutter
-        & set ARGS=web --base-href /
+        & set ARGS=web --base-href /app/
         && (call flutter build %ARGS% || (flutter clean && call flutter build %ARGS%))
         && xcopy /E /I /Y build\web ..\learnease_server\web\app
       posix: |
         rm -rf ../learnease_server/web/app
         cd ../learnease_flutter
-        set -- web --base-href / --output ../learnease_server/web/app
+        set -- web --base-href /app/ --output ../learnease_server/web/app
         flutter build "$@" || { flutter clean && flutter build "$@"; }
 
   # Companion Flutter apps that `serverpod start` can launch (Ctrl+R), keyed

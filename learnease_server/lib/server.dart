@@ -5,6 +5,7 @@ import 'package:serverpod_cloud_storage/serverpod_cloud_storage.dart';
 import 'src/cache_busting.dart';
 import 'src/generated/serverpod.dart';
 import 'src/web/routes/app_config_route.dart';
+import 'src/web/routes/landing.dart';
 
 /// The starting point of the Serverpod server.
 void run(List<String> args) async {
@@ -21,16 +22,28 @@ void run(List<String> args) async {
 
   // Setup the app config route.
   // We build this configuration based on the servers api url and serve it to
-  // the flutter app.
+  // the flutter app. Registered at both paths because the Flutter app is
+  // served under /app (base-href /app/), so its bundled asset request
+  // resolves to /app/assets/assets/config.json.
   pod.webServer.addRoute(
     AppConfigRoute(apiConfig: pod.config.apiServer),
     '/assets/assets/config.json',
   );
+  pod.webServer.addRoute(
+    AppConfigRoute(apiConfig: pod.config.apiServer),
+    '/app/assets/assets/config.json',
+  );
+
+  // Public landing page (static, SEO-friendly front door + attribution
+  // capture). Invite links (/invite/<code> or ?agent=<code>) render the
+  // joining agent's brand, falling back to the house brand.
+  pod.webServer.addRoute(LandingRoute(), '/');
+  pod.webServer.addRoute(LandingRoute(), '/invite/**');
 
   // Checks if the flutter web app has been built and serves it if it has.
   final appDir = Directory(Uri(path: 'web/app').toFilePath());
   if (appDir.existsSync()) {
-    // Serve the flutter web app under /.
+    // Serve the flutter web app under /app (built with --base-href /app/).
     pod.webServer.addRoute(
       FlutterRoute(
         appDir,
@@ -38,7 +51,7 @@ void run(List<String> args) async {
         // true and add the --wasm flag to the flutter build command.
         enableWasmHeaders: false,
       ),
-      '/',
+      '/app',
     );
   } else {
     // If the flutter web app has not been built, serve the build app page.
