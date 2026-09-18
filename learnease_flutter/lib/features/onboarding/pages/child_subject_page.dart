@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 
 import '../../../core/extensions/responsive_ext.dart';
 import '../../../core/resources/app_colors.dart';
+import '../../../core/resources/app_text_styles.dart';
 import '../../../core/widgets/empty_state.dart';
 import '../providers/demo_wizard_provider.dart';
 import '../widgets/wizard_card.dart';
@@ -11,11 +12,6 @@ import '../widgets/wizard_choice_chip.dart';
 import '../widgets/wizard_eyebrow.dart';
 
 /// Step 1 of the demo journey: pick a child, then a subject.
-///
-/// State lives in [DemoWizardProvider] (shell-scoped). Enforces the
-/// per-subject cap (Q6: max 3/child) inline — capped subjects disable with
-/// a message instead of failing at confirm time. On desktop the subject
-/// list renders in a 2-column grid; on mobile it stays a single column.
 @RoutePage()
 class ChildSubjectPage extends StatefulWidget {
   const ChildSubjectPage({super.key});
@@ -50,23 +46,11 @@ class _ChildSubjectPageState extends State<ChildSubjectPage> {
       children: [
         const WizardEyebrow(text: 'Step 1 · Who is this for?'),
         const SizedBox(height: 8),
-        Text(
-          'Who is the demo for?',
-          style: TextStyle(
-            fontSize: context.headingLarge,
-            fontWeight: FontWeight.w800,
-            color: AppColors.ink,
-            letterSpacing: -0.02,
-          ),
-        ),
+        Text('Who is the demo for?', style: context.headingLarge),
         const SizedBox(height: 6),
         Text(
           'One free 30-minute demo per subject, up to 3 per child.',
-          style: TextStyle(
-            fontSize: context.bodySize,
-            color: const Color(0xFF64748B),
-            height: 1.5,
-          ),
+          style: TextStyle(fontSize: context.bodySize, color: AppColors.muted, height: 1.5),
         ),
         const SizedBox(height: 20),
         WizardCard(
@@ -83,7 +67,7 @@ class _ChildSubjectPageState extends State<ChildSubjectPage> {
                   avatar: CircleAvatar(
                     radius: 10,
                     backgroundColor: ward.id == provider.draft.wardId
-                        ? Colors.white.withValues(alpha: 0.25)
+                        ? AppColors.surface.withValues(alpha: 0.25)
                         : AppColors.deepGreen.withValues(alpha: 0.1),
                     child: Text(
                       ward.name[0].toUpperCase(),
@@ -91,7 +75,7 @@ class _ChildSubjectPageState extends State<ChildSubjectPage> {
                         fontSize: 10,
                         fontWeight: FontWeight.w800,
                         color: ward.id == provider.draft.wardId
-                            ? Colors.white
+                            ? AppColors.surface
                             : AppColors.deepGreen,
                       ),
                     ),
@@ -103,7 +87,6 @@ class _ChildSubjectPageState extends State<ChildSubjectPage> {
         const SizedBox(height: 28),
         const WizardEyebrow(text: 'Step 1 · Pick a subject'),
         const SizedBox(height: 12),
-        // Desktop: 2-column grid. Mobile/tablet: single column list.
         if (context.isDesktop)
           _DesktopSubjectGrid(
             subjects: provider.subjects,
@@ -143,7 +126,6 @@ class _ChildSubjectPageState extends State<ChildSubjectPage> {
   }
 }
 
-/// Desktop 2-column grid for subjects.
 class _DesktopSubjectGrid extends StatelessWidget {
   final List subjects;
   final String? selectedCode;
@@ -223,7 +205,7 @@ class _SubjectTile extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w800,
-                      color: selected ? Colors.white : AppColors.deepGreen,
+                      color: selected ? AppColors.surface : AppColors.deepGreen,
                     ),
                   ),
                 ),
@@ -235,9 +217,7 @@ class _SubjectTile extends StatelessWidget {
                   children: [
                     Text(
                       subject.name,
-                      style: TextStyle(
-                        fontSize: 15,
-                        fontWeight: FontWeight.w700,
+                      style: AppTextStyles.label14Bold.copyWith(
                         color: selected ? AppColors.deepGreen : AppColors.ink,
                       ),
                     ),
@@ -246,11 +226,7 @@ class _SubjectTile extends StatelessWidget {
                       atCap
                           ? 'Demo limit reached'
                           : '${subject.demosMax - subject.demosUsed} of ${subject.demosMax} free demos left',
-                      style: TextStyle(
-                        fontSize: 13,
-                        color:
-                            atCap ? AppColors.error : const Color(0xFF64748B),
-                      ),
+                      style: atCap ? AppTextStyles.tileMetaError : AppTextStyles.tileMeta,
                     ),
                   ],
                 ),
@@ -260,7 +236,7 @@ class _SubjectTile extends StatelessWidget {
                     size: 20, color: AppColors.deepGreen)
               else if (!atCap)
                 Icon(Icons.radio_button_unchecked_rounded,
-                    size: 20, color: Colors.grey.shade400)
+                    size: 20, color: AppColors.dotInactive)
               else
                 const Icon(Icons.block_rounded,
                     size: 20, color: AppColors.error),
@@ -289,10 +265,10 @@ class _ContinueButton extends StatelessWidget {
         decoration: BoxDecoration(
           gradient: enabled
               ? const LinearGradient(
-                  colors: [Color(0xFF18603F), Color(0xFF0A2F21)],
+                  colors: [AppColors.brandDeep, AppColors.brandDark],
                 )
               : null,
-          color: enabled ? null : const Color(0xFFCBD5E1),
+          color: enabled ? null : AppColors.disabled,
           borderRadius: BorderRadius.circular(999),
           boxShadow: enabled
               ? [
@@ -305,14 +281,7 @@ class _ContinueButton extends StatelessWidget {
               : null,
         ),
         child: const Center(
-          child: Text(
-            'Continue',
-            style: TextStyle(
-              fontSize: 15,
-              fontWeight: FontWeight.w700,
-              color: Colors.white,
-            ),
-          ),
+          child: Text('Continue', style: AppTextStyles.buttonText),
         ),
       ),
     );

@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/resources/app_colors.dart';
+import '../../../core/resources/app_text_styles.dart';
+
 /// Static booked-demo timeline: booked → reminders → class → outcome.
 class StatusTimeline extends StatelessWidget {
   const StatusTimeline({super.key});
@@ -19,10 +22,15 @@ class StatusTimeline extends StatelessWidget {
           ListTile(
             leading: CircleAvatar(
               radius: 14,
-              child: Text('${i + 1}', style: const TextStyle(fontSize: 12)),
+              backgroundColor: AppColors.deepGreen,
+              child: Text(
+                '${i + 1}',
+                style: AppTextStyles.stepDotSmall
+                    .copyWith(color: AppColors.surface),
+              ),
             ),
-            title: Text(_steps[i].$1),
-            subtitle: Text(_steps[i].$2),
+            title: Text(_steps[i].$1, style: AppTextStyles.label14Bold),
+            subtitle: Text(_steps[i].$2, style: AppTextStyles.tileMeta),
             dense: true,
           ),
       ],

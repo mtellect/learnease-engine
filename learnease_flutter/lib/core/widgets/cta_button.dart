@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../resources/app_colors.dart';
+import '../resources/app_text_styles.dart';
 
 /// Primary call-to-action button — matches the landing page `.btn-primary`
 /// style: gradient green, pill shape, drop shadow.
@@ -22,10 +23,10 @@ class LearneaseButton extends StatelessWidget {
       decoration: BoxDecoration(
         gradient: onPressed != null
             ? const LinearGradient(
-                colors: [Color(0xFF18603F), AppColors.brandDark],
+                colors: [AppColors.brandDeep, AppColors.brandDark],
               )
             : null,
-        color: onPressed == null ? const Color(0xFFCBD5E1) : null,
+        color: onPressed == null ? AppColors.disabled : null,
         borderRadius: BorderRadius.circular(999),
         boxShadow: onPressed != null
             ? [
@@ -45,14 +46,7 @@ class LearneaseButton extends StatelessWidget {
           child: Padding(
             padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 28),
             child: Center(
-              child: Text(
-                label,
-                style: const TextStyle(
-                  fontSize: 15,
-                  fontWeight: FontWeight.w700,
-                  color: Colors.white,
-                ),
-              ),
+              child: Text(label, style: AppTextStyles.buttonText),
             ),
           ),
         ),

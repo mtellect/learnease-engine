@@ -35,7 +35,7 @@ class WizardAvatar extends StatelessWidget {
           style: TextStyle(
             fontSize: size * 0.38,
             fontWeight: FontWeight.w800,
-            color: Colors.white,
+            color: AppColors.surface,
           ),
         ),
       ),

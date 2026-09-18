@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:learnease_client/learnease_client.dart';
 
+import '../../../core/resources/app_colors.dart';
+import '../../../core/resources/app_text_styles.dart';
+
 /// Ranked tutor card with transparent score reasons (spec 5.2: no black box).
 class TutorCard extends StatelessWidget {
   final DemoTutor tutor;
@@ -18,9 +21,8 @@ class TutorCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
     return Card(
-      color: selected ? colors.primaryContainer : null,
+      color: selected ? AppColors.infoBlueSoft : null,
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -28,7 +30,14 @@ class TutorCard extends StatelessWidget {
           children: [
             Row(
               children: [
-                CircleAvatar(child: Text(tutor.name[0])),
+                CircleAvatar(
+                  backgroundColor: AppColors.deepGreen,
+                  child: Text(
+                    tutor.name[0],
+                    style: AppTextStyles.label14Bold
+                        .copyWith(color: AppColors.surface),
+                  ),
+                ),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Column(
@@ -36,13 +45,17 @@ class TutorCard extends StatelessWidget {
                     children: [
                       Text(
                         '#$rank ${tutor.name}',
-                        style: Theme.of(context).textTheme.titleMedium,
+                        style: AppTextStyles.tileTitle,
                       ),
                       Row(
                         children: [
-                          const Icon(Icons.star, size: 14),
+                          const Icon(Icons.star,
+                              size: 14, color: AppColors.gold),
                           const SizedBox(width: 4),
-                          Text(tutor.rating.toStringAsFixed(1)),
+                          Text(
+                            tutor.rating.toStringAsFixed(1),
+                            style: AppTextStyles.label13Bold,
+                          ),
                         ],
                       ),
                     ],
@@ -60,9 +73,12 @@ class TutorCard extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(vertical: 2),
                 child: Row(
                   children: [
-                    const Icon(Icons.check, size: 14),
+                    const Icon(Icons.check,
+                        size: 14, color: AppColors.deepGreen),
                     const SizedBox(width: 6),
-                    Expanded(child: Text(reason.text)),
+                    Expanded(
+                      child: Text(reason.text, style: AppTextStyles.tileMeta),
+                    ),
                   ],
                 ),
               ),

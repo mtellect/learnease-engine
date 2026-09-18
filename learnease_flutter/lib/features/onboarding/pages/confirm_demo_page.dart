@@ -5,16 +5,13 @@ import 'package:provider/provider.dart';
 import '../../../core/extensions/responsive_ext.dart';
 import '../../../core/navigation/app_router.gr.dart';
 import '../../../core/resources/app_colors.dart';
+import '../../../core/resources/app_text_styles.dart';
 import '../providers/demo_wizard_provider.dart';
 import '../widgets/wizard_avatar.dart';
 import '../widgets/wizard_card.dart';
 import '../widgets/wizard_eyebrow.dart';
 
 /// Step 4: review the demo summary, then confirm the booking.
-/// Reads [DemoWizardProvider] only — never the service directly.
-/// Success replaces the whole stack with [BookedRoute] so back can never
-/// re-enter confirm and double-book. On desktop the summary card is
-/// constrained to a comfortable reading width.
 @RoutePage()
 class ConfirmDemoPage extends StatelessWidget {
   const ConfirmDemoPage({super.key});
@@ -29,23 +26,11 @@ class ConfirmDemoPage extends StatelessWidget {
       children: [
         const WizardEyebrow(text: 'Step 4 · Confirm'),
         const SizedBox(height: 8),
-        Text(
-          'One last check',
-          style: TextStyle(
-            fontSize: context.headingLarge,
-            fontWeight: FontWeight.w800,
-            color: AppColors.ink,
-            letterSpacing: -0.02,
-          ),
-        ),
+        Text('One last check', style: context.headingLarge),
         const SizedBox(height: 6),
         Text(
           'Free — nothing is charged for demos.',
-          style: TextStyle(
-            fontSize: context.bodySize,
-            color: const Color(0xFF64748B),
-            height: 1.5,
-          ),
+          style: TextStyle(fontSize: context.bodySize, color: AppColors.muted, height: 1.5),
         ),
         const SizedBox(height: 20),
         Center(
@@ -100,18 +85,11 @@ class ConfirmDemoPage extends StatelessWidget {
             width: double.infinity,
             padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(
-              color: const Color(0xFFFEF2F2),
+              color: AppColors.errorBg,
               borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: const Color(0xFFFECACA)),
+              border: Border.all(color: AppColors.errorBorder),
             ),
-            child: Text(
-              provider.error!,
-              style: const TextStyle(
-                fontSize: 14,
-                color: AppColors.error,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
+            child: Text(provider.error!, style: AppTextStyles.errorText),
           ),
         ],
         const SizedBox(height: 24),
@@ -170,24 +148,10 @@ class _SummaryRow extends StatelessWidget {
             child: Icon(icon, size: 17, color: AppColors.deepGreen),
           ),
           const SizedBox(width: 12),
-          Text(
-            label,
-            style: const TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w600,
-              color: Color(0xFF64748B),
-            ),
-          ),
+          Text(label, style: AppTextStyles.summaryLabel),
           const Spacer(),
           if (avatar != null) ...[avatar!, const SizedBox(width: 8)],
-          Text(
-            value,
-            style: const TextStyle(
-              fontSize: 15,
-              fontWeight: FontWeight.w700,
-              color: AppColors.ink,
-            ),
-          ),
+          Text(value, style: AppTextStyles.summaryValue),
         ],
       ),
     );
@@ -199,10 +163,7 @@ class _Divider extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      height: 1,
-      color: const Color(0xFFE2E8F0),
-    );
+    return Container(height: 1, color: AppColors.line);
   }
 }
 
@@ -220,7 +181,7 @@ class _ConfirmButton extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 16),
         decoration: BoxDecoration(
           gradient: const LinearGradient(
-            colors: [Color(0xFF18603F), Color(0xFF0A2F21)],
+            colors: [AppColors.brandDeep, AppColors.brandDark],
           ),
           borderRadius: BorderRadius.circular(999),
           boxShadow: [
@@ -232,14 +193,7 @@ class _ConfirmButton extends StatelessWidget {
           ],
         ),
         child: const Center(
-          child: Text(
-            'Confirm free demo',
-            style: TextStyle(
-              fontSize: 15,
-              fontWeight: FontWeight.w700,
-              color: Colors.white,
-            ),
-          ),
+          child: Text('Confirm free demo', style: AppTextStyles.buttonText),
         ),
       ),
     );

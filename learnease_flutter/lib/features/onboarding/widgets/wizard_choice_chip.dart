@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/resources/app_colors.dart';
+import '../../../core/resources/app_text_styles.dart';
 
 /// Branded choice chip — matches the landing page pill button language.
 /// Selected state uses deep green with white text; unselected uses a soft
@@ -28,10 +29,10 @@ class WizardChoiceChip extends StatelessWidget {
         curve: Curves.easeOut,
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
         decoration: BoxDecoration(
-          color: selected ? AppColors.deepGreen : Colors.white,
+          color: selected ? AppColors.deepGreen : AppColors.surface,
           borderRadius: BorderRadius.circular(999),
           border: Border.all(
-            color: selected ? AppColors.deepGreen : const Color(0xFFE2E8F0),
+            color: selected ? AppColors.deepGreen : AppColors.line,
             width: 1.5,
           ),
           boxShadow: selected
@@ -53,10 +54,8 @@ class WizardChoiceChip extends StatelessWidget {
             ],
             Text(
               label,
-              style: TextStyle(
-                fontSize: 14,
-                fontWeight: FontWeight.w700,
-                color: selected ? Colors.white : AppColors.ink,
+              style: AppTextStyles.chipText.copyWith(
+                color: selected ? AppColors.surface : AppColors.ink,
               ),
             ),
           ],

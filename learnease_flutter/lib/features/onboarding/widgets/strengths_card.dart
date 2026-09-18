@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:learnease_client/learnease_client.dart';
 
+import '../../../core/resources/app_colors.dart';
+import '../../../core/resources/app_text_styles.dart';
+
 /// Parent-visible post-demo outcome: sanitized strengths only (Q9).
 /// Full tutor notes are agent-only and must never render here.
 class StrengthsCard extends StatelessWidget {
@@ -18,18 +21,15 @@ class StrengthsCard extends StatelessWidget {
           children: [
             Text(
               assessment.headline,
-              style: Theme.of(context).textTheme.headlineSmall,
+              style: AppTextStyles.h1Desktop.copyWith(fontSize: 22),
             ),
             const SizedBox(height: 4),
             Text(
               '${assessment.booking.subject.name} demo with ${assessment.booking.tutor.name}',
-              style: Theme.of(context).textTheme.bodyMedium,
+              style: AppTextStyles.body15,
             ),
-            const Divider(height: 24),
-            Text(
-              'Strengths spotted',
-              style: Theme.of(context).textTheme.titleMedium,
-            ),
+            const Divider(height: 24, color: AppColors.line),
+            Text('Strengths spotted', style: AppTextStyles.tileTitle),
             const SizedBox(height: 8),
             for (final strength in assessment.strengths)
               Padding(
@@ -37,9 +37,12 @@ class StrengthsCard extends StatelessWidget {
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Icon(Icons.star_outline, size: 18),
+                    const Icon(Icons.star_outline,
+                        size: 18, color: AppColors.gold),
                     const SizedBox(width: 8),
-                    Expanded(child: Text(strength)),
+                    Expanded(
+                      child: Text(strength, style: AppTextStyles.body15),
+                    ),
                   ],
                 ),
               ),

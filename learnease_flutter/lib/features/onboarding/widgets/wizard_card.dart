@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/resources/app_colors.dart';
+
 /// Branded card container matching the landing page `.booking-card` /
 /// `.split-card` style: white surface, subtle border, large radius, shadow.
 class WizardCard extends StatelessWidget {
@@ -13,12 +15,12 @@ class WizardCard extends StatelessWidget {
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.surface,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
+        border: Border.all(color: AppColors.line),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF0A2F21).withValues(alpha: 0.08),
+            color: AppColors.brandDark.withValues(alpha: 0.08),
             blurRadius: 24,
             offset: const Offset(0, 8),
           ),

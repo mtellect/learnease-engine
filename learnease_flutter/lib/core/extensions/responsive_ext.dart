@@ -23,9 +23,6 @@ extension ResponsiveExt on BuildContext {
   /// Max content width (matches landing `--max: 1120px`).
   double get maxContentWidth => 1120;
 
-  /// Heading font size scaled by breakpoint.
-  double get headingLarge => isMobile ? 20 : isTablet ? 22 : 24;
-
   /// Body / subtitle font size scaled by breakpoint.
   double get bodySize => isMobile ? 14 : 15;
 }

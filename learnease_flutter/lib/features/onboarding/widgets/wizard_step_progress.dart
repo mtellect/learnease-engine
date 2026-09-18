@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/extensions/responsive_ext.dart';
 import '../../../core/resources/app_colors.dart';
+import '../../../core/resources/app_text_styles.dart';
 
 /// Branded step progress indicator — numbered dots with labels,
 /// matching the landing page design language (deep green active,
@@ -41,7 +42,7 @@ class WizardStepProgress extends StatelessWidget {
                             colors: [AppColors.deepGreen, AppColors.infoBlue],
                           )
                         : null,
-                    color: i < activeIndex ? null : const Color(0xFFE2E8F0),
+                    color: i < activeIndex ? null : AppColors.line,
                   ),
                 ),
               ),
@@ -69,8 +70,10 @@ class _StepDot extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final bgColor = active || done ? AppColors.deepGreen : const Color(0xFFE2E8F0);
-    final textColor = active || done ? Colors.white : const Color(0xFF94A3B8);
+    final bgColor =
+        active || done ? AppColors.deepGreen : AppColors.line;
+    final textColor =
+        active || done ? Colors.white : AppColors.dotInactive;
 
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -97,11 +100,10 @@ class _StepDot extends StatelessWidget {
                     size: showLabel ? 14 : 12, color: Colors.white)
                 : Text(
                     '$number',
-                    style: TextStyle(
-                      fontSize: showLabel ? 12 : 11,
-                      fontWeight: FontWeight.w800,
-                      color: textColor,
-                    ),
+                    style: (showLabel
+                            ? AppTextStyles.stepDot
+                            : AppTextStyles.stepDotSmall)
+                        .copyWith(color: textColor),
                   ),
           ),
         ),
@@ -109,10 +111,9 @@ class _StepDot extends StatelessWidget {
           const SizedBox(height: 4),
           Text(
             label,
-            style: TextStyle(
-              fontSize: 10,
+            style: AppTextStyles.stepLabel.copyWith(
               fontWeight: active ? FontWeight.w700 : FontWeight.w600,
-              color: active ? AppColors.deepGreen : const Color(0xFF94A3B8),
+              color: active ? AppColors.deepGreen : AppColors.dotInactive,
             ),
           ),
         ],

@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 
 import '../../../core/extensions/responsive_ext.dart';
 import '../../../core/resources/app_colors.dart';
+import '../../../core/resources/app_text_styles.dart';
 import '../../../core/widgets/empty_state.dart';
 import '../providers/demo_wizard_provider.dart';
 import '../widgets/wizard_avatar.dart';
@@ -11,9 +12,6 @@ import '../widgets/wizard_card.dart';
 import '../widgets/wizard_eyebrow.dart';
 
 /// Step 2: ranked tutor shortlist with transparent score reasons (5.2).
-/// Reads [DemoWizardProvider] only — never the service directly.
-/// On desktop the tutor cards sit in a 2-column grid; on mobile they
-/// stack vertically.
 @RoutePage()
 class TutorPickPage extends StatefulWidget {
   const TutorPickPage({super.key});
@@ -38,9 +36,7 @@ class _TutorPickPageState extends State<TutorPickPage> {
       return const Center(child: CircularProgressIndicator());
     }
     if (provider.error != null && provider.tutors.isEmpty) {
-      return EmptyState(
-        message: 'Could not load tutors: ${provider.error}',
-      );
+      return EmptyState(message: 'Could not load tutors: ${provider.error}');
     }
     if (provider.tutors.isEmpty) {
       return const EmptyState(
@@ -55,21 +51,12 @@ class _TutorPickPageState extends State<TutorPickPage> {
         const SizedBox(height: 8),
         Text(
           'Tutors for ${provider.draft.wardName}',
-          style: TextStyle(
-            fontSize: context.headingLarge,
-            fontWeight: FontWeight.w800,
-            color: AppColors.ink,
-            letterSpacing: -0.02,
-          ),
+          style: context.headingLarge,
         ),
         const SizedBox(height: 6),
         Text(
           'Ranked openly — every reason shown, no black box.',
-          style: TextStyle(
-            fontSize: context.bodySize,
-            color: const Color(0xFF64748B),
-            height: 1.5,
-          ),
+          style: TextStyle(fontSize: context.bodySize, color: AppColors.muted, height: 1.5),
         ),
         const SizedBox(height: 20),
         if (context.isDesktop)
@@ -87,9 +74,9 @@ class _TutorPickPageState extends State<TutorPickPage> {
               child: _TutorTile(
                 name: provider.tutors[i].name,
                 rating: provider.tutors[i].rating,
-                reasons: provider.tutors[i].reasons
-                    .map((r) => r.text)
-                    .toList(),
+                reasons: List<String>.from(
+                  provider.tutors[i].reasons.map((r) => r.text),
+                ),
                 rank: i + 1,
                 onSelect: () {
                   provider.selectTutor(provider.tutors[i]);
@@ -102,7 +89,6 @@ class _TutorPickPageState extends State<TutorPickPage> {
   }
 }
 
-/// Desktop 2-column grid for tutor tiles.
 class _DesktopTutorGrid extends StatelessWidget {
   final List tutors;
   final void Function(dynamic tutor) onSelect;
@@ -121,7 +107,9 @@ class _DesktopTutorGrid extends StatelessWidget {
             child: _TutorTile(
               name: tutors[i].name,
               rating: tutors[i].rating,
-              reasons: tutors[i].reasons.map((r) => r.text).toList(),
+              reasons: List<String>.from(
+                tutors[i].reasons.map((r) => r.text),
+              ),
               rank: i + 1,
               onSelect: () => onSelect(tutors[i]),
             ),
@@ -170,27 +158,14 @@ class _TutorTile extends StatelessWidget {
                             color: AppColors.goldSoft,
                             borderRadius: BorderRadius.circular(999),
                             border: Border.all(
-                                color: AppColors.gold.withValues(alpha: 0.4)),
-                          ),
-                          child: Text(
-                            '#$rank',
-                            style: const TextStyle(
-                              fontSize: 11,
-                              fontWeight: FontWeight.w800,
-                              color: AppColors.goldInk,
+                              color: AppColors.gold.withValues(alpha: 0.4),
                             ),
                           ),
+                          child: Text('#$rank', style: AppTextStyles.chipBadge),
                         ),
                         const SizedBox(width: 8),
                         Expanded(
-                          child: Text(
-                            name,
-                            style: const TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.w700,
-                              color: AppColors.ink,
-                            ),
-                          ),
+                          child: Text(name, style: AppTextStyles.tileTitle),
                         ),
                       ],
                     ),
@@ -202,11 +177,7 @@ class _TutorTile extends StatelessWidget {
                         const SizedBox(width: 4),
                         Text(
                           rating.toStringAsFixed(1),
-                          style: const TextStyle(
-                            fontSize: 13,
-                            fontWeight: FontWeight.w700,
-                            color: AppColors.ink,
-                          ),
+                          style: AppTextStyles.label13Bold,
                         ),
                       ],
                     ),
@@ -221,7 +192,7 @@ class _TutorTile extends StatelessWidget {
                       const EdgeInsets.symmetric(horizontal: 16, vertical: 9),
                   decoration: BoxDecoration(
                     gradient: const LinearGradient(
-                      colors: [Color(0xFF18603F), Color(0xFF0A2F21)],
+                      colors: [AppColors.brandDeep, AppColors.brandDark],
                     ),
                     borderRadius: BorderRadius.circular(999),
                     boxShadow: [
@@ -232,14 +203,8 @@ class _TutorTile extends StatelessWidget {
                       ),
                     ],
                   ),
-                  child: const Text(
-                    'Choose',
-                    style: TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w700,
-                      color: Colors.white,
-                    ),
-                  ),
+                  child: const Text('Choose',
+                      style: AppTextStyles.buttonText),
                 ),
               ),
             ],
@@ -266,14 +231,7 @@ class _TutorTile extends StatelessWidget {
                               size: 14, color: AppColors.deepGreen),
                           const SizedBox(width: 8),
                           Expanded(
-                            child: Text(
-                              reason,
-                              style: const TextStyle(
-                                fontSize: 13,
-                                color: AppColors.brandDeep,
-                                height: 1.4,
-                              ),
-                            ),
+                            child: Text(reason, style: AppTextStyles.reasonText),
                           ),
                         ],
                       ),
