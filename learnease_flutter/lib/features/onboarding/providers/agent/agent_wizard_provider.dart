@@ -88,7 +88,10 @@ class AgentWizardProvider extends ValueNotifier<AgentWizardProviderState> {
     );
   }
 
-  Future<void> submit() async {
+  Future<void> submit({
+    required VoidCallback onSuccess,
+    required void Function(String error) onError,
+  }) async {
     final app = value.application;
     assert(app.isComplete, 'submit needs a complete application');
     _updateState((s) => s.copyWith(loading: true, error: null));
@@ -104,8 +107,11 @@ class AgentWizardProvider extends ValueNotifier<AgentWizardProviderState> {
         ),
       );
       _updateState((s) => s.copyWith(result: result, loading: false));
+      onSuccess();
     } catch (e) {
-      _updateState((s) => s.copyWith(error: '$e', loading: false));
+      final msg = '$e';
+      _updateState((s) => s.copyWith(error: msg, loading: false));
+      onError(msg);
     }
   }
 }

@@ -67,21 +67,21 @@ class TutorKycPage extends StatelessWidget {
                       ),
                     )
                   : app.kycSubmitted
-                      ? LearneaseButton(
-                          label: 'Submit Application',
-                          onPressed: () async {
-                            await provider.submit();
-                            if (context.mounted) {
-                              context.router.push(
-                                const TutorWizardSubmittedRoute(),
-                              );
-                            }
-                          },
-                        )
-                      : LearneaseButton(
-                          label: 'Submit KYC',
-                          onPressed: () => provider.submitKyc(),
+                  ? LearneaseButton(
+                      label: 'Submit Application',
+                      onPressed: () => provider.submit(
+                        onSuccess: () => context.router.push(
+                          const TutorWizardSubmittedRoute(),
                         ),
+                        onError: (error) {
+                          // Error is set in provider state, UI will rebuild
+                        },
+                      ),
+                    )
+                  : LearneaseButton(
+                      label: 'Submit KYC',
+                      onPressed: () => provider.submitKyc(),
+                    ),
             ),
           ),
         ],
@@ -124,7 +124,9 @@ class TutorKycPage extends StatelessWidget {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  done ? 'Verified (POC placeholder)' : 'Tap to upload (POC placeholder)',
+                  done
+                      ? 'Verified (POC placeholder)'
+                      : 'Tap to upload (POC placeholder)',
                   style: AppTextStyles.body14.copyWith(
                     color: AppColors.muted,
                   ),

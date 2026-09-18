@@ -119,7 +119,10 @@ class DemoWizardProvider extends ValueNotifier<DemoWizardProviderState> {
 
   /// Confirms the booking from the completed draft. Null [booking]
   /// afterwards means failure — check [error].
-  Future<void> confirmBooking() async {
+  Future<void> confirmBooking({
+    required ValueChanged<DemoBooking> onSuccess,
+    required void Function(String error) onError,
+  }) async {
     final draft = value.draft;
     assert(draft.canConfirm, 'confirmBooking needs a complete draft');
     _updateState((s) => s.copyWith(loading: true, error: null));
@@ -131,8 +134,11 @@ class DemoWizardProvider extends ValueNotifier<DemoWizardProviderState> {
         slotId: draft.slotId!,
       );
       _updateState((s) => s.copyWith(booking: booking, loading: false));
+      onSuccess(booking);
     } catch (e) {
-      _updateState((s) => s.copyWith(error: '$e', loading: false));
+      final msg = '$e';
+      _updateState((s) => s.copyWith(error: msg, loading: false));
+      onError(msg);
     }
   }
 

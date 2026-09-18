@@ -30,7 +30,11 @@ class ConfirmDemoPage extends StatelessWidget {
         const SizedBox(height: 6),
         Text(
           'Free — nothing is charged for demos.',
-          style: TextStyle(fontSize: context.bodySize, color: AppColors.muted, height: 1.5),
+          style: TextStyle(
+            fontSize: context.bodySize,
+            color: AppColors.muted,
+            height: 1.5,
+          ),
         ),
         const SizedBox(height: 20),
         Center(
@@ -101,16 +105,17 @@ class ConfirmDemoPage extends StatelessWidget {
             child: provider.loading
                 ? const Center(child: CircularProgressIndicator())
                 : _ConfirmButton(
-                    onTap: () async {
-                      await provider.confirmBooking();
-                      if (!context.mounted) return;
-                      final booking = provider.booking;
-                      if (booking != null) {
+                    onTap: () => provider.confirmBooking(
+                      onSuccess: (booking) {
+                        if (!context.mounted) return;
                         context.router.root.replaceAll([
                           BookedRoute(booking: booking),
                         ]);
-                      }
-                    },
+                      },
+                      onError: (error) {
+                        // Error is set in provider state, UI will rebuild
+                      },
+                    ),
                   ),
           ),
         ),

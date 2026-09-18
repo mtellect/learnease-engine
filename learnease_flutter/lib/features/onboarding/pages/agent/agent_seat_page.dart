@@ -77,14 +77,14 @@ class AgentSeatPage extends StatelessWidget {
                     ? 'Continue with ${provider.tiers.firstWhere((t) => t.id == app.seatTier).name}'
                     : 'Select a plan to continue',
                 onPressed: canSubmit && !loading
-                    ? () async {
-                        await provider.submit();
-                        if (context.mounted) {
-                          context.router.push(
-                            const AgentWizardSubmittedRoute(),
-                          );
-                        }
-                      }
+                    ? () => provider.submit(
+                        onSuccess: () => context.router.push(
+                          const AgentWizardSubmittedRoute(),
+                        ),
+                        onError: (error) {
+                          // Error is set in provider state, UI will rebuild
+                        },
+                      )
                     : null,
               ),
             ),
@@ -122,8 +122,8 @@ class _TierCard extends StatelessWidget {
             color: selected
                 ? AppColors.deepGreen
                 : recommended
-                    ? AppColors.gold
-                    : AppColors.line,
+                ? AppColors.gold
+                : AppColors.line,
             width: selected ? 2 : 1,
           ),
           boxShadow: [
@@ -255,10 +255,12 @@ class _TierCard extends StatelessWidget {
                 child: OutlinedButton(
                   onPressed: onTap,
                   style: OutlinedButton.styleFrom(
-                    backgroundColor:
-                        selected ? AppColors.deepGreen : Colors.white,
-                    foregroundColor:
-                        selected ? Colors.white : AppColors.deepGreen,
+                    backgroundColor: selected
+                        ? AppColors.deepGreen
+                        : Colors.white,
+                    foregroundColor: selected
+                        ? Colors.white
+                        : AppColors.deepGreen,
                     side: BorderSide(
                       color: selected
                           ? AppColors.deepGreen
