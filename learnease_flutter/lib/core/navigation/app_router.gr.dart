@@ -13,6 +13,8 @@
 import 'package:auto_route/auto_route.dart' as _i10;
 import 'package:flutter/material.dart' as _i11;
 import 'package:learnease_client/learnease_client.dart' as _i12;
+import 'package:learnease_flutter/features/homepage/pages/home_page.dart'
+    as _i4;
 import 'package:learnease_flutter/features/onboarding/pages/booked_page.dart'
     as _i1;
 import 'package:learnease_flutter/features/onboarding/pages/child_subject_page.dart'
@@ -29,7 +31,6 @@ import 'package:learnease_flutter/features/onboarding/pages/strengths_page.dart'
     as _i8;
 import 'package:learnease_flutter/features/onboarding/pages/tutor_pick_page.dart'
     as _i9;
-import 'package:learnease_flutter/main.dart' as _i4;
 
 /// generated route for
 /// [_i1.BookedPage]
