@@ -40,6 +40,7 @@ dependencies:
   get_it: ^9.2.1
   provider: ^6.1.5
   freezed_annotation: 3.1.0
+  url_launcher: ^6.3.2
 
 dev_dependencies:
   # Used for agents to drive the app through the Dart MCP

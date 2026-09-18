@@ -1,6 +1,8 @@
 import 'package:auto_route/auto_route.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../../core/extensions/responsive_ext.dart';
 import '../../../core/navigation/app_router.gr.dart';
@@ -46,7 +48,15 @@ class DemoWizardShellPage extends StatelessWidget
                     ? () => tabsRouter.setActiveIndex(
                           tabsRouter.activeIndex - 1,
                         )
-                    : () => context.router.maybePop(),
+                    : () async {
+                        final didPop = await context.router.maybePop();
+                        if (!didPop && kIsWeb) {
+                          await launchUrl(
+                            Uri.parse('/'),
+                            webOnlyWindowName: '_self',
+                          );
+                        }
+                      },
               ),
               Expanded(
                 child: Center(

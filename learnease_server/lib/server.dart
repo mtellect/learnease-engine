@@ -44,15 +44,13 @@ void run(List<String> args) async {
   final appDir = Directory(Uri(path: 'web/app').toFilePath());
   if (appDir.existsSync()) {
     // Serve the flutter web app under /app (built with --base-href /app/).
-    pod.webServer.addRoute(
-      FlutterRoute(
-        appDir,
-        // If building the Flutter app with WASM, set the below parameter to
-        // true and add the --wasm flag to the flutter build command.
-        enableWasmHeaders: false,
-      ),
-      '/app',
+    final flutterRoute = FlutterRoute(
+      appDir,
+      // If building the Flutter app with WASM, set the below parameter to
+      // true and add the --wasm flag to the flutter build command.
+      enableWasmHeaders: false,
     );
+    pod.webServer.addRoute(flutterRoute, '/app');
   } else {
     // If the flutter web app has not been built, serve the build app page.
     final defaultRoute = StaticRoute.file(
