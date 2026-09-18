@@ -36,7 +36,7 @@ class TutorShellHomePage extends StatelessWidget {
 }
 
 class _TutorHomePage extends StatelessWidget {
-  const _TutorHomePage({super.key});
+  const _TutorHomePage();
 
   @override
   Widget build(BuildContext context) {

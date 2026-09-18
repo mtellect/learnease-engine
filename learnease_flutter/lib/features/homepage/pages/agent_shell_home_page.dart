@@ -36,7 +36,7 @@ class AgentShellHomePage extends StatelessWidget {
 }
 
 class _AgentHomePage extends StatelessWidget {
-  const _AgentHomePage({super.key});
+  const _AgentHomePage();
 
   @override
   Widget build(BuildContext context) {
