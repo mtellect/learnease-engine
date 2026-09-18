@@ -1,0 +1,4 @@
+class: TutorSubjectOption
+fields:
+  code: String
+  name: String

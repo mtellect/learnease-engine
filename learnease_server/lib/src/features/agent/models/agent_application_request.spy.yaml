@@ -1,0 +1,8 @@
+class: AgentApplicationRequest
+fields:
+  academyName: String
+  description: String
+  phone: String
+  email: String
+  subjectCodes: List<String>
+  seatTier: String

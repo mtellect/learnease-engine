@@ -2,11 +2,11 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../../core/widgets/cta_button.dart';
-import '../../../core/widgets/empty_state.dart';
-import '../../../core/widgets/section_title.dart';
-import '../providers/demo_wizard_provider.dart';
-import '../widgets/strengths_card.dart';
+import '../../../../core/widgets/cta_button.dart';
+import '../../../../core/widgets/empty_state.dart';
+import '../../../../core/widgets/section_title.dart';
+import '../../providers/demo/demo_wizard_provider.dart';
+import '../../widgets/strengths_card.dart';
 
 /// Step 6: parent-visible post-demo outcome — sanitized strengths only
 /// (Q9). Reads [DemoWizardProvider] only — never the service directly.

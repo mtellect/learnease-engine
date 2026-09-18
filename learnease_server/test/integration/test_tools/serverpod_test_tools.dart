@@ -13,6 +13,14 @@
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 import 'dart:async' as _ida;
 import 'dart:io' as _idi;
+import 'package:learnease_server/src/generated/features/agent/models/agent_application_request.dart'
+    as _i7q6fo5m;
+import 'package:learnease_server/src/generated/features/agent/models/agent_application_result.dart'
+    as _io9610xg;
+import 'package:learnease_server/src/generated/features/agent/models/agent_seat_tier.dart'
+    as _ie0aq5qf;
+import 'package:learnease_server/src/generated/features/agent/models/agent_subject_option.dart'
+    as _ivoi0h9n;
 import 'package:learnease_server/src/generated/features/demo/models/demo_assessment_view.dart'
     as _i6und4b1;
 import 'package:learnease_server/src/generated/features/demo/models/demo_booking.dart'
@@ -25,6 +33,14 @@ import 'package:learnease_server/src/generated/features/demo/models/demo_tutor.d
     as _ick0dj92;
 import 'package:learnease_server/src/generated/features/demo/models/demo_ward.dart'
     as _itifazya;
+import 'package:learnease_server/src/generated/features/tutor/models/tutor_application_request.dart'
+    as _ilqyezys;
+import 'package:learnease_server/src/generated/features/tutor/models/tutor_application_result.dart'
+    as _i7nlrpdl;
+import 'package:learnease_server/src/generated/features/tutor/models/tutor_slot_option.dart'
+    as _ii4lbtbx;
+import 'package:learnease_server/src/generated/features/tutor/models/tutor_subject_option.dart'
+    as _i3okxvsy;
 import 'package:learnease_server/src/generated/greetings/greeting.dart'
     as _ibff4hfp;
 import 'package:serverpod/serverpod.dart' as _is;
@@ -157,7 +173,11 @@ void withServerpod(
 }
 
 class TestEndpoints {
+  late final _AgentEndpoint agent;
+
   late final _DemoEndpoint demo;
+
+  late final _TutorEndpoint tutor;
 
   late final _GreetingEndpoint greeting;
 }
@@ -169,7 +189,15 @@ class _InternalTestEndpoints extends TestEndpoints
     _is.SerializationManager serializationManager,
     _is.EndpointDispatch endpoints,
   ) {
+    agent = _AgentEndpoint(
+      endpoints,
+      serializationManager,
+    );
     demo = _DemoEndpoint(
+      endpoints,
+      serializationManager,
+    );
+    tutor = _TutorEndpoint(
       endpoints,
       serializationManager,
     );
@@ -177,6 +205,108 @@ class _InternalTestEndpoints extends TestEndpoints
       endpoints,
       serializationManager,
     );
+  }
+}
+
+class _AgentEndpoint {
+  _AgentEndpoint(
+    this._endpointDispatch,
+    this._serializationManager,
+  );
+
+  final _is.EndpointDispatch _endpointDispatch;
+
+  final _is.SerializationManager _serializationManager;
+
+  _ida.Future<List<_ivoi0h9n.AgentSubjectOption>> listSubjects(
+    _ist.TestSessionBuilder sessionBuilder,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'agent',
+            method: 'listSubjects',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'agent',
+          methodName: 'listSubjects',
+          parameters: _ist.testObjectToJson({}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<List<_ivoi0h9n.AgentSubjectOption>>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<List<_ie0aq5qf.AgentSeatTier>> listTiers(
+    _ist.TestSessionBuilder sessionBuilder,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'agent',
+            method: 'listTiers',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'agent',
+          methodName: 'listTiers',
+          parameters: _ist.testObjectToJson({}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<List<_ie0aq5qf.AgentSeatTier>>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_io9610xg.AgentApplicationResult> submitApplication(
+    _ist.TestSessionBuilder sessionBuilder,
+    _i7q6fo5m.AgentApplicationRequest request,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'agent',
+            method: 'submitApplication',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'agent',
+          methodName: 'submitApplication',
+          parameters: _ist.testObjectToJson({'request': request}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_io9610xg.AgentApplicationResult>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
   }
 }
 
@@ -375,6 +505,108 @@ class _DemoEndpoint {
                   _localCallContext.arguments,
                 )
                 as _ida.Future<_i6und4b1.DemoAssessmentView>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+}
+
+class _TutorEndpoint {
+  _TutorEndpoint(
+    this._endpointDispatch,
+    this._serializationManager,
+  );
+
+  final _is.EndpointDispatch _endpointDispatch;
+
+  final _is.SerializationManager _serializationManager;
+
+  _ida.Future<List<_i3okxvsy.TutorSubjectOption>> listSubjects(
+    _ist.TestSessionBuilder sessionBuilder,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'tutor',
+            method: 'listSubjects',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'tutor',
+          methodName: 'listSubjects',
+          parameters: _ist.testObjectToJson({}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<List<_i3okxvsy.TutorSubjectOption>>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<List<_ii4lbtbx.TutorSlotOption>> listSlots(
+    _ist.TestSessionBuilder sessionBuilder,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'tutor',
+            method: 'listSlots',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'tutor',
+          methodName: 'listSlots',
+          parameters: _ist.testObjectToJson({}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<List<_ii4lbtbx.TutorSlotOption>>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_i7nlrpdl.TutorApplicationResult> submitApplication(
+    _ist.TestSessionBuilder sessionBuilder,
+    _ilqyezys.TutorApplicationRequest request,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'tutor',
+            method: 'submitApplication',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'tutor',
+          methodName: 'submitApplication',
+          parameters: _ist.testObjectToJson({'request': request}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_i7nlrpdl.TutorApplicationResult>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();

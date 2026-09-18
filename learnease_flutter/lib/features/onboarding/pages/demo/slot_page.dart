@@ -2,13 +2,13 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../../core/extensions/responsive_ext.dart';
-import '../../../core/resources/app_colors.dart';
-import '../../../core/resources/app_text_styles.dart';
-import '../../../core/widgets/empty_state.dart';
-import '../providers/demo_wizard_provider.dart';
-import '../widgets/wizard_card.dart';
-import '../widgets/wizard_eyebrow.dart';
+import '../../../../core/extensions/responsive_ext.dart';
+import '../../../../core/resources/app_colors.dart';
+import '../../../../core/resources/app_text_styles.dart';
+import '../../../../core/widgets/empty_state.dart';
+import '../../providers/demo/demo_wizard_provider.dart';
+import '../../widgets/wizard_card.dart';
+import '../../widgets/wizard_eyebrow.dart';
 
 /// Step 3: pick a 30-minute slot from the tutor's weekly availability.
 @RoutePage()

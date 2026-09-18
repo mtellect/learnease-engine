@@ -1,7 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:learnease_client/learnease_client.dart';
 
-import '../models/demo_draft.dart';
+import '../../models/demo_draft.dart';
 
 part 'demo_wizard_provider_state.freezed.dart';
 

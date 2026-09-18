@@ -1,0 +1,4 @@
+class: TutorSlotOption
+fields:
+  id: String
+  label: String

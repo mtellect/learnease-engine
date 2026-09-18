@@ -1,0 +1,7 @@
+class: AgentSeatTier
+fields:
+  id: String
+  name: String
+  price: int
+  maxStudents: int
+  maxTutors: int

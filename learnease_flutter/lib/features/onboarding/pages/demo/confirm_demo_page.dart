@@ -2,14 +2,14 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../../core/extensions/responsive_ext.dart';
-import '../../../core/navigation/app_router.gr.dart';
-import '../../../core/resources/app_colors.dart';
-import '../../../core/resources/app_text_styles.dart';
-import '../providers/demo_wizard_provider.dart';
-import '../widgets/wizard_avatar.dart';
-import '../widgets/wizard_card.dart';
-import '../widgets/wizard_eyebrow.dart';
+import '../../../../core/extensions/responsive_ext.dart';
+import '../../../../core/navigation/app_router.gr.dart';
+import '../../../../core/resources/app_colors.dart';
+import '../../../../core/resources/app_text_styles.dart';
+import '../../providers/demo/demo_wizard_provider.dart';
+import '../../widgets/wizard_avatar.dart';
+import '../../widgets/wizard_card.dart';
+import '../../widgets/wizard_eyebrow.dart';
 
 /// Step 4: review the demo summary, then confirm the booking.
 @RoutePage()

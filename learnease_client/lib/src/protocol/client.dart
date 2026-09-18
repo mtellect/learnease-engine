@@ -12,6 +12,14 @@
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 import 'dart:async' as _ida;
 import 'package:http/http.dart' as _i85jenna;
+import 'package:learnease_client/src/protocol/features/agent/models/agent_application_request.dart'
+    as _ikme5tsz;
+import 'package:learnease_client/src/protocol/features/agent/models/agent_application_result.dart'
+    as _i3547o1x;
+import 'package:learnease_client/src/protocol/features/agent/models/agent_seat_tier.dart'
+    as _i9mj8qr7;
+import 'package:learnease_client/src/protocol/features/agent/models/agent_subject_option.dart'
+    as _ivjldbjn;
 import 'package:learnease_client/src/protocol/features/demo/models/demo_assessment_view.dart'
     as _iqkozsng;
 import 'package:learnease_client/src/protocol/features/demo/models/demo_booking.dart'
@@ -24,10 +32,52 @@ import 'package:learnease_client/src/protocol/features/demo/models/demo_tutor.da
     as _i5xkac21;
 import 'package:learnease_client/src/protocol/features/demo/models/demo_ward.dart'
     as _ijkjl1qx;
+import 'package:learnease_client/src/protocol/features/tutor/models/tutor_application_request.dart'
+    as _i23fx91q;
+import 'package:learnease_client/src/protocol/features/tutor/models/tutor_application_result.dart'
+    as _iln4cbu1;
+import 'package:learnease_client/src/protocol/features/tutor/models/tutor_slot_option.dart'
+    as _ix4bn4pt;
+import 'package:learnease_client/src/protocol/features/tutor/models/tutor_subject_option.dart'
+    as _ianvc5ui;
 import 'package:learnease_client/src/protocol/greetings/greeting.dart'
     as _ieutb3y9;
 import 'package:serverpod_client/serverpod_client.dart' as _isc;
 import 'protocol.dart' as _il2as5qe;
+
+/// Agent join flow: subjects, seat tiers, application submission.
+/// {@category Endpoint}
+class EndpointAgent extends _isc.EndpointRef {
+  EndpointAgent(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'agent';
+
+  /// Subjects an agent can offer.
+  _ida.Future<List<_ivjldbjn.AgentSubjectOption>> listSubjects() =>
+      caller.callServerEndpoint<List<_ivjldbjn.AgentSubjectOption>>(
+        'agent',
+        'listSubjects',
+        {},
+      );
+
+  /// Seat tiers with pricing and limits.
+  _ida.Future<List<_i9mj8qr7.AgentSeatTier>> listTiers() =>
+      caller.callServerEndpoint<List<_i9mj8qr7.AgentSeatTier>>(
+        'agent',
+        'listTiers',
+        {},
+      );
+
+  /// Submits an agent application (canned: always succeeds).
+  _ida.Future<_i3547o1x.AgentApplicationResult> submitApplication(
+    _ikme5tsz.AgentApplicationRequest request,
+  ) => caller.callServerEndpoint<_i3547o1x.AgentApplicationResult>(
+    'agent',
+    'submitApplication',
+    {'request': request},
+  );
+}
 
 /// Step-1 demo funnel (free per-subject demos, tutor matching, booking).
 /// {@category Endpoint}
@@ -95,6 +145,40 @@ class EndpointDemo extends _isc.EndpointRef {
       );
 }
 
+/// Tutor join flow: subjects, availability, application submission.
+/// {@category Endpoint}
+class EndpointTutor extends _isc.EndpointRef {
+  EndpointTutor(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'tutor';
+
+  /// Subjects a tutor can sign up to teach.
+  _ida.Future<List<_ianvc5ui.TutorSubjectOption>> listSubjects() =>
+      caller.callServerEndpoint<List<_ianvc5ui.TutorSubjectOption>>(
+        'tutor',
+        'listSubjects',
+        {},
+      );
+
+  /// Weekly time slots a tutor can mark as available.
+  _ida.Future<List<_ix4bn4pt.TutorSlotOption>> listSlots() =>
+      caller.callServerEndpoint<List<_ix4bn4pt.TutorSlotOption>>(
+        'tutor',
+        'listSlots',
+        {},
+      );
+
+  /// Submits a tutor application (canned: always succeeds).
+  _ida.Future<_iln4cbu1.TutorApplicationResult> submitApplication(
+    _i23fx91q.TutorApplicationRequest request,
+  ) => caller.callServerEndpoint<_iln4cbu1.TutorApplicationResult>(
+    'tutor',
+    'submitApplication',
+    {'request': request},
+  );
+}
+
 /// This is an example endpoint that returns a greeting message through
 /// its [hello] method.
 /// {@category Endpoint}
@@ -140,17 +224,25 @@ class Client extends _isc.ServerpodClientShared {
              disconnectStreamsOnLostInternetConnection,
          httpClientOverride: httpClientOverride,
        ) {
+    agent = EndpointAgent(this);
     demo = EndpointDemo(this);
+    tutor = EndpointTutor(this);
     greeting = EndpointGreeting(this);
   }
 
+  late final EndpointAgent agent;
+
   late final EndpointDemo demo;
+
+  late final EndpointTutor tutor;
 
   late final EndpointGreeting greeting;
 
   @override
   Map<String, _isc.EndpointRef> get endpointRefLookup => {
+    'agent': agent,
     'demo': demo,
+    'tutor': tutor,
     'greeting': greeting,
   };
 

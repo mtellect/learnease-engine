@@ -55,13 +55,61 @@ class AppRouter extends RootStackRouter {
       page: StrengthsRoute.page,
       path: AppRoutePath.demoResult.path,
     ),
+    // Tutor wizard shell + children
     TransitionRoute.fadeIn(
-      page: JoinTutorRoute.page,
+      page: TutorWizardShellRoute.page,
       path: AppRoutePath.joinTutor.path,
+      children: [
+        TransitionRoute.fadeIn(
+          page: TutorProfileRoute.page,
+          path: '',
+          initial: true,
+        ),
+        TransitionRoute.fadeIn(
+          page: TutorSubjectsRoute.page,
+          path: AppRoutePath.joinTutorSubjects.path,
+        ),
+        TransitionRoute.fadeIn(
+          page: TutorAvailabilityRoute.page,
+          path: AppRoutePath.joinTutorAvailability.path,
+        ),
+        TransitionRoute.fadeIn(
+          page: TutorKycRoute.page,
+          path: AppRoutePath.joinTutorKyc.path,
+        ),
+      ],
     ),
     TransitionRoute.fadeIn(
-      page: JoinAgentRoute.page,
+      page: TutorWizardSubmittedRoute.page,
+      path: AppRoutePath.joinTutorSubmitted.path,
+    ),
+    // Agent wizard shell + children
+    TransitionRoute.fadeIn(
+      page: AgentWizardShellRoute.page,
       path: AppRoutePath.joinAgent.path,
+      children: [
+        TransitionRoute.fadeIn(
+          page: AgentAcademyRoute.page,
+          path: '',
+          initial: true,
+        ),
+        TransitionRoute.fadeIn(
+          page: AgentContactRoute.page,
+          path: AppRoutePath.joinAgentContact.path,
+        ),
+        TransitionRoute.fadeIn(
+          page: AgentSubjectsRoute.page,
+          path: AppRoutePath.joinAgentSubjects.path,
+        ),
+        TransitionRoute.fadeIn(
+          page: AgentSeatRoute.page,
+          path: AppRoutePath.joinAgentSeat.path,
+        ),
+      ],
+    ),
+    TransitionRoute.fadeIn(
+      page: AgentWizardSubmittedRoute.page,
+      path: AppRoutePath.joinAgentSubmitted.path,
     ),
   ];
 }

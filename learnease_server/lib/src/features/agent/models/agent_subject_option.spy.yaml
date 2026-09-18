@@ -1,0 +1,4 @@
+class: AgentSubjectOption
+fields:
+  code: String
+  name: String

@@ -11,6 +11,10 @@
 // ignore_for_file: dead_code, unnecessary_type_check
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
+import 'package:learnease_server/src/generated/features/agent/models/agent_seat_tier.dart'
+    as _ie0aq5qf;
+import 'package:learnease_server/src/generated/features/agent/models/agent_subject_option.dart'
+    as _ivoi0h9n;
 import 'package:learnease_server/src/generated/features/demo/models/demo_slot.dart'
     as _isjghmua;
 import 'package:learnease_server/src/generated/features/demo/models/demo_subject.dart'
@@ -19,8 +23,16 @@ import 'package:learnease_server/src/generated/features/demo/models/demo_tutor.d
     as _ick0dj92;
 import 'package:learnease_server/src/generated/features/demo/models/demo_ward.dart'
     as _itifazya;
+import 'package:learnease_server/src/generated/features/tutor/models/tutor_slot_option.dart'
+    as _ii4lbtbx;
+import 'package:learnease_server/src/generated/features/tutor/models/tutor_subject_option.dart'
+    as _i3okxvsy;
 import 'package:serverpod/protocol.dart' as _isp;
 import 'package:serverpod/serverpod.dart' as _is;
+import 'features/agent/models/agent_application_request.dart' as _ixkygguu;
+import 'features/agent/models/agent_application_result.dart' as _i8blkfv7;
+import 'features/agent/models/agent_seat_tier.dart' as _iew8oidq;
+import 'features/agent/models/agent_subject_option.dart' as _i296sf7p;
 import 'features/demo/models/demo_assessment_view.dart' as _i8disqq0;
 import 'features/demo/models/demo_booking.dart' as _i170oo69;
 import 'features/demo/models/demo_slot.dart' as _izmkndlx;
@@ -28,7 +40,15 @@ import 'features/demo/models/demo_subject.dart' as _idgvylmn;
 import 'features/demo/models/demo_tutor.dart' as _ibnar2xq;
 import 'features/demo/models/demo_tutor_reason.dart' as _iutbwxrp;
 import 'features/demo/models/demo_ward.dart' as _i9guv6qf;
+import 'features/tutor/models/tutor_application_request.dart' as _i53im2ri;
+import 'features/tutor/models/tutor_application_result.dart' as _i5tole5j;
+import 'features/tutor/models/tutor_slot_option.dart' as _i3tfg0sf;
+import 'features/tutor/models/tutor_subject_option.dart' as _ic4tqu40;
 import 'greetings/greeting.dart' as _izw8z7ou;
+export 'features/agent/models/agent_application_request.dart';
+export 'features/agent/models/agent_application_result.dart';
+export 'features/agent/models/agent_seat_tier.dart';
+export 'features/agent/models/agent_subject_option.dart';
 export 'features/demo/models/demo_assessment_view.dart';
 export 'features/demo/models/demo_booking.dart';
 export 'features/demo/models/demo_slot.dart';
@@ -36,6 +56,10 @@ export 'features/demo/models/demo_subject.dart';
 export 'features/demo/models/demo_tutor.dart';
 export 'features/demo/models/demo_tutor_reason.dart';
 export 'features/demo/models/demo_ward.dart';
+export 'features/tutor/models/tutor_application_request.dart';
+export 'features/tutor/models/tutor_application_result.dart';
+export 'features/tutor/models/tutor_slot_option.dart';
+export 'features/tutor/models/tutor_subject_option.dart';
 export 'greetings/greeting.dart';
 
 class Protocol extends _is.DatabaseSerializationManager {
@@ -76,6 +100,18 @@ class Protocol extends _is.DatabaseSerializationManager {
       }
     }
 
+    if (t == _ixkygguu.AgentApplicationRequest) {
+      return _ixkygguu.AgentApplicationRequest.fromJson(data) as T;
+    }
+    if (t == _i8blkfv7.AgentApplicationResult) {
+      return _i8blkfv7.AgentApplicationResult.fromJson(data) as T;
+    }
+    if (t == _iew8oidq.AgentSeatTier) {
+      return _iew8oidq.AgentSeatTier.fromJson(data) as T;
+    }
+    if (t == _i296sf7p.AgentSubjectOption) {
+      return _i296sf7p.AgentSubjectOption.fromJson(data) as T;
+    }
     if (t == _i8disqq0.DemoAssessmentView) {
       return _i8disqq0.DemoAssessmentView.fromJson(data) as T;
     }
@@ -97,8 +133,40 @@ class Protocol extends _is.DatabaseSerializationManager {
     if (t == _i9guv6qf.DemoWard) {
       return _i9guv6qf.DemoWard.fromJson(data) as T;
     }
+    if (t == _i53im2ri.TutorApplicationRequest) {
+      return _i53im2ri.TutorApplicationRequest.fromJson(data) as T;
+    }
+    if (t == _i5tole5j.TutorApplicationResult) {
+      return _i5tole5j.TutorApplicationResult.fromJson(data) as T;
+    }
+    if (t == _i3tfg0sf.TutorSlotOption) {
+      return _i3tfg0sf.TutorSlotOption.fromJson(data) as T;
+    }
+    if (t == _ic4tqu40.TutorSubjectOption) {
+      return _ic4tqu40.TutorSubjectOption.fromJson(data) as T;
+    }
     if (t == _izw8z7ou.Greeting) {
       return _izw8z7ou.Greeting.fromJson(data) as T;
+    }
+    if (t == _is.getType<_ixkygguu.AgentApplicationRequest?>()) {
+      return (data != null
+              ? _ixkygguu.AgentApplicationRequest.fromJson(data)
+              : null)
+          as T;
+    }
+    if (t == _is.getType<_i8blkfv7.AgentApplicationResult?>()) {
+      return (data != null
+              ? _i8blkfv7.AgentApplicationResult.fromJson(data)
+              : null)
+          as T;
+    }
+    if (t == _is.getType<_iew8oidq.AgentSeatTier?>()) {
+      return (data != null ? _iew8oidq.AgentSeatTier.fromJson(data) : null)
+          as T;
+    }
+    if (t == _is.getType<_i296sf7p.AgentSubjectOption?>()) {
+      return (data != null ? _i296sf7p.AgentSubjectOption.fromJson(data) : null)
+          as T;
     }
     if (t == _is.getType<_i8disqq0.DemoAssessmentView?>()) {
       return (data != null ? _i8disqq0.DemoAssessmentView.fromJson(data) : null)
@@ -123,6 +191,26 @@ class Protocol extends _is.DatabaseSerializationManager {
     if (t == _is.getType<_i9guv6qf.DemoWard?>()) {
       return (data != null ? _i9guv6qf.DemoWard.fromJson(data) : null) as T;
     }
+    if (t == _is.getType<_i53im2ri.TutorApplicationRequest?>()) {
+      return (data != null
+              ? _i53im2ri.TutorApplicationRequest.fromJson(data)
+              : null)
+          as T;
+    }
+    if (t == _is.getType<_i5tole5j.TutorApplicationResult?>()) {
+      return (data != null
+              ? _i5tole5j.TutorApplicationResult.fromJson(data)
+              : null)
+          as T;
+    }
+    if (t == _is.getType<_i3tfg0sf.TutorSlotOption?>()) {
+      return (data != null ? _i3tfg0sf.TutorSlotOption.fromJson(data) : null)
+          as T;
+    }
+    if (t == _is.getType<_ic4tqu40.TutorSubjectOption?>()) {
+      return (data != null ? _ic4tqu40.TutorSubjectOption.fromJson(data) : null)
+          as T;
+    }
     if (t == _is.getType<_izw8z7ou.Greeting?>()) {
       return (data != null ? _izw8z7ou.Greeting.fromJson(data) : null) as T;
     }
@@ -132,6 +220,18 @@ class Protocol extends _is.DatabaseSerializationManager {
     if (t == List<_iutbwxrp.DemoTutorReason>) {
       return (data as List)
               .map((e) => deserialize<_iutbwxrp.DemoTutorReason>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_ivoi0h9n.AgentSubjectOption>) {
+      return (data as List)
+              .map((e) => deserialize<_ivoi0h9n.AgentSubjectOption>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_ie0aq5qf.AgentSeatTier>) {
+      return (data as List)
+              .map((e) => deserialize<_ie0aq5qf.AgentSeatTier>(e))
               .toList()
           as T;
     }
@@ -159,6 +259,18 @@ class Protocol extends _is.DatabaseSerializationManager {
               .toList()
           as T;
     }
+    if (t == List<_i3okxvsy.TutorSubjectOption>) {
+      return (data as List)
+              .map((e) => deserialize<_i3okxvsy.TutorSubjectOption>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_ii4lbtbx.TutorSlotOption>) {
+      return (data as List)
+              .map((e) => deserialize<_ii4lbtbx.TutorSlotOption>(e))
+              .toList()
+          as T;
+    }
     try {
       return _isp.Protocol().deserialize<T>(data, t);
     } on _is.DeserializationTypeNotFoundException catch (_) {}
@@ -167,6 +279,10 @@ class Protocol extends _is.DatabaseSerializationManager {
 
   static String? getClassNameForType(Type type) {
     return switch (type) {
+      _ixkygguu.AgentApplicationRequest => 'AgentApplicationRequest',
+      _i8blkfv7.AgentApplicationResult => 'AgentApplicationResult',
+      _iew8oidq.AgentSeatTier => 'AgentSeatTier',
+      _i296sf7p.AgentSubjectOption => 'AgentSubjectOption',
       _i8disqq0.DemoAssessmentView => 'DemoAssessmentView',
       _i170oo69.DemoBooking => 'DemoBooking',
       _izmkndlx.DemoSlot => 'DemoSlot',
@@ -174,6 +290,10 @@ class Protocol extends _is.DatabaseSerializationManager {
       _ibnar2xq.DemoTutor => 'DemoTutor',
       _iutbwxrp.DemoTutorReason => 'DemoTutorReason',
       _i9guv6qf.DemoWard => 'DemoWard',
+      _i53im2ri.TutorApplicationRequest => 'TutorApplicationRequest',
+      _i5tole5j.TutorApplicationResult => 'TutorApplicationResult',
+      _i3tfg0sf.TutorSlotOption => 'TutorSlotOption',
+      _ic4tqu40.TutorSubjectOption => 'TutorSubjectOption',
       _izw8z7ou.Greeting => 'Greeting',
       _ => null,
     };
@@ -189,6 +309,14 @@ class Protocol extends _is.DatabaseSerializationManager {
     }
 
     switch (data) {
+      case _ixkygguu.AgentApplicationRequest():
+        return 'AgentApplicationRequest';
+      case _i8blkfv7.AgentApplicationResult():
+        return 'AgentApplicationResult';
+      case _iew8oidq.AgentSeatTier():
+        return 'AgentSeatTier';
+      case _i296sf7p.AgentSubjectOption():
+        return 'AgentSubjectOption';
       case _i8disqq0.DemoAssessmentView():
         return 'DemoAssessmentView';
       case _i170oo69.DemoBooking():
@@ -203,6 +331,14 @@ class Protocol extends _is.DatabaseSerializationManager {
         return 'DemoTutorReason';
       case _i9guv6qf.DemoWard():
         return 'DemoWard';
+      case _i53im2ri.TutorApplicationRequest():
+        return 'TutorApplicationRequest';
+      case _i5tole5j.TutorApplicationResult():
+        return 'TutorApplicationResult';
+      case _i3tfg0sf.TutorSlotOption():
+        return 'TutorSlotOption';
+      case _ic4tqu40.TutorSubjectOption():
+        return 'TutorSubjectOption';
       case _izw8z7ou.Greeting():
         return 'Greeting';
     }
@@ -218,6 +354,18 @@ class Protocol extends _is.DatabaseSerializationManager {
     var dataClassName = data['className'];
     if (dataClassName is! String) {
       return super.deserializeByClassName(data);
+    }
+    if (dataClassName == 'AgentApplicationRequest') {
+      return deserialize<_ixkygguu.AgentApplicationRequest>(data['data']);
+    }
+    if (dataClassName == 'AgentApplicationResult') {
+      return deserialize<_i8blkfv7.AgentApplicationResult>(data['data']);
+    }
+    if (dataClassName == 'AgentSeatTier') {
+      return deserialize<_iew8oidq.AgentSeatTier>(data['data']);
+    }
+    if (dataClassName == 'AgentSubjectOption') {
+      return deserialize<_i296sf7p.AgentSubjectOption>(data['data']);
     }
     if (dataClassName == 'DemoAssessmentView') {
       return deserialize<_i8disqq0.DemoAssessmentView>(data['data']);
@@ -239,6 +387,18 @@ class Protocol extends _is.DatabaseSerializationManager {
     }
     if (dataClassName == 'DemoWard') {
       return deserialize<_i9guv6qf.DemoWard>(data['data']);
+    }
+    if (dataClassName == 'TutorApplicationRequest') {
+      return deserialize<_i53im2ri.TutorApplicationRequest>(data['data']);
+    }
+    if (dataClassName == 'TutorApplicationResult') {
+      return deserialize<_i5tole5j.TutorApplicationResult>(data['data']);
+    }
+    if (dataClassName == 'TutorSlotOption') {
+      return deserialize<_i3tfg0sf.TutorSlotOption>(data['data']);
+    }
+    if (dataClassName == 'TutorSubjectOption') {
+      return deserialize<_ic4tqu40.TutorSubjectOption>(data['data']);
     }
     if (dataClassName == 'Greeting') {
       return deserialize<_izw8z7ou.Greeting>(data['data']);

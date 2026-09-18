@@ -1,0 +1,8 @@
+class: TutorApplicationRequest
+fields:
+  fullName: String
+  phone: String
+  email: String
+  subjectCodes: List<String>
+  availableSlots: List<String>
+  kycSubmitted: bool

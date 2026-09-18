@@ -10,18 +10,36 @@
 // ignore_for_file: invalid_use_of_internal_member
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
+import 'package:learnease_server/src/generated/features/agent/models/agent_application_request.dart'
+    as _i7q6fo5m;
+import 'package:learnease_server/src/generated/features/tutor/models/tutor_application_request.dart'
+    as _ilqyezys;
 import 'package:serverpod/serverpod.dart' as _is;
+import '../features/agent/endpoints/agent_endpoint.dart' as _inr20sn6;
 import '../features/demo/endpoints/demo_endpoint.dart' as _i4m24q7n;
+import '../features/tutor/endpoints/tutor_endpoint.dart' as _i01o0ssn;
 import '../greetings/greeting_endpoint.dart' as _il624ik7;
 
 class Endpoints extends _is.EndpointDispatch {
   @override
   void initializeEndpoints(_is.Server server) {
     var endpoints = <String, _is.Endpoint>{
+      'agent': _inr20sn6.AgentEndpoint()
+        ..initialize(
+          server,
+          'agent',
+          null,
+        ),
       'demo': _i4m24q7n.DemoEndpoint()
         ..initialize(
           server,
           'demo',
+          null,
+        ),
+      'tutor': _i01o0ssn.TutorEndpoint()
+        ..initialize(
+          server,
+          'tutor',
           null,
         ),
       'greeting': _il624ik7.GreetingEndpoint()
@@ -31,6 +49,51 @@ class Endpoints extends _is.EndpointDispatch {
           null,
         ),
     };
+    connectors['agent'] = _is.EndpointConnector(
+      name: 'agent',
+      endpoint: endpoints['agent']!,
+      methodConnectors: {
+        'listSubjects': _is.MethodConnector(
+          name: 'listSubjects',
+          params: {},
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['agent'] as _inr20sn6.AgentEndpoint)
+                  .listSubjects(session),
+        ),
+        'listTiers': _is.MethodConnector(
+          name: 'listTiers',
+          params: {},
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['agent'] as _inr20sn6.AgentEndpoint)
+                  .listTiers(session),
+        ),
+        'submitApplication': _is.MethodConnector(
+          name: 'submitApplication',
+          params: {
+            'request': _is.ParameterDescription(
+              name: 'request',
+              type: _is.getType<_i7q6fo5m.AgentApplicationRequest>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['agent'] as _inr20sn6.AgentEndpoint)
+                  .submitApplication(
+                    session,
+                    params['request'],
+                  ),
+        ),
+      },
+    );
     connectors['demo'] = _is.EndpointConnector(
       name: 'demo',
       endpoint: endpoints['demo']!,
@@ -148,6 +211,51 @@ class Endpoints extends _is.EndpointDispatch {
                   (endpoints['demo'] as _i4m24q7n.DemoEndpoint).demoResult(
                     session,
                     params['bookingId'],
+                  ),
+        ),
+      },
+    );
+    connectors['tutor'] = _is.EndpointConnector(
+      name: 'tutor',
+      endpoint: endpoints['tutor']!,
+      methodConnectors: {
+        'listSubjects': _is.MethodConnector(
+          name: 'listSubjects',
+          params: {},
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['tutor'] as _i01o0ssn.TutorEndpoint)
+                  .listSubjects(session),
+        ),
+        'listSlots': _is.MethodConnector(
+          name: 'listSlots',
+          params: {},
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['tutor'] as _i01o0ssn.TutorEndpoint)
+                  .listSlots(session),
+        ),
+        'submitApplication': _is.MethodConnector(
+          name: 'submitApplication',
+          params: {
+            'request': _is.ParameterDescription(
+              name: 'request',
+              type: _is.getType<_ilqyezys.TutorApplicationRequest>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['tutor'] as _i01o0ssn.TutorEndpoint)
+                  .submitApplication(
+                    session,
+                    params['request'],
                   ),
         ),
       },

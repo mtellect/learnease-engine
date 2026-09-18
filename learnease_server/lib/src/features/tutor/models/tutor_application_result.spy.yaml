@@ -1,0 +1,4 @@
+class: TutorApplicationResult
+fields:
+  applicationId: String
+  status: String

@@ -1,0 +1,4 @@
+class: AgentApplicationResult
+fields:
+  applicationId: String
+  status: String

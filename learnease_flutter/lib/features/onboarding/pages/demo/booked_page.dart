@@ -2,10 +2,10 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:learnease_client/learnease_client.dart';
 
-import '../../../core/navigation/app_router.gr.dart';
-import '../../../core/widgets/cta_button.dart';
-import '../../../core/widgets/section_title.dart';
-import '../widgets/status_timeline.dart';
+import '../../../../core/navigation/app_router.gr.dart';
+import '../../../../core/widgets/cta_button.dart';
+import '../../../../core/widgets/section_title.dart';
+import '../../widgets/status_timeline.dart';
 
 /// Step 5: booking confirmation with timetable entry, class-link
 /// placeholder, and the road to the post-demo outcome.

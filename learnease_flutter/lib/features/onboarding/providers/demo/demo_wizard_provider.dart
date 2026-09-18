@@ -1,11 +1,11 @@
 import 'package:flutter/foundation.dart';
 import 'package:learnease_client/learnease_client.dart';
 
-import '../models/demo_draft.dart';
-import '../services/i_demo_service.dart';
+import '../../models/demo_draft.dart';
+import '../../services/i_demo_service.dart';
 import 'demo_wizard_provider_state.dart';
 
-export '../models/demo_draft.dart';
+export '../../models/demo_draft.dart';
 
 /// Step-1 wizard logic (dey_chop provider convention).
 ///

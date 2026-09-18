@@ -1,7 +1,11 @@
 import 'package:get_it/get_it.dart';
 import 'package:learnease_client/learnease_client.dart';
-import 'package:learnease_flutter/features/onboarding/providers/demo_wizard_provider.dart';
+import 'package:learnease_flutter/features/onboarding/providers/demo/demo_wizard_provider.dart';
+import 'package:learnease_flutter/features/onboarding/providers/tutor/tutor_wizard_provider.dart';
+import 'package:learnease_flutter/features/onboarding/providers/agent/agent_wizard_provider.dart';
 import 'package:learnease_flutter/features/onboarding/services/demo_service.dart';
+import 'package:learnease_flutter/features/onboarding/services/tutor_join_service.dart';
+import 'package:learnease_flutter/features/onboarding/services/agent_join_service.dart';
 
 import 'package:serverpod_flutter/serverpod_flutter.dart';
 import 'i_startup_service.dart';
@@ -32,6 +36,16 @@ class StartUpService implements IStartUpService {
         () => DemoService(demo: getIt<Client>().demo),
       );
     }
+    if (!getIt.isRegistered<ITutorJoinService>()) {
+      getIt.registerLazySingleton<ITutorJoinService>(
+        () => TutorJoinService(tutor: getIt<Client>().tutor),
+      );
+    }
+    if (!getIt.isRegistered<IAgentJoinService>()) {
+      getIt.registerLazySingleton<IAgentJoinService>(
+        () => AgentJoinService(agent: getIt<Client>().agent),
+      );
+    }
   }
 
   @override
@@ -39,6 +53,16 @@ class StartUpService implements IStartUpService {
     if (!getIt.isRegistered<DemoWizardProvider>()) {
       getIt.registerLazySingleton<DemoWizardProvider>(
         () => DemoWizardProvider(getIt<IDemoService>()),
+      );
+    }
+    if (!getIt.isRegistered<TutorWizardProvider>()) {
+      getIt.registerLazySingleton<TutorWizardProvider>(
+        () => TutorWizardProvider(getIt<ITutorJoinService>()),
+      );
+    }
+    if (!getIt.isRegistered<AgentWizardProvider>()) {
+      getIt.registerLazySingleton<AgentWizardProvider>(
+        () => AgentWizardProvider(getIt<IAgentJoinService>()),
       );
     }
   }
