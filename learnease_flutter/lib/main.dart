@@ -11,7 +11,7 @@ void main() async {
   // in the production serving (base-href /app/).
   usePathUrlStrategy();
   await StartUpService.instance.initializeApp();
-  runApp(const MyApp());
+  runApp(MyApp());
 }
 
 class MyApp extends StatelessWidget {
@@ -35,7 +35,7 @@ class MyApp extends StatelessWidget {
     //     theme: buildTheme(Brightness.light),
     //     darkTheme: buildTheme(Brightness.dark),
     //     themeMode: ThemeMode.system,
-    //     routerConfig: AppRouter().config(),
+    //     routerConfig: _appRouter.config(),
     //   ),
     // );
 
@@ -45,7 +45,7 @@ class MyApp extends StatelessWidget {
       theme: buildTheme(Brightness.light),
       darkTheme: buildTheme(Brightness.dark),
       themeMode: ThemeMode.system,
-      routerConfig: AppRouter().config(),
+      routerConfig: getIt<AppRouter>().config(),
     );
   }
 }

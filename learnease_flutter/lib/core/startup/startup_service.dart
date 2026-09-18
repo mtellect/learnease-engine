@@ -1,5 +1,6 @@
 import 'package:get_it/get_it.dart';
 import 'package:learnease_client/learnease_client.dart';
+import 'package:learnease_flutter/core/navigation/app_router.dart';
 import 'package:learnease_flutter/features/onboarding/providers/demo/demo_wizard_provider.dart';
 import 'package:learnease_flutter/features/onboarding/providers/tutor/tutor_wizard_provider.dart';
 import 'package:learnease_flutter/features/onboarding/providers/agent/agent_wizard_provider.dart';
@@ -18,6 +19,13 @@ final getIt = GetIt.instance;
 class StartUpService implements IStartUpService {
   StartUpService._();
   static final StartUpService instance = StartUpService._();
+
+  @override
+  Future<void> registerRoutes() async {
+    getIt.registerLazySingleton<AppRouter>(
+      () => AppRouter(),
+    );
+  }
 
   @override
   Future<void> registerNetwork() async {
