@@ -6,6 +6,7 @@ import '../../../../core/extensions/responsive_ext.dart';
 import '../../../../core/navigation/app_router.gr.dart';
 import '../../../../core/resources/app_colors.dart';
 import '../../../../core/resources/app_text_styles.dart';
+import '../../../../core/widgets/cta_button.dart';
 import '../../providers/demo/demo_wizard_provider.dart';
 import '../../widgets/wizard_avatar.dart';
 import '../../widgets/wizard_card.dart';
@@ -102,21 +103,19 @@ class ConfirmDemoPage extends StatelessWidget {
             constraints: BoxConstraints(
               maxWidth: context.isDesktop ? 400 : double.infinity,
             ),
-            child: provider.loading
-                ? const Center(child: CircularProgressIndicator())
-                : _ConfirmButton(
-                    onTap: () => provider.confirmBooking(
-                      onSuccess: (booking) {
-                        if (!context.mounted) return;
-                        context.router.root.replaceAll([
-                          BookedRoute(booking: booking),
-                        ]);
-                      },
-                      onError: (error) {
-                        // Error is set in provider state, UI will rebuild
-                      },
-                    ),
-                  ),
+            child: LearneaseButton(
+              label: 'Confirm booking',
+              isLoading: provider.loading,
+              onPressed: () => provider.confirmBooking(
+                onSuccess: (booking) {
+                  if (!context.mounted) return;
+                  context.router.root.replaceAll([
+                    BookedRoute(booking: booking),
+                  ]);
+                },
+                onError: (error) {},
+              ),
+            ),
           ),
         ),
       ],
@@ -169,38 +168,5 @@ class _Divider extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(height: 1, color: AppColors.line);
-  }
-}
-
-class _ConfirmButton extends StatelessWidget {
-  final VoidCallback onTap;
-
-  const _ConfirmButton({required this.onTap});
-
-  @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        width: double.infinity,
-        padding: const EdgeInsets.symmetric(vertical: 16),
-        decoration: BoxDecoration(
-          gradient: const LinearGradient(
-            colors: [AppColors.brandDeep, AppColors.brandDark],
-          ),
-          borderRadius: BorderRadius.circular(999),
-          boxShadow: [
-            BoxShadow(
-              color: AppColors.deepGreen.withValues(alpha: 0.55),
-              blurRadius: 20,
-              offset: const Offset(0, 8),
-            ),
-          ],
-        ),
-        child: const Center(
-          child: Text('Confirm free demo', style: AppTextStyles.buttonText),
-        ),
-      ),
-    );
   }
 }

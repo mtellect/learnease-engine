@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_web_plugins/url_strategy.dart';
+import 'package:learnease_flutter/features/authentication/providers/authentication_provider.dart';
+import 'package:provider/provider.dart';
 
 import 'core/navigation/app_router.dart';
 import 'core/startup/startup_service.dart';
@@ -25,27 +27,19 @@ class MyApp extends StatelessWidget {
     // shell pages, not here, so each journey starts from fresh state.
     // (Reintroduce MultiProvider here when the first app-wide provider lands.)
 
-    // get_it singletons are exposed to the tree here (dey_chop convention).
-    // return MultiProvider(
-    //   providers: [
-    //     /// Add otherproviders here
-    //   ],
-    //   child: MaterialApp.router(
-    //     title: 'Learnease',
-    //     theme: buildTheme(Brightness.light),
-    //     darkTheme: buildTheme(Brightness.dark),
-    //     themeMode: ThemeMode.system,
-    //     routerConfig: _appRouter.config(),
-    //   ),
-    // );
-
-    return MaterialApp.router(
-      title: 'Learnease',
-      debugShowCheckedModeBanner: false,
-      theme: buildTheme(Brightness.light),
-      darkTheme: buildTheme(Brightness.dark),
-      themeMode: ThemeMode.system,
-      routerConfig: getIt<AppRouter>().config(),
+  
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider.value(value: getIt<AuthenticationProvider>())
+      ],
+      child: MaterialApp.router(
+        title: 'Learnease',
+        debugShowCheckedModeBanner: false,
+        theme: buildTheme(Brightness.light),
+        darkTheme: buildTheme(Brightness.dark),
+        themeMode: ThemeMode.system,
+        routerConfig: getIt<AppRouter>().config(),
+      ),
     );
   }
 }

@@ -8,23 +8,14 @@ import '../../../core/navigation/app_router.gr.dart';
 import '../../../core/resources/app_assets.dart';
 import '../../../core/resources/app_colors.dart';
 import '../../../core/resources/app_text_styles.dart';
-import '../../../core/startup/startup_service.dart';
 import '../../../core/widgets/cta_button.dart';
 import '../../../core/widgets/learnease_text_field.dart';
 import '../../../features/onboarding/widgets/wizard_top_bar.dart';
 import '../providers/authentication_provider.dart';
 
 @RoutePage()
-class LoginPage extends StatelessWidget implements AutoRouteWrapper {
+class LoginPage extends StatelessWidget {
   const LoginPage({super.key});
-
-  @override
-  Widget wrappedRoute(BuildContext context) {
-    return ChangeNotifierProvider.value(
-      value: getIt<AuthenticationProvider>(),
-      child: this,
-    );
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -149,9 +140,9 @@ class _LoginCardState extends State<_LoginCard> {
           const SizedBox(height: 16),
           Center(
             child: TextButton(
-              onPressed: () {},
+              onPressed: () => context.router.push(const SignUpRoute()),
               child: Text(
-                "Don't have an account? Join as tutor or agent",
+                "Don't have an account? Sign up",
                 style: context.textStyle14.copyWith(color: AppColors.deepGreen),
               ),
             ),

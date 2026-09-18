@@ -18,7 +18,8 @@ enum AppRoutePath {
   joinAgentSubjects('subjects'),
   joinAgentSeat('seat'),
   joinAgentSubmitted('/join/agent/submitted'),
-  login('/login');
+  login('/login'),
+  signUp('/sign-up');
 
   final String path;
   const AppRoutePath(this.path);

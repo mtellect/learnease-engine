@@ -116,5 +116,9 @@ class AppRouter extends RootStackRouter {
       page: LoginRoute.page,
       path: AppRoutePath.login.path,
     ),
+    TransitionRoute.fadeIn(
+      page: SignUpRoute.page,
+      path: AppRoutePath.signUp.path,
+    ),
   ];
 }

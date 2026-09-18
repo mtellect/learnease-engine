@@ -9,26 +9,32 @@ class LearneaseButton extends StatelessWidget {
   final String label;
   final VoidCallback? onPressed;
   final bool expanded;
+  final bool isLoading;
+  final bool isEnabled;
 
   const LearneaseButton({
     super.key,
     required this.label,
-    required this.onPressed,
+    this.onPressed,
     this.expanded = true,
+    this.isLoading = false,
+    this.isEnabled = true,
   });
+
+  bool get _enabled => isEnabled && !isLoading && onPressed != null;
 
   @override
   Widget build(BuildContext context) {
     final btn = DecoratedBox(
       decoration: BoxDecoration(
-        gradient: onPressed != null
+        gradient: _enabled
             ? const LinearGradient(
                 colors: [AppColors.brandDeep, AppColors.brandDark],
               )
             : null,
-        color: onPressed == null ? AppColors.disabled : null,
+        color: _enabled ? null : AppColors.disabled,
         borderRadius: BorderRadius.circular(999),
-        boxShadow: onPressed != null
+        boxShadow: _enabled
             ? [
                 BoxShadow(
                   color: AppColors.deepGreen.withValues(alpha: 0.55),
@@ -42,11 +48,20 @@ class LearneaseButton extends StatelessWidget {
         color: Colors.transparent,
         child: InkWell(
           borderRadius: BorderRadius.circular(999),
-          onTap: onPressed,
+          onTap: _enabled ? onPressed : null,
           child: Padding(
             padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 28),
             child: Center(
-              child: Text(label, style: AppTextStyles.buttonText),
+              child: isLoading
+                  ? const SizedBox(
+                      width: 20,
+                      height: 20,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2,
+                        color: AppColors.surface,
+                      ),
+                    )
+                  : Text(label, style: AppTextStyles.buttonText),
             ),
           ),
         ),

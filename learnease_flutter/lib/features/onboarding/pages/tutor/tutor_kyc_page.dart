@@ -58,30 +58,17 @@ class TutorKycPage extends StatelessWidget {
           const Spacer(),
           Padding(
             padding: EdgeInsets.only(bottom: context.pagePadding),
-            child: SizedBox(
-              width: double.infinity,
-              child: loading
-                  ? const Center(
-                      child: CircularProgressIndicator(
-                        color: AppColors.deepGreen,
+            child: LearneaseButton(
+              label: app.kycSubmitted ? 'Submit Application' : 'Submit KYC',
+              isLoading: loading,
+              onPressed: app.kycSubmitted
+                  ? () => provider.submit(
+                      onSuccess: () => context.router.push(
+                        const TutorWizardSubmittedRoute(),
                       ),
+                      onError: (error) {},
                     )
-                  : app.kycSubmitted
-                  ? LearneaseButton(
-                      label: 'Submit Application',
-                      onPressed: () => provider.submit(
-                        onSuccess: () => context.router.push(
-                          const TutorWizardSubmittedRoute(),
-                        ),
-                        onError: (error) {
-                          // Error is set in provider state, UI will rebuild
-                        },
-                      ),
-                    )
-                  : LearneaseButton(
-                      label: 'Submit KYC',
-                      onPressed: () => provider.submitKyc(),
-                    ),
+                  : () => provider.submitKyc(),
             ),
           ),
         ],
