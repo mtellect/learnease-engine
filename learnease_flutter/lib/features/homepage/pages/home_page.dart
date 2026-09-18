@@ -36,22 +36,15 @@ class HomePage extends StatelessWidget {
           constraints: BoxConstraints(maxWidth: context.maxContentWidth),
           child: Padding(
             padding: EdgeInsets.all(context.pagePadding),
-            child: _buildBody(role),
+            child: switch (role) {
+              UserRole.tutor => const TutorHomePage(),
+              UserRole.agent => const AgentHomePage(),
+              UserRole.student => const StudentHomePage(),
+              null => const StudentHomePage(),
+            },
           ),
         ),
       ),
     );
-  }
-
-  Widget _buildBody(UserRole? role) {
-    switch (role) {
-      case UserRole.tutor:
-        return const TutorHomePage();
-      case UserRole.agent:
-        return const AgentHomePage();
-      case UserRole.student:
-      case null:
-        return const StudentHomePage();
-    }
   }
 }
