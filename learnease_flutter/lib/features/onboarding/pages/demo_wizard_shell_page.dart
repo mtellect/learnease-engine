@@ -32,7 +32,6 @@ class DemoWizardShellPage extends StatelessWidget
     return AutoTabsRouter(
       routes: const [
         ChildSubjectRoute(),
-        TutorPickRoute(),
         SlotRoute(),
         ConfirmDemoRoute(),
       ],

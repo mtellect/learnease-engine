@@ -66,7 +66,7 @@ class _SlotPageState extends State<SlotPage> {
                   selectedSlotId: provider.draft.slotId,
                   onSelect: (slot) {
                     provider.selectSlot(slot);
-                    context.tabsRouter.setActiveIndex(3);
+                    context.tabsRouter.setActiveIndex(2);
                   },
                 )
               : Wrap(
@@ -79,7 +79,7 @@ class _SlotPageState extends State<SlotPage> {
                         selected: slot.id == provider.draft.slotId,
                         onTap: () {
                           provider.selectSlot(slot);
-                          context.tabsRouter.setActiveIndex(3);
+                          context.tabsRouter.setActiveIndex(2);
                         },
                       ),
                   ],

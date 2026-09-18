@@ -1,3 +1,8 @@
+// TBD: Possible future feature — parent requests a specific tutor (Q8).
+// Per spec Q10, agent assigns tutors directly for demos. This page is
+// preserved for a potential "request a tutor" option but is not in the
+// active wizard flow (3-step: child/subject → slot → confirm).
+
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
