@@ -23,6 +23,12 @@ class AgentEndpoint extends Endpoint {
       price: 0,
       maxStudents: 5,
       maxTutors: 3,
+      features: [
+        'Up to 5 students',
+        'Up to 3 tutors',
+        'Basic dashboard',
+        'Email support',
+      ],
     ),
     AgentSeatTier(
       id: 'starter',
@@ -30,6 +36,13 @@ class AgentEndpoint extends Endpoint {
       price: 10,
       maxStudents: 20,
       maxTutors: 10,
+      features: [
+        'Up to 20 students',
+        'Up to 10 tutors',
+        'Advanced dashboard',
+        'Priority email support',
+        'Custom branding',
+      ],
     ),
     AgentSeatTier(
       id: 'growth',
@@ -37,6 +50,14 @@ class AgentEndpoint extends Endpoint {
       price: 49,
       maxStudents: 100,
       maxTutors: 50,
+      features: [
+        'Up to 100 students',
+        'Up to 50 tutors',
+        'Full analytics suite',
+        'Phone + email support',
+        'Custom branding',
+        'API access',
+      ],
     ),
     AgentSeatTier(
       id: 'scale',
@@ -44,6 +65,15 @@ class AgentEndpoint extends Endpoint {
       price: 149,
       maxStudents: -1,
       maxTutors: -1,
+      features: [
+        'Unlimited students',
+        'Unlimited tutors',
+        'Full analytics suite',
+        'Dedicated account manager',
+        'Custom branding',
+        'API access',
+        'Custom integrations',
+      ],
     ),
   ];
 

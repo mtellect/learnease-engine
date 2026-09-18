@@ -10,6 +10,7 @@
 // ignore_for_file: invalid_use_of_internal_member
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
+import 'package:learnease_server/src/generated/protocol.dart' as _irsozodm;
 import 'package:serverpod/serverpod.dart' as _is;
 
 abstract class AgentSeatTier
@@ -20,6 +21,7 @@ abstract class AgentSeatTier
     required this.price,
     required this.maxStudents,
     required this.maxTutors,
+    required this.features,
   });
 
   factory AgentSeatTier({
@@ -28,6 +30,7 @@ abstract class AgentSeatTier
     required int price,
     required int maxStudents,
     required int maxTutors,
+    required List<String> features,
   }) = _AgentSeatTierImpl;
 
   factory AgentSeatTier.fromJson(Map<String, dynamic> jsonSerialization) {
@@ -37,6 +40,9 @@ abstract class AgentSeatTier
       price: jsonSerialization['price'] as int,
       maxStudents: jsonSerialization['maxStudents'] as int,
       maxTutors: jsonSerialization['maxTutors'] as int,
+      features: _irsozodm.Protocol().deserialize<List<String>>(
+        jsonSerialization['features'],
+      ),
     );
   }
 
@@ -50,6 +56,8 @@ abstract class AgentSeatTier
 
   int maxTutors;
 
+  List<String> features;
+
   /// Returns a shallow copy of this [AgentSeatTier]
   /// with some or all fields replaced by the given arguments.
   @_is.useResult
@@ -59,6 +67,7 @@ abstract class AgentSeatTier
     int? price,
     int? maxStudents,
     int? maxTutors,
+    List<String>? features,
   });
   @override
   Map<String, dynamic> toJson() {
@@ -69,6 +78,7 @@ abstract class AgentSeatTier
       'price': price,
       'maxStudents': maxStudents,
       'maxTutors': maxTutors,
+      'features': features.toJson(),
     };
   }
 
@@ -81,6 +91,7 @@ abstract class AgentSeatTier
       'price': price,
       'maxStudents': maxStudents,
       'maxTutors': maxTutors,
+      'features': features.toJson(),
     };
   }
 
@@ -97,12 +108,14 @@ class _AgentSeatTierImpl extends AgentSeatTier {
     required int price,
     required int maxStudents,
     required int maxTutors,
+    required List<String> features,
   }) : super._(
          id: id,
          name: name,
          price: price,
          maxStudents: maxStudents,
          maxTutors: maxTutors,
+         features: features,
        );
 
   /// Returns a shallow copy of this [AgentSeatTier]
@@ -115,6 +128,7 @@ class _AgentSeatTierImpl extends AgentSeatTier {
     int? price,
     int? maxStudents,
     int? maxTutors,
+    List<String>? features,
   }) {
     return AgentSeatTier(
       id: id ?? this.id,
@@ -122,6 +136,7 @@ class _AgentSeatTierImpl extends AgentSeatTier {
       price: price ?? this.price,
       maxStudents: maxStudents ?? this.maxStudents,
       maxTutors: maxTutors ?? this.maxTutors,
+      features: features ?? this.features.map((e0) => e0).toList(),
     );
   }
 }

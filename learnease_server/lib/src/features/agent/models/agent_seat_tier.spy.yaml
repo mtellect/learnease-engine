@@ -5,3 +5,4 @@ fields:
   price: int
   maxStudents: int
   maxTutors: int
+  features: List<String>

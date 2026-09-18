@@ -56,7 +56,7 @@ class AgentSeatPage extends StatelessWidget {
                       final selected = app.seatTier == tier.id;
                       final recommended = tier.id == 'growth';
                       return SizedBox(
-                        width: context.isMobile ? 260 : 300,
+                        width: context.isMobile ? 270 : 290,
                         child: _TierCard(
                           tier: tier,
                           selected: selected,
@@ -73,7 +73,9 @@ class AgentSeatPage extends StatelessWidget {
             child: SizedBox(
               width: double.infinity,
               child: LearneaseButton(
-                label: 'Submit Application',
+                label: canSubmit
+                    ? 'Continue with ${provider.tiers.firstWhere((t) => t.id == app.seatTier).name}'
+                    : 'Select a plan to continue',
                 onPressed: canSubmit && !loading
                     ? () async {
                         await provider.submit();
@@ -114,146 +116,171 @@ class _TierCard extends StatelessWidget {
         duration: const Duration(milliseconds: 200),
         curve: Curves.easeOut,
         decoration: BoxDecoration(
-          color: selected ? AppColors.mint : Colors.white,
+          color: Colors.white,
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
             color: selected
                 ? AppColors.deepGreen
                 : recommended
-                ? AppColors.gold
-                : AppColors.line,
-            width: selected
-                ? 2
-                : recommended
-                ? 1.5
-                : 1,
+                    ? AppColors.gold
+                    : AppColors.line,
+            width: selected ? 2 : 1,
           ),
-          boxShadow: selected
-              ? [
-                  BoxShadow(
-                    color: AppColors.deepGreen.withValues(alpha: 0.15),
-                    blurRadius: 12,
-                    offset: const Offset(0, 4),
-                  ),
-                ]
-              : null,
+          boxShadow: [
+            BoxShadow(
+              color: selected
+                  ? AppColors.deepGreen.withValues(alpha: 0.12)
+                  : Colors.black.withValues(alpha: 0.04),
+              blurRadius: selected ? 16 : 8,
+              offset: const Offset(0, 4),
+            ),
+          ],
         ),
-        child: Stack(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Padding(
-              padding: const EdgeInsets.all(20),
+            // Header
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.fromLTRB(20, 20, 20, 16),
+              decoration: BoxDecoration(
+                color: recommended ? AppColors.goldSoft : AppColors.surfaceSoft,
+                borderRadius: const BorderRadius.vertical(
+                  top: Radius.circular(15),
+                ),
+              ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Row(
                     children: [
-                      Container(
-                        width: 20,
-                        height: 20,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: selected
-                              ? AppColors.deepGreen
-                              : Colors.transparent,
-                          border: Border.all(
-                            color: selected
-                                ? AppColors.deepGreen
-                                : AppColors.muted,
-                            width: 2,
+                      if (recommended)
+                        Container(
+                          margin: const EdgeInsets.only(right: 8),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 8,
+                            vertical: 3,
+                          ),
+                          decoration: BoxDecoration(
+                            color: AppColors.gold,
+                            borderRadius: BorderRadius.circular(4),
+                          ),
+                          child: Text(
+                            'POPULAR',
+                            style: AppTextStyles.label11Bold.copyWith(
+                              color: AppColors.brandDeep,
+                            ),
                           ),
                         ),
-                        child: selected
-                            ? const Icon(
-                                Icons.check,
-                                color: Colors.white,
-                                size: 12,
-                              )
-                            : null,
-                      ),
-                      const SizedBox(width: 10),
                       Text(
                         tier.name,
                         style: AppTextStyles.label14Bold.copyWith(
-                          color: selected ? AppColors.deepGreen : AppColors.ink,
                           fontSize: 16,
+                          color: AppColors.ink,
                         ),
                       ),
                     ],
                   ),
-                  const SizedBox(height: 16),
-                  Text(
-                    tier.price == 0 ? 'Free forever' : '\$${tier.price}/month',
-                    style: AppTextStyles.h1Desktop.copyWith(
-                      color: selected ? AppColors.deepGreen : AppColors.ink,
-                    ),
-                  ),
-                  const Spacer(),
+                  const SizedBox(height: 12),
                   Row(
+                    crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
-                      _LimitChip(
-                        icon: Icons.people_outline,
-                        label: tier.maxStudents == -1
-                            ? '∞ students'
-                            : '${tier.maxStudents} students',
-                      ),
-                      const SizedBox(width: 12),
-                      _LimitChip(
-                        icon: Icons.school_outlined,
-                        label: tier.maxTutors == -1
-                            ? '∞ tutors'
-                            : '${tier.maxTutors} tutors',
-                      ),
+                      if (tier.price == 0)
+                        Text(
+                          'Free',
+                          style: AppTextStyles.h1Desktop.copyWith(
+                            fontSize: 32,
+                          ),
+                        )
+                      else ...[
+                        Text(
+                          '\$${tier.price}',
+                          style: AppTextStyles.h1Desktop.copyWith(
+                            fontSize: 32,
+                          ),
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 4, left: 4),
+                          child: Text(
+                            '/mo',
+                            style: AppTextStyles.body14.copyWith(
+                              color: AppColors.muted,
+                            ),
+                          ),
+                        ),
+                      ],
                     ],
                   ),
                 ],
               ),
             ),
-            if (recommended)
-              Positioned(
-                top: 12,
-                right: 12,
-                child: Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 8,
-                    vertical: 4,
-                  ),
-                  decoration: BoxDecoration(
-                    color: AppColors.goldSoft,
-                    borderRadius: BorderRadius.circular(6),
+            // Features
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(20, 16, 20, 8),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    for (final feature in tier.features) ...[
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Icon(
+                            Icons.check_circle_rounded,
+                            size: 16,
+                            color: AppColors.deepGreen,
+                          ),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Text(
+                              feature,
+                              style: AppTextStyles.body14.copyWith(
+                                color: AppColors.inkSoft,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 8),
+                    ],
+                  ],
+                ),
+              ),
+            ),
+            // Select button
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
+              child: SizedBox(
+                width: double.infinity,
+                child: OutlinedButton(
+                  onPressed: onTap,
+                  style: OutlinedButton.styleFrom(
+                    backgroundColor:
+                        selected ? AppColors.deepGreen : Colors.white,
+                    foregroundColor:
+                        selected ? Colors.white : AppColors.deepGreen,
+                    side: BorderSide(
+                      color: selected
+                          ? AppColors.deepGreen
+                          : AppColors.deepGreen.withValues(alpha: 0.3),
+                    ),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    padding: const EdgeInsets.symmetric(vertical: 12),
                   ),
                   child: Text(
-                    'RECOMMENDED',
-                    style: AppTextStyles.label11Bold.copyWith(
-                      color: AppColors.goldInk,
+                    selected ? 'Selected' : 'Select',
+                    style: AppTextStyles.label14Bold.copyWith(
+                      color: selected ? Colors.white : AppColors.deepGreen,
                     ),
                   ),
                 ),
               ),
+            ),
           ],
         ),
       ),
-    );
-  }
-}
-
-class _LimitChip extends StatelessWidget {
-  final IconData icon;
-  final String label;
-
-  const _LimitChip({required this.icon, required this.label});
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Icon(icon, size: 14, color: AppColors.muted),
-        const SizedBox(width: 4),
-        Text(
-          label,
-          style: AppTextStyles.body14.copyWith(color: AppColors.muted),
-        ),
-      ],
     );
   }
 }
