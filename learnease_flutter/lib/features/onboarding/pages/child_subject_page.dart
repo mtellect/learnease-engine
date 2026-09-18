@@ -2,11 +2,12 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../../core/widgets/cta_button.dart';
+import '../../../core/resources/app_colors.dart';
 import '../../../core/widgets/empty_state.dart';
-import '../../../core/widgets/section_title.dart';
 import '../providers/demo_wizard_provider.dart';
-import '../widgets/subject_card.dart';
+import '../widgets/wizard_card.dart';
+import '../widgets/wizard_choice_chip.dart';
+import '../widgets/wizard_eyebrow.dart';
 
 /// Step 1 of the demo journey: pick a child, then a subject.
 ///
@@ -42,44 +43,224 @@ class _ChildSubjectPageState extends State<ChildSubjectPage> {
       );
     }
     return ListView(
-      padding: const EdgeInsets.all(24),
+      padding: const EdgeInsets.fromLTRB(20, 0, 20, 32),
       children: [
-        const SectionTitle(
-          title: 'Who is the demo for?',
-          subtitle: 'One free 30-minute demo per subject, up to 3 per child.',
-        ),
-        const SizedBox(height: 12),
-        Wrap(
-          spacing: 8,
-          children: [
-            for (final ward in provider.wards)
-              ChoiceChip(
-                label: Text(ward.name),
-                selected: ward.id == provider.draft.wardId,
-                onSelected: (_) => provider.selectWard(ward),
-              ),
-          ],
-        ),
-        const SizedBox(height: 24),
-        const SectionTitle(title: 'Pick a subject'),
-        const SizedBox(height: 12),
-        for (final subject in provider.subjects)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 8),
-            child: SubjectCard(
-              subject: subject,
-              selected: subject.code == provider.draft.subjectCode,
-              onSelect: () => provider.selectSubject(subject),
-            ),
+        const WizardEyebrow(text: 'Step 1 · Who is this for?'),
+        const SizedBox(height: 8),
+        const Text(
+          'Who is the demo for?',
+          style: TextStyle(
+            fontSize: 24,
+            fontWeight: FontWeight.w800,
+            color: AppColors.ink,
+            letterSpacing: -0.02,
           ),
-        const SizedBox(height: 16),
-        LearneaseButton(
-          label: 'Continue',
-          onPressed: provider.draft.canPickTutor
+        ),
+        const SizedBox(height: 6),
+        const Text(
+          'One free 30-minute demo per subject, up to 3 per child.',
+          style: TextStyle(
+            fontSize: 15,
+            color: Color(0xFF64748B),
+            height: 1.5,
+          ),
+        ),
+        const SizedBox(height: 20),
+        WizardCard(
+          padding: const EdgeInsets.all(16),
+          child: Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final ward in provider.wards)
+                WizardChoiceChip(
+                  label: ward.name,
+                  selected: ward.id == provider.draft.wardId,
+                  onTap: () => provider.selectWard(ward),
+                  avatar: CircleAvatar(
+                    radius: 10,
+                    backgroundColor: ward.id == provider.draft.wardId
+                        ? Colors.white.withValues(alpha: 0.25)
+                        : AppColors.deepGreen.withValues(alpha: 0.1),
+                    child: Text(
+                      ward.name[0].toUpperCase(),
+                      style: TextStyle(
+                        fontSize: 10,
+                        fontWeight: FontWeight.w800,
+                        color: ward.id == provider.draft.wardId
+                            ? Colors.white
+                            : AppColors.deepGreen,
+                      ),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 28),
+        const WizardEyebrow(text: 'Step 1 · Pick a subject'),
+        const SizedBox(height: 12),
+        WizardCard(
+          padding: const EdgeInsets.all(6),
+          child: Column(
+            children: [
+              for (final subject in provider.subjects)
+                _SubjectTile(
+                  subject: subject,
+                  selected: subject.code == provider.draft.subjectCode,
+                  atCap: subject.demosUsed >= subject.demosMax,
+                  onTap: subject.demosUsed >= subject.demosMax
+                      ? null
+                      : () => provider.selectSubject(subject),
+                ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 28),
+        // Continue button is in the landing-area position.
+        // Match the landing .btn-primary gradient style.
+        _ContinueButton(
+          enabled: provider.draft.canPickTutor,
+          onTap: provider.draft.canPickTutor
               ? () => context.tabsRouter.setActiveIndex(1)
               : null,
         ),
       ],
+    );
+  }
+}
+
+class _SubjectTile extends StatelessWidget {
+  final dynamic subject;
+  final bool selected;
+  final bool atCap;
+  final VoidCallback? onTap;
+
+  const _SubjectTile({
+    required this.subject,
+    required this.selected,
+    required this.onTap,
+    this.atCap = false,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: selected ? AppColors.deepGreen.withValues(alpha: 0.06) : Colors.transparent,
+      borderRadius: BorderRadius.circular(14),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(14),
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+          child: Row(
+            children: [
+              Container(
+                width: 38,
+                height: 38,
+                decoration: BoxDecoration(
+                  color: selected
+                      ? AppColors.deepGreen
+                      : AppColors.deepGreen.withValues(alpha: 0.08),
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: Center(
+                  child: Text(
+                    subject.name[0].toUpperCase(),
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w800,
+                      color: selected ? Colors.white : AppColors.deepGreen,
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      subject.name,
+                      style: TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w700,
+                        color: selected ? AppColors.deepGreen : AppColors.ink,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      atCap
+                          ? 'Demo limit reached'
+                          : '${subject.demosMax - subject.demosUsed} of ${subject.demosMax} free demos left',
+                      style: TextStyle(
+                        fontSize: 13,
+                        color: atCap ? AppColors.error : const Color(0xFF64748B),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              if (selected)
+                const Icon(Icons.check_circle_rounded,
+                    size: 20, color: AppColors.deepGreen)
+              else if (!atCap)
+                Icon(Icons.radio_button_unchecked_rounded,
+                    size: 20, color: Colors.grey.shade400)
+              else
+                const Icon(Icons.block_rounded,
+                    size: 20, color: AppColors.error),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _ContinueButton extends StatelessWidget {
+  final bool enabled;
+  final VoidCallback? onTap;
+
+  const _ContinueButton({required this.enabled, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 200),
+        width: double.infinity,
+        padding: const EdgeInsets.symmetric(vertical: 16),
+        decoration: BoxDecoration(
+          gradient: enabled
+              ? const LinearGradient(
+                  colors: [Color(0xFF18603F), Color(0xFF0A2F21)],
+                )
+              : null,
+          color: enabled ? null : const Color(0xFFCBD5E1),
+          borderRadius: BorderRadius.circular(999),
+          boxShadow: enabled
+              ? [
+                  BoxShadow(
+                    color: AppColors.deepGreen.withValues(alpha: 0.5),
+                    blurRadius: 20,
+                    offset: const Offset(0, 8),
+                  ),
+                ]
+              : null,
+        ),
+        child: const Center(
+          child: Text(
+            'Continue',
+            style: TextStyle(
+              fontSize: 15,
+              fontWeight: FontWeight.w700,
+              color: Colors.white,
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

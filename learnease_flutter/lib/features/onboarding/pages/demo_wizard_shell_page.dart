@@ -6,15 +6,16 @@ import '../../../core/navigation/app_router.gr.dart';
 import '../../../core/startup/startup_service.dart';
 import '../providers/demo_wizard_provider.dart';
 import '../services/i_demo_service.dart';
-import '../widgets/demo_wizard_progress.dart';
+import '../widgets/wizard_step_progress.dart';
+import '../widgets/wizard_top_bar.dart';
 
 /// Shell for the Step-1 booking wizard (KYC-flow pattern).
 ///
 /// Provides a fresh [DemoWizardProvider] per journey via [wrappedRoute] and
-/// renders shared chrome (AppBar + step progress) around the tab child.
-/// Steps switch programmatically only — no swipe — so slot/tutor order
-/// and per-step validation always hold. Terminal pages (booked, result)
-/// live outside this shell.
+/// renders shared chrome (branded top bar + step progress) around the tab
+/// child. Steps switch programmatically only — no swipe — so slot/tutor
+/// order and per-step validation always hold. Terminal pages (booked,
+/// result) live outside this shell.
 @RoutePage()
 class DemoWizardShellPage extends StatelessWidget
     implements AutoRouteWrapper {
@@ -40,22 +41,24 @@ class DemoWizardShellPage extends StatelessWidget
       builder: (context, child) {
         final tabsRouter = AutoTabsRouter.of(context);
         return Scaffold(
-          appBar: AppBar(
-            title: const Text('Book a free demo'),
-            leading: IconButton(
-              icon: const Icon(Icons.arrow_back),
-              onPressed: () {
-                if (tabsRouter.activeIndex > 0) {
-                  tabsRouter.setActiveIndex(tabsRouter.activeIndex - 1);
-                } else {
-                  context.router.maybePop();
-                }
-              },
-            ),
-          ),
+          backgroundColor: const Color(0xFFF8FDF9),
           body: Column(
             children: [
-              DemoWizardProgress(activeIndex: tabsRouter.activeIndex),
+              WizardTopBar(
+                title: 'Book a free demo',
+                onBack: tabsRouter.activeIndex > 0
+                    ? () => tabsRouter.setActiveIndex(
+                          tabsRouter.activeIndex - 1,
+                        )
+                    : () => context.router.maybePop(),
+              ),
+              Padding(
+                padding: const EdgeInsets.only(top: 20),
+                child: WizardStepProgress(
+                  activeIndex: tabsRouter.activeIndex,
+                ),
+              ),
+              const SizedBox(height: 16),
               Expanded(child: child),
             ],
           ),

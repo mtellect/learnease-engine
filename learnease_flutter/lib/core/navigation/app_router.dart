@@ -21,11 +21,12 @@ class AppRouter extends RootStackRouter {
     TransitionRoute.fadeIn(
       page: HomeRoute.page,
       path: AppRoutePath.home.path,
-      initial: true,
+      // initial: true,
     ),
     TransitionRoute.fadeIn(
       page: DemoWizardShellRoute.page,
       path: AppRoutePath.demo.path,
+      initial: true,
       children: [
         TransitionRoute.fadeIn(
           page: ChildSubjectRoute.page,

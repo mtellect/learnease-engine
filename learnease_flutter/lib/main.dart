@@ -41,6 +41,7 @@ class MyApp extends StatelessWidget {
 
     return MaterialApp.router(
       title: 'Learnease',
+      debugShowCheckedModeBanner: false,
       theme: buildTheme(Brightness.light),
       darkTheme: buildTheme(Brightness.dark),
       themeMode: ThemeMode.system,
