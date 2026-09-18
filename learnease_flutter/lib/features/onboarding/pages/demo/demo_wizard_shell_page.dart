@@ -1,8 +1,7 @@
 import 'package:auto_route/auto_route.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:learnease_flutter/core/navigation/back_navigation.dart';
 import 'package:provider/provider.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../core/extensions/responsive_ext.dart';
 import '../../../../core/navigation/app_router.gr.dart';
@@ -46,15 +45,7 @@ class DemoWizardShellPage extends StatelessWidget implements AutoRouteWrapper {
                     ? () => tabsRouter.setActiveIndex(
                         tabsRouter.activeIndex - 1,
                       )
-                    : () async {
-                        final didPop = await context.router.maybePop();
-                        if (!didPop && kIsWeb) {
-                          await launchUrl(
-                            Uri.parse('/'),
-                            webOnlyWindowName: '_self',
-                          );
-                        }
-                      },
+                    : () => onBackPressed(context),
               ),
               Expanded(
                 child: Center(

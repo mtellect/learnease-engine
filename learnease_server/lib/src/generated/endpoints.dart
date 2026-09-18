@@ -12,10 +12,13 @@
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 import 'package:learnease_server/src/generated/features/agent/models/agent_application_request.dart'
     as _i7q6fo5m;
+import 'package:learnease_server/src/generated/features/auth/models/login_request.dart'
+    as _ifjnv8bs;
 import 'package:learnease_server/src/generated/features/tutor/models/tutor_application_request.dart'
     as _ilqyezys;
 import 'package:serverpod/serverpod.dart' as _is;
 import '../features/agent/endpoints/agent_endpoint.dart' as _inr20sn6;
+import '../features/auth/endpoints/login_endpoint.dart' as _iajzw8jl;
 import '../features/demo/endpoints/demo_endpoint.dart' as _i4m24q7n;
 import '../features/tutor/endpoints/tutor_endpoint.dart' as _i01o0ssn;
 import '../greetings/greeting_endpoint.dart' as _il624ik7;
@@ -28,6 +31,12 @@ class Endpoints extends _is.EndpointDispatch {
         ..initialize(
           server,
           'agent',
+          null,
+        ),
+      'authentication': _iajzw8jl.AuthenticationEndpoint()
+        ..initialize(
+          server,
+          'authentication',
           null,
         ),
       'demo': _i4m24q7n.DemoEndpoint()
@@ -91,6 +100,33 @@ class Endpoints extends _is.EndpointDispatch {
                     session,
                     params['request'],
                   ),
+        ),
+      },
+    );
+    connectors['authentication'] = _is.EndpointConnector(
+      name: 'authentication',
+      endpoint: endpoints['authentication']!,
+      methodConnectors: {
+        'authenticate': _is.MethodConnector(
+          name: 'authenticate',
+          params: {
+            'request': _is.ParameterDescription(
+              name: 'request',
+              type: _is.getType<_ifjnv8bs.LoginRequest>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['authentication']
+                          as _iajzw8jl.AuthenticationEndpoint)
+                      .authenticate(
+                        session,
+                        params['request'],
+                      ),
         ),
       },
     );

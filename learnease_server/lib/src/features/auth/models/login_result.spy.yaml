@@ -1,0 +1,6 @@
+class: LoginResult
+fields:
+  userId: String
+  displayName: String
+  role: String
+  token: String

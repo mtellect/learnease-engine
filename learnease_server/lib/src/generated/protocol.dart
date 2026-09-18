@@ -33,6 +33,8 @@ import 'features/agent/models/agent_application_request.dart' as _ixkygguu;
 import 'features/agent/models/agent_application_result.dart' as _i8blkfv7;
 import 'features/agent/models/agent_seat_tier.dart' as _iew8oidq;
 import 'features/agent/models/agent_subject_option.dart' as _i296sf7p;
+import 'features/auth/models/login_request.dart' as _i95g2jxx;
+import 'features/auth/models/login_result.dart' as _inaxhzv8;
 import 'features/demo/models/demo_assessment_view.dart' as _i8disqq0;
 import 'features/demo/models/demo_booking.dart' as _i170oo69;
 import 'features/demo/models/demo_slot.dart' as _izmkndlx;
@@ -49,6 +51,8 @@ export 'features/agent/models/agent_application_request.dart';
 export 'features/agent/models/agent_application_result.dart';
 export 'features/agent/models/agent_seat_tier.dart';
 export 'features/agent/models/agent_subject_option.dart';
+export 'features/auth/models/login_request.dart';
+export 'features/auth/models/login_result.dart';
 export 'features/demo/models/demo_assessment_view.dart';
 export 'features/demo/models/demo_booking.dart';
 export 'features/demo/models/demo_slot.dart';
@@ -112,6 +116,12 @@ class Protocol extends _is.DatabaseSerializationManager {
     if (t == _i296sf7p.AgentSubjectOption) {
       return _i296sf7p.AgentSubjectOption.fromJson(data) as T;
     }
+    if (t == _i95g2jxx.LoginRequest) {
+      return _i95g2jxx.LoginRequest.fromJson(data) as T;
+    }
+    if (t == _inaxhzv8.LoginResult) {
+      return _inaxhzv8.LoginResult.fromJson(data) as T;
+    }
     if (t == _i8disqq0.DemoAssessmentView) {
       return _i8disqq0.DemoAssessmentView.fromJson(data) as T;
     }
@@ -167,6 +177,12 @@ class Protocol extends _is.DatabaseSerializationManager {
     if (t == _is.getType<_i296sf7p.AgentSubjectOption?>()) {
       return (data != null ? _i296sf7p.AgentSubjectOption.fromJson(data) : null)
           as T;
+    }
+    if (t == _is.getType<_i95g2jxx.LoginRequest?>()) {
+      return (data != null ? _i95g2jxx.LoginRequest.fromJson(data) : null) as T;
+    }
+    if (t == _is.getType<_inaxhzv8.LoginResult?>()) {
+      return (data != null ? _inaxhzv8.LoginResult.fromJson(data) : null) as T;
     }
     if (t == _is.getType<_i8disqq0.DemoAssessmentView?>()) {
       return (data != null ? _i8disqq0.DemoAssessmentView.fromJson(data) : null)
@@ -283,6 +299,8 @@ class Protocol extends _is.DatabaseSerializationManager {
       _i8blkfv7.AgentApplicationResult => 'AgentApplicationResult',
       _iew8oidq.AgentSeatTier => 'AgentSeatTier',
       _i296sf7p.AgentSubjectOption => 'AgentSubjectOption',
+      _i95g2jxx.LoginRequest => 'LoginRequest',
+      _inaxhzv8.LoginResult => 'LoginResult',
       _i8disqq0.DemoAssessmentView => 'DemoAssessmentView',
       _i170oo69.DemoBooking => 'DemoBooking',
       _izmkndlx.DemoSlot => 'DemoSlot',
@@ -317,6 +335,10 @@ class Protocol extends _is.DatabaseSerializationManager {
         return 'AgentSeatTier';
       case _i296sf7p.AgentSubjectOption():
         return 'AgentSubjectOption';
+      case _i95g2jxx.LoginRequest():
+        return 'LoginRequest';
+      case _inaxhzv8.LoginResult():
+        return 'LoginResult';
       case _i8disqq0.DemoAssessmentView():
         return 'DemoAssessmentView';
       case _i170oo69.DemoBooking():
@@ -366,6 +388,12 @@ class Protocol extends _is.DatabaseSerializationManager {
     }
     if (dataClassName == 'AgentSubjectOption') {
       return deserialize<_i296sf7p.AgentSubjectOption>(data['data']);
+    }
+    if (dataClassName == 'LoginRequest') {
+      return deserialize<_i95g2jxx.LoginRequest>(data['data']);
+    }
+    if (dataClassName == 'LoginResult') {
+      return deserialize<_inaxhzv8.LoginResult>(data['data']);
     }
     if (dataClassName == 'DemoAssessmentView') {
       return deserialize<_i8disqq0.DemoAssessmentView>(data['data']);

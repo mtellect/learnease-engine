@@ -2,6 +2,8 @@ agent:
   - listSubjects:
   - listTiers:
   - submitApplication:
+authentication:
+  - authenticate:
 demo:
   - listSubjects:
   - myWards:

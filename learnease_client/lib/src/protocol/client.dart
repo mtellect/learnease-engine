@@ -20,6 +20,10 @@ import 'package:learnease_client/src/protocol/features/agent/models/agent_seat_t
     as _i9mj8qr7;
 import 'package:learnease_client/src/protocol/features/agent/models/agent_subject_option.dart'
     as _ivjldbjn;
+import 'package:learnease_client/src/protocol/features/auth/models/login_request.dart'
+    as _i63plte6;
+import 'package:learnease_client/src/protocol/features/auth/models/login_result.dart'
+    as _i611kbla;
 import 'package:learnease_client/src/protocol/features/demo/models/demo_assessment_view.dart'
     as _iqkozsng;
 import 'package:learnease_client/src/protocol/features/demo/models/demo_booking.dart'
@@ -75,6 +79,22 @@ class EndpointAgent extends _isc.EndpointRef {
   ) => caller.callServerEndpoint<_i3547o1x.AgentApplicationResult>(
     'agent',
     'submitApplication',
+    {'request': request},
+  );
+}
+
+/// {@category Endpoint}
+class EndpointAuthentication extends _isc.EndpointRef {
+  EndpointAuthentication(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'authentication';
+
+  _ida.Future<_i611kbla.LoginResult> authenticate(
+    _i63plte6.LoginRequest request,
+  ) => caller.callServerEndpoint<_i611kbla.LoginResult>(
+    'authentication',
+    'authenticate',
     {'request': request},
   );
 }
@@ -225,12 +245,15 @@ class Client extends _isc.ServerpodClientShared {
          httpClientOverride: httpClientOverride,
        ) {
     agent = EndpointAgent(this);
+    authentication = EndpointAuthentication(this);
     demo = EndpointDemo(this);
     tutor = EndpointTutor(this);
     greeting = EndpointGreeting(this);
   }
 
   late final EndpointAgent agent;
+
+  late final EndpointAuthentication authentication;
 
   late final EndpointDemo demo;
 
@@ -241,6 +264,7 @@ class Client extends _isc.ServerpodClientShared {
   @override
   Map<String, _isc.EndpointRef> get endpointRefLookup => {
     'agent': agent,
+    'authentication': authentication,
     'demo': demo,
     'tutor': tutor,
     'greeting': greeting,

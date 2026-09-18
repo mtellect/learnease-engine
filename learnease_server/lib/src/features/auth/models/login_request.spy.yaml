@@ -1,0 +1,4 @@
+class: LoginRequest
+fields:
+  email: String
+  password: String

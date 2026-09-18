@@ -111,5 +111,19 @@ class AppRouter extends RootStackRouter {
       page: AgentWizardSubmittedRoute.page,
       path: AppRoutePath.joinAgentSubmitted.path,
     ),
+    // Auth
+    TransitionRoute.fadeIn(
+      page: LoginRoute.page,
+      path: AppRoutePath.login.path,
+    ),
+    // Role-based homepages
+    TransitionRoute.fadeIn(
+      page: TutorHomeRoute.page,
+      path: AppRoutePath.tutorHome.path,
+    ),
+    TransitionRoute.fadeIn(
+      page: AgentHomeRoute.page,
+      path: AppRoutePath.agentHome.path,
+    ),
   ];
 }

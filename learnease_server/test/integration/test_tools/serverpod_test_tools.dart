@@ -21,6 +21,10 @@ import 'package:learnease_server/src/generated/features/agent/models/agent_seat_
     as _ie0aq5qf;
 import 'package:learnease_server/src/generated/features/agent/models/agent_subject_option.dart'
     as _ivoi0h9n;
+import 'package:learnease_server/src/generated/features/auth/models/login_request.dart'
+    as _ifjnv8bs;
+import 'package:learnease_server/src/generated/features/auth/models/login_result.dart'
+    as _iadkzjle;
 import 'package:learnease_server/src/generated/features/demo/models/demo_assessment_view.dart'
     as _i6und4b1;
 import 'package:learnease_server/src/generated/features/demo/models/demo_booking.dart'
@@ -175,6 +179,8 @@ void withServerpod(
 class TestEndpoints {
   late final _AgentEndpoint agent;
 
+  late final _AuthenticationEndpoint authentication;
+
   late final _DemoEndpoint demo;
 
   late final _TutorEndpoint tutor;
@@ -190,6 +196,10 @@ class _InternalTestEndpoints extends TestEndpoints
     _is.EndpointDispatch endpoints,
   ) {
     agent = _AgentEndpoint(
+      endpoints,
+      serializationManager,
+    );
+    authentication = _AuthenticationEndpoint(
       endpoints,
       serializationManager,
     );
@@ -302,6 +312,48 @@ class _AgentEndpoint {
                   _localCallContext.arguments,
                 )
                 as _ida.Future<_io9610xg.AgentApplicationResult>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+}
+
+class _AuthenticationEndpoint {
+  _AuthenticationEndpoint(
+    this._endpointDispatch,
+    this._serializationManager,
+  );
+
+  final _is.EndpointDispatch _endpointDispatch;
+
+  final _is.SerializationManager _serializationManager;
+
+  _ida.Future<_iadkzjle.LoginResult> authenticate(
+    _ist.TestSessionBuilder sessionBuilder,
+    _ifjnv8bs.LoginRequest request,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'authentication',
+            method: 'authenticate',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'authentication',
+          methodName: 'authenticate',
+          parameters: _ist.testObjectToJson({'request': request}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_iadkzjle.LoginResult>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();

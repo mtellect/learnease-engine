@@ -7,6 +7,7 @@ import 'package:learnease_flutter/features/onboarding/providers/agent/agent_wiza
 import 'package:learnease_flutter/features/onboarding/services/demo_service.dart';
 import 'package:learnease_flutter/features/onboarding/services/tutor_join_service.dart';
 import 'package:learnease_flutter/features/onboarding/services/agent_join_service.dart';
+import 'package:learnease_flutter/features/authentication/services/auth_service.dart';
 
 import 'package:serverpod_flutter/serverpod_flutter.dart';
 import 'i_startup_service.dart';
@@ -52,6 +53,11 @@ class StartUpService implements IStartUpService {
     if (!getIt.isRegistered<IAgentJoinService>()) {
       getIt.registerLazySingleton<IAgentJoinService>(
         () => AgentJoinService(agent: getIt<Client>().agent),
+      );
+    }
+    if (!getIt.isRegistered<IAuthService>()) {
+      getIt.registerLazySingleton<IAuthService>(
+        () => AuthService(auth: getIt<Client>().authentication),
       );
     }
   }

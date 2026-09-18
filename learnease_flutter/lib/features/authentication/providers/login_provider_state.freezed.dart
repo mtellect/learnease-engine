@@ -1,0 +1,283 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// coverage:ignore-file
+// ignore_for_file: type=lint
+// ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
+
+part of 'login_provider_state.dart';
+
+// **************************************************************************
+// FreezedGenerator
+// **************************************************************************
+
+// dart format off
+T _$identity<T>(T value) => value;
+/// @nodoc
+mixin _$LoginProviderState {
+
+ bool get loading; String? get error; String? get email; String? get password; LoginResult? get result;
+/// Create a copy of LoginProviderState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$LoginProviderStateCopyWith<LoginProviderState> get copyWith => _$LoginProviderStateCopyWithImpl<LoginProviderState>(this as LoginProviderState, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is LoginProviderState&&(identical(other.loading, loading) || other.loading == loading)&&(identical(other.error, error) || other.error == error)&&(identical(other.email, email) || other.email == email)&&(identical(other.password, password) || other.password == password)&&(identical(other.result, result) || other.result == result));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,loading,error,email,password,result);
+
+@override
+String toString() {
+  return 'LoginProviderState(loading: $loading, error: $error, email: $email, password: $password, result: $result)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $LoginProviderStateCopyWith<$Res>  {
+  factory $LoginProviderStateCopyWith(LoginProviderState value, $Res Function(LoginProviderState) _then) = _$LoginProviderStateCopyWithImpl;
+@useResult
+$Res call({
+ bool loading, String? error, String? email, String? password, LoginResult? result
+});
+
+
+
+
+}
+/// @nodoc
+class _$LoginProviderStateCopyWithImpl<$Res>
+    implements $LoginProviderStateCopyWith<$Res> {
+  _$LoginProviderStateCopyWithImpl(this._self, this._then);
+
+  final LoginProviderState _self;
+  final $Res Function(LoginProviderState) _then;
+
+/// Create a copy of LoginProviderState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? loading = null,Object? error = freezed,Object? email = freezed,Object? password = freezed,Object? result = freezed,}) {
+  return _then(_self.copyWith(
+loading: null == loading ? _self.loading : loading // ignore: cast_nullable_to_non_nullable
+as bool,error: freezed == error ? _self.error : error // ignore: cast_nullable_to_non_nullable
+as String?,email: freezed == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
+as String?,password: freezed == password ? _self.password : password // ignore: cast_nullable_to_non_nullable
+as String?,result: freezed == result ? _self.result : result // ignore: cast_nullable_to_non_nullable
+as LoginResult?,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [LoginProviderState].
+extension LoginProviderStatePatterns on LoginProviderState {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _LoginProviderState value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _LoginProviderState() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _LoginProviderState value)  $default,){
+final _that = this;
+switch (_that) {
+case _LoginProviderState():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _LoginProviderState value)?  $default,){
+final _that = this;
+switch (_that) {
+case _LoginProviderState() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool loading,  String? error,  String? email,  String? password,  LoginResult? result)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _LoginProviderState() when $default != null:
+return $default(_that.loading,_that.error,_that.email,_that.password,_that.result);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool loading,  String? error,  String? email,  String? password,  LoginResult? result)  $default,) {final _that = this;
+switch (_that) {
+case _LoginProviderState():
+return $default(_that.loading,_that.error,_that.email,_that.password,_that.result);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool loading,  String? error,  String? email,  String? password,  LoginResult? result)?  $default,) {final _that = this;
+switch (_that) {
+case _LoginProviderState() when $default != null:
+return $default(_that.loading,_that.error,_that.email,_that.password,_that.result);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+
+
+class _LoginProviderState implements LoginProviderState {
+  const _LoginProviderState({this.loading = false, this.error, this.email, this.password, this.result});
+  
+
+@override@JsonKey() final  bool loading;
+@override final  String? error;
+@override final  String? email;
+@override final  String? password;
+@override final  LoginResult? result;
+
+/// Create a copy of LoginProviderState
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$LoginProviderStateCopyWith<_LoginProviderState> get copyWith => __$LoginProviderStateCopyWithImpl<_LoginProviderState>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _LoginProviderState&&(identical(other.loading, loading) || other.loading == loading)&&(identical(other.error, error) || other.error == error)&&(identical(other.email, email) || other.email == email)&&(identical(other.password, password) || other.password == password)&&(identical(other.result, result) || other.result == result));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,loading,error,email,password,result);
+
+@override
+String toString() {
+  return 'LoginProviderState(loading: $loading, error: $error, email: $email, password: $password, result: $result)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$LoginProviderStateCopyWith<$Res> implements $LoginProviderStateCopyWith<$Res> {
+  factory _$LoginProviderStateCopyWith(_LoginProviderState value, $Res Function(_LoginProviderState) _then) = __$LoginProviderStateCopyWithImpl;
+@override @useResult
+$Res call({
+ bool loading, String? error, String? email, String? password, LoginResult? result
+});
+
+
+
+
+}
+/// @nodoc
+class __$LoginProviderStateCopyWithImpl<$Res>
+    implements _$LoginProviderStateCopyWith<$Res> {
+  __$LoginProviderStateCopyWithImpl(this._self, this._then);
+
+  final _LoginProviderState _self;
+  final $Res Function(_LoginProviderState) _then;
+
+/// Create a copy of LoginProviderState
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? loading = null,Object? error = freezed,Object? email = freezed,Object? password = freezed,Object? result = freezed,}) {
+  return _then(_LoginProviderState(
+loading: null == loading ? _self.loading : loading // ignore: cast_nullable_to_non_nullable
+as bool,error: freezed == error ? _self.error : error // ignore: cast_nullable_to_non_nullable
+as String?,email: freezed == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
+as String?,password: freezed == password ? _self.password : password // ignore: cast_nullable_to_non_nullable
+as String?,result: freezed == result ? _self.result : result // ignore: cast_nullable_to_non_nullable
+as LoginResult?,
+  ));
+}
+
+
+}
+
+// dart format on
