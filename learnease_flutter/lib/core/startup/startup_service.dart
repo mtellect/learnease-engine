@@ -77,6 +77,7 @@ class StartUpService implements IStartUpService {
 
   @override
   Future<void> initializeApp() async {
+    await registerRoutes();
     await registerNetwork();
     await registerServices();
     await registerControllers();
