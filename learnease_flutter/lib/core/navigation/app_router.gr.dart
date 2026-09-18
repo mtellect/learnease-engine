@@ -13,8 +13,6 @@
 import 'package:auto_route/auto_route.dart' as _i10;
 import 'package:flutter/material.dart' as _i11;
 import 'package:learnease_client/learnease_client.dart' as _i12;
-import 'package:learnease_flutter/features/onboarding/models/demo_draft.dart'
-    as _i13;
 import 'package:learnease_flutter/features/onboarding/pages/booked_page.dart'
     as _i1;
 import 'package:learnease_flutter/features/onboarding/pages/child_subject_page.dart'
@@ -98,49 +96,18 @@ class ChildSubjectRoute extends _i10.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i3.ConfirmDemoPage]
-class ConfirmDemoRoute extends _i10.PageRouteInfo<ConfirmDemoRouteArgs> {
-  ConfirmDemoRoute({
-    _i11.Key? key,
-    required _i13.DemoDraft draft,
-    List<_i10.PageRouteInfo>? children,
-  }) : super(
-         ConfirmDemoRoute.name,
-         args: ConfirmDemoRouteArgs(key: key, draft: draft),
-         initialChildren: children,
-       );
+class ConfirmDemoRoute extends _i10.PageRouteInfo<void> {
+  const ConfirmDemoRoute({List<_i10.PageRouteInfo>? children})
+    : super(ConfirmDemoRoute.name, initialChildren: children);
 
   static const String name = 'ConfirmDemoRoute';
 
   static _i10.PageInfo page = _i10.PageInfo(
     name,
     builder: (data) {
-      final args = data.argsAs<ConfirmDemoRouteArgs>();
-      return _i3.ConfirmDemoPage(key: args.key, draft: args.draft);
+      return const _i3.ConfirmDemoPage();
     },
   );
-}
-
-class ConfirmDemoRouteArgs {
-  const ConfirmDemoRouteArgs({this.key, required this.draft});
-
-  final _i11.Key? key;
-
-  final _i13.DemoDraft draft;
-
-  @override
-  String toString() {
-    return 'ConfirmDemoRouteArgs{key: $key, draft: $draft}';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    if (identical(this, other)) return true;
-    if (other is! ConfirmDemoRouteArgs) return false;
-    return key == other.key && draft == other.draft;
-  }
-
-  @override
-  int get hashCode => key.hashCode ^ draft.hashCode;
 }
 
 /// generated route for
@@ -193,49 +160,18 @@ class JoinTutorRoute extends _i10.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i7.SlotPage]
-class SlotRoute extends _i10.PageRouteInfo<SlotRouteArgs> {
-  SlotRoute({
-    _i11.Key? key,
-    required _i13.DemoDraft draft,
-    List<_i10.PageRouteInfo>? children,
-  }) : super(
-         SlotRoute.name,
-         args: SlotRouteArgs(key: key, draft: draft),
-         initialChildren: children,
-       );
+class SlotRoute extends _i10.PageRouteInfo<void> {
+  const SlotRoute({List<_i10.PageRouteInfo>? children})
+    : super(SlotRoute.name, initialChildren: children);
 
   static const String name = 'SlotRoute';
 
   static _i10.PageInfo page = _i10.PageInfo(
     name,
     builder: (data) {
-      final args = data.argsAs<SlotRouteArgs>();
-      return _i7.SlotPage(key: args.key, draft: args.draft);
+      return const _i7.SlotPage();
     },
   );
-}
-
-class SlotRouteArgs {
-  const SlotRouteArgs({this.key, required this.draft});
-
-  final _i11.Key? key;
-
-  final _i13.DemoDraft draft;
-
-  @override
-  String toString() {
-    return 'SlotRouteArgs{key: $key, draft: $draft}';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    if (identical(this, other)) return true;
-    if (other is! SlotRouteArgs) return false;
-    return key == other.key && draft == other.draft;
-  }
-
-  @override
-  int get hashCode => key.hashCode ^ draft.hashCode;
 }
 
 /// generated route for
@@ -287,47 +223,16 @@ class StrengthsRouteArgs {
 
 /// generated route for
 /// [_i9.TutorPickPage]
-class TutorPickRoute extends _i10.PageRouteInfo<TutorPickRouteArgs> {
-  TutorPickRoute({
-    _i11.Key? key,
-    required _i13.DemoDraft draft,
-    List<_i10.PageRouteInfo>? children,
-  }) : super(
-         TutorPickRoute.name,
-         args: TutorPickRouteArgs(key: key, draft: draft),
-         initialChildren: children,
-       );
+class TutorPickRoute extends _i10.PageRouteInfo<void> {
+  const TutorPickRoute({List<_i10.PageRouteInfo>? children})
+    : super(TutorPickRoute.name, initialChildren: children);
 
   static const String name = 'TutorPickRoute';
 
   static _i10.PageInfo page = _i10.PageInfo(
     name,
     builder: (data) {
-      final args = data.argsAs<TutorPickRouteArgs>();
-      return _i9.TutorPickPage(key: args.key, draft: args.draft);
+      return const _i9.TutorPickPage();
     },
   );
-}
-
-class TutorPickRouteArgs {
-  const TutorPickRouteArgs({this.key, required this.draft});
-
-  final _i11.Key? key;
-
-  final _i13.DemoDraft draft;
-
-  @override
-  String toString() {
-    return 'TutorPickRouteArgs{key: $key, draft: $draft}';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    if (identical(this, other)) return true;
-    if (other is! TutorPickRouteArgs) return false;
-    return key == other.key && draft == other.draft;
-  }
-
-  @override
-  int get hashCode => key.hashCode ^ draft.hashCode;
 }

@@ -1,36 +1,52 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import '../../../core/widgets/cta_button.dart';
 import '../../../core/widgets/empty_state.dart';
 import '../../../core/widgets/section_title.dart';
-import '../services/demo_service.dart';
+import '../providers/demo_wizard_provider.dart';
 import '../widgets/strengths_card.dart';
 
 /// Step 6: parent-visible post-demo outcome — sanitized strengths only
-/// (Q9). Full tutor notes stay agent-only and are never fetched here.
+/// (Q9). Reads [DemoWizardProvider] only — never the service directly.
+/// Full tutor notes are agent-only and are never fetched here.
 @RoutePage()
-class StrengthsPage extends StatelessWidget {
+class StrengthsPage extends StatefulWidget {
   final String bookingId;
 
   const StrengthsPage({super.key, required this.bookingId});
 
   @override
+  State<StrengthsPage> createState() => _StrengthsPageState();
+}
+
+class _StrengthsPageState extends State<StrengthsPage> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      context.read<DemoWizardProvider>().loadResult(widget.bookingId);
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final provider = context.watch<DemoWizardProvider>();
+    final assessment = provider.assessment;
     return Scaffold(
       appBar: AppBar(title: const Text('Demo outcome')),
-      body: FutureBuilder(
-        future: demoService.result(bookingId),
-        builder: (context, snapshot) {
-          if (snapshot.connectionState != ConnectionState.done) {
+      body: Builder(
+        builder: (context) {
+          if (provider.loading && assessment == null) {
             return const Center(child: CircularProgressIndicator());
           }
-          if (snapshot.hasError || !snapshot.hasData) {
+          if ((provider.error != null && assessment == null) ||
+              assessment == null) {
             return EmptyState(
-              message: 'Outcome not ready yet: ${snapshot.error}',
+              message: 'Outcome not ready yet: ${provider.error}',
             );
           }
-          final assessment = snapshot.data!;
           return ListView(
             padding: const EdgeInsets.all(24),
             children: [

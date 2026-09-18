@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:learnease_client/learnease_client.dart';
 
-import '../../../core/client.dart';
+import '../../../core/startup/startup_service.dart';
 
 class GreetingsPage extends StatefulWidget {
   final Future<void> Function()? onSignOut;
@@ -23,8 +24,13 @@ class _GreetingsPageState extends State<GreetingsPage> {
   /// Calls the `hello` method of the `greeting` endpoint. Will set either the
   /// `_resultMessage` or `_errorMessage` field, depending on if the call
   /// is successful.
+  ///
+  /// Dev-smoke only: this throwaway screen talks straight to the registered
+  /// client instead of going through a service + provider. Real features
+  /// follow services → providers → widgets.
   void _callHello() async {
     try {
+      final client = getIt<Client>();
       final result = await client.greeting.hello(_textEditingController.text);
       setState(() {
         _errorMessage = null;

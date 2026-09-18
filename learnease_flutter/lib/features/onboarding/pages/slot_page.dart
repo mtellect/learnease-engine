@@ -1,38 +1,48 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import '../../../core/navigation/app_router.gr.dart';
 import '../../../core/widgets/empty_state.dart';
 import '../../../core/widgets/section_title.dart';
-import '../models/demo_draft.dart';
-import '../services/demo_service.dart';
+import '../providers/demo_wizard_provider.dart';
 import '../widgets/slot_grid.dart';
 
 /// Step 3: pick a 30-minute slot from the tutor's weekly availability.
+/// Reads [DemoWizardProvider] only — never the service directly.
 @RoutePage()
-class SlotPage extends StatelessWidget {
-  final DemoDraft draft;
+class SlotPage extends StatefulWidget {
+  const SlotPage({super.key});
 
-  const SlotPage({super.key, required this.draft});
+  @override
+  State<SlotPage> createState() => _SlotPageState();
+}
+
+class _SlotPageState extends State<SlotPage> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      context.read<DemoWizardProvider>().loadSlots();
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
-    assert(draft.canPickSlot, 'SlotPage needs a tutor in draft');
+    final provider = context.watch<DemoWizardProvider>();
     return Scaffold(
       appBar: AppBar(title: const Text('Pick a time')),
-      body: FutureBuilder(
-        future: demoService.slots(draft.tutorId!),
-        builder: (context, snapshot) {
-          if (snapshot.connectionState != ConnectionState.done) {
+      body: Builder(
+        builder: (context) {
+          if (provider.loading && provider.slots.isEmpty) {
             return const Center(child: CircularProgressIndicator());
           }
-          if (snapshot.hasError || !snapshot.hasData) {
+          if (provider.error != null && provider.slots.isEmpty) {
             return EmptyState(
-              message: 'Could not load slots: ${snapshot.error}',
+              message: 'Could not load slots: ${provider.error}',
             );
           }
-          final slots = snapshot.data!;
-          if (slots.isEmpty) {
+          if (provider.slots.isEmpty) {
             return const EmptyState(
               message: 'No open slots this week — try another tutor.',
             );
@@ -41,21 +51,17 @@ class SlotPage extends StatelessWidget {
             padding: const EdgeInsets.all(24),
             children: [
               SectionTitle(
-                title: '${draft.tutorName}’s open slots',
+                title: '${provider.draft.tutorName}’s open slots',
                 subtitle: '30 minutes each, recorded.',
               ),
               const SizedBox(height: 16),
               SlotGrid(
-                slots: slots,
+                slots: provider.slots,
                 selectedSlotId: null,
-                onSelect: (slot) => context.router.push(
-                  ConfirmDemoRoute(
-                    draft: draft.copyWith(
-                      slotId: slot.id,
-                      slotLabel: slot.label,
-                    ),
-                  ),
-                ),
+                onSelect: (slot) {
+                  provider.selectSlot(slot);
+                  context.router.push(const ConfirmDemoRoute());
+                },
               ),
             ],
           );

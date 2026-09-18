@@ -1,54 +1,22 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import '../../../core/navigation/app_router.gr.dart';
 import '../../../core/widgets/cta_button.dart';
 import '../../../core/widgets/section_title.dart';
-import '../models/demo_draft.dart';
-import '../services/demo_service.dart';
+import '../providers/demo_wizard_provider.dart';
 
 /// Step 4: review the demo summary, then confirm the booking.
+/// Reads [DemoWizardProvider] only — never the service directly.
 @RoutePage()
-class ConfirmDemoPage extends StatefulWidget {
-  final DemoDraft draft;
-
-  const ConfirmDemoPage({super.key, required this.draft});
-
-  @override
-  State<ConfirmDemoPage> createState() => _ConfirmDemoPageState();
-}
-
-class _ConfirmDemoPageState extends State<ConfirmDemoPage> {
-  bool _booking = false;
-  String? _error;
-
-  Future<void> _confirm() async {
-    final draft = widget.draft;
-    assert(draft.canConfirm, 'ConfirmDemoPage needs a complete draft');
-    setState(() {
-      _booking = true;
-      _error = null;
-    });
-    try {
-      final booking = await demoService.book(
-        wardId: draft.wardId!,
-        subjectCode: draft.subjectCode!,
-        tutorId: draft.tutorId!,
-        slotId: draft.slotId!,
-      );
-      if (!mounted) return;
-      context.router.push(BookedRoute(booking: booking));
-    } catch (e) {
-      setState(() {
-        _booking = false;
-        _error = '$e';
-      });
-    }
-  }
+class ConfirmDemoPage extends StatelessWidget {
+  const ConfirmDemoPage({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final draft = widget.draft;
+    final provider = context.watch<DemoWizardProvider>();
+    final draft = provider.draft;
     return Scaffold(
       appBar: AppBar(title: const Text('Confirm demo')),
       body: ListView(
@@ -73,14 +41,27 @@ class _ConfirmDemoPageState extends State<ConfirmDemoPage> {
               ),
             ),
           ),
-          if (_error != null) ...[
+          if (provider.error != null) ...[
             const SizedBox(height: 12),
-            Text(_error!, style: TextStyle(color: Theme.of(context).colorScheme.error)),
+            Text(
+              provider.error!,
+              style: TextStyle(color: Theme.of(context).colorScheme.error),
+            ),
           ],
           const SizedBox(height: 16),
-          _booking
+          provider.loading
               ? const Center(child: CircularProgressIndicator())
-              : LearneaseButton(label: 'Confirm free demo', onPressed: _confirm),
+              : LearneaseButton(
+                  label: 'Confirm free demo',
+                  onPressed: () async {
+                    await provider.confirmBooking();
+                    if (!context.mounted) return;
+                    final booking = provider.booking;
+                    if (booking != null) {
+                      context.router.push(BookedRoute(booking: booking));
+                    }
+                  },
+                ),
         ],
       ),
     );
