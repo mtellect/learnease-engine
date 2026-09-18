@@ -1,0 +1,43 @@
+# Learnease Caddyfile — local POC = plain HTTP on *.localhost (no TLS).
+# Serverpod API + Flutter web run EITHER via `serverpod start` on the host
+# (browser hits localhost:8080/8082 directly, Caddy bypassed) OR via the
+# Portainer `serverpod` container (Caddy -> serverpod:808X below, not both).
+{
+	auto_https off
+}
+
+# Flutter web (webServer 8082) + API prefix passthrough.
+http://app.localhost {
+	reverse_proxy serverpod:8082
+}
+http://api.localhost {
+	reverse_proxy serverpod:8080
+}
+http://insights.localhost {
+	reverse_proxy serverpod:8081
+}
+
+# MinIO S3 API. Console stays on :9001 direct (dev only, never prod).
+http://storage.localhost {
+	reverse_proxy minio:9000
+}
+
+# LiveKit signalling (WebRTC). RTC media stays on 7881/tcp direct locally;
+# prod terminates TURN/TLS here or in front of LiveKit (see livekit.yaml).
+http://livekit.localhost {
+	reverse_proxy livekit:7880
+}
+
+# ── Production (real domains + auto-TLS). Replace the block above with: ──
+# api.learnease.example.com {
+# 	reverse_proxy serverpod:8080
+# }
+# app.learnease.example.com {
+# 	reverse_proxy serverpod:8082
+# }
+# storage.learnease.example.com {
+# 	reverse_proxy minio:9000
+# }
+# livekit.learnease.example.com {
+# 	reverse_proxy livekit:7880
+# }

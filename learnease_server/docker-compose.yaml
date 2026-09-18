@@ -1,0 +1,190 @@
+services:
+  # ── Serverpod development services (managed by `serverpod start`) ──
+  postgres:
+    image: ghcr.io/serverpod/postgres:16
+    ports:
+      - "8090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: learnease
+      POSTGRES_PASSWORD: "xdQjTjQKWtZn7tuEhMKMfn50w29tJGb7"
+    volumes:
+      - learnease_data:/var/lib/postgresql/data
+    networks:
+      - learnease
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d learnease"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Shared cache: Serverpod (`config/*.yaml` redis section) + LiveKit
+  # (`livekit.yaml` redis.address). Kept from scaffold, only healthcheck added.
+  redis:
+    image: redis:6.2.6
+    ports:
+      - "8091:6379"
+    command: redis-server --requirepass "ZTYcun91FKEGIoWQcgyopYh8UolKAnL_"
+    environment:
+      - REDIS_REPLICATION_MODE=master
+    networks:
+      - learnease
+    healthcheck:
+      test: ["CMD", "redis-cli", "--raw", "-a", "ZTYcun91FKEGIoWQcgyopYh8UolKAnL_", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Test services (untouched, used by `dart test` via config/test.yaml ports)
+  postgres_test:
+    image: ghcr.io/serverpod/postgres:16
+    ports:
+      - "9090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: learnease_test
+      POSTGRES_PASSWORD: "4KatPNXPSI-5-fwkIKnKGLIFju-EX-G7"
+    volumes:
+      - learnease_test_data:/var/lib/postgresql/data
+    networks:
+      - learnease
+
+  redis_test:
+    image: redis:6.2.6
+    ports:
+      - "9091:6379"
+    command: redis-server --requirepass "umK6rhXYB6OKKXFQplrqL94IajICJ6DH"
+    environment:
+      - REDIS_REPLICATION_MODE=master
+    networks:
+      - learnease
+
+  # ── Learnease infra (Portainer stack) ──────────────────────────────
+  # Learning platform API. Built from learnease_server/Dockerfile.
+  # Local dev = `serverpod start` (dart on host, bypasses Caddy).
+  # Portainer  = this container (Caddy -> serverpod:8080/8081/8082).
+  # Do NOT run both at once (host ports 8080-8082 clash).
+  # Container talks to dev DB via host-gateway (no config edit needed).
+  # True prod: edit config/production.yaml host postgres/redis + runmode=production.
+  serverpod:
+    build:
+      context: ..
+      dockerfile: learnease_server/Dockerfile
+    image: learnease:latest
+    ports:
+      - "8080:8080"
+      - "8081:8081"
+      - "8082:8082"
+    environment:
+      runmode: development
+      serverid: default
+      logging: normal
+      role: monolith
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - learnease
+    restart: unless-stopped
+
+  # Application database lives in `postgres` above; this anchor keeps the
+  # Docker/Portainer tree explicit: Serverpod -> PostgreSQL.
+
+  # Object storage: PDFs / videos / recordings / submissions.
+  # S3-compatible, Serverpod storage adapter points at http://minio:9000.
+  minio:
+    image: minio/minio:RELEASE.2026-02-04T00-33-05Z
+    command: server /data --console-address ":9001"
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-minioadmin}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-minioadmin-secret-change-me}
+    volumes:
+      - minio_data:/data
+    networks:
+      - learnease
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:9000/minio/health/live || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  # One-shot bucket seeding per Product Spec (recordings/submissions/materials/syllabi).
+  # Retention (demo 30d / cycle 90d, Q15) becomes MinIO lifecycle rules later.
+  minio-init:
+    image: minio/mc:RELEASE.2026-02-04T02-12-14Z
+    depends_on:
+      minio:
+        condition: service_healthy
+    networks:
+      - learnease
+    entrypoint: >
+      /bin/sh -c "
+      mc alias set local http://minio:9000 $${MINIO_ROOT_USER:-minioadmin} $${MINIO_ROOT_PASSWORD:-minioadmin-secret-change-me} &&
+      for b in recordings submissions materials syllabi; do mc mb --ignore-existing local/$$b; done &&
+      mc ls local/ &&
+      echo 'buckets ready'
+      "
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-minioadmin}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-minioadmin-secret-change-me}
+
+  # Live classroom / WebRTC. Flutter uses livekit_client against
+  # ws://livekit.localhost (via Caddy) with tokens minted by Serverpod.
+  # Local: --dev (devkey/secret) + TCP only. Prod: real keys, TURN, UDP range
+  # 50000-60000 + use_external_ip: true (see livekit.yaml comments).
+  livekit:
+    image: livekit/livekit-server:v1.8.4
+    command: --config /etc/livekit.yaml --dev
+    ports:
+      - "7880:7880"
+      - "7881:7881"
+      # Prod also needs: 3478/udp (TURN), 50000-60000/udp (WebRTC media).
+      # Uncomment on a Linux host with host networking for real calls:
+      # - "50000-50010:50000-50010/udp"
+    volumes:
+      - ./livekit.yaml:/etc/livekit.yaml:ro
+    depends_on:
+      redis:
+        condition: service_healthy
+    networks:
+      - learnease
+    restart: unless-stopped
+
+  # HTTPS / domains / reverse proxy. Local = plain HTTP on *.localhost.
+  # Prod = real domains + auto-TLS (see Caddyfile comments).
+  caddy:
+    image: caddy:2-alpine
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - serverpod
+      - minio
+      - livekit
+    networks:
+      - learnease
+    restart: unless-stopped
+
+volumes:
+  learnease_data:
+  learnease_test_data:
+  minio_data:
+  caddy_data:
+  caddy_config:
+
+networks:
+  learnease:
+    name: learnease

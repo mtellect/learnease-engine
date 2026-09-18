@@ -1,0 +1,32 @@
+# Learnease LiveKit config — local POC values. Mounted at /etc/livekit.yaml.
+# Container runs with `--dev` (keys devkey/secret), so `keys` below is
+# documentation for prod. Serverpod mints tokens with these keys.
+port: 7880
+bind_addresses:
+  - "0.0.0.0"
+log_level: info
+
+rtc:
+  tcp_port: 7881
+  # Local Docker Desktop: UDP range NOT published (TCP fallback is enough for POC).
+  # Prod (Linux, host networking): open 50000-60000/udp + set use_external_ip: true.
+  port_range_start: 50000
+  port_range_end: 50010
+  use_external_ip: false
+  enable_loopback_candidate: false
+
+# Shared `redis` service from docker-compose.yaml (Serverpod cache + LiveKit).
+redis:
+  address: redis:6379
+  username: ""
+  password: ""
+  db: 0
+
+keys:
+  # Prod: replace with `LIVEKIT_API_KEY: LIVEKIT_API_SECRET` from .env,
+  # remove `--dev` from the livekit command, set:
+  #   turn:
+  #     enabled: true
+  #     domain: livekit.learnease.example.com
+  #     tls_port: 443
+  devkey: secret
