@@ -2,6 +2,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../core/extensions/responsive_ext.dart';
 import '../../../core/resources/app_colors.dart';
 import '../../../core/widgets/empty_state.dart';
 import '../providers/demo_wizard_provider.dart';
@@ -11,8 +12,8 @@ import '../widgets/wizard_eyebrow.dart';
 
 /// Step 2: ranked tutor shortlist with transparent score reasons (5.2).
 /// Reads [DemoWizardProvider] only — never the service directly.
-/// Sprint 1 adds explicit "request a specific tutor" + auto-match toggle;
-/// the placeholder queue already ranks, so the UI just renders it.
+/// On desktop the tutor cards sit in a 2-column grid; on mobile they
+/// stack vertically.
 @RoutePage()
 class TutorPickPage extends StatefulWidget {
   const TutorPickPage({super.key});
@@ -46,44 +47,83 @@ class _TutorPickPageState extends State<TutorPickPage> {
         message: 'No tutors available right now — try another subject.',
       );
     }
+    final pad = context.pagePadding;
     return ListView(
-      padding: const EdgeInsets.fromLTRB(20, 0, 20, 32),
+      padding: EdgeInsets.fromLTRB(pad, 0, pad, 32),
       children: [
         const WizardEyebrow(text: 'Step 2 · Choose a tutor'),
         const SizedBox(height: 8),
         Text(
           'Tutors for ${provider.draft.wardName}',
-          style: const TextStyle(
-            fontSize: 24,
+          style: TextStyle(
+            fontSize: context.headingLarge,
             fontWeight: FontWeight.w800,
             color: AppColors.ink,
             letterSpacing: -0.02,
           ),
         ),
         const SizedBox(height: 6),
-        const Text(
+        Text(
           'Ranked openly — every reason shown, no black box.',
           style: TextStyle(
-            fontSize: 15,
-            color: Color(0xFF64748B),
+            fontSize: context.bodySize,
+            color: const Color(0xFF64748B),
             height: 1.5,
           ),
         ),
         const SizedBox(height: 20),
-        for (var i = 0; i < provider.tutors.length; i++)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 12),
+        if (context.isDesktop)
+          _DesktopTutorGrid(
+            tutors: provider.tutors,
+            onSelect: (tutor) {
+              provider.selectTutor(tutor);
+              context.tabsRouter.setActiveIndex(2);
+            },
+          )
+        else
+          for (var i = 0; i < provider.tutors.length; i++)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: _TutorTile(
+                name: provider.tutors[i].name,
+                rating: provider.tutors[i].rating,
+                reasons: provider.tutors[i].reasons
+                    .map((r) => r.text)
+                    .toList(),
+                rank: i + 1,
+                onSelect: () {
+                  provider.selectTutor(provider.tutors[i]);
+                  context.tabsRouter.setActiveIndex(2);
+                },
+              ),
+            ),
+      ],
+    );
+  }
+}
+
+/// Desktop 2-column grid for tutor tiles.
+class _DesktopTutorGrid extends StatelessWidget {
+  final List tutors;
+  final void Function(dynamic tutor) onSelect;
+
+  const _DesktopTutorGrid({required this.tutors, required this.onSelect});
+
+  @override
+  Widget build(BuildContext context) {
+    return Wrap(
+      spacing: 12,
+      runSpacing: 12,
+      children: [
+        for (var i = 0; i < tutors.length; i++)
+          SizedBox(
+            width: (context.maxContentWidth - context.pagePadding * 2 - 12) / 2,
             child: _TutorTile(
-              name: provider.tutors[i].name,
-              rating: provider.tutors[i].rating,
-              reasons: provider.tutors[i].reasons
-                  .map((r) => r.text)
-                  .toList(),
+              name: tutors[i].name,
+              rating: tutors[i].rating,
+              reasons: tutors[i].reasons.map((r) => r.text).toList(),
               rank: i + 1,
-              onSelect: () {
-                provider.selectTutor(provider.tutors[i]);
-                context.tabsRouter.setActiveIndex(2);
-              },
+              onSelect: () => onSelect(tutors[i]),
             ),
           ),
       ],

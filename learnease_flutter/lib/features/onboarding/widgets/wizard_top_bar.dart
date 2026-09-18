@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/extensions/responsive_ext.dart';
 import '../../../core/resources/app_colors.dart';
 
 /// Branded top bar for the demo wizard — mirrors the landing page header
-/// style: frosted glass, logo, back button, title.
+/// style: frosted glass, logo, back button, title. Responsive padding
+/// scales with breakpoint.
 class WizardTopBar extends StatelessWidget {
   final VoidCallback? onBack;
   final String title;
@@ -22,7 +24,10 @@ class WizardTopBar extends StatelessWidget {
       child: SafeArea(
         bottom: false,
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+          padding: EdgeInsets.symmetric(
+            horizontal: context.pagePadding,
+            vertical: context.isMobile ? 10 : 12,
+          ),
           child: Row(
             children: [
               if (onBack != null)
@@ -34,7 +39,9 @@ class WizardTopBar extends StatelessWidget {
                     decoration: BoxDecoration(
                       color: AppColors.mint,
                       borderRadius: BorderRadius.circular(10),
-                       border: Border.all(color: AppColors.deepGreen.withValues(alpha: 0.15)),
+                      border: Border.all(
+                        color: AppColors.deepGreen.withValues(alpha: 0.15),
+                      ),
                     ),
                     child: const Icon(
                       Icons.arrow_back_ios_new_rounded,
@@ -55,8 +62,8 @@ class WizardTopBar extends StatelessWidget {
               const SizedBox(width: 12),
               Text(
                 title,
-                style: const TextStyle(
-                  fontSize: 17,
+                style: TextStyle(
+                  fontSize: context.isMobile ? 15 : 17,
                   fontWeight: FontWeight.w700,
                   color: AppColors.ink,
                   letterSpacing: -0.01,

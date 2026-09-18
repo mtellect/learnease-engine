@@ -2,6 +2,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../core/extensions/responsive_ext.dart';
 import '../../../core/navigation/app_router.gr.dart';
 import '../../../core/resources/app_colors.dart';
 import '../providers/demo_wizard_provider.dart';
@@ -12,7 +13,8 @@ import '../widgets/wizard_eyebrow.dart';
 /// Step 4: review the demo summary, then confirm the booking.
 /// Reads [DemoWizardProvider] only — never the service directly.
 /// Success replaces the whole stack with [BookedRoute] so back can never
-/// re-enter confirm and double-book.
+/// re-enter confirm and double-book. On desktop the summary card is
+/// constrained to a comfortable reading width.
 @RoutePage()
 class ConfirmDemoPage extends StatelessWidget {
   const ConfirmDemoPage({super.key});
@@ -21,67 +23,75 @@ class ConfirmDemoPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final provider = context.watch<DemoWizardProvider>();
     final draft = provider.draft;
+    final pad = context.pagePadding;
     return ListView(
-      padding: const EdgeInsets.fromLTRB(20, 0, 20, 32),
+      padding: EdgeInsets.fromLTRB(pad, 0, pad, 32),
       children: [
         const WizardEyebrow(text: 'Step 4 · Confirm'),
         const SizedBox(height: 8),
-        const Text(
+        Text(
           'One last check',
           style: TextStyle(
-            fontSize: 24,
+            fontSize: context.headingLarge,
             fontWeight: FontWeight.w800,
             color: AppColors.ink,
             letterSpacing: -0.02,
           ),
         ),
         const SizedBox(height: 6),
-        const Text(
+        Text(
           'Free — nothing is charged for demos.',
           style: TextStyle(
-            fontSize: 15,
-            color: Color(0xFF64748B),
+            fontSize: context.bodySize,
+            color: const Color(0xFF64748B),
             height: 1.5,
           ),
         ),
         const SizedBox(height: 20),
-        WizardCard(
-          padding: const EdgeInsets.all(20),
-          child: Column(
-            children: [
-              _SummaryRow(
-                icon: Icons.person_rounded,
-                label: 'Child',
-                value: draft.wardName ?? '—',
+        Center(
+          child: ConstrainedBox(
+            constraints: BoxConstraints(
+              maxWidth: context.isDesktop ? 560 : double.infinity,
+            ),
+            child: WizardCard(
+              padding: const EdgeInsets.all(20),
+              child: Column(
+                children: [
+                  _SummaryRow(
+                    icon: Icons.person_rounded,
+                    label: 'Child',
+                    value: draft.wardName ?? '—',
+                  ),
+                  const _Divider(),
+                  _SummaryRow(
+                    icon: Icons.menu_book_rounded,
+                    label: 'Subject',
+                    value: draft.subjectName ?? draft.subjectCode ?? '—',
+                  ),
+                  const _Divider(),
+                  _SummaryRow(
+                    icon: Icons.school_rounded,
+                    label: 'Tutor',
+                    value: draft.tutorName ?? '—',
+                    avatar: draft.tutorName != null
+                        ? WizardAvatar(letter: draft.tutorName![0], size: 32)
+                        : null,
+                  ),
+                  const _Divider(),
+                  _SummaryRow(
+                    icon: Icons.access_time_rounded,
+                    label: 'When',
+                    value: draft.slotLabel ?? '—',
+                  ),
+                  const _Divider(),
+                  _SummaryRow(
+                    icon: Icons.videocam_rounded,
+                    label: 'Length',
+                    value: '30 minutes, recorded',
+                  ),
+                ],
               ),
-              const _Divider(),
-              _SummaryRow(
-                icon: Icons.menu_book_rounded,
-                label: 'Subject',
-                value: draft.subjectName ?? draft.subjectCode ?? '—',
-              ),
-              const _Divider(),
-              _SummaryRow(
-                icon: Icons.school_rounded,
-                label: 'Tutor',
-                value: draft.tutorName ?? '—',
-                avatar: draft.tutorName != null
-                    ? WizardAvatar(letter: draft.tutorName![0], size: 32)
-                    : null,
-              ),
-              const _Divider(),
-              _SummaryRow(
-                icon: Icons.access_time_rounded,
-                label: 'When',
-                value: draft.slotLabel ?? '—',
-              ),
-              const _Divider(),
-              _SummaryRow(
-                icon: Icons.videocam_rounded,
-                label: 'Length',
-                value: '30 minutes, recorded',
-              ),
-            ],
+            ),
           ),
         ),
         if (provider.error != null) ...[
@@ -105,20 +115,27 @@ class ConfirmDemoPage extends StatelessWidget {
           ),
         ],
         const SizedBox(height: 24),
-        provider.loading
-            ? const Center(child: CircularProgressIndicator())
-            : _ConfirmButton(
-                onTap: () async {
-                  await provider.confirmBooking();
-                  if (!context.mounted) return;
-                  final booking = provider.booking;
-                  if (booking != null) {
-                    context.router.root.replaceAll([
-                      BookedRoute(booking: booking),
-                    ]);
-                  }
-                },
-              ),
+        Center(
+          child: ConstrainedBox(
+            constraints: BoxConstraints(
+              maxWidth: context.isDesktop ? 400 : double.infinity,
+            ),
+            child: provider.loading
+                ? const Center(child: CircularProgressIndicator())
+                : _ConfirmButton(
+                    onTap: () async {
+                      await provider.confirmBooking();
+                      if (!context.mounted) return;
+                      final booking = provider.booking;
+                      if (booking != null) {
+                        context.router.root.replaceAll([
+                          BookedRoute(booking: booking),
+                        ]);
+                      }
+                    },
+                  ),
+          ),
+        ),
       ],
     );
   }

@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/extensions/responsive_ext.dart';
 import '../../../core/resources/app_colors.dart';
 
 /// Branded step progress indicator — numbered dots with labels,
 /// matching the landing page design language (deep green active,
-/// gradient bar, pill shape).
+/// gradient bar, pill shape). On mobile the text labels are hidden
+/// to save space (just dots + connectors).
 class WizardStepProgress extends StatelessWidget {
   static const labels = ['Child & subject', 'Tutor', 'Time', 'Confirm'];
 
@@ -14,8 +16,9 @@ class WizardStepProgress extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final showLabels = !context.isMobile;
     return Padding(
-      padding: const EdgeInsets.fromLTRB(24, 0, 24, 0),
+      padding: EdgeInsets.symmetric(horizontal: context.pagePadding),
       child: Row(
         children: [
           for (var i = 0; i < labels.length; i++) ...[
@@ -24,6 +27,7 @@ class WizardStepProgress extends StatelessWidget {
               label: labels[i],
               active: i == activeIndex,
               done: i < activeIndex,
+              showLabel: showLabels,
             ),
             if (i < labels.length - 1)
               Expanded(
@@ -53,12 +57,14 @@ class _StepDot extends StatelessWidget {
   final String label;
   final bool active;
   final bool done;
+  final bool showLabel;
 
   const _StepDot({
     required this.number,
     required this.label,
     required this.active,
     required this.done,
+    required this.showLabel,
   });
 
   @override
@@ -70,8 +76,8 @@ class _StepDot extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         Container(
-          width: 28,
-          height: 28,
+          width: showLabel ? 28 : 24,
+          height: showLabel ? 28 : 24,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
             color: bgColor,
@@ -87,26 +93,29 @@ class _StepDot extends StatelessWidget {
           ),
           child: Center(
             child: done
-                ? const Icon(Icons.check_rounded, size: 14, color: Colors.white)
+                ? Icon(Icons.check_rounded,
+                    size: showLabel ? 14 : 12, color: Colors.white)
                 : Text(
                     '$number',
                     style: TextStyle(
-                      fontSize: 12,
+                      fontSize: showLabel ? 12 : 11,
                       fontWeight: FontWeight.w800,
                       color: textColor,
                     ),
                   ),
           ),
         ),
-        const SizedBox(height: 4),
-        Text(
-          label,
-          style: TextStyle(
-            fontSize: 10,
-            fontWeight: active ? FontWeight.w700 : FontWeight.w600,
-            color: active ? AppColors.deepGreen : const Color(0xFF94A3B8),
+        if (showLabel) ...[
+          const SizedBox(height: 4),
+          Text(
+            label,
+            style: TextStyle(
+              fontSize: 10,
+              fontWeight: active ? FontWeight.w700 : FontWeight.w600,
+              color: active ? AppColors.deepGreen : const Color(0xFF94A3B8),
+            ),
           ),
-        ),
+        ],
       ],
     );
   }

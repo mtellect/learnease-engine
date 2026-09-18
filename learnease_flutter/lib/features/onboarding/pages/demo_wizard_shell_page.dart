@@ -2,6 +2,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../core/extensions/responsive_ext.dart';
 import '../../../core/navigation/app_router.gr.dart';
 import '../../../core/startup/startup_service.dart';
 import '../providers/demo_wizard_provider.dart';
@@ -13,9 +14,9 @@ import '../widgets/wizard_top_bar.dart';
 ///
 /// Provides a fresh [DemoWizardProvider] per journey via [wrappedRoute] and
 /// renders shared chrome (branded top bar + step progress) around the tab
-/// child. Steps switch programmatically only — no swipe — so slot/tutor
-/// order and per-step validation always hold. Terminal pages (booked,
-/// result) live outside this shell.
+/// child. On desktop the content is centered inside a max-width container
+/// (matching the landing page `--max: 1120px`); on mobile it fills the
+/// viewport. Steps switch programmatically only — no swipe.
 @RoutePage()
 class DemoWizardShellPage extends StatelessWidget
     implements AutoRouteWrapper {
@@ -52,14 +53,30 @@ class DemoWizardShellPage extends StatelessWidget
                         )
                     : () => context.router.maybePop(),
               ),
-              Padding(
-                padding: const EdgeInsets.only(top: 20),
-                child: WizardStepProgress(
-                  activeIndex: tabsRouter.activeIndex,
+              // Centered content area with max-width on desktop.
+              Expanded(
+                child: Center(
+                  child: ConstrainedBox(
+                    constraints: BoxConstraints(
+                      maxWidth: context.maxContentWidth,
+                    ),
+                    child: Column(
+                      children: [
+                        Padding(
+                          padding: EdgeInsets.only(
+                            top: context.isMobile ? 14 : 20,
+                          ),
+                          child: WizardStepProgress(
+                            activeIndex: tabsRouter.activeIndex,
+                          ),
+                        ),
+                        SizedBox(height: context.isMobile ? 10 : 16),
+                        Expanded(child: child),
+                      ],
+                    ),
+                  ),
                 ),
               ),
-              const SizedBox(height: 16),
-              Expanded(child: child),
             ],
           ),
         );

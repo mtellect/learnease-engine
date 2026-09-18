@@ -2,6 +2,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../core/extensions/responsive_ext.dart';
 import '../../../core/resources/app_colors.dart';
 import '../../../core/widgets/empty_state.dart';
 import '../providers/demo_wizard_provider.dart';
@@ -13,7 +14,8 @@ import '../widgets/wizard_eyebrow.dart';
 ///
 /// State lives in [DemoWizardProvider] (shell-scoped). Enforces the
 /// per-subject cap (Q6: max 3/child) inline — capped subjects disable with
-/// a message instead of failing at confirm time.
+/// a message instead of failing at confirm time. On desktop the subject
+/// list renders in a 2-column grid; on mobile it stays a single column.
 @RoutePage()
 class ChildSubjectPage extends StatefulWidget {
   const ChildSubjectPage({super.key});
@@ -42,26 +44,27 @@ class _ChildSubjectPageState extends State<ChildSubjectPage> {
         message: 'Could not load demo options: ${provider.error}',
       );
     }
+    final pad = context.pagePadding;
     return ListView(
-      padding: const EdgeInsets.fromLTRB(20, 0, 20, 32),
+      padding: EdgeInsets.fromLTRB(pad, 0, pad, 32),
       children: [
         const WizardEyebrow(text: 'Step 1 · Who is this for?'),
         const SizedBox(height: 8),
-        const Text(
+        Text(
           'Who is the demo for?',
           style: TextStyle(
-            fontSize: 24,
+            fontSize: context.headingLarge,
             fontWeight: FontWeight.w800,
             color: AppColors.ink,
             letterSpacing: -0.02,
           ),
         ),
         const SizedBox(height: 6),
-        const Text(
+        Text(
           'One free 30-minute demo per subject, up to 3 per child.',
           style: TextStyle(
-            fontSize: 15,
-            color: Color(0xFF64748B),
+            fontSize: context.bodySize,
+            color: const Color(0xFF64748B),
             height: 1.5,
           ),
         ),
@@ -100,31 +103,79 @@ class _ChildSubjectPageState extends State<ChildSubjectPage> {
         const SizedBox(height: 28),
         const WizardEyebrow(text: 'Step 1 · Pick a subject'),
         const SizedBox(height: 12),
-        WizardCard(
-          padding: const EdgeInsets.all(6),
-          child: Column(
-            children: [
-              for (final subject in provider.subjects)
-                _SubjectTile(
-                  subject: subject,
-                  selected: subject.code == provider.draft.subjectCode,
-                  atCap: subject.demosUsed >= subject.demosMax,
-                  onTap: subject.demosUsed >= subject.demosMax
-                      ? null
-                      : () => provider.selectSubject(subject),
-                ),
-            ],
+        // Desktop: 2-column grid. Mobile/tablet: single column list.
+        if (context.isDesktop)
+          _DesktopSubjectGrid(
+            subjects: provider.subjects,
+            selectedCode: provider.draft.subjectCode,
+            onSelect: (subject) {
+              if (subject.demosUsed < subject.demosMax) {
+                provider.selectSubject(subject);
+              }
+            },
+          )
+        else
+          WizardCard(
+            padding: const EdgeInsets.all(6),
+            child: Column(
+              children: [
+                for (final subject in provider.subjects)
+                  _SubjectTile(
+                    subject: subject,
+                    selected: subject.code == provider.draft.subjectCode,
+                    atCap: subject.demosUsed >= subject.demosMax,
+                    onTap: subject.demosUsed >= subject.demosMax
+                        ? null
+                        : () => provider.selectSubject(subject),
+                  ),
+              ],
+            ),
           ),
-        ),
         const SizedBox(height: 28),
-        // Continue button is in the landing-area position.
-        // Match the landing .btn-primary gradient style.
         _ContinueButton(
           enabled: provider.draft.canPickTutor,
           onTap: provider.draft.canPickTutor
               ? () => context.tabsRouter.setActiveIndex(1)
               : null,
         ),
+      ],
+    );
+  }
+}
+
+/// Desktop 2-column grid for subjects.
+class _DesktopSubjectGrid extends StatelessWidget {
+  final List subjects;
+  final String? selectedCode;
+  final ValueChanged<dynamic> onSelect;
+
+  const _DesktopSubjectGrid({
+    required this.subjects,
+    required this.selectedCode,
+    required this.onSelect,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Wrap(
+      spacing: 12,
+      runSpacing: 12,
+      children: [
+        for (final subject in subjects)
+          SizedBox(
+            width: (context.maxContentWidth - context.pagePadding * 2 - 12) / 2,
+            child: WizardCard(
+              padding: EdgeInsets.zero,
+              child: _SubjectTile(
+                subject: subject,
+                selected: subject.code == selectedCode,
+                atCap: subject.demosUsed >= subject.demosMax,
+                onTap: subject.demosUsed >= subject.demosMax
+                    ? null
+                    : () => onSelect(subject),
+              ),
+            ),
+          ),
       ],
     );
   }
@@ -146,7 +197,9 @@ class _SubjectTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: selected ? AppColors.deepGreen.withValues(alpha: 0.06) : Colors.transparent,
+      color: selected
+          ? AppColors.deepGreen.withValues(alpha: 0.06)
+          : Colors.transparent,
       borderRadius: BorderRadius.circular(14),
       child: InkWell(
         borderRadius: BorderRadius.circular(14),
@@ -195,7 +248,8 @@ class _SubjectTile extends StatelessWidget {
                           : '${subject.demosMax - subject.demosUsed} of ${subject.demosMax} free demos left',
                       style: TextStyle(
                         fontSize: 13,
-                        color: atCap ? AppColors.error : const Color(0xFF64748B),
+                        color:
+                            atCap ? AppColors.error : const Color(0xFF64748B),
                       ),
                     ),
                   ],

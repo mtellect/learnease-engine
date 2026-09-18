@@ -2,6 +2,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../core/extensions/responsive_ext.dart';
 import '../../../core/resources/app_colors.dart';
 import '../../../core/widgets/empty_state.dart';
 import '../providers/demo_wizard_provider.dart';
@@ -10,6 +11,8 @@ import '../widgets/wizard_eyebrow.dart';
 
 /// Step 3: pick a 30-minute slot from the tutor's weekly availability.
 /// Reads [DemoWizardProvider] only — never the service directly.
+/// On desktop the slot chips lay out in a multi-column grid; on mobile
+/// they wrap freely.
 @RoutePage()
 class SlotPage extends StatefulWidget {
   const SlotPage({super.key});
@@ -43,48 +46,90 @@ class _SlotPageState extends State<SlotPage> {
         message: 'No open slots this week — try another tutor.',
       );
     }
+    final pad = context.pagePadding;
     return ListView(
-      padding: const EdgeInsets.fromLTRB(20, 0, 20, 32),
+      padding: EdgeInsets.fromLTRB(pad, 0, pad, 32),
       children: [
         const WizardEyebrow(text: 'Step 3 · Pick a time'),
         const SizedBox(height: 8),
         Text(
           '${provider.draft.tutorName}\'s open slots',
-          style: const TextStyle(
-            fontSize: 24,
+          style: TextStyle(
+            fontSize: context.headingLarge,
             fontWeight: FontWeight.w800,
             color: AppColors.ink,
             letterSpacing: -0.02,
           ),
         ),
         const SizedBox(height: 6),
-        const Text(
+        Text(
           '30 minutes each, recorded.',
           style: TextStyle(
-            fontSize: 15,
-            color: Color(0xFF64748B),
+            fontSize: context.bodySize,
+            color: const Color(0xFF64748B),
             height: 1.5,
           ),
         ),
         const SizedBox(height: 20),
         WizardCard(
           padding: const EdgeInsets.all(10),
-          child: Wrap(
-            spacing: 10,
-            runSpacing: 10,
-            children: [
-              for (final slot in provider.slots)
-                _SlotChip(
-                  label: slot.label,
-                  selected: slot.id == provider.draft.slotId,
-                  onTap: () {
+          child: context.isDesktop
+              ? _DesktopSlotGrid(
+                  slots: provider.slots,
+                  selectedSlotId: provider.draft.slotId,
+                  onSelect: (slot) {
                     provider.selectSlot(slot);
                     context.tabsRouter.setActiveIndex(3);
                   },
+                )
+              : Wrap(
+                  spacing: 10,
+                  runSpacing: 10,
+                  children: [
+                    for (final slot in provider.slots)
+                      _SlotChip(
+                        label: slot.label,
+                        selected: slot.id == provider.draft.slotId,
+                        onTap: () {
+                          provider.selectSlot(slot);
+                          context.tabsRouter.setActiveIndex(3);
+                        },
+                      ),
+                  ],
                 ),
-            ],
-          ),
         ),
+      ],
+    );
+  }
+}
+
+/// Desktop grid: 4 columns of slot chips.
+class _DesktopSlotGrid extends StatelessWidget {
+  final List slots;
+  final String? selectedSlotId;
+  final ValueChanged<dynamic> onSelect;
+
+  const _DesktopSlotGrid({
+    required this.slots,
+    required this.selectedSlotId,
+    required this.onSelect,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Wrap(
+      spacing: 10,
+      runSpacing: 10,
+      children: [
+        for (final slot in slots)
+          SizedBox(
+            width: 120,
+            child: _SlotChip(
+              label: slot.label,
+              selected: slot.id == selectedSlotId,
+              onTap: () => onSelect(slot),
+            ),
+          ),
       ],
     );
   }
