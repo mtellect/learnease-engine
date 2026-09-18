@@ -2,27 +2,30 @@ import 'package:flutter/foundation.dart';
 import 'package:learnease_client/learnease_client.dart';
 
 import '../services/i_auth_service.dart';
-import 'login_provider_state.dart';
+import 'authentication_provider_state.dart';
 
-export 'login_provider_state.dart';
+export 'authentication_provider_state.dart';
 
-class LoginProvider extends ValueNotifier<LoginProviderState> {
+class AuthenticationProvider
+    extends ValueNotifier<AuthenticationProviderState> {
   final IAuthService _service;
 
-  LoginProvider(this._service) : super(const LoginProviderState());
+  AuthenticationProvider(this._service)
+    : super(const AuthenticationProviderState());
 
   bool get loading => value.loading;
   String? get error => value.error;
   String? get email => value.email;
   String? get password => value.password;
   LoginResult? get result => value.result;
+  bool get loggedIn => value.result != null;
+  UserRole? get role => value.result?.role;
   bool get canSubmit =>
       (value.email?.isNotEmpty ?? false) &&
       (value.password?.isNotEmpty ?? false) &&
       !value.loading;
 
-  void updateEmail(String v) =>
-      value = value.copyWith(email: v, error: null);
+  void updateEmail(String v) => value = value.copyWith(email: v, error: null);
 
   void updatePassword(String v) =>
       value = value.copyWith(password: v, error: null);

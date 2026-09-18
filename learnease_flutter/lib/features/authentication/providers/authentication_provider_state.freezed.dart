@@ -3,7 +3,7 @@
 // ignore_for_file: type=lint
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
-part of 'login_provider_state.dart';
+part of 'authentication_provider_state.dart';
 
 // **************************************************************************
 // FreezedGenerator
@@ -12,20 +12,20 @@ part of 'login_provider_state.dart';
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
-mixin _$LoginProviderState {
+mixin _$AuthenticationProviderState {
 
  bool get loading; String? get error; String? get email; String? get password; LoginResult? get result;
-/// Create a copy of LoginProviderState
+/// Create a copy of AuthenticationProviderState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
-$LoginProviderStateCopyWith<LoginProviderState> get copyWith => _$LoginProviderStateCopyWithImpl<LoginProviderState>(this as LoginProviderState, _$identity);
+$AuthenticationProviderStateCopyWith<AuthenticationProviderState> get copyWith => _$AuthenticationProviderStateCopyWithImpl<AuthenticationProviderState>(this as AuthenticationProviderState, _$identity);
 
 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is LoginProviderState&&(identical(other.loading, loading) || other.loading == loading)&&(identical(other.error, error) || other.error == error)&&(identical(other.email, email) || other.email == email)&&(identical(other.password, password) || other.password == password)&&(identical(other.result, result) || other.result == result));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AuthenticationProviderState&&(identical(other.loading, loading) || other.loading == loading)&&(identical(other.error, error) || other.error == error)&&(identical(other.email, email) || other.email == email)&&(identical(other.password, password) || other.password == password)&&(identical(other.result, result) || other.result == result));
 }
 
 
@@ -34,15 +34,15 @@ int get hashCode => Object.hash(runtimeType,loading,error,email,password,result)
 
 @override
 String toString() {
-  return 'LoginProviderState(loading: $loading, error: $error, email: $email, password: $password, result: $result)';
+  return 'AuthenticationProviderState(loading: $loading, error: $error, email: $email, password: $password, result: $result)';
 }
 
 
 }
 
 /// @nodoc
-abstract mixin class $LoginProviderStateCopyWith<$Res>  {
-  factory $LoginProviderStateCopyWith(LoginProviderState value, $Res Function(LoginProviderState) _then) = _$LoginProviderStateCopyWithImpl;
+abstract mixin class $AuthenticationProviderStateCopyWith<$Res>  {
+  factory $AuthenticationProviderStateCopyWith(AuthenticationProviderState value, $Res Function(AuthenticationProviderState) _then) = _$AuthenticationProviderStateCopyWithImpl;
 @useResult
 $Res call({
  bool loading, String? error, String? email, String? password, LoginResult? result
@@ -53,14 +53,14 @@ $Res call({
 
 }
 /// @nodoc
-class _$LoginProviderStateCopyWithImpl<$Res>
-    implements $LoginProviderStateCopyWith<$Res> {
-  _$LoginProviderStateCopyWithImpl(this._self, this._then);
+class _$AuthenticationProviderStateCopyWithImpl<$Res>
+    implements $AuthenticationProviderStateCopyWith<$Res> {
+  _$AuthenticationProviderStateCopyWithImpl(this._self, this._then);
 
-  final LoginProviderState _self;
-  final $Res Function(LoginProviderState) _then;
+  final AuthenticationProviderState _self;
+  final $Res Function(AuthenticationProviderState) _then;
 
-/// Create a copy of LoginProviderState
+/// Create a copy of AuthenticationProviderState
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? loading = null,Object? error = freezed,Object? email = freezed,Object? password = freezed,Object? result = freezed,}) {
   return _then(_self.copyWith(
@@ -76,8 +76,8 @@ as LoginResult?,
 }
 
 
-/// Adds pattern-matching-related methods to [LoginProviderState].
-extension LoginProviderStatePatterns on LoginProviderState {
+/// Adds pattern-matching-related methods to [AuthenticationProviderState].
+extension AuthenticationProviderStatePatterns on AuthenticationProviderState {
 /// A variant of `map` that fallback to returning `orElse`.
 ///
 /// It is equivalent to doing:
@@ -90,10 +90,10 @@ extension LoginProviderStatePatterns on LoginProviderState {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _LoginProviderState value)?  $default,{required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _AuthenticationProviderState value)?  $default,{required TResult orElse(),}){
 final _that = this;
 switch (_that) {
-case _LoginProviderState() when $default != null:
+case _AuthenticationProviderState() when $default != null:
 return $default(_that);case _:
   return orElse();
 
@@ -112,10 +112,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _LoginProviderState value)  $default,){
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _AuthenticationProviderState value)  $default,){
 final _that = this;
 switch (_that) {
-case _LoginProviderState():
+case _AuthenticationProviderState():
 return $default(_that);case _:
   throw StateError('Unexpected subclass');
 
@@ -133,10 +133,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _LoginProviderState value)?  $default,){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _AuthenticationProviderState value)?  $default,){
 final _that = this;
 switch (_that) {
-case _LoginProviderState() when $default != null:
+case _AuthenticationProviderState() when $default != null:
 return $default(_that);case _:
   return null;
 
@@ -156,7 +156,7 @@ return $default(_that);case _:
 
 @optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool loading,  String? error,  String? email,  String? password,  LoginResult? result)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
-case _LoginProviderState() when $default != null:
+case _AuthenticationProviderState() when $default != null:
 return $default(_that.loading,_that.error,_that.email,_that.password,_that.result);case _:
   return orElse();
 
@@ -177,7 +177,7 @@ return $default(_that.loading,_that.error,_that.email,_that.password,_that.resul
 
 @optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool loading,  String? error,  String? email,  String? password,  LoginResult? result)  $default,) {final _that = this;
 switch (_that) {
-case _LoginProviderState():
+case _AuthenticationProviderState():
 return $default(_that.loading,_that.error,_that.email,_that.password,_that.result);case _:
   throw StateError('Unexpected subclass');
 
@@ -197,7 +197,7 @@ return $default(_that.loading,_that.error,_that.email,_that.password,_that.resul
 
 @optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool loading,  String? error,  String? email,  String? password,  LoginResult? result)?  $default,) {final _that = this;
 switch (_that) {
-case _LoginProviderState() when $default != null:
+case _AuthenticationProviderState() when $default != null:
 return $default(_that.loading,_that.error,_that.email,_that.password,_that.result);case _:
   return null;
 
@@ -209,8 +209,8 @@ return $default(_that.loading,_that.error,_that.email,_that.password,_that.resul
 /// @nodoc
 
 
-class _LoginProviderState implements LoginProviderState {
-  const _LoginProviderState({this.loading = false, this.error, this.email, this.password, this.result});
+class _AuthenticationProviderState implements AuthenticationProviderState {
+  const _AuthenticationProviderState({this.loading = false, this.error, this.email, this.password, this.result});
   
 
 @override@JsonKey() final  bool loading;
@@ -219,17 +219,17 @@ class _LoginProviderState implements LoginProviderState {
 @override final  String? password;
 @override final  LoginResult? result;
 
-/// Create a copy of LoginProviderState
+/// Create a copy of AuthenticationProviderState
 /// with the given fields replaced by the non-null parameter values.
 @override @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
-_$LoginProviderStateCopyWith<_LoginProviderState> get copyWith => __$LoginProviderStateCopyWithImpl<_LoginProviderState>(this, _$identity);
+_$AuthenticationProviderStateCopyWith<_AuthenticationProviderState> get copyWith => __$AuthenticationProviderStateCopyWithImpl<_AuthenticationProviderState>(this, _$identity);
 
 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _LoginProviderState&&(identical(other.loading, loading) || other.loading == loading)&&(identical(other.error, error) || other.error == error)&&(identical(other.email, email) || other.email == email)&&(identical(other.password, password) || other.password == password)&&(identical(other.result, result) || other.result == result));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AuthenticationProviderState&&(identical(other.loading, loading) || other.loading == loading)&&(identical(other.error, error) || other.error == error)&&(identical(other.email, email) || other.email == email)&&(identical(other.password, password) || other.password == password)&&(identical(other.result, result) || other.result == result));
 }
 
 
@@ -238,15 +238,15 @@ int get hashCode => Object.hash(runtimeType,loading,error,email,password,result)
 
 @override
 String toString() {
-  return 'LoginProviderState(loading: $loading, error: $error, email: $email, password: $password, result: $result)';
+  return 'AuthenticationProviderState(loading: $loading, error: $error, email: $email, password: $password, result: $result)';
 }
 
 
 }
 
 /// @nodoc
-abstract mixin class _$LoginProviderStateCopyWith<$Res> implements $LoginProviderStateCopyWith<$Res> {
-  factory _$LoginProviderStateCopyWith(_LoginProviderState value, $Res Function(_LoginProviderState) _then) = __$LoginProviderStateCopyWithImpl;
+abstract mixin class _$AuthenticationProviderStateCopyWith<$Res> implements $AuthenticationProviderStateCopyWith<$Res> {
+  factory _$AuthenticationProviderStateCopyWith(_AuthenticationProviderState value, $Res Function(_AuthenticationProviderState) _then) = __$AuthenticationProviderStateCopyWithImpl;
 @override @useResult
 $Res call({
  bool loading, String? error, String? email, String? password, LoginResult? result
@@ -257,17 +257,17 @@ $Res call({
 
 }
 /// @nodoc
-class __$LoginProviderStateCopyWithImpl<$Res>
-    implements _$LoginProviderStateCopyWith<$Res> {
-  __$LoginProviderStateCopyWithImpl(this._self, this._then);
+class __$AuthenticationProviderStateCopyWithImpl<$Res>
+    implements _$AuthenticationProviderStateCopyWith<$Res> {
+  __$AuthenticationProviderStateCopyWithImpl(this._self, this._then);
 
-  final _LoginProviderState _self;
-  final $Res Function(_LoginProviderState) _then;
+  final _AuthenticationProviderState _self;
+  final $Res Function(_AuthenticationProviderState) _then;
 
-/// Create a copy of LoginProviderState
+/// Create a copy of AuthenticationProviderState
 /// with the given fields replaced by the non-null parameter values.
 @override @pragma('vm:prefer-inline') $Res call({Object? loading = null,Object? error = freezed,Object? email = freezed,Object? password = freezed,Object? result = freezed,}) {
-  return _then(_LoginProviderState(
+  return _then(_AuthenticationProviderState(
 loading: null == loading ? _self.loading : loading // ignore: cast_nullable_to_non_nullable
 as bool,error: freezed == error ? _self.error : error // ignore: cast_nullable_to_non_nullable
 as String?,email: freezed == email ? _self.email : email // ignore: cast_nullable_to_non_nullable

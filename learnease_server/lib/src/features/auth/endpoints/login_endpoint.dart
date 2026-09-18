@@ -21,10 +21,10 @@ class AuthenticationEndpoint extends Endpoint {
     );
   }
 
-  String _inferRole(String email) {
+  UserRole _inferRole(String email) {
     final lower = email.toLowerCase();
-    if (lower.contains('tutor')) return 'tutor';
-    if (lower.contains('agent')) return 'agent';
-    return 'student';
+    if (lower.contains('tutor')) return UserRole.tutor;
+    if (lower.contains('agent')) return UserRole.agent;
+    return UserRole.student;
   }
 }

@@ -2,5 +2,5 @@ class: LoginResult
 fields:
   userId: String
   displayName: String
-  role: String
+  role: UserRole
   token: String

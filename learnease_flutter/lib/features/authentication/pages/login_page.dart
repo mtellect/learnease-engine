@@ -11,8 +11,7 @@ import '../../../core/startup/startup_service.dart';
 import '../../../core/widgets/cta_button.dart';
 import '../../../core/widgets/learnease_text_field.dart';
 import '../../../features/onboarding/widgets/wizard_top_bar.dart';
-import '../providers/login_provider.dart';
-import '../services/i_auth_service.dart';
+import '../providers/authentication_provider.dart';
 
 @RoutePage()
 class LoginPage extends StatelessWidget implements AutoRouteWrapper {
@@ -20,8 +19,8 @@ class LoginPage extends StatelessWidget implements AutoRouteWrapper {
 
   @override
   Widget wrappedRoute(BuildContext context) {
-    return ChangeNotifierProvider(
-      create: (_) => LoginProvider(getIt<IAuthService>()),
+    return ChangeNotifierProvider.value(
+      value: getIt<AuthenticationProvider>(),
       child: this,
     );
   }
@@ -78,7 +77,7 @@ class _LoginCardState extends State<_LoginCard> {
 
   @override
   Widget build(BuildContext context) {
-    final provider = context.watch<LoginProvider>();
+    final provider = context.watch<AuthenticationProvider>();
 
     return Container(
       width: 420,
@@ -162,18 +161,11 @@ class _LoginCardState extends State<_LoginCard> {
   }
 
   Future<void> _submit(BuildContext context) async {
-    await context.read<LoginProvider>().submit();
+    await context.read<AuthenticationProvider>().submit();
     if (!context.mounted) return;
-    final result = context.read<LoginProvider>().result;
-    if (result != null) {
-      switch (result.role) {
-        case 'tutor':
-          context.router.replaceAll([const TutorHomeRoute()]);
-        case 'agent':
-          context.router.replaceAll([const AgentHomeRoute()]);
-        default:
-          context.router.replaceAll([const HomeRoute()]);
-      }
+    final provider = context.read<AuthenticationProvider>();
+    if (provider.loggedIn) {
+      context.router.replaceAll([const HomeRoute()]);
     }
   }
 }

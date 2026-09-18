@@ -11,6 +11,7 @@
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 import 'package:serverpod/serverpod.dart' as _is;
+import '../../../features/auth/models/user_role.dart' as _it1fawf0;
 
 abstract class LoginResult
     implements _is.SerializableModel, _is.ProtocolSerialization {
@@ -24,7 +25,7 @@ abstract class LoginResult
   factory LoginResult({
     required String userId,
     required String displayName,
-    required String role,
+    required _it1fawf0.UserRole role,
     required String token,
   }) = _LoginResultImpl;
 
@@ -32,7 +33,7 @@ abstract class LoginResult
     return LoginResult(
       userId: jsonSerialization['userId'] as String,
       displayName: jsonSerialization['displayName'] as String,
-      role: jsonSerialization['role'] as String,
+      role: _it1fawf0.UserRole.fromJson((jsonSerialization['role'] as String)),
       token: jsonSerialization['token'] as String,
     );
   }
@@ -41,7 +42,7 @@ abstract class LoginResult
 
   String displayName;
 
-  String role;
+  _it1fawf0.UserRole role;
 
   String token;
 
@@ -51,7 +52,7 @@ abstract class LoginResult
   LoginResult copyWith({
     String? userId,
     String? displayName,
-    String? role,
+    _it1fawf0.UserRole? role,
     String? token,
   });
   @override
@@ -60,7 +61,7 @@ abstract class LoginResult
       '__className__': 'LoginResult',
       'userId': userId,
       'displayName': displayName,
-      'role': role,
+      'role': role.toJson(),
       'token': token,
     };
   }
@@ -71,7 +72,7 @@ abstract class LoginResult
       '__className__': 'LoginResult',
       'userId': userId,
       'displayName': displayName,
-      'role': role,
+      'role': role.toJson(),
       'token': token,
     };
   }
@@ -86,7 +87,7 @@ class _LoginResultImpl extends LoginResult {
   _LoginResultImpl({
     required String userId,
     required String displayName,
-    required String role,
+    required _it1fawf0.UserRole role,
     required String token,
   }) : super._(
          userId: userId,
@@ -102,7 +103,7 @@ class _LoginResultImpl extends LoginResult {
   LoginResult copyWith({
     String? userId,
     String? displayName,
-    String? role,
+    _it1fawf0.UserRole? role,
     String? token,
   }) {
     return LoginResult(
