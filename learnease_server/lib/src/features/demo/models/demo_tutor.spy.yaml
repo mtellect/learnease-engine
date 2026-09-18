@@ -1,0 +1,15 @@
+# See demo_subject.spy.yaml for the placeholder note.
+
+### A ranked tutor candidate for a demo slot.
+class: DemoTutor
+fields:
+  ### Stable tutor id (stub).
+  id: String
+  ### Display name, e.g. "Jane".
+  name: String
+  ### Subjects this tutor teaches, by subject code.
+  subjectCodes: List<String>
+  ### Aggregate rating, e.g. 4.8 (Q18 aggregates only).
+  rating: double
+  ### Transparent ranking breakdown, highest first.
+  reasons: List<DemoTutorReason>

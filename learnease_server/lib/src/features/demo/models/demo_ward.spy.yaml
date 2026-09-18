@@ -1,0 +1,10 @@
+# See demo_subject.spy.yaml for the placeholder note.
+
+### A parent's child (ward stub; Sprint 1 provisions from ward profiles).
+### One ward per child profile on the parent account.
+class: DemoWard
+fields:
+  ### Stable ward id (stub).
+  id: String
+  ### Display name, e.g. "Kid 1".
+  name: String

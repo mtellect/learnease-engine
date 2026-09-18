@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 
-import '../client.dart';
+import '../../../core/client.dart';
 
-class GreetingsScreen extends StatefulWidget {
+class GreetingsPage extends StatefulWidget {
   final Future<void> Function()? onSignOut;
-  const GreetingsScreen({super.key, this.onSignOut});
+  const GreetingsPage({super.key, this.onSignOut});
 
   @override
-  State<GreetingsScreen> createState() => _GreetingsScreenState();
+  State<GreetingsPage> createState() => _GreetingsPageState();
 }
 
-class _GreetingsScreenState extends State<GreetingsScreen> {
+class _GreetingsPageState extends State<GreetingsPage> {
   /// Holds the last result or null if no result exists yet.
   String? _resultMessage;
 

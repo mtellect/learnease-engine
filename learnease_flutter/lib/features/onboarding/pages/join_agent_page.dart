@@ -1,10 +1,12 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 
 /// Phase-0 stub for agent onboarding (spec 2.2).
 /// Sprint 1 replaces this with: application > ID+phone gate >
 /// approval > seat tier + workspace provisioning.
-class JoinAgentScreen extends StatelessWidget {
-  const JoinAgentScreen({super.key});
+@RoutePage()
+class JoinAgentPage extends StatelessWidget {
+  const JoinAgentPage({super.key});
 
   @override
   Widget build(BuildContext context) {

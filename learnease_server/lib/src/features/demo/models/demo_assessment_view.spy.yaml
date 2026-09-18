@@ -1,0 +1,10 @@
+# See demo_subject.spy.yaml for the placeholder note.
+
+### Parent-visible post-demo outcome (strengths only, Q9).
+class: DemoAssessmentView
+fields:
+  booking: DemoBooking
+  ### Sanitized strengths shared with the parent (full notes stay agent-only).
+  strengths: List<String>
+  ### Tutor's headline for the parent, e.g. "Ready for Fractions 2".
+  headline: String

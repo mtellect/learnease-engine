@@ -1,10 +1,12 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 
 /// Phase-0 stub for tutor onboarding (spec 5.1).
 /// Sprint 1 replaces this with: profile builder > KYC gate >
 /// bank capture > per-agent approval queue.
-class JoinTutorScreen extends StatelessWidget {
-  const JoinTutorScreen({super.key});
+@RoutePage()
+class JoinTutorPage extends StatelessWidget {
+  const JoinTutorPage({super.key});
 
   @override
   Widget build(BuildContext context) {

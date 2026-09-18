@@ -132,9 +132,9 @@ void main() {
     test('all three phase-0 CTAs link into the app funnel', () {
       final all = segments.values.join('\n');
       for (final href in [
-        '/app/#/demo',
-        '/app/#/join/tutor',
-        '/app/#/join/agent',
+        '/app/demo',
+        '/app/join/tutor',
+        '/app/join/agent',
       ]) {
         expect(all, contains(href));
       }

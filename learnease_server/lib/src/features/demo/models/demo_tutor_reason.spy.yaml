@@ -1,0 +1,7 @@
+# See demo_subject.spy.yaml for the placeholder note.
+
+### One transparent ranking reason, e.g. "Teaches Mathematics".
+class: DemoTutorReason
+fields:
+  ### Human-readable reason shown under the tutor card (5.2: no black box).
+  text: String

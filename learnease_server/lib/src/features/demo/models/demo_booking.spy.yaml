@@ -1,0 +1,13 @@
+# See demo_subject.spy.yaml for the placeholder note.
+
+### A confirmed demo booking (canned).
+class: DemoBooking
+fields:
+  ### Stable booking id (stub).
+  id: String
+  ward: DemoWard
+  subject: DemoSubject
+  tutor: DemoTutor
+  slot: DemoSlot
+  ### Owning agent tenant (house for organic arrivals, Q30-Q31).
+  owningAgentId: String

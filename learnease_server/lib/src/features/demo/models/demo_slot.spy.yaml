@@ -1,0 +1,15 @@
+# See demo_subject.spy.yaml for the placeholder note.
+
+### A bookable demo time slot.
+class: DemoSlot
+fields:
+  ### Stable slot id (stub).
+  id: String
+  ### Tutor holding this slot.
+  tutorId: String
+  ### Slot start in UTC.
+  start: DateTime
+  ### Slot end in UTC (30 min later, Q6).
+  end: DateTime
+  ### Human label, e.g. "Tue 4:00 PM".
+  label: String

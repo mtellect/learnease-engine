@@ -1,0 +1,17 @@
+# Step-1 demo funnel placeholder (F0, POC ch.3.2).
+#
+# PLACEHOLDER (Sprint 1): table-less serializable model so `serverpod
+# generate` produces real client types with zero database changes.
+# Sprint 1 persists subjects by adding a `table:` key + a migration.
+
+### A teachable subject offered for free demos.
+class: DemoSubject
+fields:
+  ### Stable subject code, e.g. "maths".
+  code: String
+  ### Display name, e.g. "Mathematics".
+  name: String
+  ### How many demos the selected child already used for this subject.
+  demosUsed: int
+  ### Max free demos per child per subject (Q6: 3).
+  demosMax: int

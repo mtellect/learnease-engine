@@ -1,2 +1,9 @@
+demo:
+  - listSubjects:
+  - myWards:
+  - rankTutors:
+  - tutorSlots:
+  - requestDemo:
+  - demoResult:
 greeting:
   - hello:

@@ -1,10 +1,12 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 
-import 'client.dart';
-import 'screens/demo_screen.dart';
-import 'screens/greetings_screen.dart';
-import 'screens/join_agent_screen.dart';
-import 'screens/join_tutor_screen.dart';
+import 'core/client.dart';
+import 'core/navigation/app_router.dart';
+import 'core/theme.dart';
+import 'features/authentication/pages/greetings_page.dart';
+
+final _appRouter = AppRouter();
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -12,50 +14,32 @@ void main() async {
   runApp(const MyApp());
 }
 
-/// Builds a theme for the given [brightness].
-ThemeData _buildTheme(Brightness brightness) {
-  return ThemeData(
-    colorScheme: ColorScheme.fromSeed(
-      seedColor: Colors.blue,
-      brightness: brightness,
-    ),
-  );
-}
-
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    // Served under /app (base-href /app/). The public landing page lives
+    // at / (server-rendered). Routes are declared in core/navigation.
+    return MaterialApp.router(
       title: 'Learnease',
-      theme: _buildTheme(Brightness.light),
-      darkTheme: _buildTheme(Brightness.dark),
+      theme: buildTheme(Brightness.light),
+      darkTheme: buildTheme(Brightness.dark),
       themeMode: ThemeMode.system,
-      // Served under /app (base-href /app/). The public landing page lives
-      // at / (server-rendered). Funnel routes below are phase-0 stubs —
-      // Sprint 1 builds the real Step 1-3 funnel here (F0-F6).
-      initialRoute: '/',
-      routes: {
-        '/': (context) => const MyHomePage(title: 'Learnease'),
-        '/demo': (context) => const DemoScreen(),
-        '/join/tutor': (context) => const JoinTutorScreen(),
-        '/join/agent': (context) => const JoinAgentScreen(),
-      },
+      routerConfig: _appRouter.config(),
     );
   }
 }
 
-class MyHomePage extends StatelessWidget {
-  const MyHomePage({super.key, required this.title});
-
-  final String title;
+@RoutePage()
+class HomePage extends StatelessWidget {
+  const HomePage({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(title)),
-      body: const GreetingsScreen(),
+      appBar: AppBar(title: const Text('Learnease')),
+      body: const GreetingsPage(),
     );
   }
 }
