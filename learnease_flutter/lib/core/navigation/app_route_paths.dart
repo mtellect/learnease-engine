@@ -3,9 +3,10 @@ part of 'app_router.dart';
 enum AppRoutePath {
   home('/'),
   demo('/demo'),
-  demoTutor('/demo/tutor'),
-  demoSlot('/demo/slot'),
-  demoConfirm('/demo/confirm'),
+  // Shell children use paths relative to /demo.
+  demoTutor('tutor'),
+  demoSlot('slot'),
+  demoConfirm('confirm'),
   demoBooked('/demo/booked'),
   demoResult('/demo/result'),
   joinTutor('/join/tutor'),

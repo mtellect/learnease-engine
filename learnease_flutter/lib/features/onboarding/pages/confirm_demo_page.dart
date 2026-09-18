@@ -9,6 +9,8 @@ import '../providers/demo_wizard_provider.dart';
 
 /// Step 4: review the demo summary, then confirm the booking.
 /// Reads [DemoWizardProvider] only — never the service directly.
+/// Success replaces the whole stack with [BookedRoute] so back can never
+/// re-enter confirm and double-book.
 @RoutePage()
 class ConfirmDemoPage extends StatelessWidget {
   const ConfirmDemoPage({super.key});
@@ -17,53 +19,52 @@ class ConfirmDemoPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final provider = context.watch<DemoWizardProvider>();
     final draft = provider.draft;
-    return Scaffold(
-      appBar: AppBar(title: const Text('Confirm demo')),
-      body: ListView(
-        padding: const EdgeInsets.all(24),
-        children: [
-          const SectionTitle(
-            title: 'One last check',
-            subtitle: 'Free — nothing is charged for demos.',
-          ),
-          const SizedBox(height: 16),
-          Card(
-            child: Padding(
-              padding: const EdgeInsets.all(20),
-              child: Column(
-                children: [
-                  _row('Child', draft.wardName ?? '—'),
-                  _row('Subject', draft.subjectName ?? draft.subjectCode ?? '—'),
-                  _row('Tutor', draft.tutorName ?? '—'),
-                  _row('When', draft.slotLabel ?? '—'),
-                  _row('Length', '30 minutes, recorded'),
-                ],
-              ),
+    return ListView(
+      padding: const EdgeInsets.all(24),
+      children: [
+        const SectionTitle(
+          title: 'One last check',
+          subtitle: 'Free — nothing is charged for demos.',
+        ),
+        const SizedBox(height: 16),
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.all(20),
+            child: Column(
+              children: [
+                _row('Child', draft.wardName ?? '—'),
+                _row('Subject', draft.subjectName ?? draft.subjectCode ?? '—'),
+                _row('Tutor', draft.tutorName ?? '—'),
+                _row('When', draft.slotLabel ?? '—'),
+                _row('Length', '30 minutes, recorded'),
+              ],
             ),
           ),
-          if (provider.error != null) ...[
-            const SizedBox(height: 12),
-            Text(
-              provider.error!,
-              style: TextStyle(color: Theme.of(context).colorScheme.error),
-            ),
-          ],
-          const SizedBox(height: 16),
-          provider.loading
-              ? const Center(child: CircularProgressIndicator())
-              : LearneaseButton(
-                  label: 'Confirm free demo',
-                  onPressed: () async {
-                    await provider.confirmBooking();
-                    if (!context.mounted) return;
-                    final booking = provider.booking;
-                    if (booking != null) {
-                      context.router.push(BookedRoute(booking: booking));
-                    }
-                  },
-                ),
+        ),
+        if (provider.error != null) ...[
+          const SizedBox(height: 12),
+          Text(
+            provider.error!,
+            style: TextStyle(color: Theme.of(context).colorScheme.error),
+          ),
         ],
-      ),
+        const SizedBox(height: 16),
+        provider.loading
+            ? const Center(child: CircularProgressIndicator())
+            : LearneaseButton(
+                label: 'Confirm free demo',
+                onPressed: () async {
+                  await provider.confirmBooking();
+                  if (!context.mounted) return;
+                  final booking = provider.booking;
+                  if (booking != null) {
+                    context.router.root.replaceAll([
+                      BookedRoute(booking: booking),
+                    ]);
+                  }
+                },
+              ),
+      ],
     );
   }
 

@@ -8,8 +8,9 @@ part 'custom_routes.dart';
 ///
 /// Pages are annotated with `@RoutePage()` and grouped here with fade
 /// transitions. Guards (auth) land in Sprint 1 alongside serverpod_auth.
-/// Demo steps use flat full paths (`/demo/tutor`, …) — no shell needed
-/// for the linear booking wizard.
+/// The booking wizard lives under a shell ([DemoWizardShellRoute]) with
+/// locked, Next-only tabs; terminal pages (booked, result) stay top-level
+/// so back can never re-enter the wizard mid-flow.
 @AutoRouterConfig(replaceInRouteName: 'Page|Screen,Route')
 class AppRouter extends RootStackRouter {
   @override
@@ -23,20 +24,27 @@ class AppRouter extends RootStackRouter {
       initial: true,
     ),
     TransitionRoute.fadeIn(
-      page: ChildSubjectRoute.page,
+      page: DemoWizardShellRoute.page,
       path: AppRoutePath.demo.path,
-    ),
-    TransitionRoute.fadeIn(
-      page: TutorPickRoute.page,
-      path: AppRoutePath.demoTutor.path,
-    ),
-    TransitionRoute.fadeIn(
-      page: SlotRoute.page,
-      path: AppRoutePath.demoSlot.path,
-    ),
-    TransitionRoute.fadeIn(
-      page: ConfirmDemoRoute.page,
-      path: AppRoutePath.demoConfirm.path,
+      children: [
+        TransitionRoute.fadeIn(
+          page: ChildSubjectRoute.page,
+          path: '',
+          initial: true,
+        ),
+        TransitionRoute.fadeIn(
+          page: TutorPickRoute.page,
+          path: AppRoutePath.demoTutor.path,
+        ),
+        TransitionRoute.fadeIn(
+          page: SlotRoute.page,
+          path: AppRoutePath.demoSlot.path,
+        ),
+        TransitionRoute.fadeIn(
+          page: ConfirmDemoRoute.page,
+          path: AppRoutePath.demoConfirm.path,
+        ),
+      ],
     ),
     TransitionRoute.fadeIn(
       page: BookedRoute.page,
