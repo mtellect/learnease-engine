@@ -1,13 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:learnease_flutter/core/resources/app_text_styles.dart';
 
 import '../../../core/extensions/responsive_ext.dart';
 import '../../../core/resources/app_assets.dart';
 import '../../../core/resources/app_colors.dart';
 
 class StudentShellHomePage extends StatelessWidget {
-  final Widget child;
-
-  const StudentShellHomePage({super.key, required this.child});
+  const StudentShellHomePage({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -28,10 +27,29 @@ class StudentShellHomePage extends StatelessWidget {
           constraints: BoxConstraints(maxWidth: context.maxContentWidth),
           child: Padding(
             padding: EdgeInsets.all(context.pagePadding),
-            child: child,
+            child: _StudentHomePage(),
           ),
         ),
       ),
+    );
+  }
+}
+
+class _StudentHomePage extends StatelessWidget {
+  const _StudentHomePage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text('Welcome to Learnease', style: context.headingLarge),
+        const SizedBox(height: 8),
+        Text(
+          'Book a free demo, browse subjects, or view your upcoming classes.',
+          style: context.textStyle14.copyWith(color: AppColors.inkSoft),
+        ),
+      ],
     );
   }
 }
