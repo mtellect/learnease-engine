@@ -23,6 +23,7 @@ class AuthenticationEndpoint extends Endpoint {
 
   UserRole _inferRole(String email) {
     final lower = email.toLowerCase();
+    if (lower.contains('admin')) return UserRole.admin;
     if (lower.contains('tutor')) return UserRole.tutor;
     if (lower.contains('agent')) return UserRole.agent;
     return UserRole.student;

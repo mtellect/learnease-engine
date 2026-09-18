@@ -18,7 +18,7 @@ import 'package:learnease_server/src/generated/features/tutor/models/tutor_appli
     as _ilqyezys;
 import 'package:serverpod/serverpod.dart' as _is;
 import '../features/agent/endpoints/agent_endpoint.dart' as _inr20sn6;
-import '../features/auth/endpoints/login_endpoint.dart' as _iajzw8jl;
+import '../features/auth/endpoints/authentication_endpoint.dart' as _i3vhwbq3;
 import '../features/demo/endpoints/demo_endpoint.dart' as _i4m24q7n;
 import '../features/tutor/endpoints/tutor_endpoint.dart' as _i01o0ssn;
 import '../greetings/greeting_endpoint.dart' as _il624ik7;
@@ -33,7 +33,7 @@ class Endpoints extends _is.EndpointDispatch {
           'agent',
           null,
         ),
-      'authentication': _iajzw8jl.AuthenticationEndpoint()
+      'authentication': _i3vhwbq3.AuthenticationEndpoint()
         ..initialize(
           server,
           'authentication',
@@ -122,7 +122,7 @@ class Endpoints extends _is.EndpointDispatch {
                 Map<String, dynamic> params,
               ) async =>
                   (endpoints['authentication']
-                          as _iajzw8jl.AuthenticationEndpoint)
+                          as _i3vhwbq3.AuthenticationEndpoint)
                       .authenticate(
                         session,
                         params['request'],

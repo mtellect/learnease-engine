@@ -15,7 +15,8 @@ import 'package:serverpod_client/serverpod_client.dart' as _isc;
 enum UserRole implements _isc.SerializableModel {
   student,
   tutor,
-  agent;
+  agent,
+  admin;
 
   static UserRole fromJson(String name) {
     switch (name) {
@@ -25,6 +26,8 @@ enum UserRole implements _isc.SerializableModel {
         return UserRole.tutor;
       case 'agent':
         return UserRole.agent;
+      case 'admin':
+        return UserRole.admin;
       default:
         throw ArgumentError('Value "$name" cannot be converted to "UserRole"');
     }

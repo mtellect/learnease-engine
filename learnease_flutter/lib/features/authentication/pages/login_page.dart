@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 
 import '../../../core/extensions/responsive_ext.dart';
 import '../../../core/navigation/app_router.gr.dart';
+import '../../../core/resources/app_assets.dart';
 import '../../../core/resources/app_colors.dart';
 import '../../../core/resources/app_text_styles.dart';
 import '../../../core/startup/startup_service.dart';
@@ -103,7 +104,7 @@ class _LoginCardState extends State<_LoginCard> {
               ClipRRect(
                 borderRadius: BorderRadius.circular(8),
                 child: Image.asset(
-                  'assets/images/learnease-logo.jpg',
+                  AppAssets.logo,
                   width: 36,
                   height: 36,
                 ),

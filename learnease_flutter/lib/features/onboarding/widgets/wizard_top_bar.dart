@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/extensions/responsive_ext.dart';
+import '../../../core/resources/app_assets.dart';
 import '../../../core/resources/app_colors.dart';
 import '../../../core/resources/app_text_styles.dart';
 
@@ -53,7 +54,7 @@ class WizardTopBar extends StatelessWidget {
                 ClipRRect(
                   borderRadius: BorderRadius.circular(8),
                   child: Image.asset(
-                    'assets/images/learnease-logo.jpg',
+                    AppAssets.logo,
                     width: 32,
                     height: 32,
                   ),
