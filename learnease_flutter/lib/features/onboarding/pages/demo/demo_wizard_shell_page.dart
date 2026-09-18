@@ -15,8 +15,7 @@ import '../../widgets/wizard_top_bar.dart';
 
 /// Shell for the Step-1 booking wizard (KYC-flow pattern).
 @RoutePage()
-class DemoWizardShellPage extends StatelessWidget
-    implements AutoRouteWrapper {
+class DemoWizardShellPage extends StatelessWidget implements AutoRouteWrapper {
   const DemoWizardShellPage({super.key});
 
   @override
@@ -45,8 +44,8 @@ class DemoWizardShellPage extends StatelessWidget
                 title: 'Book a free demo',
                 onBack: tabsRouter.activeIndex > 0
                     ? () => tabsRouter.setActiveIndex(
-                          tabsRouter.activeIndex - 1,
-                        )
+                        tabsRouter.activeIndex - 1,
+                      )
                     : () async {
                         final didPop = await context.router.maybePop();
                         if (!didPop && kIsWeb) {
@@ -71,6 +70,11 @@ class DemoWizardShellPage extends StatelessWidget
                           ),
                           child: WizardStepProgress(
                             activeIndex: tabsRouter.activeIndex,
+                            labels: const [
+                              'Child & subject',
+                              'Time',
+                              'Confirm',
+                            ],
                           ),
                         ),
                         SizedBox(height: context.isMobile ? 10 : 16),

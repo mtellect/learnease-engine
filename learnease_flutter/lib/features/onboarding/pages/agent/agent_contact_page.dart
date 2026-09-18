@@ -9,6 +9,7 @@ import '../../../../core/widgets/cta_button.dart';
 import '../../providers/agent/agent_wizard_provider.dart';
 import '../../widgets/wizard_card.dart';
 import '../../widgets/wizard_eyebrow.dart';
+import '../../../../core/widgets/learnease_text_field.dart';
 
 @RoutePage()
 class AgentContactPage extends StatefulWidget {
@@ -21,26 +22,22 @@ class AgentContactPage extends StatefulWidget {
 class _AgentContactPageState extends State<AgentContactPage> {
   final _phoneCtl = TextEditingController();
   final _emailCtl = TextEditingController();
+  final _phoneFocus = FocusNode();
+  final _emailFocus = FocusNode();
 
   @override
   void dispose() {
     _phoneCtl.dispose();
     _emailCtl.dispose();
+    _phoneFocus.dispose();
+    _emailFocus.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    final provider = context.read<AgentWizardProvider>();
-    final app = provider.application;
-    final canAdvance = app.canAdvanceSubjects;
-
-    if (_phoneCtl.text.isEmpty && app.phone != null) {
-      _phoneCtl.text = app.phone!;
-    }
-    if (_emailCtl.text.isEmpty && app.email != null) {
-      _emailCtl.text = app.email!;
-    }
+    final provider = context.watch<AgentWizardProvider>();
+    final canAdvance = provider.application.canAdvanceSubjects;
 
     return Padding(
       padding: EdgeInsets.symmetric(
@@ -62,16 +59,18 @@ class _AgentContactPageState extends State<AgentContactPage> {
           WizardCard(
             child: Column(
               children: [
-                _buildField(
+                LearneaseTextField(
                   label: 'Phone number',
                   controller: _phoneCtl,
+                  focusNode: _phoneFocus,
                   keyboardType: TextInputType.phone,
                   onChanged: (v) => provider.updateContact(phone: v),
                 ),
                 const SizedBox(height: 16),
-                _buildField(
+                LearneaseTextField(
                   label: 'Email address',
                   controller: _emailCtl,
+                  focusNode: _emailFocus,
                   keyboardType: TextInputType.emailAddress,
                   onChanged: (v) => provider.updateContact(email: v),
                 ),
@@ -98,40 +97,6 @@ class _AgentContactPageState extends State<AgentContactPage> {
           ),
         ],
       ),
-    );
-  }
-
-  Widget _buildField({
-    required String label,
-    required TextEditingController controller,
-    TextInputType? keyboardType,
-    ValueChanged<String>? onChanged,
-  }) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(label, style: AppTextStyles.label14Bold),
-        const SizedBox(height: 6),
-        TextField(
-          controller: controller,
-          keyboardType: keyboardType,
-          onChanged: onChanged,
-          decoration: InputDecoration(
-            hintText: 'Enter $label',
-            hintStyle: AppTextStyles.body14.copyWith(color: AppColors.muted),
-            filled: true,
-            fillColor: AppColors.surfaceSoft,
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(10),
-              borderSide: BorderSide.none,
-            ),
-            contentPadding: const EdgeInsets.symmetric(
-              horizontal: 16,
-              vertical: 12,
-            ),
-          ),
-        ),
-      ],
     );
   }
 }

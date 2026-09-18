@@ -9,11 +9,14 @@ import '../../../core/resources/app_text_styles.dart';
 /// gradient bar, pill shape). On mobile the text labels are hidden
 /// to save space (just dots + connectors).
 class WizardStepProgress extends StatelessWidget {
-  static const labels = ['Child & subject', 'Time', 'Confirm'];
-
+  final List<String> labels;
   final int activeIndex;
 
-  const WizardStepProgress({super.key, required this.activeIndex});
+  const WizardStepProgress({
+    super.key,
+    required this.labels,
+    required this.activeIndex,
+  });
 
   @override
   Widget build(BuildContext context) {

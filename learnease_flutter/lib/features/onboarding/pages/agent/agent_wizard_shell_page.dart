@@ -14,8 +14,7 @@ import '../../widgets/wizard_step_progress.dart';
 import '../../widgets/wizard_top_bar.dart';
 
 @RoutePage()
-class AgentWizardShellPage extends StatelessWidget
-    implements AutoRouteWrapper {
+class AgentWizardShellPage extends StatelessWidget implements AutoRouteWrapper {
   const AgentWizardShellPage({super.key});
 
   @override
@@ -45,8 +44,8 @@ class AgentWizardShellPage extends StatelessWidget
                 title: 'Become an Agent',
                 onBack: tabsRouter.activeIndex > 0
                     ? () => tabsRouter.setActiveIndex(
-                          tabsRouter.activeIndex - 1,
-                        )
+                        tabsRouter.activeIndex - 1,
+                      )
                     : () async {
                         final didPop = await context.router.maybePop();
                         if (!didPop && kIsWeb) {
@@ -70,6 +69,12 @@ class AgentWizardShellPage extends StatelessWidget
                             top: context.isMobile ? 14 : 20,
                           ),
                           child: WizardStepProgress(
+                            labels: const [
+                              'Academy',
+                              'Contact',
+                              'Subjects',
+                              'Seat Tier',
+                            ],
                             activeIndex: tabsRouter.activeIndex,
                           ),
                         ),

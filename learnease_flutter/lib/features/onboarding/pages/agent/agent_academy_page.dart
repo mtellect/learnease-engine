@@ -9,6 +9,7 @@ import '../../../../core/widgets/cta_button.dart';
 import '../../providers/agent/agent_wizard_provider.dart';
 import '../../widgets/wizard_card.dart';
 import '../../widgets/wizard_eyebrow.dart';
+import '../../../../core/widgets/learnease_text_field.dart';
 
 @RoutePage()
 class AgentAcademyPage extends StatefulWidget {
@@ -21,26 +22,22 @@ class AgentAcademyPage extends StatefulWidget {
 class _AgentAcademyPageState extends State<AgentAcademyPage> {
   final _nameCtl = TextEditingController();
   final _descCtl = TextEditingController();
+  final _nameFocus = FocusNode();
+  final _descFocus = FocusNode();
 
   @override
   void dispose() {
     _nameCtl.dispose();
     _descCtl.dispose();
+    _nameFocus.dispose();
+    _descFocus.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    final provider = context.read<AgentWizardProvider>();
-    final app = provider.application;
-    final canAdvance = app.canAdvanceContact;
-
-    if (_nameCtl.text.isEmpty && app.academyName != null) {
-      _nameCtl.text = app.academyName!;
-    }
-    if (_descCtl.text.isEmpty && app.description != null) {
-      _descCtl.text = app.description!;
-    }
+    final provider = context.watch<AgentWizardProvider>();
+    final canAdvance = provider.application.canAdvanceContact;
 
     return Padding(
       padding: EdgeInsets.symmetric(
@@ -63,15 +60,17 @@ class _AgentAcademyPageState extends State<AgentAcademyPage> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                _buildField(
+                LearneaseTextField(
                   label: 'Academy name',
                   controller: _nameCtl,
+                  focusNode: _nameFocus,
                   onChanged: (v) => provider.updateAcademy(academyName: v),
                 ),
                 const SizedBox(height: 16),
-                _buildField(
+                LearneaseTextField(
                   label: 'Description (optional)',
                   controller: _descCtl,
+                  focusNode: _descFocus,
                   maxLines: 3,
                   onChanged: (v) => provider.updateAcademy(description: v),
                 ),
@@ -93,42 +92,6 @@ class _AgentAcademyPageState extends State<AgentAcademyPage> {
           ),
         ],
       ),
-    );
-  }
-
-  Widget _buildField({
-    required String label,
-    required TextEditingController controller,
-    int maxLines = 1,
-    TextInputType? keyboardType,
-    ValueChanged<String>? onChanged,
-  }) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(label, style: AppTextStyles.label14Bold),
-        const SizedBox(height: 6),
-        TextField(
-          controller: controller,
-          maxLines: maxLines,
-          keyboardType: keyboardType,
-          onChanged: onChanged,
-          decoration: InputDecoration(
-            hintText: 'Enter $label',
-            hintStyle: AppTextStyles.body14.copyWith(color: AppColors.muted),
-            filled: true,
-            fillColor: AppColors.surfaceSoft,
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(10),
-              borderSide: BorderSide.none,
-            ),
-            contentPadding: const EdgeInsets.symmetric(
-              horizontal: 16,
-              vertical: 12,
-            ),
-          ),
-        ),
-      ],
     );
   }
 }
