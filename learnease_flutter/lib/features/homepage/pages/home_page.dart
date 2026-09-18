@@ -9,7 +9,16 @@ class HomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Learnease')),
+      appBar: AppBar(
+        leading: Padding(
+          padding: const EdgeInsets.all(8),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(8),
+            child: Image.asset('assets/images/learnease-logo.jpg'),
+          ),
+        ),
+        title: const Text('Learnease'),
+      ),
       body: const GreetingsPage(),
     );
   }

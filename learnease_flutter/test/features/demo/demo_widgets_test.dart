@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:learnease_client/learnease_client.dart';
-import 'package:learnease_flutter/core/theme.dart';
+import 'package:learnease_flutter/core/resources/theme.dart';
 import 'package:learnease_flutter/features/onboarding/widgets/strengths_card.dart';
 import 'package:learnease_flutter/features/onboarding/widgets/subject_card.dart';
 import 'package:learnease_flutter/features/onboarding/widgets/tutor_card.dart';
