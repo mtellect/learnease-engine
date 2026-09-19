@@ -34,6 +34,24 @@ class MockData {
       status: SessionStatus.completed,
       recordingUrl: 'https://example.com/recording/sess-003',
     ),
+    AppSession(
+      id: 'sess-004',
+      subject: 'Mathematics',
+      tutorName: 'Jane',
+      studentName: 'Adaeze',
+      scheduledAt: DateTime.now().subtract(const Duration(minutes: 5)),
+      durationMinutes: 30,
+      status: SessionStatus.live,
+    ),
+    AppSession(
+      id: 'sess-005',
+      subject: 'English',
+      tutorName: 'David',
+      studentName: 'Adaeze',
+      scheduledAt: DateTime.now().add(const Duration(hours: 4)),
+      durationMinutes: 30,
+      status: SessionStatus.upcoming,
+    ),
   ];
 
   static final tutorSessions = [
@@ -86,6 +104,28 @@ class MockData {
       dueDate: DateTime.now().add(const Duration(days: 5)),
       type: TakeHomeType.theory,
       status: TakeHomeStatus.submitted,
+    ),
+    TakeHome(
+      id: 'th-003',
+      sessionId: 'sess-003',
+      subject: 'Science',
+      title: 'Ecosystem Quiz',
+      description: 'Multiple-choice quiz on ecosystems',
+      dueDate: DateTime.now().subtract(const Duration(days: 1)),
+      type: TakeHomeType.objective,
+      status: TakeHomeStatus.graded,
+      feedback: 'Great work — review question 4 on food webs.',
+      grade: 85,
+    ),
+    TakeHome(
+      id: 'th-004',
+      sessionId: 'sess-002',
+      subject: 'English',
+      title: 'Essay Draft',
+      description: 'First draft of the persuasive essay',
+      dueDate: DateTime.now().subtract(const Duration(days: 1)),
+      type: TakeHomeType.theory,
+      status: TakeHomeStatus.late,
     ),
   ];
 

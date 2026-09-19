@@ -5,6 +5,7 @@ import '../../../../core/navigation/app_router.gr.dart';
 import '../../../../core/resources/app_assets.dart';
 import '../../../../core/resources/app_colors.dart';
 import '../../../../core/resources/app_text_styles.dart';
+import '../../../../core/widgets/learnease_dialog.dart';
 
 /// Shell for live class session — room, chat, take-home handoff.
 @RoutePage()
@@ -142,17 +143,29 @@ class _BottomBar extends StatelessWidget {
             isActive: false,
           ),
           const SizedBox(width: 24),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-            decoration: BoxDecoration(
-              color: AppColors.error,
-              borderRadius: BorderRadius.circular(999),
+          GestureDetector(
+            onTap: () => LearneaseDialog.show(
+              context,
+              title: 'Leave class?',
+              message:
+                  'Are you sure you want to leave this live session? You can rejoin anytime from Today.',
+              confirmLabel: 'Leave',
+              destructive: true,
+              icon: Icons.logout_outlined,
+              onConfirm: () => context.router.maybePop(),
             ),
-            child: const Text(
-              'Leave',
-              style: TextStyle(
-                color: AppColors.surface,
-                fontWeight: FontWeight.w700,
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+              decoration: BoxDecoration(
+                color: AppColors.error,
+                borderRadius: BorderRadius.circular(999),
+              ),
+              child: const Text(
+                'Leave',
+                style: TextStyle(
+                  color: AppColors.surface,
+                  fontWeight: FontWeight.w700,
+                ),
               ),
             ),
           ),

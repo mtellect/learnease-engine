@@ -53,7 +53,16 @@ class TakeHomeCard extends StatelessWidget {
               Column(
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
-                  _StatusBadge(status: takeHome.status),
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      if (takeHome.grade != null) ...[
+                        _GradeBadge(grade: takeHome.grade!),
+                        const SizedBox(width: 6),
+                      ],
+                      _StatusBadge(status: takeHome.status),
+                    ],
+                  ),
                   const SizedBox(height: 4),
                   Text(
                     'Due ${DateFormat('d MMM').format(takeHome.dueDate)}',
@@ -86,9 +95,32 @@ class _TypeIcon extends StatelessWidget {
         borderRadius: BorderRadius.circular(10),
       ),
       child: Icon(
-        type == TakeHomeType.objective ? Icons.quiz_outlined : Icons.edit_outlined,
+        type == TakeHomeType.objective
+            ? Icons.quiz_outlined
+            : Icons.edit_outlined,
         color: AppColors.deepGreen,
         size: 20,
+      ),
+    );
+  }
+}
+
+class _GradeBadge extends StatelessWidget {
+  final int grade;
+
+  const _GradeBadge({required this.grade});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+      decoration: BoxDecoration(
+        color: AppColors.goldSoft,
+        borderRadius: BorderRadius.circular(999),
+      ),
+      child: Text(
+        '$grade%',
+        style: AppTextStyles.label11Bold.copyWith(color: AppColors.goldInk),
       ),
     );
   }
