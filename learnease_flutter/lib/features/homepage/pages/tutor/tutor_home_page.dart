@@ -39,12 +39,6 @@ class TutorHomePage extends StatelessWidget {
     ),
   ];
 
-  static const _settingsDestination = NavRailDestination(
-    icon: Icons.settings_outlined,
-    selectedIcon: Icons.settings,
-    label: 'Settings',
-  );
-
   @override
   Widget build(BuildContext context) {
     return AutoTabsRouter(
@@ -58,16 +52,16 @@ class TutorHomePage extends StatelessWidget {
       ],
       builder: (context, child) {
         final tabsRouter = AutoTabsRouter.of(context);
-        final isSettingsSelected =
-            tabsRouter.activeIndex == _destinations.length;
 
         return ResponsiveShellLayout(
           destinations: _destinations,
           selectedIndex: tabsRouter.activeIndex,
           onDestinationSelected: tabsRouter.setActiveIndex,
-          footerDestination: _settingsDestination,
-          isFooterSelected: isSettingsSelected,
-          onFooterTap: () =>
+          userName: 'Maugost',
+          userRole: 'Tutor',
+          userInitial: 'M',
+          isSettingsSelected: tabsRouter.activeIndex == _destinations.length,
+          onSettingsTap: () =>
               tabsRouter.setActiveIndex(_destinations.length),
           appBar: AppBar(
             title: Text('Learnease', style: AppTextStyles.topBarTitle),
@@ -77,25 +71,6 @@ class TutorHomePage extends StatelessWidget {
               IconButton(
                 icon: const Icon(Icons.notifications_outlined),
                 onPressed: () {},
-              ),
-              const SizedBox(width: 8),
-              Padding(
-                padding: const EdgeInsets.only(right: 16),
-                child: GestureDetector(
-                  onTap: () => tabsRouter.setActiveIndex(_destinations.length),
-                  child: CircleAvatar(
-                    radius: 16,
-                    backgroundColor: AppColors.deepGreen,
-                    child: const Text(
-                      'T',
-                      style: TextStyle(
-                        color: AppColors.surface,
-                        fontSize: 13,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                  ),
-                ),
               ),
             ],
           ),

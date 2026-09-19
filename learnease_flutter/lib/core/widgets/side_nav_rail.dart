@@ -28,18 +28,22 @@ class SideNavRail extends StatelessWidget {
   final List<NavRailDestination> destinations;
   final int selectedIndex;
   final ValueChanged<int> onDestinationSelected;
-  final NavRailDestination? footerDestination;
-  final bool isFooterSelected;
-  final VoidCallback? onFooterTap;
+  final String? userName;
+  final String? userRole;
+  final String? userInitial;
+  final bool isSettingsSelected;
+  final VoidCallback? onSettingsTap;
 
   const SideNavRail({
     super.key,
     required this.destinations,
     required this.selectedIndex,
     required this.onDestinationSelected,
-    this.footerDestination,
-    this.isFooterSelected = false,
-    this.onFooterTap,
+    this.userName,
+    this.userRole,
+    this.userInitial,
+    this.isSettingsSelected = false,
+    this.onSettingsTap,
   });
 
   @override
@@ -81,20 +85,19 @@ class SideNavRail extends StatelessWidget {
               },
             ),
           ),
-          // ── Footer section ──
-          if (footerDestination != null) ...[
+          // ── Footer: User profile card ──
+          if (userName != null) ...[
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20),
               child: Divider(color: AppColors.line, height: 1, thickness: 1),
             ),
             const SizedBox(height: 12),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 10),
-              child: _RailItem(
-                destination: footerDestination!,
-                isSelected: isFooterSelected,
-                onTap: onFooterTap ?? () {},
-              ),
+            _UserProfileFooter(
+              name: userName!,
+              role: userRole ?? '',
+              initial: userInitial ?? '?',
+              isSelected: isSettingsSelected,
+              onSettingsTap: onSettingsTap,
             ),
             const SizedBox(height: 16),
           ] else
@@ -260,8 +263,8 @@ class _RailItemState extends State<_RailItem>
                   color: isSelected
                       ? AppColors.deepGreen.withValues(alpha: 0.08)
                       : _isHovered
-                          ? AppColors.surfaceTint
-                          : Colors.transparent,
+                      ? AppColors.surfaceTint
+                      : Colors.transparent,
                   borderRadius: BorderRadius.circular(12),
                   border: isSelected
                       ? Border.all(
@@ -303,8 +306,8 @@ class _RailItemState extends State<_RailItem>
                             color: isSelected
                                 ? AppColors.deepGreen
                                 : _isHovered
-                                    ? AppColors.ink
-                                    : AppColors.muted,
+                                ? AppColors.ink
+                                : AppColors.muted,
                             size: 20,
                           ),
                           if (isDesktop) ...[
@@ -316,8 +319,8 @@ class _RailItemState extends State<_RailItem>
                                   color: isSelected
                                       ? AppColors.deepGreen
                                       : _isHovered
-                                          ? AppColors.ink
-                                          : AppColors.muted,
+                                      ? AppColors.ink
+                                      : AppColors.muted,
                                 ),
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
@@ -349,8 +352,8 @@ class _RailItemState extends State<_RailItem>
                               color: isSelected
                                   ? AppColors.deepGreen
                                   : _isHovered
-                                      ? AppColors.ink
-                                      : AppColors.muted,
+                                  ? AppColors.ink
+                                  : AppColors.muted,
                               fontSize: 9,
                             ),
                             maxLines: 1,
@@ -363,6 +366,191 @@ class _RailItemState extends State<_RailItem>
               ),
             ),
           ),
+        ),
+      ),
+    );
+  }
+}
+
+// ── User profile footer ──
+
+class _UserProfileFooter extends StatelessWidget {
+  final String name;
+  final String role;
+  final String initial;
+  final bool isSelected;
+  final VoidCallback? onSettingsTap;
+
+  const _UserProfileFooter({
+    required this.name,
+    required this.role,
+    required this.initial,
+    this.isSelected = false,
+    this.onSettingsTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final isDesktop = context.isDesktop;
+
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 10),
+      child: isDesktop
+          ? _DesktopProfile(
+              name: name,
+              role: role,
+              initial: initial,
+              isSelected: isSelected,
+              onSettingsTap: onSettingsTap,
+            )
+          : _TabletProfile(
+              initial: initial,
+              isSelected: isSelected,
+              onSettingsTap: onSettingsTap,
+            ),
+    );
+  }
+}
+
+class _DesktopProfile extends StatelessWidget {
+  final String name;
+  final String role;
+  final String initial;
+  final bool isSelected;
+  final VoidCallback? onSettingsTap;
+
+  const _DesktopProfile({
+    required this.name,
+    required this.role,
+    required this.initial,
+    this.isSelected = false,
+    this.onSettingsTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 200),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      decoration: BoxDecoration(
+        color: isSelected
+            ? AppColors.deepGreen.withValues(alpha: 0.08)
+            : Colors.transparent,
+        borderRadius: BorderRadius.circular(12),
+        border: isSelected
+            ? Border.all(
+                color: AppColors.deepGreen.withValues(alpha: 0.2),
+                width: 1,
+              )
+            : null,
+      ),
+      child: Row(
+        children: [
+          CircleAvatar(
+            radius: 16,
+            backgroundColor: isSelected
+                ? AppColors.deepGreen
+                : AppColors.deepGreen.withValues(alpha: 0.7),
+            child: Text(
+              initial,
+              style: const TextStyle(
+                color: AppColors.surface,
+                fontSize: 13,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  name,
+                  style: AppTextStyles.label13Bold.copyWith(
+                    color: isSelected ? AppColors.deepGreen : AppColors.ink,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+                Text(
+                  role,
+                  style: AppTextStyles.label11Bold.copyWith(
+                    color: AppColors.muted,
+                    fontSize: 9,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          GestureDetector(
+            onTap: onSettingsTap,
+            child: Icon(
+              Icons.settings_outlined,
+              color: isSelected ? AppColors.deepGreen : AppColors.muted,
+              size: 20,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _TabletProfile extends StatelessWidget {
+  final String initial;
+  final bool isSelected;
+  final VoidCallback? onSettingsTap;
+
+  const _TabletProfile({
+    required this.initial,
+    this.isSelected = false,
+    this.onSettingsTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onSettingsTap,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 200),
+        padding: const EdgeInsets.symmetric(vertical: 10),
+        decoration: BoxDecoration(
+          color: isSelected
+              ? AppColors.deepGreen.withValues(alpha: 0.08)
+              : Colors.transparent,
+          borderRadius: BorderRadius.circular(12),
+          border: isSelected
+              ? Border.all(
+                  color: AppColors.deepGreen.withValues(alpha: 0.2),
+                  width: 1,
+                )
+              : null,
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            CircleAvatar(
+              radius: 16,
+              backgroundColor: isSelected
+                  ? AppColors.deepGreen
+                  : AppColors.deepGreen.withValues(alpha: 0.7),
+              child: Text(
+                initial,
+                style: const TextStyle(
+                  color: AppColors.surface,
+                  fontSize: 13,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ),
+            const SizedBox(height: 8),
+            Icon(
+              Icons.settings_outlined,
+              color: isSelected ? AppColors.deepGreen : AppColors.muted,
+              size: 20,
+            ),
+          ],
         ),
       ),
     );

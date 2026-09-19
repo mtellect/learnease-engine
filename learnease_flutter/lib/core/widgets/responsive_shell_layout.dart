@@ -13,9 +13,11 @@ class ResponsiveShellLayout extends StatelessWidget {
   final ValueChanged<int> onDestinationSelected;
   final PreferredSizeWidget? appBar;
   final Widget body;
-  final NavRailDestination? footerDestination;
-  final bool isFooterSelected;
-  final VoidCallback? onFooterTap;
+  final String? userName;
+  final String? userRole;
+  final String? userInitial;
+  final bool isSettingsSelected;
+  final VoidCallback? onSettingsTap;
 
   const ResponsiveShellLayout({
     super.key,
@@ -24,9 +26,11 @@ class ResponsiveShellLayout extends StatelessWidget {
     required this.onDestinationSelected,
     this.appBar,
     required this.body,
-    this.footerDestination,
-    this.isFooterSelected = false,
-    this.onFooterTap,
+    this.userName,
+    this.userRole,
+    this.userInitial,
+    this.isSettingsSelected = false,
+    this.onSettingsTap,
   });
 
   @override
@@ -38,9 +42,11 @@ class ResponsiveShellLayout extends StatelessWidget {
         onDestinationSelected: onDestinationSelected,
         appBar: appBar,
         body: body,
-        footerDestination: footerDestination,
-        isFooterSelected: isFooterSelected,
-        onFooterTap: onFooterTap,
+        userName: userName,
+        userRole: userRole,
+        userInitial: userInitial,
+        isSettingsSelected: isSettingsSelected,
+        onSettingsTap: onSettingsTap,
       );
     }
     return _DesktopLayout(
@@ -49,9 +55,11 @@ class ResponsiveShellLayout extends StatelessWidget {
       onDestinationSelected: onDestinationSelected,
       appBar: appBar,
       body: body,
-      footerDestination: footerDestination,
-      isFooterSelected: isFooterSelected,
-      onFooterTap: onFooterTap,
+      userName: userName,
+      userRole: userRole,
+      userInitial: userInitial,
+      isSettingsSelected: isSettingsSelected,
+      onSettingsTap: onSettingsTap,
     );
   }
 }
@@ -64,9 +72,11 @@ class _MobileLayout extends StatelessWidget {
   final ValueChanged<int> onDestinationSelected;
   final PreferredSizeWidget? appBar;
   final Widget body;
-  final NavRailDestination? footerDestination;
-  final bool isFooterSelected;
-  final VoidCallback? onFooterTap;
+  final String? userName;
+  final String? userRole;
+  final String? userInitial;
+  final bool isSettingsSelected;
+  final VoidCallback? onSettingsTap;
 
   const _MobileLayout({
     required this.destinations,
@@ -74,9 +84,11 @@ class _MobileLayout extends StatelessWidget {
     required this.onDestinationSelected,
     this.appBar,
     required this.body,
-    this.footerDestination,
-    this.isFooterSelected = false,
-    this.onFooterTap,
+    this.userName,
+    this.userRole,
+    this.userInitial,
+    this.isSettingsSelected = false,
+    this.onSettingsTap,
   });
 
   @override
@@ -90,21 +102,15 @@ class _MobileLayout extends StatelessWidget {
         onDestinationSelected: onDestinationSelected,
         backgroundColor: AppColors.surface,
         elevation: 8,
-        destinations: [
-          ...destinations.map(
-            (d) => NavigationDestination(
-              icon: Icon(d.icon),
-              selectedIcon: Icon(d.selectedIcon),
-              label: d.label,
-            ),
-          ),
-          if (footerDestination != null)
-            NavigationDestination(
-              icon: Icon(footerDestination!.icon),
-              selectedIcon: Icon(footerDestination!.selectedIcon),
-              label: footerDestination!.label,
-            ),
-        ],
+        destinations: destinations
+            .map(
+              (d) => NavigationDestination(
+                icon: Icon(d.icon),
+                selectedIcon: Icon(d.selectedIcon),
+                label: d.label,
+              ),
+            )
+            .toList(),
       ),
     );
   }
@@ -118,9 +124,11 @@ class _DesktopLayout extends StatelessWidget {
   final ValueChanged<int> onDestinationSelected;
   final PreferredSizeWidget? appBar;
   final Widget body;
-  final NavRailDestination? footerDestination;
-  final bool isFooterSelected;
-  final VoidCallback? onFooterTap;
+  final String? userName;
+  final String? userRole;
+  final String? userInitial;
+  final bool isSettingsSelected;
+  final VoidCallback? onSettingsTap;
 
   const _DesktopLayout({
     required this.destinations,
@@ -128,9 +136,11 @@ class _DesktopLayout extends StatelessWidget {
     required this.onDestinationSelected,
     this.appBar,
     required this.body,
-    this.footerDestination,
-    this.isFooterSelected = false,
-    this.onFooterTap,
+    this.userName,
+    this.userRole,
+    this.userInitial,
+    this.isSettingsSelected = false,
+    this.onSettingsTap,
   });
 
   @override
@@ -144,9 +154,11 @@ class _DesktopLayout extends StatelessWidget {
             destinations: destinations,
             selectedIndex: selectedIndex,
             onDestinationSelected: onDestinationSelected,
-            footerDestination: footerDestination,
-            isFooterSelected: isFooterSelected,
-            onFooterTap: onFooterTap,
+            userName: userName,
+            userRole: userRole,
+            userInitial: userInitial,
+            isSettingsSelected: isSettingsSelected,
+            onSettingsTap: onSettingsTap,
           ),
           // ── Main content area ──
           Expanded(
