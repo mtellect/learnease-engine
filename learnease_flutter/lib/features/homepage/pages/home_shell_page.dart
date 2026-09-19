@@ -12,8 +12,6 @@ import '../../../../core/resources/app_colors.dart';
 class HomeShellPage extends StatelessWidget {
   const HomeShellPage({super.key});
 
- 
-
   @override
   Widget build(BuildContext context) {
     return AutoTabsRouter(
@@ -21,6 +19,7 @@ class HomeShellPage extends StatelessWidget {
         StudentHomeRoute(),
         TutorHomeRoute(),
         AgentHomeRoute(),
+        AdminHomeRoute(),
       ],
       builder: (context, child) {
         final auth = context.watch<AuthenticationProvider>();
@@ -47,7 +46,8 @@ class HomeShellPage extends StatelessWidget {
     return switch (role) {
       UserRole.student || null => 0,
       UserRole.tutor => 1,
-      UserRole.agent || UserRole.admin => 2,
+      UserRole.agent => 2,
+      UserRole.admin => 3,
     };
   }
 }
