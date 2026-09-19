@@ -429,69 +429,69 @@ class _DesktopProfile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return AnimatedContainer(
-      duration: const Duration(milliseconds: 200),
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-      decoration: BoxDecoration(
-        color: isSelected
-            ? AppColors.deepGreen.withValues(alpha: 0.08)
-            : Colors.transparent,
-        borderRadius: BorderRadius.circular(12),
-        border: isSelected
-            ? Border.all(
-                color: AppColors.deepGreen.withValues(alpha: 0.2),
-                width: 1,
-              )
-            : null,
-      ),
-      child: Row(
-        children: [
-          CircleAvatar(
-            radius: 16,
-            backgroundColor: isSelected
-                ? AppColors.deepGreen
-                : AppColors.deepGreen.withValues(alpha: 0.7),
-            child: Text(
-              initial,
-              style: const TextStyle(
-                color: AppColors.surface,
-                fontSize: 13,
-                fontWeight: FontWeight.w700,
+    return GestureDetector(
+      onTap: onSettingsTap,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 200),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+        decoration: BoxDecoration(
+          color: isSelected
+              ? AppColors.deepGreen.withValues(alpha: 0.08)
+              : Colors.transparent,
+          borderRadius: BorderRadius.circular(12),
+          border: isSelected
+              ? Border.all(
+                  color: AppColors.deepGreen.withValues(alpha: 0.2),
+                  width: 1,
+                )
+              : null,
+        ),
+        child: Row(
+          children: [
+            CircleAvatar(
+              radius: 16,
+              backgroundColor: isSelected
+                  ? AppColors.deepGreen
+                  : AppColors.deepGreen.withValues(alpha: 0.7),
+              child: Text(
+                initial,
+                style: const TextStyle(
+                  color: AppColors.surface,
+                  fontSize: 13,
+                  fontWeight: FontWeight.w700,
+                ),
               ),
             ),
-          ),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  name,
-                  style: AppTextStyles.label13Bold.copyWith(
-                    color: isSelected ? AppColors.deepGreen : AppColors.ink,
-                    overflow: TextOverflow.ellipsis,
+            const SizedBox(width: 10),
+            Expanded(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    name,
+                    style: AppTextStyles.label13Bold.copyWith(
+                      color: isSelected ? AppColors.deepGreen : AppColors.ink,
+                      overflow: TextOverflow.ellipsis,
+                    ),
                   ),
-                ),
-                Text(
-                  role,
-                  style: AppTextStyles.label11Bold.copyWith(
-                    color: AppColors.muted,
-                    fontSize: 9,
+                  Text(
+                    role,
+                    style: AppTextStyles.label11Bold.copyWith(
+                      color: AppColors.muted,
+                      fontSize: 9,
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
-          ),
-          GestureDetector(
-            onTap: onSettingsTap,
-            child: Icon(
+            Icon(
               Icons.settings_outlined,
               color: isSelected ? AppColors.deepGreen : AppColors.muted,
               size: 20,
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
