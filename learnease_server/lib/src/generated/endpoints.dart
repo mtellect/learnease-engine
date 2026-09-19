@@ -414,6 +414,61 @@ class Endpoints extends _is.EndpointDispatch {
                     ascending: params['ascending'],
                   ),
         ),
+        'getStudentSessions': _is.MethodConnector(
+          name: 'getStudentSessions',
+          params: {
+            'status': _is.ParameterDescription(
+              name: 'status',
+              type: _is.getType<String?>(),
+              nullable: true,
+            ),
+            'day': _is.ParameterDescription(
+              name: 'day',
+              type: _is.getType<String?>(),
+              nullable: true,
+            ),
+            'search': _is.ParameterDescription(
+              name: 'search',
+              type: _is.getType<String?>(),
+              nullable: true,
+            ),
+            'pageNo': _is.ParameterDescription(
+              name: 'pageNo',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'pageSize': _is.ParameterDescription(
+              name: 'pageSize',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'orderBy': _is.ParameterDescription(
+              name: 'orderBy',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'ascending': _is.ParameterDescription(
+              name: 'ascending',
+              type: _is.getType<bool>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['home'] as _i0mdzs76.HomeEndpoint)
+                  .getStudentSessions(
+                    session,
+                    status: params['status'],
+                    day: params['day'],
+                    search: params['search'],
+                    pageNo: params['pageNo'],
+                    pageSize: params['pageSize'],
+                    orderBy: params['orderBy'],
+                    ascending: params['ascending'],
+                  ),
+        ),
         'getTutorStudents': _is.MethodConnector(
           name: 'getTutorStudents',
           params: {
@@ -493,61 +548,6 @@ class Endpoints extends _is.EndpointDispatch {
               ) async =>
                   (endpoints['home'] as _i0mdzs76.HomeEndpoint).getAgentTutors(
                     session,
-                    search: params['search'],
-                    pageNo: params['pageNo'],
-                    pageSize: params['pageSize'],
-                    orderBy: params['orderBy'],
-                    ascending: params['ascending'],
-                  ),
-        ),
-        'getStudentSessions': _is.MethodConnector(
-          name: 'getStudentSessions',
-          params: {
-            'status': _is.ParameterDescription(
-              name: 'status',
-              type: _is.getType<String?>(),
-              nullable: true,
-            ),
-            'day': _is.ParameterDescription(
-              name: 'day',
-              type: _is.getType<String?>(),
-              nullable: true,
-            ),
-            'search': _is.ParameterDescription(
-              name: 'search',
-              type: _is.getType<String?>(),
-              nullable: true,
-            ),
-            'pageNo': _is.ParameterDescription(
-              name: 'pageNo',
-              type: _is.getType<int>(),
-              nullable: false,
-            ),
-            'pageSize': _is.ParameterDescription(
-              name: 'pageSize',
-              type: _is.getType<int>(),
-              nullable: false,
-            ),
-            'orderBy': _is.ParameterDescription(
-              name: 'orderBy',
-              type: _is.getType<String>(),
-              nullable: false,
-            ),
-            'ascending': _is.ParameterDescription(
-              name: 'ascending',
-              type: _is.getType<bool>(),
-              nullable: false,
-            ),
-          },
-          call:
-              (
-                _is.Session session,
-                Map<String, dynamic> params,
-              ) async => (endpoints['home'] as _i0mdzs76.HomeEndpoint)
-                  .getStudentSessions(
-                    session,
-                    status: params['status'],
-                    day: params['day'],
                     search: params['search'],
                     pageNo: params['pageNo'],
                     pageSize: params['pageSize'],

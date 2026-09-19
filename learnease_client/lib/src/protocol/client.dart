@@ -179,7 +179,7 @@ class EndpointDemo extends _isc.EndpointRef {
       );
 }
 
-/// Homepage data: sessions, take-homes and wallets per role.
+/// Homepage data endpoint: thin delegation layer over [HomeDataService].
 /// {@category Endpoint}
 class EndpointHome extends _isc.EndpointRef {
   EndpointHome(_isc.EndpointCaller caller) : super(caller);
@@ -229,10 +229,6 @@ class EndpointHome extends _isc.EndpointRef {
         {},
       );
 
-  /// Queryable student courses (replaces client-side _coursesOf).
-  ///
-  /// Canned POC: groups the stub sessions server-side, then applies
-  /// search/sort/page over the derived summaries.
   _ida.Future<_ibzj14p0.CourseListResponse> getStudentCourses({
     String? search,
     required int pageNo,
@@ -251,11 +247,6 @@ class EndpointHome extends _isc.EndpointRef {
     },
   );
 
-  /// Queryable student take-homes incl. chip counts (replaces
-  /// _filteredHomework/_countFor/_bucketFor/openCount).
-  ///
-  /// Counts are computed over the FULL set (pre-filter) so chips stay
-  /// correct regardless of the active status tab.
   _ida.Future<_i1daqww7.TakeHomeListResponse> getStudentTakeHomes({
     String? status,
     String? search,
@@ -276,8 +267,28 @@ class EndpointHome extends _isc.EndpointRef {
     },
   );
 
-  /// Queryable tutor students incl. search/filter/pagination (replaces
-  /// tutor static _allStudents list).
+  _ida.Future<_i3qeh8o7.SessionListResponse> getStudentSessions({
+    String? status,
+    String? day,
+    String? search,
+    required int pageNo,
+    required int pageSize,
+    required String orderBy,
+    required bool ascending,
+  }) => caller.callServerEndpoint<_i3qeh8o7.SessionListResponse>(
+    'home',
+    'getStudentSessions',
+    {
+      'status': status,
+      'day': day,
+      'search': search,
+      'pageNo': pageNo,
+      'pageSize': pageSize,
+      'orderBy': orderBy,
+      'ascending': ascending,
+    },
+  );
+
   _ida.Future<_i1o4peqx.TutorStudentListResponse> getTutorStudents({
     String? search,
     required int pageNo,
@@ -296,8 +307,6 @@ class EndpointHome extends _isc.EndpointRef {
     },
   );
 
-  /// Queryable agent tutors incl. search/filter/pagination (replaces
-  /// agent static _allTutors list).
   _ida.Future<_i1o4peqx.TutorStudentListResponse> getAgentTutors({
     String? search,
     required int pageNo,
@@ -308,29 +317,6 @@ class EndpointHome extends _isc.EndpointRef {
     'home',
     'getAgentTutors',
     {
-      'search': search,
-      'pageNo': pageNo,
-      'pageSize': pageSize,
-      'orderBy': orderBy,
-      'ascending': ascending,
-    },
-  );
-
-  /// slicing). Supports status filter + optional day window (yyyy-MM-dd).
-  _ida.Future<_i3qeh8o7.SessionListResponse> getStudentSessions({
-    String? status,
-    String? day,
-    String? search,
-    required int pageNo,
-    required int pageSize,
-    required String orderBy,
-    required bool ascending,
-  }) => caller.callServerEndpoint<_i3qeh8o7.SessionListResponse>(
-    'home',
-    'getStudentSessions',
-    {
-      'status': status,
-      'day': day,
       'search': search,
       'pageNo': pageNo,
       'pageSize': pageSize,

@@ -859,6 +859,51 @@ class _HomeEndpoint {
     });
   }
 
+  _ida.Future<_i9vwnkh1.SessionListResponse> getStudentSessions(
+    _ist.TestSessionBuilder sessionBuilder, {
+    String? status,
+    String? day,
+    String? search,
+    required int pageNo,
+    required int pageSize,
+    required String orderBy,
+    required bool ascending,
+  }) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'home',
+            method: 'getStudentSessions',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'home',
+          methodName: 'getStudentSessions',
+          parameters: _ist.testObjectToJson({
+            'status': status,
+            'day': day,
+            'search': search,
+            'pageNo': pageNo,
+            'pageSize': pageSize,
+            'orderBy': orderBy,
+            'ascending': ascending,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_i9vwnkh1.SessionListResponse>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
   _ida.Future<_ik564hhm.TutorStudentListResponse> getTutorStudents(
     _ist.TestSessionBuilder sessionBuilder, {
     String? search,
@@ -934,51 +979,6 @@ class _HomeEndpoint {
                   _localCallContext.arguments,
                 )
                 as _ida.Future<_ik564hhm.TutorStudentListResponse>);
-        return _localReturnValue;
-      } finally {
-        await _localUniqueSession.close();
-      }
-    });
-  }
-
-  _ida.Future<_i9vwnkh1.SessionListResponse> getStudentSessions(
-    _ist.TestSessionBuilder sessionBuilder, {
-    String? status,
-    String? day,
-    String? search,
-    required int pageNo,
-    required int pageSize,
-    required String orderBy,
-    required bool ascending,
-  }) async {
-    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
-      var _localUniqueSession =
-          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
-            endpoint: 'home',
-            method: 'getStudentSessions',
-          );
-      try {
-        var _localCallContext = await _endpointDispatch.getMethodCallContext(
-          createSessionCallback: (_) => _localUniqueSession,
-          endpointPath: 'home',
-          methodName: 'getStudentSessions',
-          parameters: _ist.testObjectToJson({
-            'status': status,
-            'day': day,
-            'search': search,
-            'pageNo': pageNo,
-            'pageSize': pageSize,
-            'orderBy': orderBy,
-            'ascending': ascending,
-          }),
-          serializationManager: _serializationManager,
-        );
-        var _localReturnValue =
-            await (_localCallContext.method.call(
-                  _localUniqueSession,
-                  _localCallContext.arguments,
-                )
-                as _ida.Future<_i9vwnkh1.SessionListResponse>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();
