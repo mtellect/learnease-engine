@@ -5,7 +5,6 @@ import '../../../../core/navigation/app_router.gr.dart';
 import '../../../../core/resources/app_colors.dart';
 import '../../../../core/resources/app_text_styles.dart';
 import '../../../../core/widgets/responsive_shell_layout.dart';
-import '../../../../core/widgets/settings_footer_button.dart';
 import '../../../../core/widgets/side_nav_rail.dart';
 
 @RoutePage()
@@ -30,6 +29,12 @@ class StudentHomePage extends StatelessWidget {
     ),
   ];
 
+  static const _settingsDestination = NavRailDestination(
+    icon: Icons.settings_outlined,
+    selectedIcon: Icons.settings,
+    label: 'Settings',
+  );
+
   @override
   Widget build(BuildContext context) {
     return AutoTabsRouter(
@@ -37,14 +42,21 @@ class StudentHomePage extends StatelessWidget {
         StudentTodayRoute(),
         StudentCoursesRoute(),
         StudentHomeworkRoute(),
+        SettingsShellRoute(),
       ],
       builder: (context, child) {
         final tabsRouter = AutoTabsRouter.of(context);
+        final isSettingsSelected =
+            tabsRouter.activeIndex == _destinations.length;
 
         return ResponsiveShellLayout(
           destinations: _destinations,
           selectedIndex: tabsRouter.activeIndex,
           onDestinationSelected: tabsRouter.setActiveIndex,
+          footerDestination: _settingsDestination,
+          isFooterSelected: isSettingsSelected,
+          onFooterTap: () =>
+              tabsRouter.setActiveIndex(_destinations.length),
           appBar: AppBar(
             title: Text('Learnease', style: AppTextStyles.topBarTitle),
             backgroundColor: AppColors.surface,
@@ -58,7 +70,7 @@ class StudentHomePage extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.only(right: 16),
                 child: GestureDetector(
-                  onTap: () => context.router.push(const SettingsShellRoute()),
+                  onTap: () => tabsRouter.setActiveIndex(_destinations.length),
                   child: CircleAvatar(
                     radius: 16,
                     backgroundColor: AppColors.deepGreen,
@@ -76,7 +88,6 @@ class StudentHomePage extends StatelessWidget {
             ],
           ),
           body: child,
-          bottom: const SettingsFooterButton(),
         );
       },
     );

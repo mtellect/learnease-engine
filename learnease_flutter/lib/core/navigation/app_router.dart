@@ -36,6 +36,8 @@ class AppRouter extends RootStackRouter {
               page: StudentHomeworkRoute.page,
               path: AppRoutePath.homeStudentHomework.path,
             ),
+            // Settings
+            ...sharedSettingsRoutes,
           ],
         ),
         // Tutor shell + children
@@ -64,6 +66,8 @@ class AppRouter extends RootStackRouter {
               page: TutorStudentsRoute.page,
               path: AppRoutePath.homeTutorStudents.path,
             ),
+            // Settings
+            ...sharedSettingsRoutes,
           ],
         ),
         // Agent shell + children
@@ -96,6 +100,8 @@ class AppRouter extends RootStackRouter {
               page: AgentReportsRoute.page,
               path: AppRoutePath.homeAgentReports.path,
             ),
+            // Settings
+            ...sharedSettingsRoutes,
           ],
         ),
         // Admin (flat, no settings yet)
@@ -103,8 +109,6 @@ class AppRouter extends RootStackRouter {
           page: AdminHomeRoute.page,
           path: AppRoutePath.homeAdmin.path,
         ),
-        // Settings (sibling to role shells)
-        ...sharedSettingsRoutes,
       ],
     ),
     // Live class shell + children

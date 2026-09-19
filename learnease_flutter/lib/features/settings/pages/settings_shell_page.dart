@@ -4,13 +4,10 @@ import 'package:flutter/material.dart';
 import '../../../core/extensions/responsive_ext.dart';
 import '../../../core/navigation/app_router.gr.dart';
 import '../../../core/resources/app_colors.dart';
-import '../../../core/resources/app_text_styles.dart';
 
 @RoutePage()
 class SettingsShellPage extends StatelessWidget {
   const SettingsShellPage({super.key});
-
-  static const _labels = ['Profile', 'Settings', 'Notifications'];
 
   @override
   Widget build(BuildContext context) {
@@ -25,33 +22,9 @@ class SettingsShellPage extends StatelessWidget {
 
         return Scaffold(
           backgroundColor: AppColors.surfaceSoft,
-          body: Column(
-            children: [
-              // ── Top bar ──
-              Container(
-                height: 56,
-                color: AppColors.surface,
-                child: Row(
-                  children: [
-                    const SizedBox(width: 16),
-                    IconButton(
-                      icon: const Icon(Icons.arrow_back_outlined),
-                      onPressed: () => context.router.maybePop(),
-                    ),
-                    const SizedBox(width: 8),
-                    Text(
-                      _labels[tabsRouter.activeIndex],
-                      style: AppTextStyles.topBarTitle,
-                    ),
-                  ],
-                ),
-              ),
-              const Divider(height: 1, color: AppColors.line),
-              // ── Content ──
-              Expanded(child: child),
-              // ── Bottom nav (mobile only) ──
-              if (context.isMobile)
-                NavigationBar(
+          body: child,
+          bottomNavigationBar: context.isMobile
+              ? NavigationBar(
                   selectedIndex: tabsRouter.activeIndex,
                   onDestinationSelected: tabsRouter.setActiveIndex,
                   backgroundColor: AppColors.surface,
@@ -73,9 +46,8 @@ class SettingsShellPage extends StatelessWidget {
                       label: 'Notifications',
                     ),
                   ],
-                ),
-            ],
-          ),
+                )
+              : null,
         );
       },
     );

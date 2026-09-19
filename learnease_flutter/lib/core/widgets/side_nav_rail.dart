@@ -28,14 +28,18 @@ class SideNavRail extends StatelessWidget {
   final List<NavRailDestination> destinations;
   final int selectedIndex;
   final ValueChanged<int> onDestinationSelected;
-  final Widget? bottom;
+  final NavRailDestination? footerDestination;
+  final bool isFooterSelected;
+  final VoidCallback? onFooterTap;
 
   const SideNavRail({
     super.key,
     required this.destinations,
     required this.selectedIndex,
     required this.onDestinationSelected,
-    this.bottom,
+    this.footerDestination,
+    this.isFooterSelected = false,
+    this.onFooterTap,
   });
 
   @override
@@ -77,14 +81,21 @@ class SideNavRail extends StatelessWidget {
               },
             ),
           ),
-          // ── Bottom section ──
-          if (bottom != null) ...[
+          // ── Footer section ──
+          if (footerDestination != null) ...[
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20),
               child: Divider(color: AppColors.line, height: 1, thickness: 1),
             ),
             const SizedBox(height: 12),
-            bottom!,
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 10),
+              child: _RailItem(
+                destination: footerDestination!,
+                isSelected: isFooterSelected,
+                onTap: onFooterTap ?? () {},
+              ),
+            ),
             const SizedBox(height: 16),
           ] else
             const SizedBox(height: 16),

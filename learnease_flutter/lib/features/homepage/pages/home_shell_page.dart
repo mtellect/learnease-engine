@@ -20,17 +20,15 @@ class HomeShellPage extends StatelessWidget {
         TutorHomeRoute(),
         AgentHomeRoute(),
         AdminHomeRoute(),
-        SettingsShellRoute(),
       ],
       builder: (context, child) {
         final auth = context.watch<AuthenticationProvider>();
         final role = auth.role;
         final tabsRouter = AutoTabsRouter.of(context);
 
-        // Navigate to the correct tab based on role (skip settings = index 4)
+        // Navigate to the correct tab based on role
         final targetIndex = _roleToIndex(role);
-        if (tabsRouter.activeIndex != targetIndex &&
-            tabsRouter.activeIndex != 4) {
+        if (tabsRouter.activeIndex != targetIndex) {
           WidgetsBinding.instance.addPostFrameCallback((_) {
             tabsRouter.setActiveIndex(targetIndex);
           });
