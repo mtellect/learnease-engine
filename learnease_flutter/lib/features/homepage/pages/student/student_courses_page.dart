@@ -249,7 +249,7 @@ class _CourseCard extends StatelessWidget {
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(16),
           border: Border.all(color: AppColors.line),
-          // boxShadow: AppShadows.shadowSm,
+          boxShadow: AppShadows.shadowSm,
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,

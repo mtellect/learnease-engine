@@ -82,6 +82,15 @@ class MockData {
       durationMinutes: 30,
       status: SessionStatus.completed,
     ),
+    AppSession(
+      id: 'sess-013',
+      subject: 'Mathematics',
+      tutorName: 'Jane',
+      studentName: 'Chidi',
+      scheduledAt: DateTime.now().subtract(const Duration(minutes: 5)),
+      durationMinutes: 30,
+      status: SessionStatus.live,
+    ),
   ];
 
   static final studentTakeHomes = [

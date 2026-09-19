@@ -8,11 +8,10 @@ import '../../../../core/models/app_session.dart';
 import '../../../../core/models/take_home.dart';
 import '../../../../core/navigation/app_router.gr.dart';
 import '../../../../core/resources/app_colors.dart';
-import '../../../../core/resources/app_shadows.dart';
-import '../../../../core/resources/app_text_styles.dart';
 import '../../../../core/widgets/empty_state.dart';
 import '../../../../core/widgets/home/session_card.dart';
 import '../../../../core/widgets/hover_lift.dart';
+import '../../../../core/widgets/live_session_hero.dart';
 import '../../../../core/widgets/page_header.dart';
 import '../../../../core/widgets/section_label.dart';
 import '../../../../core/widgets/stat_card.dart';
@@ -61,10 +60,10 @@ class StudentTodayPage extends StatelessWidget {
             ),
             if (liveSessions.isNotEmpty) ...[
               const SizedBox(height: 20),
-              _HeroBanner(session: liveSessions.first),
+              LiveSessionHero(session: liveSessions.first),
             ] else if (upcomingSessions.isNotEmpty) ...[
               const SizedBox(height: 20),
-              _HeroBanner(session: upcomingSessions.first, isLive: false),
+              LiveSessionHero(session: upcomingSessions.first, isLive: false),
             ],
             const SizedBox(height: 24),
             LayoutBuilder(
@@ -132,7 +131,7 @@ class StudentTodayPage extends StatelessWidget {
                         onTap: () => context.router.push(
                           WhiteboardShellRoute(sessionId: s.id),
                         ),
-                        trailing: _JoinButton(sessionId: s.id),
+                        trailing: JoinSessionButton(sessionId: s.id),
                       ),
                     ),
                   ),
@@ -161,124 +160,5 @@ class StudentTodayPage extends StatelessWidget {
     if (hour < 12) return 'Good morning';
     if (hour < 17) return 'Good afternoon';
     return 'Good evening';
-  }
-}
-
-/// Landing-style gradient hero for the live / next class.
-class _HeroBanner extends StatelessWidget {
-  final AppSession session;
-  final bool isLive;
-
-  const _HeroBanner({required this.session, this.isLive = true});
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          colors: [Color(0xFF18603F), AppColors.brandDark],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
-        borderRadius: BorderRadius.circular(20),
-        boxShadow: AppShadows.shadowLg,
-      ),
-      child: Row(
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 10,
-                    vertical: 4,
-                  ),
-                  decoration: BoxDecoration(
-                    color: Colors.white.withValues(alpha: 0.16),
-                    borderRadius: BorderRadius.circular(999),
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Container(
-                        width: 8,
-                        height: 8,
-                        decoration: BoxDecoration(
-                          color: isLive
-                              ? AppColors.gold
-                              : AppColors.infoBlueSoft,
-                          shape: BoxShape.circle,
-                        ),
-                      ),
-                      const SizedBox(width: 6),
-                      Text(
-                        isLive ? 'LIVE NOW' : 'UP NEXT',
-                        style: AppTextStyles.label11Bold.copyWith(
-                          color: Colors.white,
-                          letterSpacing: 0.08,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: 12),
-                Text(
-                  session.subject,
-                  style: AppTextStyles.h1Desktop.copyWith(
-                    color: Colors.white,
-                    fontSize: 22,
-                  ),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  '${session.tutorName} · ${session.durationMinutes} min · ${DateFormat('h:mm a').format(session.scheduledAt)}',
-                  style: AppTextStyles.body14.copyWith(
-                    color: Colors.white.withValues(alpha: 0.85),
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(width: 16),
-          FilledButton(
-            onPressed: () => context.router.push(
-              WhiteboardShellRoute(sessionId: session.id),
-            ),
-            style: FilledButton.styleFrom(
-              backgroundColor: Colors.white,
-              foregroundColor: AppColors.deepGreen,
-              padding: const EdgeInsets.symmetric(
-                horizontal: 24,
-                vertical: 12,
-              ),
-            ),
-            child: Text(isLive ? 'Join' : 'Details'),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _JoinButton extends StatelessWidget {
-  final String sessionId;
-
-  const _JoinButton({required this.sessionId});
-
-  @override
-  Widget build(BuildContext context) {
-    return FilledButton(
-      onPressed: () =>
-          context.router.push(WhiteboardShellRoute(sessionId: sessionId)),
-      style: FilledButton.styleFrom(
-        backgroundColor: AppColors.deepGreen,
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-        minimumSize: Size.zero,
-        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-      ),
-      child: const Text('Join'),
-    );
   }
 }
