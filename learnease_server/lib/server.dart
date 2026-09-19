@@ -11,7 +11,7 @@ import 'src/web/routes/landing.dart';
 /// The starting point of the Serverpod server.
 void run(List<String> args) async {
   // Register services (GetIt).
-  await ServerStartUpService.instance.registerServices();
+  await StartupService.instance.register();
 
   // Initialize Serverpod. The generated Serverpod class is already connected
   // with your project's generated code.

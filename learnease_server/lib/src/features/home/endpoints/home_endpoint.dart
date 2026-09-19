@@ -6,7 +6,7 @@ import 'package:learnease_server/src/generated/protocol.dart';
 // Homepage placeholder endpoint (POC).
 //
 // PLACEHOLDER: delegates to [IHomeService] (registered via
-// [ServerStartUpService]) so the canned stub data and the future
+// [StartupService]) so the canned stub data and the future
 // persisted implementation are interchangeable.
 
 /// Homepage data endpoint: thin delegation layer over [IHomeService].
