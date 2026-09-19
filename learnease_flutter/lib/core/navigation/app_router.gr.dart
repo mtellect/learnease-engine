@@ -21,6 +21,8 @@ import 'package:learnease_flutter/features/homepage/pages/admin/admin_home_page.
     as _i1;
 import 'package:learnease_flutter/features/homepage/pages/agent/agent_enrollments_page.dart'
     as _i4;
+import 'package:learnease_flutter/features/homepage/pages/agent/agent_home_page.dart'
+    as _i5;
 import 'package:learnease_flutter/features/homepage/pages/agent/agent_leads_page.dart'
     as _i6;
 import 'package:learnease_flutter/features/homepage/pages/agent/agent_payments_page.dart'
@@ -31,8 +33,6 @@ import 'package:learnease_flutter/features/homepage/pages/agent/agent_reports_pa
     as _i9;
 import 'package:learnease_flutter/features/homepage/pages/agent/agent_tutors_page.dart'
     as _i12;
-import 'package:learnease_flutter/features/homepage/pages/agent_home_page.dart'
-    as _i5;
 import 'package:learnease_flutter/features/homepage/pages/home_shell_page.dart'
     as _i19;
 import 'package:learnease_flutter/features/homepage/pages/student/student_courses_page.dart'
@@ -53,14 +53,14 @@ import 'package:learnease_flutter/features/homepage/pages/tutor/tutor_classes_pa
     as _i32;
 import 'package:learnease_flutter/features/homepage/pages/tutor/tutor_earnings_page.dart'
     as _i33;
+import 'package:learnease_flutter/features/homepage/pages/tutor/tutor_home_page.dart'
+    as _i34;
 import 'package:learnease_flutter/features/homepage/pages/tutor/tutor_offers_page.dart'
     as _i36;
 import 'package:learnease_flutter/features/homepage/pages/tutor/tutor_schedule_page.dart'
     as _i39;
 import 'package:learnease_flutter/features/homepage/pages/tutor/tutor_students_page.dart'
     as _i40;
-import 'package:learnease_flutter/features/homepage/pages/tutor/tutor_home_page.dart'
-    as _i34;
 import 'package:learnease_flutter/features/onboarding/pages/agent/agent_academy_page.dart'
     as _i2;
 import 'package:learnease_flutter/features/onboarding/pages/agent/agent_contact_page.dart'
