@@ -1,12 +1,15 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
-import 'package:learnease_flutter/core/extensions/responsive_ext.dart';
-import 'package:learnease_flutter/core/resources/app_colors.dart';
-import 'package:learnease_flutter/core/resources/app_shadows.dart';
-import 'package:learnease_flutter/core/resources/app_text_styles.dart';
-import 'package:learnease_flutter/core/widgets/empty_state.dart';
-import 'package:learnease_flutter/core/widgets/hover_lift.dart';
-import 'package:learnease_flutter/core/widgets/page_header.dart';
+import 'package:provider/provider.dart';
+
+import '../../providers/agent/agent_home_provider.dart';
+import '../../../../core/extensions/responsive_ext.dart';
+import '../../../../core/resources/app_colors.dart';
+import '../../../../core/resources/app_shadows.dart';
+import '../../../../core/resources/app_text_styles.dart';
+import '../../../../core/widgets/empty_state.dart';
+import '../../../../core/widgets/hover_lift.dart';
+import '../../../../core/widgets/page_header.dart';
 
 @RoutePage()
 class TutorStudentsPage extends StatefulWidget {
@@ -20,36 +23,24 @@ class _TutorStudentsPageState extends State<TutorStudentsPage> {
   final _searchController = TextEditingController();
   String _searchQuery = '';
 
-  static const _allStudents = [
-    (
-      name: 'Alice Johnson',
-      initials: 'AJ',
-      subjects: ['Mathematics', 'Physics'],
-      lastActive: '2 hours ago',
-      color: AppColors.deepGreen,
-    ),
-    (
-      name: 'Bob Martinez',
-      initials: 'BM',
-      subjects: ['Chemistry'],
-      lastActive: '1 day ago',
-      color: AppColors.infoBlueDeep,
-    ),
-    (
-      name: 'Carol Chen',
-      initials: 'CC',
-      subjects: ['English Literature', 'History'],
-      lastActive: '3 days ago',
-      color: AppColors.goldInk,
-    ),
-    (
-      name: 'David Kim',
-      initials: 'DK',
-      subjects: ['Biology'],
-      lastActive: '5 days ago',
-      color: AppColors.error,
-    ),
-  ];
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _load();
+    });
+  }
+
+  void _load() {
+    context.read<AgentHomeProvider>().loadAll(search: _searchQuery);
+  }
+
+  String _relativeTime(DateTime dt) {
+    final diff = DateTime.now().difference(dt);
+    if (diff.inHours < 1) return '${diff.inMinutes} min ago';
+    if (diff.inHours < 24) return '${diff.inHours} hours ago';
+    return '${diff.inDays} days ago';
+  }
 
   @override
   void dispose() {
@@ -57,30 +48,12 @@ class _TutorStudentsPageState extends State<TutorStudentsPage> {
     super.dispose();
   }
 
-  List<
-    ({
-      String name,
-      String initials,
-      List<String> subjects,
-      String lastActive,
-      Color color,
-    })
-  >
-  get _students {
-    if (_searchQuery.isEmpty) return _allStudents;
-    final q = _searchQuery.toLowerCase();
-    return _allStudents
-        .where(
-          (s) =>
-              s.name.toLowerCase().contains(q) ||
-              s.subjects.any((subj) => subj.toLowerCase().contains(q)),
-        )
-        .toList();
-  }
-
   @override
   Widget build(BuildContext context) {
-    final students = _students;
+    final provider = context.watch<AgentHomeProvider>();
+    final tutors = provider.tutors;
+    final loading = provider.loading;
+    final error = provider.error;
 
     return Align(
       alignment: Alignment.topCenter,
@@ -90,12 +63,15 @@ class _TutorStudentsPageState extends State<TutorStudentsPage> {
           padding: EdgeInsets.all(context.pagePadding),
           children: [
             PageHeader(
-              eyebrow: '${_allStudents.length} enrolled',
+              eyebrow: '${tutors.length} enrolled',
               title: 'Students',
               subtitle: 'Everyone learning with you',
               bottom: TextField(
                 controller: _searchController,
-                onChanged: (v) => setState(() => _searchQuery = v),
+                onChanged: (v) {
+                  setState(() => _searchQuery = v);
+                  _load();
+                },
                 style: AppTextStyles.body14.copyWith(color: AppColors.ink),
                 decoration: InputDecoration(
                   hintText: 'Search students or subjects...',
@@ -109,6 +85,7 @@ class _TutorStudentsPageState extends State<TutorStudentsPage> {
                           onPressed: () {
                             _searchController.clear();
                             setState(() => _searchQuery = '');
+                            _load();
                           },
                         )
                       : null,
@@ -137,23 +114,31 @@ class _TutorStudentsPageState extends State<TutorStudentsPage> {
               ),
             ),
             const SizedBox(height: 20),
-            if (students.isEmpty)
+            if (loading)
+              const Center(child: CircularProgressIndicator())
+            else if (error != null)
+              EmptyState(
+                icon: Icons.error_outline,
+                title: 'Failed to load students',
+                message: error,
+              )
+            else if (tutors.isEmpty)
               const EmptyState(
                 icon: Icons.people_outlined,
                 title: 'No students found',
                 message: 'Try a different search.',
               )
             else
-              ...students.map(
-                (s) => Padding(
+              ...tutors.map(
+                (t) => Padding(
                   padding: const EdgeInsets.only(bottom: 12),
                   child: HoverLift(
                     child: _StudentTile(
-                      name: s.name,
-                      initials: s.initials,
-                      subjects: s.subjects,
-                      lastActive: s.lastActive,
-                      avatarColor: s.color,
+                      name: t.name,
+                      initials: t.name.substring(0, 2).toUpperCase(),
+                      subjects: t.subjects,
+                      lastActive: _relativeTime(t.lastActiveAt),
+                      avatarColor: _avatarColor(t.name),
                     ),
                   ),
                 ),
@@ -162,6 +147,16 @@ class _TutorStudentsPageState extends State<TutorStudentsPage> {
         ),
       ),
     );
+  }
+
+  Color _avatarColor(String name) {
+    const colors = [
+      AppColors.deepGreen,
+      AppColors.infoBlueDeep,
+      AppColors.goldInk,
+      AppColors.error,
+    ];
+    return colors[name.length % colors.length];
   }
 }
 

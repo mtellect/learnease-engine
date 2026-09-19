@@ -20,6 +20,8 @@ home:
   - tutorWallet:
   - getStudentCourses:
   - getStudentTakeHomes:
+  - getTutorStudents:
+  - getAgentTutors:
   - getStudentSessions:
 tutor:
   - listSubjects:

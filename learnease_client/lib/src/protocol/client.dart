@@ -46,6 +46,8 @@ import 'package:learnease_client/src/protocol/features/home/models/take_home.dar
     as _i3b2rg3n;
 import 'package:learnease_client/src/protocol/features/home/models/take_home_list_response.dart'
     as _i1daqww7;
+import 'package:learnease_client/src/protocol/features/home/models/tutor_student_list_response.dart'
+    as _i1o4peqx;
 import 'package:learnease_client/src/protocol/features/home/models/wallet.dart'
     as _ia8wbxze;
 import 'package:learnease_client/src/protocol/features/tutor/models/tutor_application_request.dart'
@@ -274,7 +276,46 @@ class EndpointHome extends _isc.EndpointRef {
     },
   );
 
-  /// Queryable student sessions (replaces client-side today/live/upcoming
+  /// Queryable tutor students incl. search/filter/pagination (replaces
+  /// tutor static _allStudents list).
+  _ida.Future<_i1o4peqx.TutorStudentListResponse> getTutorStudents({
+    String? search,
+    required int pageNo,
+    required int pageSize,
+    required String orderBy,
+    required bool ascending,
+  }) => caller.callServerEndpoint<_i1o4peqx.TutorStudentListResponse>(
+    'home',
+    'getTutorStudents',
+    {
+      'search': search,
+      'pageNo': pageNo,
+      'pageSize': pageSize,
+      'orderBy': orderBy,
+      'ascending': ascending,
+    },
+  );
+
+  /// Queryable agent tutors incl. search/filter/pagination (replaces
+  /// agent static _allTutors list).
+  _ida.Future<_i1o4peqx.TutorStudentListResponse> getAgentTutors({
+    String? search,
+    required int pageNo,
+    required int pageSize,
+    required String orderBy,
+    required bool ascending,
+  }) => caller.callServerEndpoint<_i1o4peqx.TutorStudentListResponse>(
+    'home',
+    'getAgentTutors',
+    {
+      'search': search,
+      'pageNo': pageNo,
+      'pageSize': pageSize,
+      'orderBy': orderBy,
+      'ascending': ascending,
+    },
+  );
+
   /// slicing). Supports status filter + optional day window (yyyy-MM-dd).
   _ida.Future<_i3qeh8o7.SessionListResponse> getStudentSessions({
     String? status,

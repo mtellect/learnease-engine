@@ -12,6 +12,7 @@ import 'package:learnease_flutter/features/authentication/providers/authenticati
 import 'package:learnease_flutter/features/homepage/services/home_service.dart';
 import 'package:learnease_flutter/features/homepage/providers/student/student_home_provider.dart';
 import 'package:learnease_flutter/features/homepage/providers/tutor/tutor_home_provider.dart';
+import 'package:learnease_flutter/features/homepage/providers/agent/agent_home_provider.dart';
 
 import 'package:serverpod_flutter/serverpod_flutter.dart';
 import 'i_startup_service.dart';
@@ -101,6 +102,11 @@ class StartUpService implements IStartUpService {
     if (!getIt.isRegistered<TutorHomeProvider>()) {
       getIt.registerLazySingleton<TutorHomeProvider>(
         () => TutorHomeProvider(getIt<IHomeService>()),
+      );
+    }
+    if (!getIt.isRegistered<AgentHomeProvider>()) {
+      getIt.registerLazySingleton<AgentHomeProvider>(
+        () => AgentHomeProvider(getIt<IHomeService>()),
       );
     }
   }

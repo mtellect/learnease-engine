@@ -47,6 +47,8 @@ import 'package:learnease_server/src/generated/features/home/models/take_home.da
     as _i3r5e79s;
 import 'package:learnease_server/src/generated/features/home/models/take_home_list_response.dart'
     as _ihosrioq;
+import 'package:learnease_server/src/generated/features/home/models/tutor_student_list_response.dart'
+    as _ik564hhm;
 import 'package:learnease_server/src/generated/features/home/models/wallet.dart'
     as _i5oy7sv1;
 import 'package:learnease_server/src/generated/features/tutor/models/tutor_application_request.dart'
@@ -850,6 +852,88 @@ class _HomeEndpoint {
                   _localCallContext.arguments,
                 )
                 as _ida.Future<_ihosrioq.TakeHomeListResponse>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_ik564hhm.TutorStudentListResponse> getTutorStudents(
+    _ist.TestSessionBuilder sessionBuilder, {
+    String? search,
+    required int pageNo,
+    required int pageSize,
+    required String orderBy,
+    required bool ascending,
+  }) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'home',
+            method: 'getTutorStudents',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'home',
+          methodName: 'getTutorStudents',
+          parameters: _ist.testObjectToJson({
+            'search': search,
+            'pageNo': pageNo,
+            'pageSize': pageSize,
+            'orderBy': orderBy,
+            'ascending': ascending,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_ik564hhm.TutorStudentListResponse>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_ik564hhm.TutorStudentListResponse> getAgentTutors(
+    _ist.TestSessionBuilder sessionBuilder, {
+    String? search,
+    required int pageNo,
+    required int pageSize,
+    required String orderBy,
+    required bool ascending,
+  }) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'home',
+            method: 'getAgentTutors',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'home',
+          methodName: 'getAgentTutors',
+          parameters: _ist.testObjectToJson({
+            'search': search,
+            'pageNo': pageNo,
+            'pageSize': pageSize,
+            'orderBy': orderBy,
+            'ascending': ascending,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_ik564hhm.TutorStudentListResponse>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();

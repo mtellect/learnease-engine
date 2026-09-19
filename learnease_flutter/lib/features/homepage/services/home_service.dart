@@ -78,4 +78,34 @@ class HomeService implements IHomeService {
     orderBy: orderBy,
     ascending: ascending,
   );
+
+  @override
+  Future<TutorStudentListResponse> getTutorStudents({
+    String? search,
+    int pageNo = 1,
+    int pageSize = 20,
+    String orderBy = 'lastActiveAt',
+    bool ascending = true,
+  }) => _home.getTutorStudents(
+    search: search,
+    pageNo: pageNo,
+    pageSize: pageSize,
+    orderBy: orderBy,
+    ascending: ascending,
+  );
+
+  @override
+  Future<TutorStudentListResponse> getAgentTutors({
+    String? search,
+    int pageNo = 1,
+    int pageSize = 20,
+    String orderBy = 'lastActiveAt',
+    bool ascending = true,
+  }) => _home.getAgentTutors(
+    search: search,
+    pageNo: pageNo,
+    pageSize: pageSize,
+    orderBy: orderBy,
+    ascending: ascending,
+  );
 }

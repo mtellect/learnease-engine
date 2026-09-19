@@ -1,6 +1,8 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
+import '../../providers/agent/agent_home_provider.dart';
 import '../../../../core/extensions/responsive_ext.dart';
 import '../../../../core/resources/app_colors.dart';
 import '../../../../core/resources/app_shadows.dart';
@@ -21,40 +23,17 @@ class _AgentTutorsPageState extends State<AgentTutorsPage> {
   final _searchController = TextEditingController();
   String _searchQuery = '';
 
-  static const _allTutors = [
-    (
-      name: 'Dr. Oluwaseun Adekunle',
-      initials: 'OA',
-      subjects: ['Mathematics', 'Further Math'],
-      rating: 4.9,
-      status: _TutorStatus.active,
-      avatarColor: AppColors.deepGreen,
-    ),
-    (
-      name: 'Mrs. Ngozi Obi',
-      initials: 'NO',
-      subjects: ['English Language', 'Literature'],
-      rating: 4.7,
-      status: _TutorStatus.active,
-      avatarColor: AppColors.infoBlueDeep,
-    ),
-    (
-      name: 'Mr. Tunde Bakare',
-      initials: 'TB',
-      subjects: ['Physics', 'Chemistry'],
-      rating: 4.5,
-      status: _TutorStatus.inactive,
-      avatarColor: AppColors.goldInk,
-    ),
-    (
-      name: 'Dr. Amina Danjuma',
-      initials: 'AD',
-      subjects: ['Biology', 'Health Science'],
-      rating: 4.8,
-      status: _TutorStatus.active,
-      avatarColor: AppColors.error,
-    ),
-  ];
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _load();
+    });
+  }
+
+  void _load() {
+    context.read<AgentHomeProvider>().loadAll(search: _searchQuery);
+  }
 
   @override
   void dispose() {
@@ -62,31 +41,12 @@ class _AgentTutorsPageState extends State<AgentTutorsPage> {
     super.dispose();
   }
 
-  List<
-    ({
-      String name,
-      String initials,
-      List<String> subjects,
-      double rating,
-      _TutorStatus status,
-      Color avatarColor,
-    })
-  >
-  get _tutors {
-    if (_searchQuery.isEmpty) return _allTutors;
-    final q = _searchQuery.toLowerCase();
-    return _allTutors
-        .where(
-          (t) =>
-              t.name.toLowerCase().contains(q) ||
-              t.subjects.any((s) => s.toLowerCase().contains(q)),
-        )
-        .toList();
-  }
-
   @override
   Widget build(BuildContext context) {
-    final tutors = _tutors;
+    final provider = context.watch<AgentHomeProvider>();
+    final tutors = provider.tutors;
+    final loading = provider.loading;
+    final error = provider.error;
 
     return Align(
       alignment: Alignment.topCenter,
@@ -96,12 +56,15 @@ class _AgentTutorsPageState extends State<AgentTutorsPage> {
           padding: EdgeInsets.all(context.pagePadding),
           children: [
             PageHeader(
-              eyebrow: '${_allTutors.length} tutors',
+              eyebrow: '${tutors.length} tutors',
               title: 'Tutors',
               subtitle: 'Manage your assigned tutors',
               bottom: TextField(
                 controller: _searchController,
-                onChanged: (v) => setState(() => _searchQuery = v),
+                onChanged: (v) {
+                  setState(() => _searchQuery = v);
+                  _load();
+                },
                 style: AppTextStyles.body14.copyWith(color: AppColors.ink),
                 decoration: InputDecoration(
                   hintText: 'Search tutors or subjects...',
@@ -115,6 +78,7 @@ class _AgentTutorsPageState extends State<AgentTutorsPage> {
                           onPressed: () {
                             _searchController.clear();
                             setState(() => _searchQuery = '');
+                            _load();
                           },
                         )
                       : null,
@@ -143,7 +107,15 @@ class _AgentTutorsPageState extends State<AgentTutorsPage> {
               ),
             ),
             const SizedBox(height: 20),
-            if (tutors.isEmpty)
+            if (loading)
+              const Center(child: CircularProgressIndicator())
+            else if (error != null)
+              EmptyState(
+                icon: Icons.error_outline,
+                title: 'Failed to load tutors',
+                message: error,
+              )
+            else if (tutors.isEmpty)
               const EmptyState(
                 icon: Icons.school_outlined,
                 title: 'No tutors found',
@@ -156,11 +128,10 @@ class _AgentTutorsPageState extends State<AgentTutorsPage> {
                   child: HoverLift(
                     child: _TutorCard(
                       name: t.name,
-                      initials: t.initials,
+                      initials: t.name.substring(0, 2).toUpperCase(),
                       subjects: t.subjects,
-                      rating: t.rating,
-                      status: t.status,
-                      avatarColor: t.avatarColor,
+                      rating: 4.5,
+                      avatarColor: _avatarColor(t.name),
                     ),
                   ),
                 ),
@@ -170,16 +141,23 @@ class _AgentTutorsPageState extends State<AgentTutorsPage> {
       ),
     );
   }
-}
 
-enum _TutorStatus { active, inactive }
+  Color _avatarColor(String name) {
+    const colors = [
+      AppColors.deepGreen,
+      AppColors.infoBlueDeep,
+      AppColors.goldInk,
+      AppColors.error,
+    ];
+    return colors[name.length % colors.length];
+  }
+}
 
 class _TutorCard extends StatelessWidget {
   final String name;
   final String initials;
   final List<String> subjects;
   final double rating;
-  final _TutorStatus status;
   final Color avatarColor;
 
   const _TutorCard({
@@ -187,18 +165,12 @@ class _TutorCard extends StatelessWidget {
     required this.initials,
     required this.subjects,
     required this.rating,
-    required this.status,
     required this.avatarColor,
   });
 
-  String get _statusLabel =>
-      status == _TutorStatus.active ? 'Active' : 'Inactive';
-
-  Color get _statusBg =>
-      status == _TutorStatus.active ? AppColors.surfaceTint : AppColors.errorBg;
-
-  Color get _statusColor =>
-      status == _TutorStatus.active ? AppColors.deepGreen : AppColors.error;
+  String get _statusLabel => 'Active';
+  Color get _statusBg => AppColors.surfaceTint;
+  Color get _statusColor => AppColors.deepGreen;
 
   @override
   Widget build(BuildContext context) {

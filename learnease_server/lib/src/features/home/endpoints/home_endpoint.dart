@@ -395,7 +395,142 @@ class HomeEndpoint extends Endpoint {
     );
   }
 
-  /// Queryable student sessions (replaces client-side today/live/upcoming
+  /// Queryable tutor students incl. search/filter/pagination (replaces
+  /// tutor static _allStudents list).
+  Future<TutorStudentListResponse> getTutorStudents(
+    Session session, {
+    String? search,
+    int pageNo = 1,
+    int pageSize = 20,
+    String orderBy = 'name',
+    bool ascending = true,
+  }) async {
+    final all = <TutorStudent>[
+      TutorStudent(
+        name: 'Alice Johnson',
+        subjects: ['Mathematics', 'Physics'],
+        lastActiveAt: DateTime.now().subtract(const Duration(hours: 2)),
+      ),
+      TutorStudent(
+        name: 'Bob Martinez',
+        subjects: ['Chemistry'],
+        lastActiveAt: DateTime.now().subtract(const Duration(days: 1)),
+      ),
+      TutorStudent(
+        name: 'Carol Chen',
+        subjects: ['English Literature', 'History'],
+        lastActiveAt: DateTime.now().subtract(const Duration(days: 3)),
+      ),
+      TutorStudent(
+        name: 'David Kim',
+        subjects: ['Biology'],
+        lastActiveAt: DateTime.now().subtract(const Duration(days: 5)),
+      ),
+    ];
+
+    List<TutorStudent> filtered = search != null && search.trim().isNotEmpty
+        ? all.where((t) => t.name.toLowerCase().contains(search.trim().toLowerCase()) ||
+            t.subjects.any((s) => s.toLowerCase().contains(search.trim().toLowerCase()))).toList()
+        : all;
+
+    compare(TutorStudent a, TutorStudent b) {
+      switch (orderBy) {
+        case 'name':
+          return a.name.compareTo(b.name);
+        case 'lastActiveAt':
+        default:
+          return a.lastActiveAt.compareTo(b.lastActiveAt);
+      }
+    }
+
+    filtered.sort(compare);
+    if (!ascending) filtered = filtered.reversed.toList();
+
+    final safePage = pageNo < 1 ? 1 : pageNo;
+    final safeSize = pageSize < 1 ? 20 : pageSize;
+    final start = (safePage - 1) * safeSize;
+    final end = (start + safeSize).clamp(0, filtered.length);
+    final items = start >= filtered.length
+        ? <TutorStudent>[]
+        : filtered.sublist(start, end);
+
+    return TutorStudentListResponse(
+      items: items,
+      pageNo: safePage,
+      pageSize: safeSize,
+      total: filtered.length,
+      hasMore: end < filtered.length,
+    );
+  }
+
+  /// Queryable agent tutors incl. search/filter/pagination (replaces
+  /// agent static _allTutors list).
+  Future<TutorStudentListResponse> getAgentTutors(
+    Session session, {
+    String? search,
+    int pageNo = 1,
+    int pageSize = 20,
+    String orderBy = 'lastActiveAt',
+    bool ascending = true,
+  }) async {
+    final now = DateTime.now();
+    final all = <TutorStudent>[
+      TutorStudent(
+        name: 'Dr. Oluwaseun Adekunle',
+        subjects: ['Mathematics', 'Further Math'],
+        lastActiveAt: now.subtract(const Duration(hours: 1)),
+      ),
+      TutorStudent(
+        name: 'Mrs. Ngozi Obi',
+        subjects: ['English Language', 'Literature'],
+        lastActiveAt: now.subtract(const Duration(days: 1)),
+      ),
+      TutorStudent(
+        name: 'Mr. Tunde Bakare',
+        subjects: ['Physics', 'Chemistry'],
+        lastActiveAt: now.subtract(const Duration(days: 3)),
+      ),
+      TutorStudent(
+        name: 'Dr. Amina Danjuma',
+        subjects: ['Biology', 'Health Science'],
+        lastActiveAt: now.subtract(const Duration(days: 5)),
+      ),
+    ];
+
+    List<TutorStudent> filtered = search != null && search.trim().isNotEmpty
+        ? all.where((t) => t.name.toLowerCase().contains(search.trim().toLowerCase()) ||
+            t.subjects.any((s) => s.toLowerCase().contains(search.trim().toLowerCase()))).toList()
+        : all;
+
+    compare(TutorStudent a, TutorStudent b) {
+      switch (orderBy) {
+        case 'name':
+          return a.name.compareTo(b.name);
+        case 'lastActiveAt':
+        default:
+          return a.lastActiveAt.compareTo(b.lastActiveAt);
+      }
+    }
+
+    filtered.sort(compare);
+    if (!ascending) filtered = filtered.reversed.toList();
+
+    final safePage = pageNo < 1 ? 1 : pageNo;
+    final safeSize = pageSize < 1 ? 20 : pageSize;
+    final start = (safePage - 1) * safeSize;
+    final end = (start + safeSize).clamp(0, filtered.length);
+    final items = start >= filtered.length
+        ? <TutorStudent>[]
+        : filtered.sublist(start, end);
+
+    return TutorStudentListResponse(
+      items: items,
+      pageNo: safePage,
+      pageSize: safeSize,
+      total: filtered.length,
+      hasMore: end < filtered.length,
+    );
+  }
   /// slicing). Supports status filter + optional day window (yyyy-MM-dd).
   Future<SessionListResponse> getStudentSessions(
     Session session, {
