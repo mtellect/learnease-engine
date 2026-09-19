@@ -1,13 +1,43 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:learnease_flutter/core/resources/app_colors.dart';
 
 import '../../../../core/navigation/app_router.gr.dart';
-import '../../../../core/resources/app_colors.dart';
 import '../../../../core/resources/app_text_styles.dart';
+import '../../../../core/widgets/responsive_shell_layout.dart';
+import '../../../../core/widgets/side_nav_rail.dart';
 
 @RoutePage()
 class TutorHomePage extends StatelessWidget {
   const TutorHomePage({super.key});
+
+  static const _destinations = [
+    NavRailDestination(
+      icon: Icons.calendar_today_outlined,
+      selectedIcon: Icons.calendar_today,
+      label: 'Schedule',
+    ),
+    NavRailDestination(
+      icon: Icons.video_library_outlined,
+      selectedIcon: Icons.video_library,
+      label: 'Classes',
+    ),
+    NavRailDestination(
+      icon: Icons.account_balance_wallet_outlined,
+      selectedIcon: Icons.account_balance_wallet,
+      label: 'Earnings',
+    ),
+    NavRailDestination(
+      icon: Icons.local_offer_outlined,
+      selectedIcon: Icons.local_offer,
+      label: 'Offers',
+    ),
+    NavRailDestination(
+      icon: Icons.people_outlined,
+      selectedIcon: Icons.people,
+      label: 'Students',
+    ),
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -22,50 +52,38 @@ class TutorHomePage extends StatelessWidget {
       builder: (context, child) {
         final tabsRouter = AutoTabsRouter.of(context);
 
-        return Scaffold(
-          backgroundColor: AppColors.surfaceSoft,
+        return ResponsiveShellLayout(
+          destinations: _destinations,
+          selectedIndex: tabsRouter.activeIndex,
+          onDestinationSelected: tabsRouter.setActiveIndex,
           appBar: AppBar(
-            title: Text(
-              'Learnease',
-              style: AppTextStyles.topBarTitle,
-            ),
+            title: Text('Learnease', style: AppTextStyles.topBarTitle),
             backgroundColor: AppColors.surface,
             elevation: 0,
-          ),
-          body: child,
-          bottomNavigationBar: NavigationBar(
-            selectedIndex: tabsRouter.activeIndex,
-            onDestinationSelected: tabsRouter.setActiveIndex,
-            backgroundColor: AppColors.surface,
-            elevation: 8,
-            destinations: const [
-              NavigationDestination(
-                icon: Icon(Icons.calendar_today_outlined),
-                selectedIcon: Icon(Icons.calendar_today),
-                label: 'Schedule',
+            actions: [
+              IconButton(
+                icon: const Icon(Icons.notifications_outlined),
+                onPressed: () {},
               ),
-              NavigationDestination(
-                icon: Icon(Icons.video_library_outlined),
-                selectedIcon: Icon(Icons.video_library),
-                label: 'Classes',
-              ),
-              NavigationDestination(
-                icon: Icon(Icons.account_balance_wallet_outlined),
-                selectedIcon: Icon(Icons.account_balance_wallet),
-                label: 'Earnings',
-              ),
-              NavigationDestination(
-                icon: Icon(Icons.local_offer_outlined),
-                selectedIcon: Icon(Icons.local_offer),
-                label: 'Offers',
-              ),
-              NavigationDestination(
-                icon: Icon(Icons.people_outlined),
-                selectedIcon: Icon(Icons.people),
-                label: 'Students',
+              const SizedBox(width: 8),
+              Padding(
+                padding: const EdgeInsets.only(right: 16),
+                child: CircleAvatar(
+                  radius: 16,
+                  backgroundColor: AppColors.deepGreen,
+                  child: const Text(
+                    'T',
+                    style: TextStyle(
+                      color: AppColors.surface,
+                      fontSize: 13,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
               ),
             ],
           ),
+          body: child,
         );
       },
     );
