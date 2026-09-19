@@ -1,13 +1,15 @@
 import 'package:serverpod/serverpod.dart';
 import 'package:learnease_server/src/generated/protocol.dart';
+import 'i_home_service.dart';
 
 /// Homepage data service (POC): canned stub data mirroring the app's
 /// former MockData, with queryable filtering/pagination/sorting.
 ///
 /// Persisted logic replaces these bodies WITHOUT changing the signatures.
-class HomeDataService {
+class HomeService implements IHomeService {
   // ── Raw collections ──────────────────────────────────────────────
 
+  @override
   Future<List<ClassSession>> studentSessions(Session session) async {
     final now = DateTime.now();
     return [
@@ -60,6 +62,7 @@ class HomeDataService {
     ];
   }
 
+  @override
   Future<List<ClassSession>> tutorSessions(Session session) async {
     final now = DateTime.now();
     return [
@@ -102,6 +105,7 @@ class HomeDataService {
     ];
   }
 
+  @override
   Future<List<TakeHome>> studentTakeHomes(Session session) async {
     final now = DateTime.now();
     return [
@@ -150,6 +154,7 @@ class HomeDataService {
     ];
   }
 
+  @override
   Future<List<TakeHome>> tutorTakeHomes(Session session) async {
     final now = DateTime.now();
     return [
@@ -176,6 +181,7 @@ class HomeDataService {
     ];
   }
 
+  @override
   Future<Wallet> studentWallet(Session session) async {
     final now = DateTime.now();
     return Wallet(
@@ -206,6 +212,7 @@ class HomeDataService {
     );
   }
 
+  @override
   Future<Wallet> tutorWallet(Session session) async {
     final now = DateTime.now();
     return Wallet(
@@ -238,6 +245,7 @@ class HomeDataService {
 
   // ── Queryable collections ────────────────────────────────────────
 
+  @override
   Future<CourseListResponse> getStudentCourses(
     Session session, {
     String? search,
@@ -314,6 +322,7 @@ class HomeDataService {
     );
   }
 
+  @override
   Future<TakeHomeListResponse> getStudentTakeHomes(
     Session session, {
     String? status,
@@ -385,6 +394,7 @@ class HomeDataService {
     );
   }
 
+  @override
   Future<SessionListResponse> getStudentSessions(
     Session session, {
     String? status,
@@ -462,6 +472,7 @@ class HomeDataService {
     );
   }
 
+  @override
   Future<TutorStudentListResponse> getTutorStudents(
     Session session, {
     String? search,
@@ -528,6 +539,7 @@ class HomeDataService {
     );
   }
 
+  @override
   Future<TutorStudentListResponse> getAgentTutors(
     Session session, {
     String? search,

@@ -1,16 +1,17 @@
-import 'package:learnease_server/src/generated/protocol.dart';
+import 'package:get_it/get_it.dart';
 import 'package:serverpod/serverpod.dart';
-import '../services/home_data_service.dart';
+import 'package:learnease_server/src/features/home/services/i_home_service.dart';
+import 'package:learnease_server/src/generated/protocol.dart';
 
 // Homepage placeholder endpoint (POC).
 //
-// PLACEHOLDER: delegates to [HomeDataService] so the canned stub data
-// and queryable filtering/pagination logic lives in one place. Persisted
-// logic replaces the service bodies WITHOUT changing the endpoint signatures.
+// PLACEHOLDER: delegates to [IHomeService] (registered via
+// [ServerStartUpService]) so the canned stub data and the future
+// persisted implementation are interchangeable.
 
-/// Homepage data endpoint: thin delegation layer over [HomeDataService].
+/// Homepage data endpoint: thin delegation layer over [IHomeService].
 class HomeEndpoint extends Endpoint {
-  final HomeDataService _service = HomeDataService();
+  IHomeService get _service => GetIt.instance<IHomeService>();
 
   Future<List<ClassSession>> studentSessions(Session session) =>
       _service.studentSessions(session);

@@ -179,7 +179,7 @@ class EndpointDemo extends _isc.EndpointRef {
       );
 }
 
-/// Homepage data endpoint: thin delegation layer over [HomeDataService].
+/// Homepage data endpoint: thin delegation layer over [IHomeService].
 /// {@category Endpoint}
 class EndpointHome extends _isc.EndpointRef {
   EndpointHome(_isc.EndpointCaller caller) : super(caller);
