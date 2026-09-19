@@ -77,7 +77,7 @@ class TutorWizardSubmittedPage extends StatelessWidget {
                   LearneaseButton(
                     label: 'Back to Home',
                     onPressed: () =>
-                        context.router.replaceAll([const HomeRoute()]),
+                        context.router.replaceAll([const HomeShellRoute()]),
                   ),
                 ],
               ),

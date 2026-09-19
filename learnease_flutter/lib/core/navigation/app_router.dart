@@ -18,15 +18,123 @@ class AppRouter extends RootStackRouter {
 
   @override
   List<AutoRoute> get routes => [
+    // Home shell with role-based children
     TransitionRoute.fadeIn(
-      page: HomeRoute.page,
+      page: HomeShellRoute.page,
       path: AppRoutePath.home.path,
-      // initial: true,
+      initial: true,
+      children: [
+        // Student shell + children
+        TransitionRoute.fadeIn(
+          page: StudentHomeRoute.page,
+          path: AppRoutePath.homeStudent.path,
+          children: [
+            TransitionRoute.fadeIn(
+              page: StudentTodayRoute.page,
+              path: AppRoutePath.homeStudentToday.path,
+              initial: true,
+            ),
+            TransitionRoute.fadeIn(
+              page: StudentCoursesRoute.page,
+              path: AppRoutePath.homeStudentCourses.path,
+            ),
+            TransitionRoute.fadeIn(
+              page: StudentHomeworkRoute.page,
+              path: AppRoutePath.homeStudentHomework.path,
+            ),
+          ],
+        ),
+        // Tutor shell + children
+        TransitionRoute.fadeIn(
+          page: TutorHomeRoute.page,
+          path: AppRoutePath.homeTutor.path,
+          children: [
+            TransitionRoute.fadeIn(
+              page: TutorScheduleRoute.page,
+              path: AppRoutePath.homeTutorSchedule.path,
+              initial: true,
+            ),
+            TransitionRoute.fadeIn(
+              page: TutorClassesRoute.page,
+              path: AppRoutePath.homeTutorClasses.path,
+            ),
+            TransitionRoute.fadeIn(
+              page: TutorEarningsRoute.page,
+              path: AppRoutePath.homeTutorEarnings.path,
+            ),
+            TransitionRoute.fadeIn(
+              page: TutorOffersRoute.page,
+              path: AppRoutePath.homeTutorOffers.path,
+            ),
+            TransitionRoute.fadeIn(
+              page: TutorStudentsRoute.page,
+              path: AppRoutePath.homeTutorStudents.path,
+            ),
+          ],
+        ),
+        // Agent shell + children
+        TransitionRoute.fadeIn(
+          page: AgentHomeRoute.page,
+          path: AppRoutePath.homeAgent.path,
+          children: [
+            TransitionRoute.fadeIn(
+              page: AgentLeadsRoute.page,
+              path: AppRoutePath.homeAgentLeads.path,
+              initial: true,
+            ),
+            TransitionRoute.fadeIn(
+              page: AgentEnrollmentsRoute.page,
+              path: AppRoutePath.homeAgentEnrollments.path,
+            ),
+            TransitionRoute.fadeIn(
+              page: AgentTutorsRoute.page,
+              path: AppRoutePath.homeAgentTutors.path,
+            ),
+            TransitionRoute.fadeIn(
+              page: AgentPaymentsRoute.page,
+              path: AppRoutePath.homeAgentPayments.path,
+            ),
+            TransitionRoute.fadeIn(
+              page: AgentPayoutsRoute.page,
+              path: AppRoutePath.homeAgentPayouts.path,
+            ),
+            TransitionRoute.fadeIn(
+              page: AgentReportsRoute.page,
+              path: AppRoutePath.homeAgentReports.path,
+            ),
+          ],
+        ),
+        // Admin (simple page, no shell children yet)
+        TransitionRoute.fadeIn(
+          page: AdminHomeRoute.page,
+          path: AppRoutePath.homeAdmin.path,
+        ),
+      ],
     ),
+    // Live class shell + children
+    TransitionRoute.fadeIn(
+      page: WhiteboardShellRoute.page,
+      path: AppRoutePath.classSession.path,
+      children: [
+        TransitionRoute.fadeIn(
+          page: WhiteboardRoomRoute.page,
+          path: '',
+          initial: true,
+        ),
+        TransitionRoute.fadeIn(
+          page: WhiteboardChatRoute.page,
+          path: 'chat',
+        ),
+        TransitionRoute.fadeIn(
+          page: WhiteboardTakeHomeRoute.page,
+          path: 'take-home',
+        ),
+      ],
+    ),
+    // Demo wizard shell + children
     TransitionRoute.fadeIn(
       page: DemoWizardShellRoute.page,
       path: AppRoutePath.demo.path,
-      initial: true,
       children: [
         TransitionRoute.fadeIn(
           page: ChildSubjectRoute.page,

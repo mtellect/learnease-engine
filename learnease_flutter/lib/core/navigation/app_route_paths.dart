@@ -1,23 +1,62 @@
 part of 'app_router.dart';
 
 enum AppRoutePath {
+  // Home shells
   home('/'),
+  homeStudent('student'),
+  homeStudentToday('today'),
+  homeStudentCourses('courses'),
+  homeStudentHomework('homework'),
+  homeTutor('tutor'),
+  homeTutorSchedule('schedule'),
+  homeTutorClasses('classes'),
+  homeTutorEarnings('earnings'),
+  homeTutorOffers('offers'),
+  homeTutorStudents('students'),
+  homeAgent('agent'),
+  homeAgentLeads('leads'),
+  homeAgentEnrollments('enrollments'),
+  homeAgentTutors('tutors'),
+  homeAgentPayments('payments'),
+  homeAgentPayouts('payouts'),
+  homeAgentReports('reports'),
+  homeAdmin('admin'),
+  homeAdminDashboard('dashboard'),
+  homeAdminStudents('students'),
+  homeAdminTutors('tutors'),
+  homeAdminEnrollments('enrollments'),
+  homeAdminPayments('payments'),
+  homeAdminSettings('settings'),
+
+  // Live class shell
+  classSession('/class/:sessionId'),
+
+  // Whiteboard
+  whiteboard('/whiteboard'),
+
+  // Demo wizard
   demo('/demo'),
   demoTutor('tutor'),
   demoSlot('slot'),
   demoConfirm('confirm'),
   demoBooked('/demo/booked'),
   demoResult('/demo/result'),
+
+  // Tutor wizard
   joinTutor('/join/tutor'),
   joinTutorSubjects('subjects'),
   joinTutorAvailability('availability'),
   joinTutorKyc('kyc'),
   joinTutorSubmitted('/join/tutor/submitted'),
+
+  // Agent wizard
   joinAgent('/join/agent'),
   joinAgentContact('contact'),
   joinAgentSubjects('subjects'),
   joinAgentSeat('seat'),
   joinAgentSubmitted('/join/agent/submitted'),
+
+  // Auth
   login('/login'),
   signUp('/sign-up');
 

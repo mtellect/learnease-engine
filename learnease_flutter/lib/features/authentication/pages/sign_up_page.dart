@@ -91,7 +91,7 @@ class _RolePicker extends StatelessWidget {
             icon: Icons.school_outlined,
             title: 'Student',
             description: 'Browse classes and book free demos',
-            onTap: () => context.router.replaceAll([const HomeRoute()]),
+            onTap: () => context.router.replaceAll([const HomeShellRoute()]),
           ),
           const SizedBox(height: 12),
           _RoleCard(

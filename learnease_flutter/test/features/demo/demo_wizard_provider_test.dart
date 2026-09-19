@@ -1,3 +1,4 @@
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:learnease_client/learnease_client.dart';
 import 'package:learnease_flutter/features/onboarding/providers/demo/demo_wizard_provider.dart';
@@ -87,7 +88,12 @@ void main() {
       final provider = providerFor(_FakeDemoService());
       await provider.load();
       provider.selectSubject(
-        DemoSubject(code: 'maths', name: 'Mathematics', demosUsed: 0, demosMax: 3),
+        DemoSubject(
+          code: 'maths',
+          name: 'Mathematics',
+          demosUsed: 0,
+          demosMax: 3,
+        ),
       );
       expect(provider.draft.canPickTutor, isTrue);
       expect(provider.draft.subjectName, 'Mathematics');
@@ -104,7 +110,12 @@ void main() {
       final provider = providerFor(_FakeDemoService());
       await provider.load();
       provider.selectSubject(
-        DemoSubject(code: 'maths', name: 'Mathematics', demosUsed: 0, demosMax: 3),
+        DemoSubject(
+          code: 'maths',
+          name: 'Mathematics',
+          demosUsed: 0,
+          demosMax: 3,
+        ),
       );
 
       await provider.loadTutors();
@@ -117,7 +128,10 @@ void main() {
       provider.selectSlot(provider.slots.first);
       expect(provider.draft.canConfirm, isTrue);
 
-      await provider.confirmBooking();
+      await provider.confirmBooking(
+        onError: (e) {},
+        onSuccess: (value) {},
+      );
       expect(provider.error, isNull);
       expect(provider.booking?.id, 'demo-1');
 

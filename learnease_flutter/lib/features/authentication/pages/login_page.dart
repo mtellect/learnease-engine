@@ -157,7 +157,7 @@ class _LoginCardState extends State<_LoginCard> {
     if (!context.mounted) return;
     final provider = context.read<AuthenticationProvider>();
     if (provider.loggedIn) {
-      context.router.replaceAll([const HomeRoute()]);
+      context.router.replaceAll([const HomeShellRoute()]);
     }
   }
 }
