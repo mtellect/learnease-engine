@@ -4,10 +4,30 @@ import 'package:flutter/material.dart';
 import '../../../../core/navigation/app_router.gr.dart';
 import '../../../../core/resources/app_colors.dart';
 import '../../../../core/resources/app_text_styles.dart';
+import '../../../../core/widgets/responsive_shell_layout.dart';
+import '../../../../core/widgets/side_nav_rail.dart';
 
 @RoutePage()
 class StudentHomePage extends StatelessWidget {
   const StudentHomePage({super.key});
+
+  static const _destinations = [
+    NavRailDestination(
+      icon: Icons.today_outlined,
+      selectedIcon: Icons.today,
+      label: 'Today',
+    ),
+    NavRailDestination(
+      icon: Icons.menu_book_outlined,
+      selectedIcon: Icons.menu_book,
+      label: 'Courses',
+    ),
+    NavRailDestination(
+      icon: Icons.assignment_outlined,
+      selectedIcon: Icons.assignment,
+      label: 'Homework',
+    ),
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -20,40 +40,38 @@ class StudentHomePage extends StatelessWidget {
       builder: (context, child) {
         final tabsRouter = AutoTabsRouter.of(context);
 
-        return Scaffold(
-          backgroundColor: AppColors.surfaceSoft,
+        return ResponsiveShellLayout(
+          destinations: _destinations,
+          selectedIndex: tabsRouter.activeIndex,
+          onDestinationSelected: tabsRouter.setActiveIndex,
           appBar: AppBar(
-            title: Text(
-              'Learnease',
-              style: AppTextStyles.topBarTitle,
-            ),
+            title: Text('Learnease', style: AppTextStyles.topBarTitle),
             backgroundColor: AppColors.surface,
             elevation: 0,
-          ),
-          body: child,
-          bottomNavigationBar: NavigationBar(
-            selectedIndex: tabsRouter.activeIndex,
-            onDestinationSelected: tabsRouter.setActiveIndex,
-            backgroundColor: AppColors.surface,
-            elevation: 8,
-            destinations: const [
-              NavigationDestination(
-                icon: Icon(Icons.today_outlined),
-                selectedIcon: Icon(Icons.today),
-                label: 'Today',
+            actions: [
+              IconButton(
+                icon: const Icon(Icons.notifications_outlined),
+                onPressed: () {},
               ),
-              NavigationDestination(
-                icon: Icon(Icons.menu_book_outlined),
-                selectedIcon: Icon(Icons.menu_book),
-                label: 'Courses',
-              ),
-              NavigationDestination(
-                icon: Icon(Icons.assignment_outlined),
-                selectedIcon: Icon(Icons.assignment),
-                label: 'Homework',
+              const SizedBox(width: 8),
+              Padding(
+                padding: const EdgeInsets.only(right: 16),
+                child: CircleAvatar(
+                  radius: 16,
+                  backgroundColor: AppColors.deepGreen,
+                  child: const Text(
+                    'S',
+                    style: TextStyle(
+                      color: AppColors.surface,
+                      fontSize: 13,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
               ),
             ],
           ),
+          body: child,
         );
       },
     );

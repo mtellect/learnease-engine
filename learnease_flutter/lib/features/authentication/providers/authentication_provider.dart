@@ -20,7 +20,7 @@ class AuthenticationProvider
   LoginResult? get result => value.result;
   bool get loggedIn => value.result != null;
   // UserRole? get role => value.result?.role; // TODO: Uncomment this
-  UserRole? get role => UserRole.tutor;
+  UserRole? get role => UserRole.agent;
   bool get canSubmit =>
       (value.email?.isNotEmpty ?? false) &&
       (value.password?.isNotEmpty ?? false) &&
