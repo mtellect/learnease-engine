@@ -18,6 +18,7 @@ class ResponsiveShellLayout extends StatelessWidget {
   final String? userInitial;
   final bool isSettingsSelected;
   final VoidCallback? onSettingsTap;
+  final NavRailDestination? mobileSettingsDestination;
 
   const ResponsiveShellLayout({
     super.key,
@@ -31,6 +32,7 @@ class ResponsiveShellLayout extends StatelessWidget {
     this.userInitial,
     this.isSettingsSelected = false,
     this.onSettingsTap,
+    this.mobileSettingsDestination,
   });
 
   @override
@@ -42,11 +44,7 @@ class ResponsiveShellLayout extends StatelessWidget {
         onDestinationSelected: onDestinationSelected,
         appBar: appBar,
         body: body,
-        userName: userName,
-        userRole: userRole,
-        userInitial: userInitial,
-        isSettingsSelected: isSettingsSelected,
-        onSettingsTap: onSettingsTap,
+        settingsDestination: mobileSettingsDestination,
       );
     }
     return _DesktopLayout(
@@ -72,11 +70,7 @@ class _MobileLayout extends StatelessWidget {
   final ValueChanged<int> onDestinationSelected;
   final PreferredSizeWidget? appBar;
   final Widget body;
-  final String? userName;
-  final String? userRole;
-  final String? userInitial;
-  final bool isSettingsSelected;
-  final VoidCallback? onSettingsTap;
+  final NavRailDestination? settingsDestination;
 
   const _MobileLayout({
     required this.destinations,
@@ -84,15 +78,16 @@ class _MobileLayout extends StatelessWidget {
     required this.onDestinationSelected,
     this.appBar,
     required this.body,
-    this.userName,
-    this.userRole,
-    this.userInitial,
-    this.isSettingsSelected = false,
-    this.onSettingsTap,
+    this.settingsDestination,
   });
 
   @override
   Widget build(BuildContext context) {
+    final allDestinations = [
+      ...destinations,
+      if (settingsDestination != null) settingsDestination!,
+    ];
+
     return Scaffold(
       backgroundColor: AppColors.surfaceSoft,
       appBar: appBar,
@@ -102,7 +97,7 @@ class _MobileLayout extends StatelessWidget {
         onDestinationSelected: onDestinationSelected,
         backgroundColor: AppColors.surface,
         elevation: 8,
-        destinations: destinations
+        destinations: allDestinations
             .map(
               (d) => NavigationDestination(
                 icon: Icon(d.icon),

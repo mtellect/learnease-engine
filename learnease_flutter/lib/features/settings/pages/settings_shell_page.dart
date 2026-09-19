@@ -1,13 +1,27 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 
-import '../../../core/extensions/responsive_ext.dart';
 import '../../../core/navigation/app_router.gr.dart';
 import '../../../core/resources/app_colors.dart';
+import '../../../core/resources/app_text_styles.dart';
 
 @RoutePage()
 class SettingsShellPage extends StatelessWidget {
   const SettingsShellPage({super.key});
+
+  static const _tabs = ['Profile', 'Settings', 'Notifications'];
+
+  static const _icons = [
+    Icons.person_outline,
+    Icons.settings_outlined,
+    Icons.notifications_outlined,
+  ];
+
+  static const _selectedIcons = [
+    Icons.person,
+    Icons.settings,
+    Icons.notifications,
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -20,36 +34,90 @@ class SettingsShellPage extends StatelessWidget {
       builder: (context, child) {
         final tabsRouter = AutoTabsRouter.of(context);
 
-        return Scaffold(
-          backgroundColor: AppColors.surfaceSoft,
-          body: child,
-          bottomNavigationBar: context.isMobile
-              ? NavigationBar(
-                  selectedIndex: tabsRouter.activeIndex,
-                  onDestinationSelected: tabsRouter.setActiveIndex,
-                  backgroundColor: AppColors.surface,
-                  elevation: 8,
-                  destinations: const [
-                    NavigationDestination(
-                      icon: Icon(Icons.person_outline),
-                      selectedIcon: Icon(Icons.person),
-                      label: 'Profile',
+        return Column(
+          children: [
+            // ── Tab bar ──
+            Container(
+              height: 48,
+              color: AppColors.surface,
+              child: Row(
+                children: [
+                  const SizedBox(width: 24),
+                  for (var i = 0; i < _tabs.length; i++) ...[
+                    _TabItem(
+                      label: _tabs[i],
+                      icon: _icons[i],
+                      selectedIcon: _selectedIcons[i],
+                      isSelected: tabsRouter.activeIndex == i,
+                      onTap: () => tabsRouter.setActiveIndex(i),
                     ),
-                    NavigationDestination(
-                      icon: Icon(Icons.settings_outlined),
-                      selectedIcon: Icon(Icons.settings),
-                      label: 'Settings',
-                    ),
-                    NavigationDestination(
-                      icon: Icon(Icons.notifications_outlined),
-                      selectedIcon: Icon(Icons.notifications),
-                      label: 'Notifications',
-                    ),
+                    if (i < _tabs.length - 1) const SizedBox(width: 8),
                   ],
-                )
-              : null,
+                ],
+              ),
+            ),
+            const Divider(height: 1, color: AppColors.line),
+            // ── Content ──
+            Expanded(child: child),
+          ],
         );
       },
+    );
+  }
+}
+
+class _TabItem extends StatelessWidget {
+  final String label;
+  final IconData icon;
+  final IconData selectedIcon;
+  final bool isSelected;
+  final VoidCallback onTap;
+
+  const _TabItem({
+    required this.label,
+    required this.icon,
+    required this.selectedIcon,
+    required this.isSelected,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 200),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        decoration: BoxDecoration(
+          color: isSelected
+              ? AppColors.deepGreen.withValues(alpha: 0.08)
+              : Colors.transparent,
+          borderRadius: BorderRadius.circular(8),
+          border: isSelected
+              ? Border.all(
+                  color: AppColors.deepGreen.withValues(alpha: 0.2),
+                  width: 1,
+                )
+              : null,
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              isSelected ? selectedIcon : icon,
+              size: 18,
+              color: isSelected ? AppColors.deepGreen : AppColors.muted,
+            ),
+            const SizedBox(width: 8),
+            Text(
+              label,
+              style: AppTextStyles.label13Bold.copyWith(
+                color: isSelected ? AppColors.deepGreen : AppColors.muted,
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

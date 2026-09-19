@@ -29,6 +29,12 @@ class StudentHomePage extends StatelessWidget {
     ),
   ];
 
+  static const _settingsDestination = NavRailDestination(
+    icon: Icons.settings_outlined,
+    selectedIcon: Icons.settings,
+    label: 'Settings',
+  );
+
   @override
   Widget build(BuildContext context) {
     return AutoTabsRouter(
@@ -45,6 +51,7 @@ class StudentHomePage extends StatelessWidget {
           destinations: _destinations,
           selectedIndex: tabsRouter.activeIndex,
           onDestinationSelected: tabsRouter.setActiveIndex,
+          mobileSettingsDestination: _settingsDestination,
           userName: 'Maugost',
           userRole: 'Student',
           userInitial: 'M',
