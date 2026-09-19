@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/navigation/app_router.gr.dart';
 import '../../../../core/resources/app_colors.dart';
 import '../../../../core/resources/app_text_styles.dart';
+import '../../../../core/extensions/responsive_ext.dart';
 import '../../../../core/widgets/responsive_shell_layout.dart';
 import '../../../../core/widgets/side_nav_rail.dart';
 
@@ -77,7 +78,9 @@ class AgentHomePage extends StatelessWidget {
           onSettingsTap: () =>
               tabsRouter.setActiveIndex(_destinations.length),
           appBar: AppBar(
-            title: Text('Learnease', style: AppTextStyles.topBarTitle),
+            title: context.isMobile
+                ? Text('Learnease', style: AppTextStyles.topBarTitle)
+                : null,
             backgroundColor: AppColors.surface,
             elevation: 0,
             actions: [
