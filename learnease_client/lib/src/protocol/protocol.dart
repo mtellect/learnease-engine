@@ -51,12 +51,18 @@ import 'features/home/models/course_list_response.dart' as _ijlakur3;
 import 'features/home/models/course_summary.dart' as _ibsfyvfu;
 import 'features/home/models/session_list_response.dart' as _i2ymty9v;
 import 'features/home/models/session_status.dart' as _igzr0pdk;
+import 'features/home/models/session_status_counts.dart' as _iobsnmn6;
 import 'features/home/models/take_home.dart' as _if8f1ppr;
 import 'features/home/models/take_home_counts.dart' as _id5ft23e;
 import 'features/home/models/take_home_list_response.dart' as _ilctnhn0;
 import 'features/home/models/take_home_status.dart' as _irek532s;
 import 'features/home/models/take_home_type.dart' as _ip7wxul8;
 import 'features/home/models/transaction_type.dart' as _i7q2fv40;
+import 'features/home/models/tutor_earnings_response.dart' as _iy1liwpx;
+import 'features/home/models/tutor_schedule_response.dart' as _i1xcbx51;
+import 'features/home/models/tutor_session_list_response.dart' as _ijf7irk2;
+import 'features/home/models/tutor_student.dart' as _ii2zclbg;
+import 'features/home/models/tutor_student_list_response.dart' as _ilvmchbw;
 import 'features/home/models/wallet.dart' as _ia432c4l;
 import 'features/home/models/wallet_transaction.dart' as _izby2yu8;
 import 'features/tutor/models/tutor_application_request.dart' as _i53im2ri;
@@ -83,12 +89,18 @@ export 'features/home/models/course_list_response.dart';
 export 'features/home/models/course_summary.dart';
 export 'features/home/models/session_list_response.dart';
 export 'features/home/models/session_status.dart';
+export 'features/home/models/session_status_counts.dart';
 export 'features/home/models/take_home.dart';
 export 'features/home/models/take_home_counts.dart';
 export 'features/home/models/take_home_list_response.dart';
 export 'features/home/models/take_home_status.dart';
 export 'features/home/models/take_home_type.dart';
 export 'features/home/models/transaction_type.dart';
+export 'features/home/models/tutor_earnings_response.dart';
+export 'features/home/models/tutor_schedule_response.dart';
+export 'features/home/models/tutor_session_list_response.dart';
+export 'features/home/models/tutor_student.dart';
+export 'features/home/models/tutor_student_list_response.dart';
 export 'features/home/models/wallet.dart';
 export 'features/home/models/wallet_transaction.dart';
 export 'features/tutor/models/tutor_application_request.dart';
@@ -189,6 +201,9 @@ class Protocol extends _isc.SerializationManager {
     if (t == _igzr0pdk.SessionStatus) {
       return _igzr0pdk.SessionStatus.fromJson(data) as T;
     }
+    if (t == _iobsnmn6.SessionStatusCounts) {
+      return _iobsnmn6.SessionStatusCounts.fromJson(data) as T;
+    }
     if (t == _if8f1ppr.TakeHome) {
       return _if8f1ppr.TakeHome.fromJson(data) as T;
     }
@@ -206,6 +221,21 @@ class Protocol extends _isc.SerializationManager {
     }
     if (t == _i7q2fv40.TransactionType) {
       return _i7q2fv40.TransactionType.fromJson(data) as T;
+    }
+    if (t == _iy1liwpx.TutorEarningsResponse) {
+      return _iy1liwpx.TutorEarningsResponse.fromJson(data) as T;
+    }
+    if (t == _i1xcbx51.TutorScheduleResponse) {
+      return _i1xcbx51.TutorScheduleResponse.fromJson(data) as T;
+    }
+    if (t == _ijf7irk2.TutorSessionListResponse) {
+      return _ijf7irk2.TutorSessionListResponse.fromJson(data) as T;
+    }
+    if (t == _ii2zclbg.TutorStudent) {
+      return _ii2zclbg.TutorStudent.fromJson(data) as T;
+    }
+    if (t == _ilvmchbw.TutorStudentListResponse) {
+      return _ilvmchbw.TutorStudentListResponse.fromJson(data) as T;
     }
     if (t == _ia432c4l.Wallet) {
       return _ia432c4l.Wallet.fromJson(data) as T;
@@ -301,6 +331,12 @@ class Protocol extends _isc.SerializationManager {
       return (data != null ? _igzr0pdk.SessionStatus.fromJson(data) : null)
           as T;
     }
+    if (t == _isc.getType<_iobsnmn6.SessionStatusCounts?>()) {
+      return (data != null
+              ? _iobsnmn6.SessionStatusCounts.fromJson(data)
+              : null)
+          as T;
+    }
     if (t == _isc.getType<_if8f1ppr.TakeHome?>()) {
       return (data != null ? _if8f1ppr.TakeHome.fromJson(data) : null) as T;
     }
@@ -323,6 +359,33 @@ class Protocol extends _isc.SerializationManager {
     }
     if (t == _isc.getType<_i7q2fv40.TransactionType?>()) {
       return (data != null ? _i7q2fv40.TransactionType.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_iy1liwpx.TutorEarningsResponse?>()) {
+      return (data != null
+              ? _iy1liwpx.TutorEarningsResponse.fromJson(data)
+              : null)
+          as T;
+    }
+    if (t == _isc.getType<_i1xcbx51.TutorScheduleResponse?>()) {
+      return (data != null
+              ? _i1xcbx51.TutorScheduleResponse.fromJson(data)
+              : null)
+          as T;
+    }
+    if (t == _isc.getType<_ijf7irk2.TutorSessionListResponse?>()) {
+      return (data != null
+              ? _ijf7irk2.TutorSessionListResponse.fromJson(data)
+              : null)
+          as T;
+    }
+    if (t == _isc.getType<_ii2zclbg.TutorStudent?>()) {
+      return (data != null ? _ii2zclbg.TutorStudent.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_ilvmchbw.TutorStudentListResponse?>()) {
+      return (data != null
+              ? _ilvmchbw.TutorStudentListResponse.fromJson(data)
+              : null)
           as T;
     }
     if (t == _isc.getType<_ia432c4l.Wallet?>()) {
@@ -379,6 +442,12 @@ class Protocol extends _isc.SerializationManager {
     if (t == List<_if8f1ppr.TakeHome>) {
       return (data as List)
               .map((e) => deserialize<_if8f1ppr.TakeHome>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_ii2zclbg.TutorStudent>) {
+      return (data as List)
+              .map((e) => deserialize<_ii2zclbg.TutorStudent>(e))
               .toList()
           as T;
     }
@@ -472,12 +541,18 @@ class Protocol extends _isc.SerializationManager {
       _ibsfyvfu.CourseSummary => 'CourseSummary',
       _i2ymty9v.SessionListResponse => 'SessionListResponse',
       _igzr0pdk.SessionStatus => 'SessionStatus',
+      _iobsnmn6.SessionStatusCounts => 'SessionStatusCounts',
       _if8f1ppr.TakeHome => 'TakeHome',
       _id5ft23e.TakeHomeCounts => 'TakeHomeCounts',
       _ilctnhn0.TakeHomeListResponse => 'TakeHomeListResponse',
       _irek532s.TakeHomeStatus => 'TakeHomeStatus',
       _ip7wxul8.TakeHomeType => 'TakeHomeType',
       _i7q2fv40.TransactionType => 'TransactionType',
+      _iy1liwpx.TutorEarningsResponse => 'TutorEarningsResponse',
+      _i1xcbx51.TutorScheduleResponse => 'TutorScheduleResponse',
+      _ijf7irk2.TutorSessionListResponse => 'TutorSessionListResponse',
+      _ii2zclbg.TutorStudent => 'TutorStudent',
+      _ilvmchbw.TutorStudentListResponse => 'TutorStudentListResponse',
       _ia432c4l.Wallet => 'Wallet',
       _izby2yu8.WalletTransaction => 'WalletTransaction',
       _i53im2ri.TutorApplicationRequest => 'TutorApplicationRequest',
@@ -537,6 +612,8 @@ class Protocol extends _isc.SerializationManager {
         return 'SessionListResponse';
       case _igzr0pdk.SessionStatus():
         return 'SessionStatus';
+      case _iobsnmn6.SessionStatusCounts():
+        return 'SessionStatusCounts';
       case _if8f1ppr.TakeHome():
         return 'TakeHome';
       case _id5ft23e.TakeHomeCounts():
@@ -549,6 +626,16 @@ class Protocol extends _isc.SerializationManager {
         return 'TakeHomeType';
       case _i7q2fv40.TransactionType():
         return 'TransactionType';
+      case _iy1liwpx.TutorEarningsResponse():
+        return 'TutorEarningsResponse';
+      case _i1xcbx51.TutorScheduleResponse():
+        return 'TutorScheduleResponse';
+      case _ijf7irk2.TutorSessionListResponse():
+        return 'TutorSessionListResponse';
+      case _ii2zclbg.TutorStudent():
+        return 'TutorStudent';
+      case _ilvmchbw.TutorStudentListResponse():
+        return 'TutorStudentListResponse';
       case _ia432c4l.Wallet():
         return 'Wallet';
       case _izby2yu8.WalletTransaction():
@@ -630,6 +717,9 @@ class Protocol extends _isc.SerializationManager {
     if (dataClassName == 'SessionStatus') {
       return deserialize<_igzr0pdk.SessionStatus>(data['data']);
     }
+    if (dataClassName == 'SessionStatusCounts') {
+      return deserialize<_iobsnmn6.SessionStatusCounts>(data['data']);
+    }
     if (dataClassName == 'TakeHome') {
       return deserialize<_if8f1ppr.TakeHome>(data['data']);
     }
@@ -647,6 +737,21 @@ class Protocol extends _isc.SerializationManager {
     }
     if (dataClassName == 'TransactionType') {
       return deserialize<_i7q2fv40.TransactionType>(data['data']);
+    }
+    if (dataClassName == 'TutorEarningsResponse') {
+      return deserialize<_iy1liwpx.TutorEarningsResponse>(data['data']);
+    }
+    if (dataClassName == 'TutorScheduleResponse') {
+      return deserialize<_i1xcbx51.TutorScheduleResponse>(data['data']);
+    }
+    if (dataClassName == 'TutorSessionListResponse') {
+      return deserialize<_ijf7irk2.TutorSessionListResponse>(data['data']);
+    }
+    if (dataClassName == 'TutorStudent') {
+      return deserialize<_ii2zclbg.TutorStudent>(data['data']);
+    }
+    if (dataClassName == 'TutorStudentListResponse') {
+      return deserialize<_ilvmchbw.TutorStudentListResponse>(data['data']);
     }
     if (dataClassName == 'Wallet') {
       return deserialize<_ia432c4l.Wallet>(data['data']);

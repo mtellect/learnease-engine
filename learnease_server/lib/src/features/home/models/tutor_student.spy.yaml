@@ -1,0 +1,7 @@
+# A student enrolled with this tutor (server-owned; no Colors/initials —
+# those are presentation concerns derived client-side).
+class: TutorStudent
+fields:
+  name: String
+  subjects: List<String>
+  lastActiveAt: DateTime

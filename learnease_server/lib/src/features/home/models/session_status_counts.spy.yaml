@@ -1,0 +1,7 @@
+# Per-status session counts (server-computed for filter chips).
+class: SessionStatusCounts
+fields:
+  total: int
+  live: int
+  upcoming: int
+  completed: int

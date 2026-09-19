@@ -1,0 +1,8 @@
+# Tutor earnings summary (wallet + stat-card numbers, server-computed).
+# Replaces hardcoded '₦186,000' strings in the earnings page.
+class: TutorEarningsResponse
+fields:
+  wallet: Wallet
+  totalEarned: double
+  thisMonth: double
+  pendingPayout: double

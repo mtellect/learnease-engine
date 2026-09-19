@@ -1,0 +1,8 @@
+# Paginated tutor student list.
+class: TutorStudentListResponse
+fields:
+  items: List<TutorStudent>
+  pageNo: int
+  pageSize: int
+  total: int
+  hasMore: bool

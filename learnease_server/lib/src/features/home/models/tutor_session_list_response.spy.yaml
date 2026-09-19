@@ -1,0 +1,9 @@
+# Paginated tutor session list incl. status counts (one round-trip).
+class: TutorSessionListResponse
+fields:
+  items: List<ClassSession>
+  pageNo: int
+  pageSize: int
+  total: int
+  hasMore: bool
+  counts: SessionStatusCounts

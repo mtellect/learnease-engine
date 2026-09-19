@@ -1,0 +1,7 @@
+# Schedule page aggregate (server owns day/week boundaries; one round-trip).
+class: TutorScheduleResponse
+fields:
+  live: List<ClassSession>
+  today: List<ClassSession>
+  upcoming: List<ClassSession>
+  thisWeekCount: int
