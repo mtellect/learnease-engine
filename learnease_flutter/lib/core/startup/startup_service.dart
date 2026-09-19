@@ -9,6 +9,9 @@ import 'package:learnease_flutter/features/onboarding/services/tutor_join_servic
 import 'package:learnease_flutter/features/onboarding/services/agent_join_service.dart';
 import 'package:learnease_flutter/features/authentication/services/auth_service.dart';
 import 'package:learnease_flutter/features/authentication/providers/authentication_provider.dart';
+import 'package:learnease_flutter/features/homepage/services/home_service.dart';
+import 'package:learnease_flutter/features/homepage/providers/student/student_home_provider.dart';
+import 'package:learnease_flutter/features/homepage/providers/tutor/tutor_home_provider.dart';
 
 import 'package:serverpod_flutter/serverpod_flutter.dart';
 import 'i_startup_service.dart';
@@ -61,6 +64,11 @@ class StartUpService implements IStartUpService {
         () => AuthService(auth: getIt<Client>().authentication),
       );
     }
+    if (!getIt.isRegistered<IHomeService>()) {
+      getIt.registerLazySingleton<IHomeService>(
+        () => HomeService(home: getIt<Client>().home),
+      );
+    }
   }
 
   @override
@@ -83,6 +91,16 @@ class StartUpService implements IStartUpService {
     if (!getIt.isRegistered<AuthenticationProvider>()) {
       getIt.registerLazySingleton<AuthenticationProvider>(
         () => AuthenticationProvider(getIt<IAuthService>()),
+      );
+    }
+    if (!getIt.isRegistered<StudentHomeProvider>()) {
+      getIt.registerLazySingleton<StudentHomeProvider>(
+        () => StudentHomeProvider(getIt<IHomeService>()),
+      );
+    }
+    if (!getIt.isRegistered<TutorHomeProvider>()) {
+      getIt.registerLazySingleton<TutorHomeProvider>(
+        () => TutorHomeProvider(getIt<IHomeService>()),
       );
     }
   }

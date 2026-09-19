@@ -1,0 +1,13 @@
+# A take-home assignment or quiz (canned POC data; mirrors TakeHome).
+class: TakeHome
+fields:
+  id: String
+  sessionId: String
+  subject: String
+  title: String
+  description: String
+  dueDate: DateTime
+  type: TakeHomeType
+  status: TakeHomeStatus
+  feedback: String?
+  grade: int?

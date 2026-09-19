@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:learnease_client/learnease_client.dart';
 
-import '../../models/take_home.dart';
 import '../../resources/app_colors.dart';
 import '../../resources/app_text_styles.dart';
 

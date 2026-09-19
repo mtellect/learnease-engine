@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_web_plugins/url_strategy.dart';
 import 'package:learnease_flutter/features/authentication/providers/authentication_provider.dart';
+import 'package:learnease_flutter/features/homepage/providers/student/student_home_provider.dart';
+import 'package:learnease_flutter/features/homepage/providers/tutor/tutor_home_provider.dart';
 import 'package:provider/provider.dart';
 
 import 'core/navigation/app_router.dart';
@@ -27,10 +29,11 @@ class MyApp extends StatelessWidget {
     // shell pages, not here, so each journey starts from fresh state.
     // (Reintroduce MultiProvider here when the first app-wide provider lands.)
 
-  
     return MultiProvider(
       providers: [
-        ChangeNotifierProvider.value(value: getIt<AuthenticationProvider>())
+        ChangeNotifierProvider.value(value: getIt<AuthenticationProvider>()),
+        ChangeNotifierProvider.value(value: getIt<StudentHomeProvider>()),
+        ChangeNotifierProvider.value(value: getIt<TutorHomeProvider>()),
       ],
       child: MaterialApp.router(
         title: 'Learnease',

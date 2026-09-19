@@ -1,0 +1,5 @@
+# Wallet ledger direction (mirrors the app's TransactionType).
+enum: TransactionType
+values:
+  - credit
+  - debit

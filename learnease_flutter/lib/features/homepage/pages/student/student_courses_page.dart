@@ -1,15 +1,18 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:learnease_client/learnease_client.dart';
+import 'package:provider/provider.dart';
 
 import '../../../../core/extensions/responsive_ext.dart';
-import '../../../../core/mocks/mock_data.dart';
 import '../../../../core/resources/app_colors.dart';
 import '../../../../core/resources/app_shadows.dart';
 import '../../../../core/resources/app_text_styles.dart';
 import '../../../../core/widgets/empty_state.dart';
 import '../../../../core/widgets/hover_lift.dart';
+import '../../../../core/widgets/load_error_views.dart';
 import '../../../../core/widgets/page_header.dart';
 import '../../../../core/widgets/stat_card.dart';
+import '../../providers/student/student_home_provider.dart';
 
 @RoutePage()
 class StudentCoursesPage extends StatefulWidget {
@@ -24,14 +27,20 @@ class _StudentCoursesPageState extends State<StudentCoursesPage> {
   String _searchQuery = '';
 
   @override
+  void initState() {
+    super.initState();
+    context.read<StudentHomeProvider>().loadAll();
+  }
+
+  @override
   void dispose() {
     _searchController.dispose();
     super.dispose();
   }
 
-  List<_CourseData> get _courses {
+  List<_CourseData> _coursesOf(List<ClassSession> sessions) {
     final Map<String, _CourseData> map = {};
-    for (final s in MockData.studentSessions) {
+    for (final s in sessions) {
       if (!map.containsKey(s.subject)) {
         map[s.subject] = _CourseData(
           subject: s.subject,
@@ -65,7 +74,19 @@ class _StudentCoursesPageState extends State<StudentCoursesPage> {
 
   @override
   Widget build(BuildContext context) {
-    final courses = _courses;
+    final provider = context.watch<StudentHomeProvider>();
+
+    if (provider.loading && provider.sessions.isEmpty) {
+      return const LoadingView();
+    }
+    if (provider.error != null && provider.sessions.isEmpty) {
+      return ErrorView(
+        message: provider.error!,
+        onRetry: () => context.read<StudentHomeProvider>().refresh(),
+      );
+    }
+
+    final courses = _coursesOf(provider.sessions);
     final totalSessions = courses.fold<int>(
       0,
       (sum, c) => sum + c.totalSessions,

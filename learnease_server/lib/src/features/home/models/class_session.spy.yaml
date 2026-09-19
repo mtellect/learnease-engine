@@ -1,0 +1,11 @@
+# A scheduled class session (canned POC data; mirrors AppSession).
+class: ClassSession
+fields:
+  id: String
+  subject: String
+  tutorName: String
+  studentName: String
+  scheduledAt: DateTime
+  durationMinutes: int
+  status: SessionStatus
+  recordingUrl: String?

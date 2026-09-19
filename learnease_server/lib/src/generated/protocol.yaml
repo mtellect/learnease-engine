@@ -11,6 +11,13 @@ demo:
   - tutorSlots:
   - requestDemo:
   - demoResult:
+home:
+  - studentSessions:
+  - tutorSessions:
+  - studentTakeHomes:
+  - tutorTakeHomes:
+  - studentWallet:
+  - tutorWallet:
 tutor:
   - listSubjects:
   - listSlots:

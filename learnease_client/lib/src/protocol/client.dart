@@ -36,6 +36,12 @@ import 'package:learnease_client/src/protocol/features/demo/models/demo_tutor.da
     as _i5xkac21;
 import 'package:learnease_client/src/protocol/features/demo/models/demo_ward.dart'
     as _ijkjl1qx;
+import 'package:learnease_client/src/protocol/features/home/models/class_session.dart'
+    as _i7ol5je3;
+import 'package:learnease_client/src/protocol/features/home/models/take_home.dart'
+    as _i3b2rg3n;
+import 'package:learnease_client/src/protocol/features/home/models/wallet.dart'
+    as _ia8wbxze;
 import 'package:learnease_client/src/protocol/features/tutor/models/tutor_application_request.dart'
     as _i23fx91q;
 import 'package:learnease_client/src/protocol/features/tutor/models/tutor_application_result.dart'
@@ -165,6 +171,57 @@ class EndpointDemo extends _isc.EndpointRef {
       );
 }
 
+/// Homepage data: sessions, take-homes and wallets per role.
+/// {@category Endpoint}
+class EndpointHome extends _isc.EndpointRef {
+  EndpointHome(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'home';
+
+  _ida.Future<List<_i7ol5je3.ClassSession>> studentSessions() =>
+      caller.callServerEndpoint<List<_i7ol5je3.ClassSession>>(
+        'home',
+        'studentSessions',
+        {},
+      );
+
+  _ida.Future<List<_i7ol5je3.ClassSession>> tutorSessions() =>
+      caller.callServerEndpoint<List<_i7ol5je3.ClassSession>>(
+        'home',
+        'tutorSessions',
+        {},
+      );
+
+  _ida.Future<List<_i3b2rg3n.TakeHome>> studentTakeHomes() =>
+      caller.callServerEndpoint<List<_i3b2rg3n.TakeHome>>(
+        'home',
+        'studentTakeHomes',
+        {},
+      );
+
+  _ida.Future<List<_i3b2rg3n.TakeHome>> tutorTakeHomes() =>
+      caller.callServerEndpoint<List<_i3b2rg3n.TakeHome>>(
+        'home',
+        'tutorTakeHomes',
+        {},
+      );
+
+  _ida.Future<_ia8wbxze.Wallet> studentWallet() =>
+      caller.callServerEndpoint<_ia8wbxze.Wallet>(
+        'home',
+        'studentWallet',
+        {},
+      );
+
+  _ida.Future<_ia8wbxze.Wallet> tutorWallet() =>
+      caller.callServerEndpoint<_ia8wbxze.Wallet>(
+        'home',
+        'tutorWallet',
+        {},
+      );
+}
+
 /// Tutor join flow: subjects, availability, application submission.
 /// {@category Endpoint}
 class EndpointTutor extends _isc.EndpointRef {
@@ -247,6 +304,7 @@ class Client extends _isc.ServerpodClientShared {
     agent = EndpointAgent(this);
     authentication = EndpointAuthentication(this);
     demo = EndpointDemo(this);
+    home = EndpointHome(this);
     tutor = EndpointTutor(this);
     greeting = EndpointGreeting(this);
   }
@@ -257,6 +315,8 @@ class Client extends _isc.ServerpodClientShared {
 
   late final EndpointDemo demo;
 
+  late final EndpointHome home;
+
   late final EndpointTutor tutor;
 
   late final EndpointGreeting greeting;
@@ -266,6 +326,7 @@ class Client extends _isc.ServerpodClientShared {
     'agent': agent,
     'authentication': authentication,
     'demo': demo,
+    'home': home,
     'tutor': tutor,
     'greeting': greeting,
   };

@@ -1,15 +1,17 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:learnease_client/learnease_client.dart';
+import 'package:provider/provider.dart';
 
 import '../../../../core/extensions/responsive_ext.dart';
-import '../../../../core/mocks/mock_data.dart';
-import '../../../../core/models/take_home.dart';
 import '../../../../core/widgets/empty_state.dart';
 import '../../../../core/widgets/filter_chips.dart';
 import '../../../../core/widgets/home/take_home_card.dart';
 import '../../../../core/widgets/hover_lift.dart';
+import '../../../../core/widgets/load_error_views.dart';
 import '../../../../core/widgets/page_header.dart';
 import '../../../../core/widgets/section_label.dart';
+import '../../providers/student/student_home_provider.dart';
 
 @RoutePage()
 class StudentHomeworkPage extends StatefulWidget {
@@ -24,15 +26,20 @@ class _StudentHomeworkPageState extends State<StudentHomeworkPage> {
 
   static const _bucketOrder = ['Overdue', 'Due soon', 'Later', 'Graded'];
 
-  List<TakeHome> get _filteredHomework {
-    final all = MockData.studentTakeHomes;
+  @override
+  void initState() {
+    super.initState();
+    context.read<StudentHomeProvider>().loadAll();
+  }
+
+  List<TakeHome> _filteredHomework(List<TakeHome> all) {
     if (_selectedFilter == null) return all;
     return all.where((th) => th.status == _selectedFilter).toList();
   }
 
-  int _countFor(TakeHomeStatus? status) {
-    if (status == null) return MockData.studentTakeHomes.length;
-    return MockData.studentTakeHomes.where((th) => th.status == status).length;
+  int _countFor(List<TakeHome> all, TakeHomeStatus? status) {
+    if (status == null) return all.length;
+    return all.where((th) => th.status == status).length;
   }
 
   String _bucketFor(TakeHome th, DateTime now) {
@@ -47,9 +54,22 @@ class _StudentHomeworkPageState extends State<StudentHomeworkPage> {
 
   @override
   Widget build(BuildContext context) {
-    final homework = _filteredHomework;
+    final provider = context.watch<StudentHomeProvider>();
+
+    if (provider.loading && provider.takeHomes.isEmpty) {
+      return const LoadingView();
+    }
+    if (provider.error != null && provider.takeHomes.isEmpty) {
+      return ErrorView(
+        message: provider.error!,
+        onRetry: () => context.read<StudentHomeProvider>().refresh(),
+      );
+    }
+
+    final allTakeHomes = provider.takeHomes;
+    final homework = _filteredHomework(allTakeHomes);
     final now = DateTime.now();
-    final openCount = MockData.studentTakeHomes
+    final openCount = allTakeHomes
         .where(
           (th) =>
               th.status == TakeHomeStatus.pending ||
@@ -77,17 +97,17 @@ class _StudentHomeworkPageState extends State<StudentHomeworkPage> {
               subtitle: 'Assignments and quizzes from your tutors',
               bottom: FilterChips<TakeHomeStatus?>(
                 options: [
-                  ('All (${_countFor(null)})', null),
+                  ('All (${_countFor(allTakeHomes, null)})', null),
                   (
-                    'Pending (${_countFor(TakeHomeStatus.pending)})',
+                    'Pending (${_countFor(allTakeHomes, TakeHomeStatus.pending)})',
                     TakeHomeStatus.pending,
                   ),
                   (
-                    'Graded (${_countFor(TakeHomeStatus.graded)})',
+                    'Graded (${_countFor(allTakeHomes, TakeHomeStatus.graded)})',
                     TakeHomeStatus.graded,
                   ),
                   (
-                    'Late (${_countFor(TakeHomeStatus.late)})',
+                    'Late (${_countFor(allTakeHomes, TakeHomeStatus.late)})',
                     TakeHomeStatus.late,
                   ),
                 ],

@@ -1,30 +1,54 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:learnease_client/learnease_client.dart';
+import 'package:provider/provider.dart';
 
 import '../../../../core/extensions/responsive_ext.dart';
-import '../../../../core/mocks/mock_data.dart';
-import '../../../../core/models/app_session.dart';
-import '../../../../core/models/take_home.dart';
 import '../../../../core/navigation/app_router.gr.dart';
 import '../../../../core/resources/app_colors.dart';
 import '../../../../core/widgets/empty_state.dart';
 import '../../../../core/widgets/home/session_card.dart';
 import '../../../../core/widgets/hover_lift.dart';
 import '../../../../core/widgets/live_session_hero.dart';
+import '../../../../core/widgets/load_error_views.dart';
 import '../../../../core/widgets/page_header.dart';
 import '../../../../core/widgets/section_label.dart';
 import '../../../../core/widgets/stat_card.dart';
+import '../../providers/student/student_home_provider.dart';
 
 @RoutePage()
-class StudentTodayPage extends StatelessWidget {
+class StudentTodayPage extends StatefulWidget {
   const StudentTodayPage({super.key});
 
   @override
+  State<StudentTodayPage> createState() => _StudentTodayPageState();
+}
+
+class _StudentTodayPageState extends State<StudentTodayPage> {
+  @override
+  void initState() {
+    super.initState();
+    context.read<StudentHomeProvider>().loadAll();
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final provider = context.watch<StudentHomeProvider>();
+
+    if (provider.loading && provider.sessions.isEmpty) {
+      return const LoadingView();
+    }
+    if (provider.error != null && provider.sessions.isEmpty) {
+      return ErrorView(
+        message: provider.error!,
+        onRetry: () => context.read<StudentHomeProvider>().refresh(),
+      );
+    }
+
     final now = DateTime.now();
     final todaySessions =
-        MockData.studentSessions
+        provider.sessions
             .where(
               (s) =>
                   s.scheduledAt.year == now.year &&
@@ -41,7 +65,7 @@ class StudentTodayPage extends StatelessWidget {
         .where((s) => s.status == SessionStatus.upcoming)
         .toList();
 
-    final pendingHomework = MockData.studentTakeHomes
+    final pendingHomework = provider.takeHomes
         .where((th) => th.status == TakeHomeStatus.pending)
         .length;
 

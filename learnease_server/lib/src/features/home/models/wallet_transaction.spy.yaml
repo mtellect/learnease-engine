@@ -1,0 +1,8 @@
+# A single wallet ledger entry (canned POC data).
+class: WalletTransaction
+fields:
+  id: String
+  description: String
+  amount: double
+  type: TransactionType
+  date: DateTime

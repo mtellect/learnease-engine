@@ -1,32 +1,57 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:learnease_client/learnease_client.dart';
+import 'package:provider/provider.dart';
 
 import 'package:learnease_flutter/core/extensions/responsive_ext.dart';
-import 'package:learnease_flutter/core/mocks/mock_data.dart';
-import 'package:learnease_flutter/core/models/app_session.dart';
 import 'package:learnease_flutter/core/navigation/app_router.gr.dart';
 import 'package:learnease_flutter/core/resources/app_colors.dart';
 import 'package:learnease_flutter/core/widgets/empty_state.dart';
 import 'package:learnease_flutter/core/widgets/home/session_card.dart';
 import 'package:learnease_flutter/core/widgets/hover_lift.dart';
 import 'package:learnease_flutter/core/widgets/live_session_hero.dart';
+import 'package:learnease_flutter/core/widgets/load_error_views.dart';
 import 'package:learnease_flutter/core/widgets/page_header.dart';
 import 'package:learnease_flutter/core/widgets/section_label.dart';
 import 'package:learnease_flutter/core/widgets/stat_card.dart';
+import '../../providers/tutor/tutor_home_provider.dart';
 
 @RoutePage()
-class TutorSchedulePage extends StatelessWidget {
+class TutorSchedulePage extends StatefulWidget {
   const TutorSchedulePage({super.key});
 
   @override
+  State<TutorSchedulePage> createState() => _TutorSchedulePageState();
+}
+
+class _TutorSchedulePageState extends State<TutorSchedulePage> {
+  @override
+  void initState() {
+    super.initState();
+    context.read<TutorHomeProvider>().loadAll();
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final provider = context.watch<TutorHomeProvider>();
+
+    if (provider.loading && provider.sessions.isEmpty) {
+      return const LoadingView();
+    }
+    if (provider.error != null && provider.sessions.isEmpty) {
+      return ErrorView(
+        message: provider.error!,
+        onRetry: () => context.read<TutorHomeProvider>().refresh(),
+      );
+    }
+
     final now = DateTime.now();
     final todayStart = DateTime(now.year, now.month, now.day);
     final todayEnd = todayStart.add(const Duration(days: 1));
     final weekEnd = todayStart.add(const Duration(days: 7));
 
-    final sessions = MockData.tutorSessions;
+    final sessions = provider.sessions;
 
     final liveSessions = sessions
         .where((s) => s.status == SessionStatus.live)

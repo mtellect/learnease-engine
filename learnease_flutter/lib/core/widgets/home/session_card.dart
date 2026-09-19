@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:learnease_client/learnease_client.dart';
 
-import '../../models/app_session.dart';
 import '../../resources/app_colors.dart';
 import '../../resources/app_text_styles.dart';
 
 class SessionCard extends StatelessWidget {
-  final AppSession session;
+  final ClassSession session;
   final VoidCallback? onTap;
   final Widget? trailing;
 

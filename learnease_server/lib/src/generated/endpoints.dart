@@ -20,6 +20,7 @@ import 'package:serverpod/serverpod.dart' as _is;
 import '../features/agent/endpoints/agent_endpoint.dart' as _inr20sn6;
 import '../features/auth/endpoints/authentication_endpoint.dart' as _i3vhwbq3;
 import '../features/demo/endpoints/demo_endpoint.dart' as _i4m24q7n;
+import '../features/home/endpoints/home_endpoint.dart' as _i0mdzs76;
 import '../features/tutor/endpoints/tutor_endpoint.dart' as _i01o0ssn;
 import '../greetings/greeting_endpoint.dart' as _il624ik7;
 
@@ -43,6 +44,12 @@ class Endpoints extends _is.EndpointDispatch {
         ..initialize(
           server,
           'demo',
+          null,
+        ),
+      'home': _i0mdzs76.HomeEndpoint()
+        ..initialize(
+          server,
+          'home',
           null,
         ),
       'tutor': _i01o0ssn.TutorEndpoint()
@@ -248,6 +255,72 @@ class Endpoints extends _is.EndpointDispatch {
                     session,
                     params['bookingId'],
                   ),
+        ),
+      },
+    );
+    connectors['home'] = _is.EndpointConnector(
+      name: 'home',
+      endpoint: endpoints['home']!,
+      methodConnectors: {
+        'studentSessions': _is.MethodConnector(
+          name: 'studentSessions',
+          params: {},
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['home'] as _i0mdzs76.HomeEndpoint)
+                  .studentSessions(session),
+        ),
+        'tutorSessions': _is.MethodConnector(
+          name: 'tutorSessions',
+          params: {},
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['home'] as _i0mdzs76.HomeEndpoint)
+                  .tutorSessions(session),
+        ),
+        'studentTakeHomes': _is.MethodConnector(
+          name: 'studentTakeHomes',
+          params: {},
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['home'] as _i0mdzs76.HomeEndpoint)
+                  .studentTakeHomes(session),
+        ),
+        'tutorTakeHomes': _is.MethodConnector(
+          name: 'tutorTakeHomes',
+          params: {},
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['home'] as _i0mdzs76.HomeEndpoint)
+                  .tutorTakeHomes(session),
+        ),
+        'studentWallet': _is.MethodConnector(
+          name: 'studentWallet',
+          params: {},
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['home'] as _i0mdzs76.HomeEndpoint)
+                  .studentWallet(session),
+        ),
+        'tutorWallet': _is.MethodConnector(
+          name: 'tutorWallet',
+          params: {},
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['home'] as _i0mdzs76.HomeEndpoint)
+                  .tutorWallet(session),
         ),
       },
     );

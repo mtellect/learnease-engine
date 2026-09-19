@@ -1,0 +1,7 @@
+# Lifecycle of a scheduled class session (mirrors the app's SessionStatus).
+enum: SessionStatus
+values:
+  - upcoming
+  - live
+  - completed
+  - cancelled

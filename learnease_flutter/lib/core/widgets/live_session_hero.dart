@@ -1,8 +1,8 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:learnease_client/learnease_client.dart';
 
-import '../models/app_session.dart';
 import '../navigation/app_router.gr.dart';
 import '../resources/app_colors.dart';
 import '../resources/app_shadows.dart';
@@ -12,7 +12,7 @@ import '../resources/app_text_styles.dart';
 ///
 /// Shared by student Today and tutor Schedule.
 class LiveSessionHero extends StatelessWidget {
-  final AppSession session;
+  final ClassSession session;
   final bool isLive;
 
   const LiveSessionHero({super.key, required this.session, this.isLive = true});

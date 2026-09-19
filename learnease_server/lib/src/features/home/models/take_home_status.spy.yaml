@@ -1,0 +1,7 @@
+# Take-home assignment lifecycle (mirrors the app's TakeHomeStatus).
+enum: TakeHomeStatus
+values:
+  - pending
+  - submitted
+  - graded
+  - late

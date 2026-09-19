@@ -1,16 +1,18 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:learnease_client/learnease_client.dart';
+import 'package:provider/provider.dart';
 
 import '../../../../core/extensions/responsive_ext.dart';
-import '../../../../core/mocks/mock_data.dart';
-import '../../../../core/models/app_session.dart';
 import '../../../../core/navigation/app_router.gr.dart';
 import '../../../../core/widgets/empty_state.dart';
 import '../../../../core/widgets/filter_chips.dart';
 import '../../../../core/widgets/home/session_card.dart';
 import '../../../../core/widgets/hover_lift.dart';
 import '../../../../core/widgets/live_session_hero.dart';
+import '../../../../core/widgets/load_error_views.dart';
 import '../../../../core/widgets/page_header.dart';
+import '../../providers/tutor/tutor_home_provider.dart';
 
 @RoutePage()
 class TutorClassesPage extends StatefulWidget {
@@ -23,21 +25,37 @@ class TutorClassesPage extends StatefulWidget {
 class _TutorClassesPageState extends State<TutorClassesPage> {
   SessionStatus? _selectedFilter;
 
-  List<AppSession> get _filteredSessions {
-    if (_selectedFilter == null) return MockData.tutorSessions;
-    return MockData.tutorSessions
-        .where((s) => s.status == _selectedFilter)
-        .toList();
+  @override
+  void initState() {
+    super.initState();
+    context.read<TutorHomeProvider>().loadAll();
   }
 
-  int _countFor(SessionStatus? status) {
-    if (status == null) return MockData.tutorSessions.length;
-    return MockData.tutorSessions.where((s) => s.status == status).length;
+  List<ClassSession> _filteredSessions(List<ClassSession> all) {
+    if (_selectedFilter == null) return all;
+    return all.where((s) => s.status == _selectedFilter).toList();
+  }
+
+  int _countFor(List<ClassSession> all, SessionStatus? status) {
+    if (status == null) return all.length;
+    return all.where((s) => s.status == status).length;
   }
 
   @override
   Widget build(BuildContext context) {
-    final sessions = _filteredSessions;
+    final provider = context.watch<TutorHomeProvider>();
+
+    if (provider.loading && provider.sessions.isEmpty) {
+      return const LoadingView();
+    }
+    if (provider.error != null && provider.sessions.isEmpty) {
+      return ErrorView(
+        message: provider.error!,
+        onRetry: () => context.read<TutorHomeProvider>().refresh(),
+      );
+    }
+
+    final sessions = _filteredSessions(provider.sessions);
 
     return Align(
       alignment: Alignment.topCenter,
@@ -52,17 +70,17 @@ class _TutorClassesPageState extends State<TutorClassesPage> {
               subtitle: 'Every session you have taught or will teach',
               bottom: FilterChips<SessionStatus?>(
                 options: [
-                  ('All (${_countFor(null)})', null),
+                  ('All (${_countFor(provider.sessions, null)})', null),
                   (
-                    'Live (${_countFor(SessionStatus.live)})',
+                    'Live (${_countFor(provider.sessions, SessionStatus.live)})',
                     SessionStatus.live,
                   ),
                   (
-                    'Upcoming (${_countFor(SessionStatus.upcoming)})',
+                    'Upcoming (${_countFor(provider.sessions, SessionStatus.upcoming)})',
                     SessionStatus.upcoming,
                   ),
                   (
-                    'Completed (${_countFor(SessionStatus.completed)})',
+                    'Completed (${_countFor(provider.sessions, SessionStatus.completed)})',
                     SessionStatus.completed,
                   ),
                 ],

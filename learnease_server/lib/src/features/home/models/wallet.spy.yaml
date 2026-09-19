@@ -1,0 +1,5 @@
+# Wallet balance plus recent ledger (canned POC data; mirrors Wallet).
+class: Wallet
+fields:
+  balance: double
+  recentTransactions: List<WalletTransaction>
