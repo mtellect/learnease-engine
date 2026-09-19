@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import 'package:learnease_client/learnease_client.dart';
 import 'package:provider/provider.dart';
 
+import '../../../../core/extensions/date_ext.dart';
 import '../../../../core/extensions/responsive_ext.dart';
 import '../../../../core/navigation/app_router.gr.dart';
 import '../../../../core/resources/app_colors.dart';
@@ -29,7 +30,10 @@ class _StudentTodayPageState extends State<StudentTodayPage> {
   @override
   void initState() {
     super.initState();
-    context.read<StudentHomeProvider>().loadAll();
+    final provider = context.read<StudentHomeProvider>();
+    // Server filters by day + sorts; take-homes load for the pending count.
+    provider.loadSessions(day: todayApiDayKey);
+    provider.loadTakeHomes();
   }
 
   @override
@@ -42,32 +46,23 @@ class _StudentTodayPageState extends State<StudentTodayPage> {
     if (provider.error != null && provider.sessions.isEmpty) {
       return ErrorView(
         message: provider.error!,
-        onRetry: () => context.read<StudentHomeProvider>().refresh(),
+        onRetry: () => context.read<StudentHomeProvider>().loadSessions(
+          day: todayApiDayKey,
+        ),
       );
     }
 
     final now = DateTime.now();
-    final todaySessions =
-        provider.sessions
-            .where(
-              (s) =>
-                  s.scheduledAt.year == now.year &&
-                  s.scheduledAt.month == now.month &&
-                  s.scheduledAt.day == now.day,
-            )
-            .toList()
-          ..sort((a, b) => a.scheduledAt.compareTo(b.scheduledAt));
-
+    // Server already filtered to today and sorted by scheduledAt.
+    final todaySessions = provider.sessions;
     final liveSessions = todaySessions
         .where((s) => s.status == SessionStatus.live)
         .toList();
     final upcomingSessions = todaySessions
         .where((s) => s.status == SessionStatus.upcoming)
         .toList();
-
-    final pendingHomework = provider.takeHomes
-        .where((th) => th.status == TakeHomeStatus.pending)
-        .length;
+    // Server-computed count (no client-side status filtering).
+    final pendingHomework = provider.takeHomeCounts?.pending ?? 0;
 
     return Align(
       alignment: Alignment.topCenter,

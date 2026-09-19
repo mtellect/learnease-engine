@@ -55,7 +55,10 @@ class ProfilePage extends StatelessWidget {
               Text(name, style: context.headingLarge),
               const SizedBox(height: 4),
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 4,
+                ),
                 decoration: BoxDecoration(
                   color: AppColors.deepGreen.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(999),
@@ -115,12 +118,12 @@ class ProfilePage extends StatelessWidget {
   }
 
   String _initial(UserRole? role) => switch (role) {
-        UserRole.student => 'S',
-        UserRole.tutor => 'T',
-        UserRole.agent => 'A',
-        UserRole.admin => 'Ad',
-        _ => 'U',
-      };
+    UserRole.student => 'S',
+    UserRole.tutor => 'T',
+    UserRole.agent => 'A',
+    UserRole.admin => 'Ad',
+    _ => 'U',
+  };
 }
 
 class _InfoCard extends StatelessWidget {

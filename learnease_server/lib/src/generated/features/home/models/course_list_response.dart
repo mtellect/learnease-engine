@@ -1,0 +1,131 @@
+/* AUTOMATICALLY GENERATED CODE DO NOT MODIFY */
+/*   To generate run: "serverpod generate"    */
+
+// ignore_for_file: implementation_imports
+// ignore_for_file: library_private_types_in_public_api
+// ignore_for_file: non_constant_identifier_names
+// ignore_for_file: public_member_api_docs
+// ignore_for_file: type_literal_in_constant_pattern
+// ignore_for_file: use_super_parameters
+// ignore_for_file: invalid_use_of_internal_member
+
+// ignore_for_file: no_leading_underscores_for_library_prefixes
+import 'package:learnease_server/src/generated/protocol.dart' as _irsozodm;
+import 'package:serverpod/serverpod.dart' as _is;
+import '../../../features/home/models/course_summary.dart' as _icq7o9wd;
+
+abstract class CourseListResponse
+    implements _is.SerializableModel, _is.ProtocolSerialization {
+  CourseListResponse._({
+    required this.items,
+    required this.pageNo,
+    required this.pageSize,
+    required this.total,
+    required this.hasMore,
+  });
+
+  factory CourseListResponse({
+    required List<_icq7o9wd.CourseSummary> items,
+    required int pageNo,
+    required int pageSize,
+    required int total,
+    required bool hasMore,
+  }) = _CourseListResponseImpl;
+
+  factory CourseListResponse.fromJson(Map<String, dynamic> jsonSerialization) {
+    return CourseListResponse(
+      items: _irsozodm.Protocol().deserialize<List<_icq7o9wd.CourseSummary>>(
+        jsonSerialization['items'],
+      ),
+      pageNo: jsonSerialization['pageNo'] as int,
+      pageSize: jsonSerialization['pageSize'] as int,
+      total: jsonSerialization['total'] as int,
+      hasMore: _is.BoolJsonExtension.fromJson(jsonSerialization['hasMore']),
+    );
+  }
+
+  List<_icq7o9wd.CourseSummary> items;
+
+  int pageNo;
+
+  int pageSize;
+
+  int total;
+
+  bool hasMore;
+
+  /// Returns a shallow copy of this [CourseListResponse]
+  /// with some or all fields replaced by the given arguments.
+  @_is.useResult
+  CourseListResponse copyWith({
+    List<_icq7o9wd.CourseSummary>? items,
+    int? pageNo,
+    int? pageSize,
+    int? total,
+    bool? hasMore,
+  });
+  @override
+  Map<String, dynamic> toJson() {
+    return {
+      '__className__': 'CourseListResponse',
+      'items': items.toJson(valueToJson: (v) => v.toJson()),
+      'pageNo': pageNo,
+      'pageSize': pageSize,
+      'total': total,
+      'hasMore': hasMore,
+    };
+  }
+
+  @override
+  Map<String, dynamic> toJsonForProtocol() {
+    return {
+      '__className__': 'CourseListResponse',
+      'items': items.toJson(valueToJson: (v) => v.toJsonForProtocol()),
+      'pageNo': pageNo,
+      'pageSize': pageSize,
+      'total': total,
+      'hasMore': hasMore,
+    };
+  }
+
+  @override
+  String toString() {
+    return _is.SerializationManager.encode(this);
+  }
+}
+
+class _CourseListResponseImpl extends CourseListResponse {
+  _CourseListResponseImpl({
+    required List<_icq7o9wd.CourseSummary> items,
+    required int pageNo,
+    required int pageSize,
+    required int total,
+    required bool hasMore,
+  }) : super._(
+         items: items,
+         pageNo: pageNo,
+         pageSize: pageSize,
+         total: total,
+         hasMore: hasMore,
+       );
+
+  /// Returns a shallow copy of this [CourseListResponse]
+  /// with some or all fields replaced by the given arguments.
+  @_is.useResult
+  @override
+  CourseListResponse copyWith({
+    List<_icq7o9wd.CourseSummary>? items,
+    int? pageNo,
+    int? pageSize,
+    int? total,
+    bool? hasMore,
+  }) {
+    return CourseListResponse(
+      items: items ?? this.items.map((e0) => e0.copyWith()).toList(),
+      pageNo: pageNo ?? this.pageNo,
+      pageSize: pageSize ?? this.pageSize,
+      total: total ?? this.total,
+      hasMore: hasMore ?? this.hasMore,
+    );
+  }
+}

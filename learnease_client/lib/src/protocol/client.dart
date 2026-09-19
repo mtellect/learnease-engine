@@ -38,8 +38,14 @@ import 'package:learnease_client/src/protocol/features/demo/models/demo_ward.dar
     as _ijkjl1qx;
 import 'package:learnease_client/src/protocol/features/home/models/class_session.dart'
     as _i7ol5je3;
+import 'package:learnease_client/src/protocol/features/home/models/course_list_response.dart'
+    as _ibzj14p0;
+import 'package:learnease_client/src/protocol/features/home/models/session_list_response.dart'
+    as _i3qeh8o7;
 import 'package:learnease_client/src/protocol/features/home/models/take_home.dart'
     as _i3b2rg3n;
+import 'package:learnease_client/src/protocol/features/home/models/take_home_list_response.dart'
+    as _i1daqww7;
 import 'package:learnease_client/src/protocol/features/home/models/wallet.dart'
     as _ia8wbxze;
 import 'package:learnease_client/src/protocol/features/tutor/models/tutor_application_request.dart'
@@ -220,6 +226,77 @@ class EndpointHome extends _isc.EndpointRef {
         'tutorWallet',
         {},
       );
+
+  /// Queryable student courses (replaces client-side _coursesOf).
+  ///
+  /// Canned POC: groups the stub sessions server-side, then applies
+  /// search/sort/page over the derived summaries.
+  _ida.Future<_ibzj14p0.CourseListResponse> getStudentCourses({
+    String? search,
+    required int pageNo,
+    required int pageSize,
+    required String orderBy,
+    required bool ascending,
+  }) => caller.callServerEndpoint<_ibzj14p0.CourseListResponse>(
+    'home',
+    'getStudentCourses',
+    {
+      'search': search,
+      'pageNo': pageNo,
+      'pageSize': pageSize,
+      'orderBy': orderBy,
+      'ascending': ascending,
+    },
+  );
+
+  /// Queryable student take-homes incl. chip counts (replaces
+  /// _filteredHomework/_countFor/_bucketFor/openCount).
+  ///
+  /// Counts are computed over the FULL set (pre-filter) so chips stay
+  /// correct regardless of the active status tab.
+  _ida.Future<_i1daqww7.TakeHomeListResponse> getStudentTakeHomes({
+    String? status,
+    String? search,
+    required int pageNo,
+    required int pageSize,
+    required String orderBy,
+    required bool ascending,
+  }) => caller.callServerEndpoint<_i1daqww7.TakeHomeListResponse>(
+    'home',
+    'getStudentTakeHomes',
+    {
+      'status': status,
+      'search': search,
+      'pageNo': pageNo,
+      'pageSize': pageSize,
+      'orderBy': orderBy,
+      'ascending': ascending,
+    },
+  );
+
+  /// Queryable student sessions (replaces client-side today/live/upcoming
+  /// slicing). Supports status filter + optional day window (yyyy-MM-dd).
+  _ida.Future<_i3qeh8o7.SessionListResponse> getStudentSessions({
+    String? status,
+    String? day,
+    String? search,
+    required int pageNo,
+    required int pageSize,
+    required String orderBy,
+    required bool ascending,
+  }) => caller.callServerEndpoint<_i3qeh8o7.SessionListResponse>(
+    'home',
+    'getStudentSessions',
+    {
+      'status': status,
+      'day': day,
+      'search': search,
+      'pageNo': pageNo,
+      'pageSize': pageSize,
+      'orderBy': orderBy,
+      'ascending': ascending,
+    },
+  );
 }
 
 /// Tutor join flow: subjects, availability, application submission.

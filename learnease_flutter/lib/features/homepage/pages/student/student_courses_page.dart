@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:learnease_client/learnease_client.dart';
@@ -24,69 +26,56 @@ class StudentCoursesPage extends StatefulWidget {
 
 class _StudentCoursesPageState extends State<StudentCoursesPage> {
   final _searchController = TextEditingController();
-  String _searchQuery = '';
+  final _scrollController = ScrollController();
+  Timer? _debounce;
 
   @override
   void initState() {
     super.initState();
-    context.read<StudentHomeProvider>().loadAll();
+    context.read<StudentHomeProvider>().loadCourses();
+    _scrollController.addListener(_onScroll);
+  }
+
+  void _onScroll() {
+    if (_scrollController.position.pixels >=
+        _scrollController.position.maxScrollExtent - 200) {
+      context.read<StudentHomeProvider>().loadMoreCourses();
+    }
+  }
+
+  void _onSearchChanged(String v) {
+    _debounce?.cancel();
+    _debounce = Timer(const Duration(milliseconds: 300), () {
+      context.read<StudentHomeProvider>().setCourseSearch(v);
+    });
   }
 
   @override
   void dispose() {
+    _debounce?.cancel();
+    _scrollController
+      ..removeListener(_onScroll)
+      ..dispose();
     _searchController.dispose();
     super.dispose();
-  }
-
-  List<_CourseData> _coursesOf(List<ClassSession> sessions) {
-    final Map<String, _CourseData> map = {};
-    for (final s in sessions) {
-      if (!map.containsKey(s.subject)) {
-        map[s.subject] = _CourseData(
-          subject: s.subject,
-          tutorName: s.tutorName,
-          totalSessions: 0,
-          completedSessions: 0,
-        );
-      }
-      final course = map[s.subject]!;
-      map[s.subject] = _CourseData(
-        subject: course.subject,
-        tutorName: course.tutorName,
-        totalSessions: course.totalSessions + 1,
-        completedSessions:
-            course.completedSessions + (s.status.name == 'completed' ? 1 : 0),
-      );
-    }
-    var list = map.values.toList();
-    if (_searchQuery.isNotEmpty) {
-      final q = _searchQuery.toLowerCase();
-      list = list
-          .where(
-            (c) =>
-                c.subject.toLowerCase().contains(q) ||
-                c.tutorName.toLowerCase().contains(q),
-          )
-          .toList();
-    }
-    return list;
   }
 
   @override
   Widget build(BuildContext context) {
     final provider = context.watch<StudentHomeProvider>();
 
-    if (provider.loading && provider.sessions.isEmpty) {
+    if (provider.loading && provider.courses.isEmpty) {
       return const LoadingView();
     }
-    if (provider.error != null && provider.sessions.isEmpty) {
+    if (provider.error != null && provider.courses.isEmpty) {
       return ErrorView(
         message: provider.error!,
-        onRetry: () => context.read<StudentHomeProvider>().refresh(),
+        onRetry: () => context.read<StudentHomeProvider>().loadCourses(),
       );
     }
 
-    final courses = _coursesOf(provider.sessions);
+    // Server-computed summaries (grouping + progress from getStudentCourses).
+    final courses = provider.courses;
     final totalSessions = courses.fold<int>(
       0,
       (sum, c) => sum + c.totalSessions,
@@ -104,6 +93,7 @@ class _StudentCoursesPageState extends State<StudentCoursesPage> {
       child: ConstrainedBox(
         constraints: BoxConstraints(maxWidth: context.maxContentWidth),
         child: ListView(
+          controller: _scrollController,
           padding: EdgeInsets.all(context.pagePadding),
           children: [
             PageHeader(
@@ -160,7 +150,7 @@ class _StudentCoursesPageState extends State<StudentCoursesPage> {
             const SizedBox(height: 20),
             TextField(
               controller: _searchController,
-              onChanged: (v) => setState(() => _searchQuery = v),
+              onChanged: _onSearchChanged,
               style: AppTextStyles.body14.copyWith(color: AppColors.ink),
               decoration: InputDecoration(
                 hintText: 'Search courses or tutors...',
@@ -168,12 +158,14 @@ class _StudentCoursesPageState extends State<StudentCoursesPage> {
                   color: AppColors.muted,
                 ),
                 prefixIcon: const Icon(Icons.search, color: AppColors.muted),
-                suffixIcon: _searchQuery.isNotEmpty
+                suffixIcon: _searchController.text.isNotEmpty
                     ? IconButton(
                         icon: const Icon(Icons.clear, size: 18),
                         onPressed: () {
                           _searchController.clear();
-                          setState(() => _searchQuery = '');
+                          context.read<StudentHomeProvider>().setCourseSearch(
+                            '',
+                          );
                         },
                       )
                     : null,
@@ -207,35 +199,24 @@ class _StudentCoursesPageState extends State<StudentCoursesPage> {
                 title: 'No courses yet',
                 message: 'Book a free demo to get started!',
               )
-            else
+            else ...[
               ...courses.map(
                 (c) => Padding(
                   padding: const EdgeInsets.only(bottom: 12),
                   child: HoverLift(child: _CourseCard(course: c)),
                 ),
               ),
+              if (provider.coursesHasMore)
+                const Padding(
+                  padding: EdgeInsets.symmetric(vertical: 12),
+                  child: Center(child: CircularProgressIndicator()),
+                ),
+            ],
           ],
         ),
       ),
     );
   }
-}
-
-class _CourseData {
-  final String subject;
-  final String tutorName;
-  final int totalSessions;
-  final int completedSessions;
-
-  const _CourseData({
-    required this.subject,
-    required this.tutorName,
-    required this.totalSessions,
-    required this.completedSessions,
-  });
-
-  double get progress =>
-      totalSessions > 0 ? completedSessions / totalSessions : 0.0;
 }
 
 /// Subject → (tile background, icon color) from the brand tokens.
@@ -253,7 +234,7 @@ class _CourseData {
 }
 
 class _CourseCard extends StatelessWidget {
-  final _CourseData course;
+  final CourseSummary course;
 
   const _CourseCard({required this.course});
 

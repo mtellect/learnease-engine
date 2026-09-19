@@ -1,0 +1,10 @@
+# Per-status take-home counts (server-computed for chips + eyebrow).
+# Replaces client-side _countFor + openCount derivations.
+class: TakeHomeCounts
+fields:
+  total: int
+  pending: int
+  submitted: int
+  graded: int
+  late: int
+  openCount: int

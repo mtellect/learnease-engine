@@ -18,6 +18,9 @@ home:
   - tutorTakeHomes:
   - studentWallet:
   - tutorWallet:
+  - getStudentCourses:
+  - getStudentTakeHomes:
+  - getStudentSessions:
 tutor:
   - listSubjects:
   - listSlots:

@@ -1,0 +1,8 @@
+# Paginated session list response (Today tab + future schedule views).
+class: SessionListResponse
+fields:
+  items: List<ClassSession>
+  pageNo: int
+  pageSize: int
+  total: int
+  hasMore: bool

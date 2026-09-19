@@ -1,0 +1,9 @@
+# Paginated course list response (student-owned result type, no generics).
+# Convention: items/pageNo/pageSize/total/hasMore repeat per endpoint.
+class: CourseListResponse
+fields:
+  items: List<CourseSummary>
+  pageNo: int
+  pageSize: int
+  total: int
+  hasMore: bool

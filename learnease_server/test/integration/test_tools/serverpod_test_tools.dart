@@ -39,8 +39,14 @@ import 'package:learnease_server/src/generated/features/demo/models/demo_ward.da
     as _itifazya;
 import 'package:learnease_server/src/generated/features/home/models/class_session.dart'
     as _imrfq3ad;
+import 'package:learnease_server/src/generated/features/home/models/course_list_response.dart'
+    as _id6kv8ta;
+import 'package:learnease_server/src/generated/features/home/models/session_list_response.dart'
+    as _i9vwnkh1;
 import 'package:learnease_server/src/generated/features/home/models/take_home.dart'
     as _i3r5e79s;
+import 'package:learnease_server/src/generated/features/home/models/take_home_list_response.dart'
+    as _ihosrioq;
 import 'package:learnease_server/src/generated/features/home/models/wallet.dart'
     as _i5oy7sv1;
 import 'package:learnease_server/src/generated/features/tutor/models/tutor_application_request.dart'
@@ -760,6 +766,135 @@ class _HomeEndpoint {
                   _localCallContext.arguments,
                 )
                 as _ida.Future<_i5oy7sv1.Wallet>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_id6kv8ta.CourseListResponse> getStudentCourses(
+    _ist.TestSessionBuilder sessionBuilder, {
+    String? search,
+    required int pageNo,
+    required int pageSize,
+    required String orderBy,
+    required bool ascending,
+  }) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'home',
+            method: 'getStudentCourses',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'home',
+          methodName: 'getStudentCourses',
+          parameters: _ist.testObjectToJson({
+            'search': search,
+            'pageNo': pageNo,
+            'pageSize': pageSize,
+            'orderBy': orderBy,
+            'ascending': ascending,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_id6kv8ta.CourseListResponse>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_ihosrioq.TakeHomeListResponse> getStudentTakeHomes(
+    _ist.TestSessionBuilder sessionBuilder, {
+    String? status,
+    String? search,
+    required int pageNo,
+    required int pageSize,
+    required String orderBy,
+    required bool ascending,
+  }) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'home',
+            method: 'getStudentTakeHomes',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'home',
+          methodName: 'getStudentTakeHomes',
+          parameters: _ist.testObjectToJson({
+            'status': status,
+            'search': search,
+            'pageNo': pageNo,
+            'pageSize': pageSize,
+            'orderBy': orderBy,
+            'ascending': ascending,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_ihosrioq.TakeHomeListResponse>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_i9vwnkh1.SessionListResponse> getStudentSessions(
+    _ist.TestSessionBuilder sessionBuilder, {
+    String? status,
+    String? day,
+    String? search,
+    required int pageNo,
+    required int pageSize,
+    required String orderBy,
+    required bool ascending,
+  }) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'home',
+            method: 'getStudentSessions',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'home',
+          methodName: 'getStudentSessions',
+          parameters: _ist.testObjectToJson({
+            'status': status,
+            'day': day,
+            'search': search,
+            'pageNo': pageNo,
+            'pageSize': pageSize,
+            'orderBy': orderBy,
+            'ascending': ascending,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_i9vwnkh1.SessionListResponse>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();

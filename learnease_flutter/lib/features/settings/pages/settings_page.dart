@@ -131,7 +131,9 @@ class _SettingsTile extends StatelessWidget {
                   children: [
                     Text(
                       title,
-                      style: AppTextStyles.label14Bold.copyWith(color: tileColor),
+                      style: AppTextStyles.label14Bold.copyWith(
+                        color: tileColor,
+                      ),
                     ),
                     const SizedBox(height: 2),
                     Text(subtitle, style: AppTextStyles.tileMeta),

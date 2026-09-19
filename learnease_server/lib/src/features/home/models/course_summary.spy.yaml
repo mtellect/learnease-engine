@@ -1,0 +1,9 @@
+# A course summary derived from a student's sessions (server-computed).
+# Replaces client-side _coursesOf grouping + progress math.
+class: CourseSummary
+fields:
+  subject: String
+  tutorName: String
+  totalSessions: int
+  completedSessions: int
+  progress: double

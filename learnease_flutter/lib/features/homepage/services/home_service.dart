@@ -27,4 +27,55 @@ class HomeService implements IHomeService {
 
   @override
   Future<Wallet> tutorWallet() => _home.tutorWallet();
+
+  @override
+  Future<CourseListResponse> getStudentCourses({
+    String? search,
+    int pageNo = 1,
+    int pageSize = 20,
+    String orderBy = 'subject',
+    bool ascending = true,
+  }) => _home.getStudentCourses(
+    search: search,
+    pageNo: pageNo,
+    pageSize: pageSize,
+    orderBy: orderBy,
+    ascending: ascending,
+  );
+
+  @override
+  Future<TakeHomeListResponse> getStudentTakeHomes({
+    String? status,
+    String? search,
+    int pageNo = 1,
+    int pageSize = 20,
+    String orderBy = 'dueDate',
+    bool ascending = true,
+  }) => _home.getStudentTakeHomes(
+    status: status,
+    search: search,
+    pageNo: pageNo,
+    pageSize: pageSize,
+    orderBy: orderBy,
+    ascending: ascending,
+  );
+
+  @override
+  Future<SessionListResponse> getStudentSessions({
+    String? status,
+    String? day,
+    String? search,
+    int pageNo = 1,
+    int pageSize = 20,
+    String orderBy = 'scheduledAt',
+    bool ascending = true,
+  }) => _home.getStudentSessions(
+    status: status,
+    day: day,
+    search: search,
+    pageNo: pageNo,
+    pageSize: pageSize,
+    orderBy: orderBy,
+    ascending: ascending,
+  );
 }

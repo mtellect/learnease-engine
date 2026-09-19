@@ -10,5 +10,11 @@ abstract class StudentHomeState with _$StudentHomeState {
     String? error,
     @Default([]) List<ClassSession> sessions,
     @Default([]) List<TakeHome> takeHomes,
+    // ── Queryable collections (server-owned) ──
+    @Default([]) List<CourseSummary> courses,
+    TakeHomeCounts? takeHomeCounts,
+    @Default(false) bool coursesHasMore,
+    @Default(false) bool takeHomesHasMore,
+    @Default(false) bool sessionsHasMore,
   }) = _StudentHomeState;
 }

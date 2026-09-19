@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:learnease_client/learnease_client.dart';
 import 'package:provider/provider.dart';
 
+import '../../../../core/extensions/date_ext.dart';
 import '../../../../core/extensions/responsive_ext.dart';
 import '../../../../core/widgets/empty_state.dart';
 import '../../../../core/widgets/filter_chips.dart';
@@ -22,30 +23,41 @@ class StudentHomeworkPage extends StatefulWidget {
 }
 
 class _StudentHomeworkPageState extends State<StudentHomeworkPage> {
-  TakeHomeStatus? _selectedFilter;
+  final _scrollController = ScrollController();
 
   static const _bucketOrder = ['Overdue', 'Due soon', 'Later', 'Graded'];
 
   @override
   void initState() {
     super.initState();
-    context.read<StudentHomeProvider>().loadAll();
+    context.read<StudentHomeProvider>().loadTakeHomes();
+    _scrollController.addListener(_onScroll);
   }
 
-  List<TakeHome> _filteredHomework(List<TakeHome> all) {
-    if (_selectedFilter == null) return all;
-    return all.where((th) => th.status == _selectedFilter).toList();
+  @override
+  void dispose() {
+    _scrollController
+      ..removeListener(_onScroll)
+      ..dispose();
+    super.dispose();
   }
 
-  int _countFor(List<TakeHome> all, TakeHomeStatus? status) {
-    if (status == null) return all.length;
-    return all.where((th) => th.status == status).length;
+  void _onScroll() {
+    if (_scrollController.position.pixels >=
+        _scrollController.position.maxScrollExtent - 200) {
+      context.read<StudentHomeProvider>().loadMoreTakeHomes();
+    }
   }
 
+  void _onFilterSelected(TakeHomeStatus? status) {
+    context.read<StudentHomeProvider>().setTakeHomeQuery(status: status);
+  }
+
+  // Client-side bucketing of the server-filtered page (display only;
+  // due-date math stays a view concern until a bucketed endpoint lands).
   String _bucketFor(TakeHome th, DateTime now) {
     if (th.status == TakeHomeStatus.graded) return 'Graded';
-    final today = DateTime(now.year, now.month, now.day);
-    if (th.status == TakeHomeStatus.late || th.dueDate.isBefore(today)) {
+    if (th.status == TakeHomeStatus.late || th.dueDate.isBefore(now.dateOnly)) {
       return 'Overdue';
     }
     if (th.dueDate.difference(now).inDays <= 3) return 'Due soon';
@@ -62,23 +74,19 @@ class _StudentHomeworkPageState extends State<StudentHomeworkPage> {
     if (provider.error != null && provider.takeHomes.isEmpty) {
       return ErrorView(
         message: provider.error!,
-        onRetry: () => context.read<StudentHomeProvider>().refresh(),
+        onRetry: () => context.read<StudentHomeProvider>().loadTakeHomes(),
       );
     }
 
-    final allTakeHomes = provider.takeHomes;
-    final homework = _filteredHomework(allTakeHomes);
+    // Server-filtered items + server-computed counts (one round-trip).
+    final selectedFilter = provider.takeHomeStatus;
+    final counts = provider.takeHomeCounts;
+    final homework = provider.takeHomes;
     final now = DateTime.now();
-    final openCount = allTakeHomes
-        .where(
-          (th) =>
-              th.status == TakeHomeStatus.pending ||
-              th.status == TakeHomeStatus.late,
-        )
-        .length;
+    final openCount = counts?.openCount ?? 0;
 
     final Map<String, List<TakeHome>> grouped = {};
-    if (_selectedFilter == null) {
+    if (selectedFilter == null) {
       for (final th in homework) {
         grouped.putIfAbsent(_bucketFor(th, now), () => []).add(th);
       }
@@ -89,6 +97,7 @@ class _StudentHomeworkPageState extends State<StudentHomeworkPage> {
       child: ConstrainedBox(
         constraints: BoxConstraints(maxWidth: context.maxContentWidth),
         child: ListView(
+          controller: _scrollController,
           padding: EdgeInsets.all(context.pagePadding),
           children: [
             PageHeader(
@@ -97,24 +106,13 @@ class _StudentHomeworkPageState extends State<StudentHomeworkPage> {
               subtitle: 'Assignments and quizzes from your tutors',
               bottom: FilterChips<TakeHomeStatus?>(
                 options: [
-                  ('All (${_countFor(allTakeHomes, null)})', null),
-                  (
-                    'Pending (${_countFor(allTakeHomes, TakeHomeStatus.pending)})',
-                    TakeHomeStatus.pending,
-                  ),
-                  (
-                    'Graded (${_countFor(allTakeHomes, TakeHomeStatus.graded)})',
-                    TakeHomeStatus.graded,
-                  ),
-                  (
-                    'Late (${_countFor(allTakeHomes, TakeHomeStatus.late)})',
-                    TakeHomeStatus.late,
-                  ),
+                  ('All (${counts?.total ?? 0})', null),
+                  ('Pending (${counts?.pending ?? 0})', TakeHomeStatus.pending),
+                  ('Graded (${counts?.graded ?? 0})', TakeHomeStatus.graded),
+                  ('Late (${counts?.late ?? 0})', TakeHomeStatus.late),
                 ],
-                selected: _selectedFilter,
-                onSelected: (status) {
-                  setState(() => _selectedFilter = status);
-                },
+                selected: selectedFilter,
+                onSelected: _onFilterSelected,
               ),
             ),
             const SizedBox(height: 20),
@@ -144,6 +142,11 @@ class _StudentHomeworkPageState extends State<StudentHomeworkPage> {
                   ),
                   const SizedBox(height: 20),
                 ],
+            if (provider.takeHomesHasMore)
+              const Padding(
+                padding: EdgeInsets.symmetric(vertical: 12),
+                child: Center(child: CircularProgressIndicator()),
+              ),
           ],
         ),
       ),

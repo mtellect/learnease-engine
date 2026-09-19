@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import 'package:learnease_client/learnease_client.dart';
 import 'package:provider/provider.dart';
 
+import 'package:learnease_flutter/core/extensions/date_ext.dart';
 import 'package:learnease_flutter/core/extensions/responsive_ext.dart';
 import 'package:learnease_flutter/core/navigation/app_router.gr.dart';
 import 'package:learnease_flutter/core/resources/app_colors.dart';
@@ -47,7 +48,7 @@ class _TutorSchedulePageState extends State<TutorSchedulePage> {
     }
 
     final now = DateTime.now();
-    final todayStart = DateTime(now.year, now.month, now.day);
+    final todayStart = now.dateOnly;
     final todayEnd = todayStart.add(const Duration(days: 1));
     final weekEnd = todayStart.add(const Duration(days: 7));
 

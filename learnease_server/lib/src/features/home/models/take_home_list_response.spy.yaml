@@ -1,0 +1,9 @@
+# Paginated take-home list response incl. chip counts (one round-trip).
+class: TakeHomeListResponse
+fields:
+  items: List<TakeHome>
+  pageNo: int
+  pageSize: int
+  total: int
+  hasMore: bool
+  counts: TakeHomeCounts

@@ -75,8 +75,7 @@ class AgentHomePage extends StatelessWidget {
           userRole: 'Agent',
           userInitial: 'M',
           isSettingsSelected: tabsRouter.activeIndex == _destinations.length,
-          onSettingsTap: () =>
-              tabsRouter.setActiveIndex(_destinations.length),
+          onSettingsTap: () => tabsRouter.setActiveIndex(_destinations.length),
           appBar: AppBar(
             title: context.isMobile
                 ? Text('Learnease', style: AppTextStyles.topBarTitle)

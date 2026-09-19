@@ -238,4 +238,239 @@ class HomeEndpoint extends Endpoint {
       ],
     );
   }
+
+  /// Queryable student courses (replaces client-side _coursesOf).
+  ///
+  /// Canned POC: groups the stub sessions server-side, then applies
+  /// search/sort/page over the derived summaries.
+  Future<CourseListResponse> getStudentCourses(
+    Session session, {
+    String? search,
+    int pageNo = 1,
+    int pageSize = 20,
+    String orderBy = 'subject',
+    bool ascending = true,
+  }) async {
+    final sessions = await studentSessions(session);
+
+    final totals = <String, int>{};
+    final completed = <String, int>{};
+    final tutorOf = <String, String>{};
+    for (final s in sessions) {
+      totals[s.subject] = (totals[s.subject] ?? 0) + 1;
+      tutorOf[s.subject] = s.tutorName;
+      if (s.status == SessionStatus.completed) {
+        completed[s.subject] = (completed[s.subject] ?? 0) + 1;
+      }
+    }
+    var summaries = totals.entries.map((e) {
+      final done = completed[e.key] ?? 0;
+      return CourseSummary(
+        subject: e.key,
+        tutorName: tutorOf[e.key] ?? '',
+        totalSessions: e.value,
+        completedSessions: done,
+        progress: e.value > 0 ? done / e.value : 0.0,
+      );
+    }).toList();
+
+    if (search != null && search.trim().isNotEmpty) {
+      final q = search.trim().toLowerCase();
+      summaries = summaries
+          .where(
+            (c) =>
+                c.subject.toLowerCase().contains(q) ||
+                c.tutorName.toLowerCase().contains(q),
+          )
+          .toList();
+    }
+
+    int compare(CourseSummary a, CourseSummary b) {
+      switch (orderBy) {
+        case 'tutorName':
+          return a.tutorName.compareTo(b.tutorName);
+        case 'progress':
+          return a.progress.compareTo(b.progress);
+        case 'totalSessions':
+          return a.totalSessions.compareTo(b.totalSessions);
+        case 'subject':
+        default:
+          return a.subject.compareTo(b.subject);
+      }
+    }
+
+    summaries.sort(compare);
+    if (!ascending) summaries = summaries.reversed.toList();
+
+    final safePage = pageNo < 1 ? 1 : pageNo;
+    final safeSize = pageSize < 1 ? 20 : pageSize;
+    final start = (safePage - 1) * safeSize;
+    final end = (start + safeSize).clamp(0, summaries.length);
+    final items = start >= summaries.length
+        ? <CourseSummary>[]
+        : summaries.sublist(start, end);
+
+    return CourseListResponse(
+      items: items,
+      pageNo: safePage,
+      pageSize: safeSize,
+      total: summaries.length,
+      hasMore: end < summaries.length,
+    );
+  }
+
+  /// Queryable student take-homes incl. chip counts (replaces
+  /// _filteredHomework/_countFor/_bucketFor/openCount).
+  ///
+  /// Counts are computed over the FULL set (pre-filter) so chips stay
+  /// correct regardless of the active status tab.
+  Future<TakeHomeListResponse> getStudentTakeHomes(
+    Session session, {
+    String? status,
+    String? search,
+    int pageNo = 1,
+    int pageSize = 20,
+    String orderBy = 'dueDate',
+    bool ascending = true,
+  }) async {
+    final all = await studentTakeHomes(session);
+
+    int countOf(String name) => all.where((t) => t.status.name == name).length;
+    final counts = TakeHomeCounts(
+      total: all.length,
+      pending: countOf('pending'),
+      submitted: countOf('submitted'),
+      graded: countOf('graded'),
+      late: countOf('late'),
+      openCount: countOf('pending') + countOf('late'),
+    );
+
+    var filtered = all.toList();
+    if (status != null && status.trim().isNotEmpty) {
+      filtered = filtered.where((t) => t.status.name == status.trim()).toList();
+    }
+    if (search != null && search.trim().isNotEmpty) {
+      final q = search.trim().toLowerCase();
+      filtered = filtered
+          .where(
+            (t) =>
+                t.title.toLowerCase().contains(q) ||
+                t.subject.toLowerCase().contains(q),
+          )
+          .toList();
+    }
+
+    int compare(TakeHome a, TakeHome b) {
+      switch (orderBy) {
+        case 'subject':
+          return a.subject.compareTo(b.subject);
+        case 'title':
+          return a.title.compareTo(b.title);
+        case 'status':
+          return a.status.name.compareTo(b.status.name);
+        case 'dueDate':
+        default:
+          return a.dueDate.compareTo(b.dueDate);
+      }
+    }
+
+    filtered.sort(compare);
+    if (!ascending) filtered = filtered.reversed.toList();
+
+    final safePage = pageNo < 1 ? 1 : pageNo;
+    final safeSize = pageSize < 1 ? 20 : pageSize;
+    final start = (safePage - 1) * safeSize;
+    final end = (start + safeSize).clamp(0, filtered.length);
+    final items = start >= filtered.length
+        ? <TakeHome>[]
+        : filtered.sublist(start, end);
+
+    return TakeHomeListResponse(
+      items: items,
+      pageNo: safePage,
+      pageSize: safeSize,
+      total: filtered.length,
+      hasMore: end < filtered.length,
+      counts: counts,
+    );
+  }
+
+  /// Queryable student sessions (replaces client-side today/live/upcoming
+  /// slicing). Supports status filter + optional day window (yyyy-MM-dd).
+  Future<SessionListResponse> getStudentSessions(
+    Session session, {
+    String? status,
+    String? day,
+    String? search,
+    int pageNo = 1,
+    int pageSize = 20,
+    String orderBy = 'scheduledAt',
+    bool ascending = true,
+  }) async {
+    final all = await studentSessions(session);
+
+    var filtered = all.toList();
+    if (status != null && status.trim().isNotEmpty) {
+      filtered = filtered.where((s) => s.status.name == status.trim()).toList();
+    }
+    if (day != null && day.trim().isNotEmpty) {
+      final parts = day.trim().split('-');
+      if (parts.length == 3) {
+        final y = int.tryParse(parts[0]);
+        final m = int.tryParse(parts[1]);
+        final d = int.tryParse(parts[2]);
+        if (y != null && m != null && d != null) {
+          filtered = filtered
+              .where(
+                (s) =>
+                    s.scheduledAt.year == y &&
+                    s.scheduledAt.month == m &&
+                    s.scheduledAt.day == d,
+              )
+              .toList();
+        }
+      }
+    }
+    if (search != null && search.trim().isNotEmpty) {
+      final q = search.trim().toLowerCase();
+      filtered = filtered
+          .where(
+            (s) =>
+                s.subject.toLowerCase().contains(q) ||
+                s.tutorName.toLowerCase().contains(q),
+          )
+          .toList();
+    }
+
+    int compare(ClassSession a, ClassSession b) {
+      switch (orderBy) {
+        case 'subject':
+          return a.subject.compareTo(b.subject);
+        case 'status':
+          return a.status.name.compareTo(b.status.name);
+        case 'scheduledAt':
+        default:
+          return a.scheduledAt.compareTo(b.scheduledAt);
+      }
+    }
+
+    filtered.sort(compare);
+    if (!ascending) filtered = filtered.reversed.toList();
+
+    final safePage = pageNo < 1 ? 1 : pageNo;
+    final safeSize = pageSize < 1 ? 20 : pageSize;
+    final start = (safePage - 1) * safeSize;
+    final end = (start + safeSize).clamp(0, filtered.length);
+    final items = start >= filtered.length
+        ? <ClassSession>[]
+        : filtered.sublist(start, end);
+
+    return SessionListResponse(
+      items: items,
+      pageNo: safePage,
+      pageSize: safeSize,
+      total: filtered.length,
+      hasMore: end < filtered.length,
+    );
+  }
 }
