@@ -4,7 +4,12 @@ import 'package:intl/intl.dart';
 
 import '../../../../core/extensions/responsive_ext.dart';
 import '../../../../core/resources/app_colors.dart';
+import '../../../../core/resources/app_shadows.dart';
 import '../../../../core/resources/app_text_styles.dart';
+import '../../../../core/widgets/empty_state.dart';
+import '../../../../core/widgets/hover_lift.dart';
+import '../../../../core/widgets/page_header.dart';
+import '../../../../core/widgets/stat_card.dart';
 
 @RoutePage()
 class AgentReportsPage extends StatelessWidget {
@@ -13,163 +18,111 @@ class AgentReportsPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final currencyFormat = NumberFormat.currency(
-      symbol: '\u20A6',
+      symbol: '₦',
       decimalDigits: 0,
     );
 
-    return ListView(
-      padding: EdgeInsets.all(context.pagePadding),
-      children: [
-        Text('Reports', style: context.headingLarge),
-        const SizedBox(height: 4),
-        Text(
-          'Agency performance and analytics',
-          style: AppTextStyles.body14.copyWith(color: AppColors.inkSoft),
-        ),
-        const SizedBox(height: 20),
-        Row(
+    return Align(
+      alignment: Alignment.topCenter,
+      child: ConstrainedBox(
+        constraints: BoxConstraints(maxWidth: context.maxContentWidth),
+        child: ListView(
+          padding: EdgeInsets.all(context.pagePadding),
           children: [
-            Expanded(
-              child: _StatCard(
-                icon: Icons.people_outlined,
-                iconBg: AppColors.surfaceTint,
+            const PageHeader(
+              eyebrow: 'Analytics',
+              title: 'Reports',
+              subtitle: 'Agency performance and analytics',
+            ),
+            const SizedBox(height: 20),
+            LayoutBuilder(
+              builder: (context, constraints) {
+                const spacing = 12.0;
+                final cardWidth = (constraints.maxWidth - spacing * 2) / 3;
+                return Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    SizedBox(
+                      width: cardWidth,
+                      child: const StatCard(
+                        icon: Icons.people_outlined,
+                        iconBackground: AppColors.surfaceTint,
+                        iconColor: AppColors.deepGreen,
+                        value: '24',
+                        label: 'Total Students',
+                      ),
+                    ),
+                    const SizedBox(width: spacing),
+                    SizedBox(
+                      width: cardWidth,
+                      child: StatCard(
+                        icon: Icons.account_balance_wallet_outlined,
+                        iconBackground: AppColors.infoBlueSoft,
+                        iconColor: AppColors.infoBlueDeep,
+                        value: currencyFormat.format(856000),
+                        label: 'Revenue',
+                      ),
+                    ),
+                    const SizedBox(width: spacing),
+                    SizedBox(
+                      width: cardWidth,
+                      child: const StatCard(
+                        icon: Icons.school_outlined,
+                        iconBackground: AppColors.goldSoft,
+                        iconColor: AppColors.goldInk,
+                        value: '142',
+                        label: 'Sessions',
+                      ),
+                    ),
+                  ],
+                );
+              },
+            ),
+            const SizedBox(height: 24),
+            HoverLift(
+              child: const _ReportCard(
+                title: 'Enrollment Trends',
+                subtitle: 'Student enrollment over the past 6 months',
+                icon: Icons.trending_up_outlined,
                 iconColor: AppColors.deepGreen,
-                value: '24',
-                label: 'Total Students',
               ),
             ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: _StatCard(
-                icon: Icons.account_balance_wallet_outlined,
-                iconBg: AppColors.infoBlueSoft,
+            const SizedBox(height: 12),
+            HoverLift(
+              child: const _ReportCard(
+                title: 'Revenue Breakdown',
+                subtitle: 'Subject-wise revenue distribution',
+                icon: Icons.pie_chart_outline,
                 iconColor: AppColors.infoBlueDeep,
-                value: currencyFormat.format(856000),
-                label: 'Revenue',
               ),
             ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: _StatCard(
-                icon: Icons.school_outlined,
-                iconBg: AppColors.goldSoft,
+            const SizedBox(height: 12),
+            HoverLift(
+              child: const _ReportCard(
+                title: 'Tutor Performance',
+                subtitle: 'Ratings and session completion rates',
+                icon: Icons.star_outline,
                 iconColor: AppColors.goldInk,
-                value: '142',
-                label: 'Sessions',
               ),
+            ),
+            const SizedBox(height: 12),
+            HoverLift(
+              child: const _ReportCard(
+                title: 'Student Retention',
+                subtitle: 'Renewal and churn analysis',
+                icon: Icons.autorenew_outlined,
+                iconColor: AppColors.deepGreen,
+              ),
+            ),
+            const SizedBox(height: 16),
+            const EmptyState(
+              icon: Icons.analytics_outlined,
+              title: 'More reports coming soon',
+              message:
+                  'Detailed analytics will be available as your data grows.',
             ),
           ],
         ),
-        const SizedBox(height: 24),
-        _ReportCard(
-          title: 'Enrollment Trends',
-          subtitle: 'Student enrollment over the past 6 months',
-          icon: Icons.trending_up_outlined,
-          iconColor: AppColors.deepGreen,
-        ),
-        const SizedBox(height: 12),
-        _ReportCard(
-          title: 'Revenue Breakdown',
-          subtitle: 'Subject-wise revenue distribution',
-          icon: Icons.pie_chart_outline,
-          iconColor: AppColors.infoBlueDeep,
-        ),
-        const SizedBox(height: 12),
-        _ReportCard(
-          title: 'Tutor Performance',
-          subtitle: 'Ratings and session completion rates',
-          icon: Icons.star_outline,
-          iconColor: AppColors.goldInk,
-        ),
-        const SizedBox(height: 12),
-        _ReportCard(
-          title: 'Student Retention',
-          subtitle: 'Renewal and churn analysis',
-          icon: Icons.autorenew_outlined,
-          iconColor: AppColors.deepGreen,
-        ),
-        const SizedBox(height: 24),
-        Container(
-          padding: const EdgeInsets.all(24),
-          decoration: BoxDecoration(
-            color: AppColors.surface,
-            borderRadius: BorderRadius.circular(14),
-            border: Border.all(color: AppColors.line),
-          ),
-          child: Column(
-            children: [
-              Icon(
-                Icons.analytics_outlined,
-                size: 48,
-                color: AppColors.dotInactive,
-              ),
-              const SizedBox(height: 12),
-              Text(
-                'More reports coming soon',
-                style: AppTextStyles.label14Bold.copyWith(
-                  color: AppColors.ink,
-                ),
-              ),
-              const SizedBox(height: 4),
-              Text(
-                'Detailed analytics will be available as your data grows.',
-                style: AppTextStyles.body14.copyWith(
-                  color: AppColors.inkSoft,
-                ),
-                textAlign: TextAlign.center,
-              ),
-            ],
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-class _StatCard extends StatelessWidget {
-  final IconData icon;
-  final Color iconBg;
-  final Color iconColor;
-  final String value;
-  final String label;
-
-  const _StatCard({
-    required this.icon,
-    required this.iconBg,
-    required this.iconColor,
-    required this.value,
-    required this.label,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: AppColors.line),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Container(
-            width: 36,
-            height: 36,
-            decoration: BoxDecoration(
-              color: iconBg,
-              borderRadius: BorderRadius.circular(8),
-            ),
-            child: Icon(icon, color: iconColor, size: 18),
-          ),
-          const SizedBox(height: 12),
-          Text(
-            value,
-            style: AppTextStyles.h1Desktop.copyWith(fontSize: 18),
-          ),
-          const SizedBox(height: 2),
-          Text(label, style: AppTextStyles.tileMeta),
-        ],
       ),
     );
   }
@@ -192,12 +145,14 @@ class _ReportCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Material(
       color: AppColors.surface,
-      borderRadius: BorderRadius.circular(14),
+      borderRadius: BorderRadius.circular(16),
       child: Container(
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(14),
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(16),
           border: Border.all(color: AppColors.line),
+          boxShadow: AppShadows.shadowSm,
         ),
         child: Row(
           children: [
@@ -206,7 +161,7 @@ class _ReportCard extends StatelessWidget {
               height: 44,
               decoration: BoxDecoration(
                 color: iconColor.withValues(alpha: 0.10),
-                borderRadius: BorderRadius.circular(10),
+                borderRadius: BorderRadius.circular(12),
               ),
               child: Icon(icon, color: iconColor, size: 22),
             ),
@@ -221,7 +176,7 @@ class _ReportCard extends StatelessWidget {
                 ],
               ),
             ),
-            Icon(
+            const Icon(
               Icons.chevron_right_rounded,
               color: AppColors.muted,
               size: 22,

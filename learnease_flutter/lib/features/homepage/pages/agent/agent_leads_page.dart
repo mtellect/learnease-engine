@@ -2,7 +2,12 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import '../../../../core/extensions/responsive_ext.dart';
 import '../../../../core/resources/app_colors.dart';
+import '../../../../core/resources/app_shadows.dart';
 import '../../../../core/resources/app_text_styles.dart';
+import '../../../../core/widgets/empty_state.dart';
+import '../../../../core/widgets/hover_lift.dart';
+import '../../../../core/widgets/page_header.dart';
+import '../../../../core/widgets/stat_card.dart';
 
 @RoutePage()
 class AgentLeadsPage extends StatelessWidget {
@@ -10,177 +15,126 @@ class AgentLeadsPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListView(
-      padding: EdgeInsets.all(context.pagePadding),
-      children: [
-        Text('Leads', style: context.headingLarge),
-        const SizedBox(height: 4),
-        Text(
-          'Prospective students and parents',
-          style: AppTextStyles.body14.copyWith(color: AppColors.inkSoft),
-        ),
-        const SizedBox(height: 20),
-        Row(
+    return Align(
+      alignment: Alignment.topCenter,
+      child: ConstrainedBox(
+        constraints: BoxConstraints(maxWidth: context.maxContentWidth),
+        child: ListView(
+          padding: EdgeInsets.all(context.pagePadding),
           children: [
-            Expanded(
-              child: _StatCard(
-                icon: Icons.person_add_outlined,
-                iconBg: AppColors.surfaceTint,
-                iconColor: AppColors.deepGreen,
-                value: '12',
-                label: 'Total Leads',
+            const PageHeader(
+              eyebrow: 'Pipeline',
+              title: 'Leads',
+              subtitle: 'Prospective students and parents',
+            ),
+            const SizedBox(height: 20),
+            LayoutBuilder(
+              builder: (context, constraints) {
+                const spacing = 12.0;
+                final cardWidth = (constraints.maxWidth - spacing * 2) / 3;
+                return Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    SizedBox(
+                      width: cardWidth,
+                      child: const StatCard(
+                        icon: Icons.person_add_outlined,
+                        iconBackground: AppColors.surfaceTint,
+                        iconColor: AppColors.deepGreen,
+                        value: '12',
+                        label: 'Total Leads',
+                      ),
+                    ),
+                    const SizedBox(width: spacing),
+                    SizedBox(
+                      width: cardWidth,
+                      child: const StatCard(
+                        icon: Icons.fiber_new_outlined,
+                        iconBackground: AppColors.infoBlueSoft,
+                        iconColor: AppColors.infoBlueDeep,
+                        value: '3',
+                        label: 'New Today',
+                      ),
+                    ),
+                    const SizedBox(width: spacing),
+                    SizedBox(
+                      width: cardWidth,
+                      child: const StatCard(
+                        icon: Icons.check_circle_outline,
+                        iconBackground: AppColors.goldSoft,
+                        iconColor: AppColors.goldInk,
+                        value: '5',
+                        label: 'Converted',
+                      ),
+                    ),
+                  ],
+                );
+              },
+            ),
+            const SizedBox(height: 24),
+            HoverLift(
+              child: _LeadCard(
+                name: 'Amina Bello',
+                phone: '+234 801 234 5678',
+                status: _LeadStatus.newLead,
+                onTap: () {},
+                onCall: () {},
               ),
             ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: _StatCard(
-                icon: Icons.fiber_new_outlined,
-                iconBg: AppColors.infoBlueSoft,
-                iconColor: AppColors.infoBlueDeep,
-                value: '3',
-                label: 'New Today',
+            const SizedBox(height: 12),
+            HoverLift(
+              child: _LeadCard(
+                name: 'Chidi Okonkwo',
+                phone: '+234 703 456 7890',
+                status: _LeadStatus.contacted,
+                onTap: () {},
+                onCall: () {},
               ),
             ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: _StatCard(
-                icon: Icons.check_circle_outline,
-                iconBg: AppColors.goldSoft,
-                iconColor: AppColors.goldInk,
-                value: '5',
-                label: 'Converted',
+            const SizedBox(height: 12),
+            HoverLift(
+              child: _LeadCard(
+                name: 'Fatima Yusuf',
+                phone: '+234 812 678 9012',
+                status: _LeadStatus.converted,
+                onTap: () {},
+                onCall: () {},
               ),
+            ),
+            const SizedBox(height: 12),
+            HoverLift(
+              child: _LeadCard(
+                name: 'Emeka Nwosu',
+                phone: '+234 908 345 6789',
+                status: _LeadStatus.newLead,
+                onTap: () {},
+                onCall: () {},
+              ),
+            ),
+            const SizedBox(height: 12),
+            HoverLift(
+              child: _LeadCard(
+                name: 'Grace Adeyemi',
+                phone: '+234 815 901 2345',
+                status: _LeadStatus.contacted,
+                onTap: () {},
+                onCall: () {},
+              ),
+            ),
+            const SizedBox(height: 16),
+            const EmptyState(
+              icon: Icons.person_add_outlined,
+              title: 'No more leads',
+              message: 'Share your booking link to attract more students.',
             ),
           ],
         ),
-        const SizedBox(height: 24),
-        _LeadCard(
-          name: 'Amina Bello',
-          phone: '+234 801 234 5678',
-          status: _LeadStatus.newLead,
-          onTap: () {},
-          onCall: () {},
-        ),
-        const SizedBox(height: 12),
-        _LeadCard(
-          name: 'Chidi Okonkwo',
-          phone: '+234 703 456 7890',
-          status: _LeadStatus.contacted,
-          onTap: () {},
-          onCall: () {},
-        ),
-        const SizedBox(height: 12),
-        _LeadCard(
-          name: 'Fatima Yusuf',
-          phone: '+234 812 678 9012',
-          status: _LeadStatus.converted,
-          onTap: () {},
-          onCall: () {},
-        ),
-        const SizedBox(height: 12),
-        _LeadCard(
-          name: 'Emeka Nwosu',
-          phone: '+234 908 345 6789',
-          status: _LeadStatus.newLead,
-          onTap: () {},
-          onCall: () {},
-        ),
-        const SizedBox(height: 12),
-        _LeadCard(
-          name: 'Grace Adeyemi',
-          phone: '+234 815 901 2345',
-          status: _LeadStatus.contacted,
-          onTap: () {},
-          onCall: () {},
-        ),
-        const SizedBox(height: 24),
-        Container(
-          padding: const EdgeInsets.all(24),
-          decoration: BoxDecoration(
-            color: AppColors.surface,
-            borderRadius: BorderRadius.circular(14),
-            border: Border.all(color: AppColors.line),
-          ),
-          child: Column(
-            children: [
-              Icon(
-                Icons.person_add_outlined,
-                size: 48,
-                color: AppColors.dotInactive,
-              ),
-              const SizedBox(height: 12),
-              Text(
-                'No more leads',
-                style: AppTextStyles.label14Bold.copyWith(
-                  color: AppColors.ink,
-                ),
-              ),
-              const SizedBox(height: 4),
-              Text(
-                'Share your booking link to attract more students.',
-                style: AppTextStyles.body14.copyWith(
-                  color: AppColors.inkSoft,
-                ),
-                textAlign: TextAlign.center,
-              ),
-            ],
-          ),
-        ),
-      ],
+      ),
     );
   }
 }
 
 enum _LeadStatus { newLead, contacted, converted }
-
-class _StatCard extends StatelessWidget {
-  final IconData icon;
-  final Color iconBg;
-  final Color iconColor;
-  final String value;
-  final String label;
-
-  const _StatCard({
-    required this.icon,
-    required this.iconBg,
-    required this.iconColor,
-    required this.value,
-    required this.label,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: AppColors.line),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Container(
-            width: 36,
-            height: 36,
-            decoration: BoxDecoration(
-              color: iconBg,
-              borderRadius: BorderRadius.circular(8),
-            ),
-            child: Icon(icon, color: iconColor, size: 18),
-          ),
-          const SizedBox(height: 12),
-          Text(
-            value,
-            style: AppTextStyles.h1Desktop.copyWith(fontSize: 18),
-          ),
-          const SizedBox(height: 2),
-          Text(label, style: AppTextStyles.tileMeta),
-        ],
-      ),
-    );
-  }
-}
 
 class _LeadCard extends StatelessWidget {
   final String name;
@@ -255,12 +209,14 @@ class _LeadCard extends StatelessWidget {
       onTap: onTap,
       child: Material(
         color: AppColors.surface,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(16),
         child: Container(
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(14),
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(16),
             border: Border.all(color: AppColors.line),
+            boxShadow: AppShadows.shadowSm,
           ),
           child: Row(
             children: [
@@ -297,7 +253,7 @@ class _LeadCard extends StatelessWidget {
                 ),
                 decoration: BoxDecoration(
                   color: _statusBg,
-                  borderRadius: BorderRadius.circular(6),
+                  borderRadius: BorderRadius.circular(999),
                 ),
                 child: Text(
                   _statusLabel,
@@ -306,7 +262,7 @@ class _LeadCard extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(width: 12),
+              const SizedBox(width: 4),
               IconButton(
                 onPressed: onCall,
                 icon: const Icon(Icons.phone_outlined, size: 20),
