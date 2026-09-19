@@ -14,14 +14,6 @@ class NotificationsPage extends StatelessWidget {
     return ListView(
       padding: EdgeInsets.all(context.pagePadding),
       children: [
-        Text('Notifications', style: context.headingLarge),
-        const SizedBox(height: 8),
-        Text(
-          'Manage how you receive notifications',
-          style: AppTextStyles.body14.copyWith(color: AppColors.inkSoft),
-        ),
-        const SizedBox(height: 24),
-
         // Push notifications
         _SectionHeader(title: 'Push Notifications'),
         const SizedBox(height: 12),

@@ -18,9 +18,6 @@ class SettingsPage extends StatelessWidget {
     return ListView(
       padding: EdgeInsets.all(context.pagePadding),
       children: [
-        Text('Settings', style: context.headingLarge),
-        const SizedBox(height: 24),
-
         // Account section
         _SectionHeader(title: 'Account'),
         const SizedBox(height: 12),
