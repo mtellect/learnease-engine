@@ -58,7 +58,13 @@ enum AppRoutePath {
 
   // Auth
   login('/login'),
-  signUp('/sign-up');
+  signUp('/sign-up'),
+
+  // Settings shell (nested under role shells)
+  settings('settings'),
+  settingsProfile('profile'),
+  settingsSettings('settings'),
+  settingsNotifications('notifications');
 
   final String path;
   const AppRoutePath(this.path);

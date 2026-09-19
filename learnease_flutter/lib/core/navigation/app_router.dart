@@ -5,12 +5,6 @@ part 'app_route_paths.dart';
 part 'custom_routes.dart';
 
 /// App router (auto_route, dey_chop convention).
-///
-/// Pages are annotated with `@RoutePage()` and grouped here with fade
-/// transitions. Guards (auth) land in Sprint 1 alongside serverpod_auth.
-/// The booking wizard lives under a shell ([DemoWizardShellRoute]) with
-/// locked, Next-only tabs; terminal pages (booked, result) stay top-level
-/// so back can never re-enter the wizard mid-flow.
 @AutoRouterConfig(replaceInRouteName: 'Page|Screen,Route')
 class AppRouter extends RootStackRouter {
   @override
@@ -104,11 +98,13 @@ class AppRouter extends RootStackRouter {
             ),
           ],
         ),
-        // Admin (simple page, no shell children yet)
+        // Admin (flat, no settings yet)
         TransitionRoute.fadeIn(
           page: AdminHomeRoute.page,
           path: AppRoutePath.homeAdmin.path,
         ),
+        // Settings (sibling to role shells)
+        ...sharedSettingsRoutes,
       ],
     ),
     // Live class shell + children
@@ -227,6 +223,28 @@ class AppRouter extends RootStackRouter {
     TransitionRoute.fadeIn(
       page: SignUpRoute.page,
       path: AppRoutePath.signUp.path,
+    ),
+  ];
+
+  List<AutoRoute> get sharedSettingsRoutes => [
+    TransitionRoute.fadeIn(
+      page: SettingsShellRoute.page,
+      path: AppRoutePath.settings.path,
+      children: [
+        TransitionRoute.fadeIn(
+          page: ProfileRoute.page,
+          path: AppRoutePath.settingsProfile.path,
+          initial: true,
+        ),
+        TransitionRoute.fadeIn(
+          page: SettingsRoute.page,
+          path: AppRoutePath.settingsSettings.path,
+        ),
+        TransitionRoute.fadeIn(
+          page: NotificationsRoute.page,
+          path: AppRoutePath.settingsNotifications.path,
+        ),
+      ],
     ),
   ];
 }

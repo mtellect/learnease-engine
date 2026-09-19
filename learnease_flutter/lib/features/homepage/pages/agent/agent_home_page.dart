@@ -5,6 +5,7 @@ import '../../../../core/navigation/app_router.gr.dart';
 import '../../../../core/resources/app_colors.dart';
 import '../../../../core/resources/app_text_styles.dart';
 import '../../../../core/widgets/responsive_shell_layout.dart';
+import '../../../../core/widgets/settings_footer_button.dart';
 import '../../../../core/widgets/side_nav_rail.dart';
 
 @RoutePage()
@@ -74,15 +75,18 @@ class AgentHomePage extends StatelessWidget {
               const SizedBox(width: 8),
               Padding(
                 padding: const EdgeInsets.only(right: 16),
-                child: CircleAvatar(
-                  radius: 16,
-                  backgroundColor: AppColors.infoBlue,
-                  child: const Text(
-                    'A',
-                    style: TextStyle(
-                      color: AppColors.surface,
-                      fontSize: 13,
-                      fontWeight: FontWeight.w700,
+                child: GestureDetector(
+                  onTap: () => context.router.push(const SettingsShellRoute()),
+                  child: CircleAvatar(
+                    radius: 16,
+                    backgroundColor: AppColors.infoBlue,
+                    child: const Text(
+                      'A',
+                      style: TextStyle(
+                        color: AppColors.surface,
+                        fontSize: 13,
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
                   ),
                 ),
@@ -90,6 +94,7 @@ class AgentHomePage extends StatelessWidget {
             ],
           ),
           body: child,
+          bottom: const SettingsFooterButton(),
         );
       },
     );

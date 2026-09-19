@@ -328,19 +328,23 @@ class _RailItemState extends State<_RailItem>
                     // Mobile label below icon
                     if (!isDesktop)
                       Positioned(
+                        left: 0,
+                        right: 0,
                         bottom: 4,
-                        child: Text(
-                          d.label,
-                          style: AppTextStyles.label11Bold.copyWith(
-                            color: isSelected
-                                ? AppColors.deepGreen
-                                : _isHovered
-                                    ? AppColors.ink
-                                    : AppColors.muted,
-                            fontSize: 9,
+                        child: Center(
+                          child: Text(
+                            d.label,
+                            style: AppTextStyles.label11Bold.copyWith(
+                              color: isSelected
+                                  ? AppColors.deepGreen
+                                  : _isHovered
+                                      ? AppColors.ink
+                                      : AppColors.muted,
+                              fontSize: 9,
+                            ),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
                           ),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
                         ),
                       ),
                   ],

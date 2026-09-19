@@ -13,6 +13,7 @@ class ResponsiveShellLayout extends StatelessWidget {
   final ValueChanged<int> onDestinationSelected;
   final PreferredSizeWidget? appBar;
   final Widget body;
+  final Widget? bottom;
 
   const ResponsiveShellLayout({
     super.key,
@@ -21,6 +22,7 @@ class ResponsiveShellLayout extends StatelessWidget {
     required this.onDestinationSelected,
     this.appBar,
     required this.body,
+    this.bottom,
   });
 
   @override
@@ -40,6 +42,7 @@ class ResponsiveShellLayout extends StatelessWidget {
       onDestinationSelected: onDestinationSelected,
       appBar: appBar,
       body: body,
+      bottom: bottom,
     );
   }
 }
@@ -94,6 +97,7 @@ class _DesktopLayout extends StatelessWidget {
   final ValueChanged<int> onDestinationSelected;
   final PreferredSizeWidget? appBar;
   final Widget body;
+  final Widget? bottom;
 
   const _DesktopLayout({
     required this.destinations,
@@ -101,6 +105,7 @@ class _DesktopLayout extends StatelessWidget {
     required this.onDestinationSelected,
     this.appBar,
     required this.body,
+    this.bottom,
   });
 
   @override
@@ -114,6 +119,7 @@ class _DesktopLayout extends StatelessWidget {
             destinations: destinations,
             selectedIndex: selectedIndex,
             onDestinationSelected: onDestinationSelected,
+            bottom: bottom,
           ),
           // ── Main content area ──
           Expanded(
