@@ -111,7 +111,7 @@ class _TabItem extends StatelessWidget {
           color: isSelected
               ? AppColors.deepGreen.withValues(alpha: 0.08)
               : Colors.transparent,
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: BorderRadius.circular(30),
           border: isSelected
               ? Border.all(
                   color: AppColors.deepGreen.withValues(alpha: 0.2),
