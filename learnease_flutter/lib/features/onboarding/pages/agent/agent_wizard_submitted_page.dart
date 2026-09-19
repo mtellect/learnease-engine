@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:get_it/get_it.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../core/extensions/responsive_ext.dart';
@@ -11,8 +12,20 @@ import '../../providers/agent/agent_wizard_provider.dart';
 import '../../widgets/wizard_card.dart';
 
 @RoutePage()
-class AgentWizardSubmittedPage extends StatelessWidget {
+class AgentWizardSubmittedPage extends StatelessWidget
+    implements AutoRouteWrapper {
   const AgentWizardSubmittedPage({super.key});
+
+  // The submitted route is a top-level sibling of the wizard shell, so the
+  // shell's provider scope does not cover it. Re-expose the same singleton
+  // (which still holds the submission result) here.
+  @override
+  Widget wrappedRoute(BuildContext context) {
+    return ChangeNotifierProvider(
+      create: (_) => GetIt.instance<AgentWizardProvider>(),
+      child: this,
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
