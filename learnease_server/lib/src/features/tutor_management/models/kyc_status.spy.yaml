@@ -1,0 +1,6 @@
+# KYC gate for a tutor (POC ch.5.1 / 14.1). KYC must pass before any demo.
+enum: KycStatus
+values:
+  - pending
+  - verified
+  - failed

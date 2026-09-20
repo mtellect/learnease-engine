@@ -28,6 +28,8 @@ import '../features/enrollment/endpoints/enrollment_endpoint.dart' as _i1u3wd5m;
 import '../features/home/endpoints/home_endpoint.dart' as _i0mdzs76;
 import '../features/live/endpoints/live_endpoint.dart' as _ik6zlz2e;
 import '../features/tutor/endpoints/tutor_endpoint.dart' as _i01o0ssn;
+import '../features/tutor_management/endpoints/tutor_management_endpoint.dart'
+    as _it1l8w8c;
 import '../greetings/greeting_endpoint.dart' as _il624ik7;
 
 class Endpoints extends _is.EndpointDispatch {
@@ -74,6 +76,12 @@ class Endpoints extends _is.EndpointDispatch {
         ..initialize(
           server,
           'tutor',
+          null,
+        ),
+      'tutorManagement': _it1l8w8c.TutorManagementEndpoint()
+        ..initialize(
+          server,
+          'tutorManagement',
           null,
         ),
       'greeting': _il624ik7.GreetingEndpoint()
@@ -1044,6 +1052,219 @@ class Endpoints extends _is.EndpointDispatch {
                     session,
                     params['request'],
                   ),
+        ),
+      },
+    );
+    connectors['tutorManagement'] = _is.EndpointConnector(
+      name: 'tutorManagement',
+      endpoint: endpoints['tutorManagement']!,
+      methodConnectors: {
+        'listApplications': _is.MethodConnector(
+          name: 'listApplications',
+          params: {
+            'status': _is.ParameterDescription(
+              name: 'status',
+              type: _is.getType<String?>(),
+              nullable: true,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['tutorManagement']
+                          as _it1l8w8c.TutorManagementEndpoint)
+                      .listApplications(
+                        session,
+                        status: params['status'],
+                      ),
+        ),
+        'approveApplication': _is.MethodConnector(
+          name: 'approveApplication',
+          params: {
+            'id': _is.ParameterDescription(
+              name: 'id',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['tutorManagement']
+                          as _it1l8w8c.TutorManagementEndpoint)
+                      .approveApplication(
+                        session,
+                        params['id'],
+                      ),
+        ),
+        'rejectApplication': _is.MethodConnector(
+          name: 'rejectApplication',
+          params: {
+            'id': _is.ParameterDescription(
+              name: 'id',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['tutorManagement']
+                          as _it1l8w8c.TutorManagementEndpoint)
+                      .rejectApplication(
+                        session,
+                        params['id'],
+                      ),
+        ),
+        'listOffers': _is.MethodConnector(
+          name: 'listOffers',
+          params: {
+            'tutorId': _is.ParameterDescription(
+              name: 'tutorId',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['tutorManagement']
+                          as _it1l8w8c.TutorManagementEndpoint)
+                      .listOffers(
+                        session,
+                        params['tutorId'],
+                      ),
+        ),
+        'acceptOffer': _is.MethodConnector(
+          name: 'acceptOffer',
+          params: {
+            'offerId': _is.ParameterDescription(
+              name: 'offerId',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['tutorManagement']
+                          as _it1l8w8c.TutorManagementEndpoint)
+                      .acceptOffer(
+                        session,
+                        params['offerId'],
+                      ),
+        ),
+        'declineOffer': _is.MethodConnector(
+          name: 'declineOffer',
+          params: {
+            'offerId': _is.ParameterDescription(
+              name: 'offerId',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['tutorManagement']
+                          as _it1l8w8c.TutorManagementEndpoint)
+                      .declineOffer(
+                        session,
+                        params['offerId'],
+                      ),
+        ),
+        'getEarnings': _is.MethodConnector(
+          name: 'getEarnings',
+          params: {
+            'tutorId': _is.ParameterDescription(
+              name: 'tutorId',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['tutorManagement']
+                          as _it1l8w8c.TutorManagementEndpoint)
+                      .getEarnings(
+                        session,
+                        params['tutorId'],
+                      ),
+        ),
+        'requestWithdrawal': _is.MethodConnector(
+          name: 'requestWithdrawal',
+          params: {
+            'tutorId': _is.ParameterDescription(
+              name: 'tutorId',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'amount': _is.ParameterDescription(
+              name: 'amount',
+              type: _is.getType<double>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['tutorManagement']
+                          as _it1l8w8c.TutorManagementEndpoint)
+                      .requestWithdrawal(
+                        session,
+                        params['tutorId'],
+                        params['amount'],
+                      ),
+        ),
+        'reassignTutor': _is.MethodConnector(
+          name: 'reassignTutor',
+          params: {
+            'subjectLineId': _is.ParameterDescription(
+              name: 'subjectLineId',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'tutorId': _is.ParameterDescription(
+              name: 'tutorId',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'tutorName': _is.ParameterDescription(
+              name: 'tutorName',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['tutorManagement']
+                          as _it1l8w8c.TutorManagementEndpoint)
+                      .reassignTutor(
+                        session,
+                        params['subjectLineId'],
+                        params['tutorId'],
+                        params['tutorName'],
+                      ),
         ),
       },
     );

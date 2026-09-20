@@ -51,6 +51,8 @@ import 'package:learnease_server/src/generated/features/enrollment/models/resche
     as _i0jl8fap;
 import 'package:learnease_server/src/generated/features/enrollment/models/session_attendance.dart'
     as _ij8ghyml;
+import 'package:learnease_server/src/generated/features/enrollment/models/subject_line.dart'
+    as _iel6fbsv;
 import 'package:learnease_server/src/generated/features/home/models/class_session.dart'
     as _imrfq3ad;
 import 'package:learnease_server/src/generated/features/home/models/course_list_response.dart'
@@ -81,6 +83,14 @@ import 'package:learnease_server/src/generated/features/tutor/models/tutor_slot_
     as _ii4lbtbx;
 import 'package:learnease_server/src/generated/features/tutor/models/tutor_subject_option.dart'
     as _i3okxvsy;
+import 'package:learnease_server/src/generated/features/tutor_management/models/tutor_application.dart'
+    as _iz23zqw9;
+import 'package:learnease_server/src/generated/features/tutor_management/models/tutor_earnings_summary.dart'
+    as _i8e3x47s;
+import 'package:learnease_server/src/generated/features/tutor_management/models/tutor_offer.dart'
+    as _i2y5om2g;
+import 'package:learnease_server/src/generated/features/tutor_management/models/withdrawal_result.dart'
+    as _iiox2s5e;
 import 'package:learnease_server/src/generated/greetings/greeting.dart'
     as _ibff4hfp;
 import 'package:serverpod/serverpod.dart' as _is;
@@ -227,6 +237,8 @@ class TestEndpoints {
 
   late final _TutorEndpoint tutor;
 
+  late final _TutorManagementEndpoint tutorManagement;
+
   late final _GreetingEndpoint greeting;
 }
 
@@ -262,6 +274,10 @@ class _InternalTestEndpoints extends TestEndpoints
       serializationManager,
     );
     tutor = _TutorEndpoint(
+      endpoints,
+      serializationManager,
+    );
+    tutorManagement = _TutorManagementEndpoint(
       endpoints,
       serializationManager,
     );
@@ -1749,6 +1765,306 @@ class _TutorEndpoint {
                   _localCallContext.arguments,
                 )
                 as _ida.Future<_i7nlrpdl.TutorApplicationResult>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+}
+
+class _TutorManagementEndpoint {
+  _TutorManagementEndpoint(
+    this._endpointDispatch,
+    this._serializationManager,
+  );
+
+  final _is.EndpointDispatch _endpointDispatch;
+
+  final _is.SerializationManager _serializationManager;
+
+  _ida.Future<List<_iz23zqw9.TutorApplication>> listApplications(
+    _ist.TestSessionBuilder sessionBuilder, {
+    String? status,
+  }) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'tutorManagement',
+            method: 'listApplications',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'tutorManagement',
+          methodName: 'listApplications',
+          parameters: _ist.testObjectToJson({'status': status}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<List<_iz23zqw9.TutorApplication>>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_iz23zqw9.TutorApplication> approveApplication(
+    _ist.TestSessionBuilder sessionBuilder,
+    String id,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'tutorManagement',
+            method: 'approveApplication',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'tutorManagement',
+          methodName: 'approveApplication',
+          parameters: _ist.testObjectToJson({'id': id}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_iz23zqw9.TutorApplication>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_iz23zqw9.TutorApplication> rejectApplication(
+    _ist.TestSessionBuilder sessionBuilder,
+    String id,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'tutorManagement',
+            method: 'rejectApplication',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'tutorManagement',
+          methodName: 'rejectApplication',
+          parameters: _ist.testObjectToJson({'id': id}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_iz23zqw9.TutorApplication>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<List<_i2y5om2g.TutorOffer>> listOffers(
+    _ist.TestSessionBuilder sessionBuilder,
+    String tutorId,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'tutorManagement',
+            method: 'listOffers',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'tutorManagement',
+          methodName: 'listOffers',
+          parameters: _ist.testObjectToJson({'tutorId': tutorId}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<List<_i2y5om2g.TutorOffer>>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_i2y5om2g.TutorOffer> acceptOffer(
+    _ist.TestSessionBuilder sessionBuilder,
+    String offerId,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'tutorManagement',
+            method: 'acceptOffer',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'tutorManagement',
+          methodName: 'acceptOffer',
+          parameters: _ist.testObjectToJson({'offerId': offerId}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_i2y5om2g.TutorOffer>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_i2y5om2g.TutorOffer> declineOffer(
+    _ist.TestSessionBuilder sessionBuilder,
+    String offerId,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'tutorManagement',
+            method: 'declineOffer',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'tutorManagement',
+          methodName: 'declineOffer',
+          parameters: _ist.testObjectToJson({'offerId': offerId}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_i2y5om2g.TutorOffer>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_i8e3x47s.TutorEarningsSummary> getEarnings(
+    _ist.TestSessionBuilder sessionBuilder,
+    String tutorId,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'tutorManagement',
+            method: 'getEarnings',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'tutorManagement',
+          methodName: 'getEarnings',
+          parameters: _ist.testObjectToJson({'tutorId': tutorId}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_i8e3x47s.TutorEarningsSummary>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_iiox2s5e.WithdrawalResult> requestWithdrawal(
+    _ist.TestSessionBuilder sessionBuilder,
+    String tutorId,
+    double amount,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'tutorManagement',
+            method: 'requestWithdrawal',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'tutorManagement',
+          methodName: 'requestWithdrawal',
+          parameters: _ist.testObjectToJson({
+            'tutorId': tutorId,
+            'amount': amount,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_iiox2s5e.WithdrawalResult>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_iel6fbsv.SubjectLine> reassignTutor(
+    _ist.TestSessionBuilder sessionBuilder,
+    String subjectLineId,
+    String tutorId,
+    String tutorName,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'tutorManagement',
+            method: 'reassignTutor',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'tutorManagement',
+          methodName: 'reassignTutor',
+          parameters: _ist.testObjectToJson({
+            'subjectLineId': subjectLineId,
+            'tutorId': tutorId,
+            'tutorName': tutorName,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_iel6fbsv.SubjectLine>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();

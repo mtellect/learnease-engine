@@ -3,7 +3,7 @@
 // ignore_for_file: type=lint
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
-part of 'tutor_application.dart';
+part of 'tutor_application_draft.dart';
 
 // **************************************************************************
 // FreezedGenerator
@@ -12,20 +12,20 @@ part of 'tutor_application.dart';
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
-mixin _$TutorApplication {
+mixin _$TutorApplicationDraft {
 
  String? get fullName; String? get phone; String? get email; List<String> get subjectCodes; List<String> get availableSlots; bool get kycSubmitted;
-/// Create a copy of TutorApplication
+/// Create a copy of TutorApplicationDraft
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
-$TutorApplicationCopyWith<TutorApplication> get copyWith => _$TutorApplicationCopyWithImpl<TutorApplication>(this as TutorApplication, _$identity);
+$TutorApplicationDraftCopyWith<TutorApplicationDraft> get copyWith => _$TutorApplicationDraftCopyWithImpl<TutorApplicationDraft>(this as TutorApplicationDraft, _$identity);
 
 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is TutorApplication&&(identical(other.fullName, fullName) || other.fullName == fullName)&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.email, email) || other.email == email)&&const DeepCollectionEquality().equals(other.subjectCodes, subjectCodes)&&const DeepCollectionEquality().equals(other.availableSlots, availableSlots)&&(identical(other.kycSubmitted, kycSubmitted) || other.kycSubmitted == kycSubmitted));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TutorApplicationDraft&&(identical(other.fullName, fullName) || other.fullName == fullName)&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.email, email) || other.email == email)&&const DeepCollectionEquality().equals(other.subjectCodes, subjectCodes)&&const DeepCollectionEquality().equals(other.availableSlots, availableSlots)&&(identical(other.kycSubmitted, kycSubmitted) || other.kycSubmitted == kycSubmitted));
 }
 
 
@@ -34,15 +34,15 @@ int get hashCode => Object.hash(runtimeType,fullName,phone,email,const DeepColle
 
 @override
 String toString() {
-  return 'TutorApplication(fullName: $fullName, phone: $phone, email: $email, subjectCodes: $subjectCodes, availableSlots: $availableSlots, kycSubmitted: $kycSubmitted)';
+  return 'TutorApplicationDraft(fullName: $fullName, phone: $phone, email: $email, subjectCodes: $subjectCodes, availableSlots: $availableSlots, kycSubmitted: $kycSubmitted)';
 }
 
 
 }
 
 /// @nodoc
-abstract mixin class $TutorApplicationCopyWith<$Res>  {
-  factory $TutorApplicationCopyWith(TutorApplication value, $Res Function(TutorApplication) _then) = _$TutorApplicationCopyWithImpl;
+abstract mixin class $TutorApplicationDraftCopyWith<$Res>  {
+  factory $TutorApplicationDraftCopyWith(TutorApplicationDraft value, $Res Function(TutorApplicationDraft) _then) = _$TutorApplicationDraftCopyWithImpl;
 @useResult
 $Res call({
  String? fullName, String? phone, String? email, List<String> subjectCodes, List<String> availableSlots, bool kycSubmitted
@@ -53,14 +53,14 @@ $Res call({
 
 }
 /// @nodoc
-class _$TutorApplicationCopyWithImpl<$Res>
-    implements $TutorApplicationCopyWith<$Res> {
-  _$TutorApplicationCopyWithImpl(this._self, this._then);
+class _$TutorApplicationDraftCopyWithImpl<$Res>
+    implements $TutorApplicationDraftCopyWith<$Res> {
+  _$TutorApplicationDraftCopyWithImpl(this._self, this._then);
 
-  final TutorApplication _self;
-  final $Res Function(TutorApplication) _then;
+  final TutorApplicationDraft _self;
+  final $Res Function(TutorApplicationDraft) _then;
 
-/// Create a copy of TutorApplication
+/// Create a copy of TutorApplicationDraft
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? fullName = freezed,Object? phone = freezed,Object? email = freezed,Object? subjectCodes = null,Object? availableSlots = null,Object? kycSubmitted = null,}) {
   return _then(_self.copyWith(
@@ -77,8 +77,8 @@ as bool,
 }
 
 
-/// Adds pattern-matching-related methods to [TutorApplication].
-extension TutorApplicationPatterns on TutorApplication {
+/// Adds pattern-matching-related methods to [TutorApplicationDraft].
+extension TutorApplicationDraftPatterns on TutorApplicationDraft {
 /// A variant of `map` that fallback to returning `orElse`.
 ///
 /// It is equivalent to doing:
@@ -91,10 +91,10 @@ extension TutorApplicationPatterns on TutorApplication {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _TutorApplication value)?  $default,{required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _TutorApplicationDraft value)?  $default,{required TResult orElse(),}){
 final _that = this;
 switch (_that) {
-case _TutorApplication() when $default != null:
+case _TutorApplicationDraft() when $default != null:
 return $default(_that);case _:
   return orElse();
 
@@ -113,10 +113,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _TutorApplication value)  $default,){
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _TutorApplicationDraft value)  $default,){
 final _that = this;
 switch (_that) {
-case _TutorApplication():
+case _TutorApplicationDraft():
 return $default(_that);case _:
   throw StateError('Unexpected subclass');
 
@@ -134,10 +134,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _TutorApplication value)?  $default,){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _TutorApplicationDraft value)?  $default,){
 final _that = this;
 switch (_that) {
-case _TutorApplication() when $default != null:
+case _TutorApplicationDraft() when $default != null:
 return $default(_that);case _:
   return null;
 
@@ -157,7 +157,7 @@ return $default(_that);case _:
 
 @optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String? fullName,  String? phone,  String? email,  List<String> subjectCodes,  List<String> availableSlots,  bool kycSubmitted)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
-case _TutorApplication() when $default != null:
+case _TutorApplicationDraft() when $default != null:
 return $default(_that.fullName,_that.phone,_that.email,_that.subjectCodes,_that.availableSlots,_that.kycSubmitted);case _:
   return orElse();
 
@@ -178,7 +178,7 @@ return $default(_that.fullName,_that.phone,_that.email,_that.subjectCodes,_that.
 
 @optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String? fullName,  String? phone,  String? email,  List<String> subjectCodes,  List<String> availableSlots,  bool kycSubmitted)  $default,) {final _that = this;
 switch (_that) {
-case _TutorApplication():
+case _TutorApplicationDraft():
 return $default(_that.fullName,_that.phone,_that.email,_that.subjectCodes,_that.availableSlots,_that.kycSubmitted);case _:
   throw StateError('Unexpected subclass');
 
@@ -198,7 +198,7 @@ return $default(_that.fullName,_that.phone,_that.email,_that.subjectCodes,_that.
 
 @optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String? fullName,  String? phone,  String? email,  List<String> subjectCodes,  List<String> availableSlots,  bool kycSubmitted)?  $default,) {final _that = this;
 switch (_that) {
-case _TutorApplication() when $default != null:
+case _TutorApplicationDraft() when $default != null:
 return $default(_that.fullName,_that.phone,_that.email,_that.subjectCodes,_that.availableSlots,_that.kycSubmitted);case _:
   return null;
 
@@ -210,8 +210,8 @@ return $default(_that.fullName,_that.phone,_that.email,_that.subjectCodes,_that.
 /// @nodoc
 
 
-class _TutorApplication implements TutorApplication {
-  const _TutorApplication({this.fullName, this.phone, this.email, final  List<String> subjectCodes = const [], final  List<String> availableSlots = const [], this.kycSubmitted = false}): _subjectCodes = subjectCodes,_availableSlots = availableSlots;
+class _TutorApplicationDraft implements TutorApplicationDraft {
+  const _TutorApplicationDraft({this.fullName, this.phone, this.email, final  List<String> subjectCodes = const [], final  List<String> availableSlots = const [], this.kycSubmitted = false}): _subjectCodes = subjectCodes,_availableSlots = availableSlots;
   
 
 @override final  String? fullName;
@@ -233,17 +233,17 @@ class _TutorApplication implements TutorApplication {
 
 @override@JsonKey() final  bool kycSubmitted;
 
-/// Create a copy of TutorApplication
+/// Create a copy of TutorApplicationDraft
 /// with the given fields replaced by the non-null parameter values.
 @override @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
-_$TutorApplicationCopyWith<_TutorApplication> get copyWith => __$TutorApplicationCopyWithImpl<_TutorApplication>(this, _$identity);
+_$TutorApplicationDraftCopyWith<_TutorApplicationDraft> get copyWith => __$TutorApplicationDraftCopyWithImpl<_TutorApplicationDraft>(this, _$identity);
 
 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _TutorApplication&&(identical(other.fullName, fullName) || other.fullName == fullName)&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.email, email) || other.email == email)&&const DeepCollectionEquality().equals(other._subjectCodes, _subjectCodes)&&const DeepCollectionEquality().equals(other._availableSlots, _availableSlots)&&(identical(other.kycSubmitted, kycSubmitted) || other.kycSubmitted == kycSubmitted));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _TutorApplicationDraft&&(identical(other.fullName, fullName) || other.fullName == fullName)&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.email, email) || other.email == email)&&const DeepCollectionEquality().equals(other._subjectCodes, _subjectCodes)&&const DeepCollectionEquality().equals(other._availableSlots, _availableSlots)&&(identical(other.kycSubmitted, kycSubmitted) || other.kycSubmitted == kycSubmitted));
 }
 
 
@@ -252,15 +252,15 @@ int get hashCode => Object.hash(runtimeType,fullName,phone,email,const DeepColle
 
 @override
 String toString() {
-  return 'TutorApplication(fullName: $fullName, phone: $phone, email: $email, subjectCodes: $subjectCodes, availableSlots: $availableSlots, kycSubmitted: $kycSubmitted)';
+  return 'TutorApplicationDraft(fullName: $fullName, phone: $phone, email: $email, subjectCodes: $subjectCodes, availableSlots: $availableSlots, kycSubmitted: $kycSubmitted)';
 }
 
 
 }
 
 /// @nodoc
-abstract mixin class _$TutorApplicationCopyWith<$Res> implements $TutorApplicationCopyWith<$Res> {
-  factory _$TutorApplicationCopyWith(_TutorApplication value, $Res Function(_TutorApplication) _then) = __$TutorApplicationCopyWithImpl;
+abstract mixin class _$TutorApplicationDraftCopyWith<$Res> implements $TutorApplicationDraftCopyWith<$Res> {
+  factory _$TutorApplicationDraftCopyWith(_TutorApplicationDraft value, $Res Function(_TutorApplicationDraft) _then) = __$TutorApplicationDraftCopyWithImpl;
 @override @useResult
 $Res call({
  String? fullName, String? phone, String? email, List<String> subjectCodes, List<String> availableSlots, bool kycSubmitted
@@ -271,17 +271,17 @@ $Res call({
 
 }
 /// @nodoc
-class __$TutorApplicationCopyWithImpl<$Res>
-    implements _$TutorApplicationCopyWith<$Res> {
-  __$TutorApplicationCopyWithImpl(this._self, this._then);
+class __$TutorApplicationDraftCopyWithImpl<$Res>
+    implements _$TutorApplicationDraftCopyWith<$Res> {
+  __$TutorApplicationDraftCopyWithImpl(this._self, this._then);
 
-  final _TutorApplication _self;
-  final $Res Function(_TutorApplication) _then;
+  final _TutorApplicationDraft _self;
+  final $Res Function(_TutorApplicationDraft) _then;
 
-/// Create a copy of TutorApplication
+/// Create a copy of TutorApplicationDraft
 /// with the given fields replaced by the non-null parameter values.
 @override @pragma('vm:prefer-inline') $Res call({Object? fullName = freezed,Object? phone = freezed,Object? email = freezed,Object? subjectCodes = null,Object? availableSlots = null,Object? kycSubmitted = null,}) {
-  return _then(_TutorApplication(
+  return _then(_TutorApplicationDraft(
 fullName: freezed == fullName ? _self.fullName : fullName // ignore: cast_nullable_to_non_nullable
 as String?,phone: freezed == phone ? _self.phone : phone // ignore: cast_nullable_to_non_nullable
 as String?,email: freezed == email ? _self.email : email // ignore: cast_nullable_to_non_nullable

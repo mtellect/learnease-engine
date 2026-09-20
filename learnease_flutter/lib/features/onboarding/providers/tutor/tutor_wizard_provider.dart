@@ -1,11 +1,11 @@
 import 'package:flutter/foundation.dart';
 import 'package:learnease_client/learnease_client.dart';
 
-import '../../models/tutor_application.dart';
+import '../../models/tutor_application_draft.dart';
 import '../../services/i_tutor_join_service.dart';
 import 'tutor_wizard_provider_state.dart';
 
-export '../../models/tutor_application.dart';
+export '../../models/tutor_application_draft.dart';
 
 /// Tutor join wizard logic (dey_chop provider convention).
 class TutorWizardProvider extends ValueNotifier<TutorWizardProviderState> {
@@ -18,7 +18,7 @@ class TutorWizardProvider extends ValueNotifier<TutorWizardProviderState> {
   List<TutorSubjectOption> get subjects => value.subjects;
   List<TutorSlotOption> get slots => value.slots;
   TutorApplicationResult? get result => value.result;
-  TutorApplication get application => value.application;
+  TutorApplicationDraft get application => value.application;
 
   void _updateState(
     TutorWizardProviderState Function(TutorWizardProviderState) cb,

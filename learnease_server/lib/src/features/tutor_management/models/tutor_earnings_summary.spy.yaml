@@ -1,0 +1,10 @@
+# Tutor earnings summary: wallet + PND breakdown + accrual entries (ch.5.4).
+class: TutorEarningsSummary
+fields:
+  wallet: Wallet
+  totalEarned: double
+  thisMonth: double
+  pndLocked: double
+  pndReleasable: double
+  pndWithdrawable: double
+  entries: List<TutorEarning>

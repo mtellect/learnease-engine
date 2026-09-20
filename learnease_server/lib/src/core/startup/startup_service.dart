@@ -16,6 +16,8 @@ import 'package:learnease_server/src/features/live/services/i_live_service.dart'
 import 'package:learnease_server/src/features/live/services/live_service.dart';
 import 'package:learnease_server/src/features/tutor/services/i_tutor_service.dart';
 import 'package:learnease_server/src/features/tutor/services/tutor_service.dart';
+import 'package:learnease_server/src/features/tutor_management/services/i_tutor_management_service.dart';
+import 'package:learnease_server/src/features/tutor_management/services/tutor_management_service.dart';
 
 final getIt = GetIt.instance;
 
@@ -66,6 +68,11 @@ class StartupService implements IStartUpService {
     }
     if (!getIt.isRegistered<IEnrollmentService>()) {
       getIt.registerLazySingleton<IEnrollmentService>(EnrollmentService.new);
+    }
+    if (!getIt.isRegistered<ITutorManagementService>()) {
+      getIt.registerLazySingleton<ITutorManagementService>(
+        TutorManagementService.new,
+      );
     }
   }
 

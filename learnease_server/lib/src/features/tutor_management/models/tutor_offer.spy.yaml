@@ -1,0 +1,15 @@
+# A tutor assignment offer: accept/decline within the 12h/4h window (ch.5.2).
+# Tutors may serve many agents; [agentName]/[rate] are per-agent (ch.5.3).
+class: TutorOffer
+fields:
+  id: String
+  tutorId: String
+  tutorName: String
+  studentName: String
+  subject: String
+  agentId: String
+  agentName: String
+  rate: double
+  proposedStart: DateTime
+  expiresAt: DateTime
+  status: OfferStatus

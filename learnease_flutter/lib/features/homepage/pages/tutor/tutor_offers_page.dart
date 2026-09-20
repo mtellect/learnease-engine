@@ -1,5 +1,8 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
+import 'package:learnease_client/learnease_client.dart';
+import 'package:provider/provider.dart';
 
 import '../../../../core/extensions/responsive_ext.dart';
 import '../../../../core/resources/app_colors.dart';
@@ -8,13 +11,33 @@ import '../../../../core/resources/app_text_styles.dart';
 import '../../../../core/widgets/empty_state.dart';
 import '../../../../core/widgets/hover_lift.dart';
 import '../../../../core/widgets/page_header.dart';
+import '../../../tutor_management/providers/tutor_management_provider.dart';
 
+/// Assignment offer queue (POC ch.5.2): accept/decline within the window.
 @RoutePage()
-class TutorOffersPage extends StatelessWidget {
+class TutorOffersPage extends StatefulWidget {
   const TutorOffersPage({super.key});
 
   @override
+  State<TutorOffersPage> createState() => _TutorOffersPageState();
+}
+
+class _TutorOffersPageState extends State<TutorOffersPage> {
+  static const _tutorId = 'tutor-jane';
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      context.read<TutorManagementProvider>().loadOffers(_tutorId);
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final provider = context.watch<TutorManagementProvider>();
+    final offers = provider.offers;
+
     return Align(
       alignment: Alignment.topCenter,
       child: ConstrainedBox(
@@ -22,27 +45,43 @@ class TutorOffersPage extends StatelessWidget {
         child: ListView(
           padding: EdgeInsets.all(context.pagePadding),
           children: [
-            const PageHeader(
-              eyebrow: '1 pending',
+            PageHeader(
+              eyebrow: '${offers.length} pending',
               title: 'Offers',
               subtitle: 'Accept or decline new tutoring requests',
             ),
             const SizedBox(height: 20),
-            HoverLift(
-              child: _OfferCard(
-                studentName: 'Emily Johnson',
-                subject: 'Advanced Mathematics',
-                proposedTime: 'Tuesday, Sep 23 · 3:00 PM – 4:30 PM',
-                onAccept: () {},
-                onDecline: () {},
+            if (provider.loading && offers.isEmpty)
+              const Center(child: CircularProgressIndicator())
+            else if (provider.error != null && offers.isEmpty)
+              EmptyState(
+                icon: Icons.error_outline,
+                title: 'Failed to load offers',
+                message: provider.error!,
+              )
+            else if (offers.isEmpty)
+              const EmptyState(
+                icon: Icons.inbox_outlined,
+                title: 'No more pending offers',
+                message: 'New requests will appear here.',
+              )
+            else
+              ...offers.map(
+                (offer) => Padding(
+                  padding: const EdgeInsets.only(bottom: 16),
+                  child: HoverLift(
+                    child: _OfferCard(
+                      offer: offer,
+                      onAccept: () => context
+                          .read<TutorManagementProvider>()
+                          .acceptOffer(offer.id),
+                      onDecline: () => context
+                          .read<TutorManagementProvider>()
+                          .declineOffer(offer.id),
+                    ),
+                  ),
+                ),
               ),
-            ),
-            const SizedBox(height: 16),
-            const EmptyState(
-              icon: Icons.inbox_outlined,
-              title: 'No more pending offers',
-              message: 'New requests will appear here.',
-            ),
           ],
         ),
       ),
@@ -51,22 +90,19 @@ class TutorOffersPage extends StatelessWidget {
 }
 
 class _OfferCard extends StatelessWidget {
-  final String studentName;
-  final String subject;
-  final String proposedTime;
+  final TutorOffer offer;
   final VoidCallback onAccept;
   final VoidCallback onDecline;
 
   const _OfferCard({
-    required this.studentName,
-    required this.subject,
-    required this.proposedTime,
+    required this.offer,
     required this.onAccept,
     required this.onDecline,
   });
 
   @override
   Widget build(BuildContext context) {
+    final time = DateFormat('EEE, d MMM · h:mm a').format(offer.proposedStart);
     return Material(
       color: AppColors.surface,
       borderRadius: BorderRadius.circular(16),
@@ -87,7 +123,7 @@ class _OfferCard extends StatelessWidget {
                   radius: 22,
                   backgroundColor: AppColors.deepGreen.withValues(alpha: 0.1),
                   child: Text(
-                    studentName[0],
+                    offer.studentName.isNotEmpty ? offer.studentName[0] : '?',
                     style: AppTextStyles.buttonText.copyWith(
                       fontSize: 16,
                       color: AppColors.deepGreen,
@@ -99,9 +135,12 @@ class _OfferCard extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(studentName, style: AppTextStyles.tileTitle),
+                      Text(offer.studentName, style: AppTextStyles.tileTitle),
                       const SizedBox(height: 2),
-                      Text(subject, style: AppTextStyles.tileMeta),
+                      Text(
+                        '${offer.subject} · ${offer.agentName}',
+                        style: AppTextStyles.tileMeta,
+                      ),
                     ],
                   ),
                 ),
@@ -115,7 +154,7 @@ class _OfferCard extends StatelessWidget {
                     borderRadius: BorderRadius.circular(999),
                   ),
                   child: Text(
-                    'New',
+                    '₦${offer.rate.toStringAsFixed(0)}/session',
                     style: AppTextStyles.label11Bold.copyWith(
                       color: AppColors.goldInk,
                     ),
@@ -143,10 +182,7 @@ class _OfferCard extends StatelessWidget {
                   ),
                   const SizedBox(width: 8),
                   Flexible(
-                    child: Text(
-                      proposedTime,
-                      style: AppTextStyles.label13Bold,
-                    ),
+                    child: Text(time, style: AppTextStyles.label13Bold),
                   ),
                 ],
               ),

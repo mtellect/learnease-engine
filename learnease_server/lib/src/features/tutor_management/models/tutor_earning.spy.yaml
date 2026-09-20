@@ -1,0 +1,10 @@
+# A per-session accrual entry, PND-locked to cycle end (POC ch.5.4).
+class: TutorEarning
+fields:
+  id: String
+  sessionId: String
+  subject: String
+  studentName: String
+  date: DateTime
+  amount: double
+  state: PndState

@@ -48,5 +48,15 @@ tutor:
   - listSubjects:
   - listSlots:
   - submitApplication:
+tutorManagement:
+  - listApplications:
+  - approveApplication:
+  - rejectApplication:
+  - listOffers:
+  - acceptOffer:
+  - declineOffer:
+  - getEarnings:
+  - requestWithdrawal:
+  - reassignTutor:
 greeting:
   - hello:

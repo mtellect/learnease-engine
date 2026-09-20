@@ -11,6 +11,8 @@ import 'package:learnease_flutter/features/authentication/services/authenticatio
 import 'package:learnease_flutter/features/authentication/providers/authentication_provider.dart';
 import 'package:learnease_flutter/features/enrollment/services/enrollment_service.dart';
 import 'package:learnease_flutter/features/enrollment/providers/enrollment_provider.dart';
+import 'package:learnease_flutter/features/tutor_management/services/tutor_management_service.dart';
+import 'package:learnease_flutter/features/tutor_management/providers/tutor_management_provider.dart';
 import 'package:learnease_flutter/features/homepage/services/home_service.dart';
 import 'package:learnease_flutter/features/whiteboard/services/room_service.dart';
 import 'package:learnease_flutter/features/whiteboard/services/livekit_room_adapter.dart';
@@ -107,6 +109,13 @@ class StartUpService implements IStartUpService {
         () => EnrollmentService(enrollment: getIt<Client>().enrollment),
       );
     }
+    if (!getIt.isRegistered<ITutorManagementService>()) {
+      getIt.registerLazySingleton<ITutorManagementService>(
+        () => TutorManagementService(
+          tutorManagement: getIt<Client>().tutorManagement,
+        ),
+      );
+    }
   }
 
   @override
@@ -149,6 +158,11 @@ class StartUpService implements IStartUpService {
     if (!getIt.isRegistered<EnrollmentProvider>()) {
       getIt.registerLazySingleton<EnrollmentProvider>(
         () => EnrollmentProvider(getIt<IEnrollmentService>()),
+      );
+    }
+    if (!getIt.isRegistered<TutorManagementProvider>()) {
+      getIt.registerLazySingleton<TutorManagementProvider>(
+        () => TutorManagementProvider(getIt<ITutorManagementService>()),
       );
     }
     // RoomProvider is per-session (created by the whiteboard shell with its

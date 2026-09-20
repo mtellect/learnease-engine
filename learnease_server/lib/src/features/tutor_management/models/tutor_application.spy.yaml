@@ -1,0 +1,12 @@
+# A tutor's application awaiting agent approval (POC ch.5.1).
+class: TutorApplication
+fields:
+  id: String
+  fullName: String
+  email: String
+  phone: String
+  subjectCodes: List<String>
+  kycStatus: KycStatus
+  status: ApplicationStatus
+  demoEligible: bool
+  submittedAt: DateTime

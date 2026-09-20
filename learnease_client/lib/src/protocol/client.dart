@@ -50,6 +50,8 @@ import 'package:learnease_client/src/protocol/features/enrollment/models/resched
     as _ihoqd8jd;
 import 'package:learnease_client/src/protocol/features/enrollment/models/session_attendance.dart'
     as _isf0q0dc;
+import 'package:learnease_client/src/protocol/features/enrollment/models/subject_line.dart'
+    as _i3abkvni;
 import 'package:learnease_client/src/protocol/features/home/models/class_session.dart'
     as _i7ol5je3;
 import 'package:learnease_client/src/protocol/features/home/models/course_list_response.dart'
@@ -80,6 +82,14 @@ import 'package:learnease_client/src/protocol/features/tutor/models/tutor_slot_o
     as _ix4bn4pt;
 import 'package:learnease_client/src/protocol/features/tutor/models/tutor_subject_option.dart'
     as _ianvc5ui;
+import 'package:learnease_client/src/protocol/features/tutor_management/models/tutor_application.dart'
+    as _ijfczekv;
+import 'package:learnease_client/src/protocol/features/tutor_management/models/tutor_earnings_summary.dart'
+    as _i7t2hjq5;
+import 'package:learnease_client/src/protocol/features/tutor_management/models/tutor_offer.dart'
+    as _i902s9sm;
+import 'package:learnease_client/src/protocol/features/tutor_management/models/withdrawal_result.dart'
+    as _imoiln8u;
 import 'package:learnease_client/src/protocol/greetings/greeting.dart'
     as _ieutb3y9;
 import 'package:serverpod_client/serverpod_client.dart' as _isc;
@@ -587,6 +597,100 @@ class EndpointTutor extends _isc.EndpointRef {
   );
 }
 
+/// Approval queue, assignment offers, PND earnings and replacement.
+/// {@category Endpoint}
+class EndpointTutorManagement extends _isc.EndpointRef {
+  EndpointTutorManagement(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'tutorManagement';
+
+  /// Agent approval queue: tutor applications, optionally filtered by status.
+  _ida.Future<List<_ijfczekv.TutorApplication>> listApplications({
+    String? status,
+  }) => caller.callServerEndpoint<List<_ijfczekv.TutorApplication>>(
+    'tutorManagement',
+    'listApplications',
+    {'status': status},
+  );
+
+  /// Approves an application; demo-eligible only when KYC has passed (5.1).
+  _ida.Future<_ijfczekv.TutorApplication> approveApplication(String id) =>
+      caller.callServerEndpoint<_ijfczekv.TutorApplication>(
+        'tutorManagement',
+        'approveApplication',
+        {'id': id},
+      );
+
+  /// Rejects an application (5.1).
+  _ida.Future<_ijfczekv.TutorApplication> rejectApplication(String id) =>
+      caller.callServerEndpoint<_ijfczekv.TutorApplication>(
+        'tutorManagement',
+        'rejectApplication',
+        {'id': id},
+      );
+
+  /// A tutor's pending assignment offers (5.2/5.3).
+  _ida.Future<List<_i902s9sm.TutorOffer>> listOffers(String tutorId) =>
+      caller.callServerEndpoint<List<_i902s9sm.TutorOffer>>(
+        'tutorManagement',
+        'listOffers',
+        {'tutorId': tutorId},
+      );
+
+  /// Accepts an assignment offer (first-accepted wins) (5.2).
+  _ida.Future<_i902s9sm.TutorOffer> acceptOffer(String offerId) =>
+      caller.callServerEndpoint<_i902s9sm.TutorOffer>(
+        'tutorManagement',
+        'acceptOffer',
+        {'offerId': offerId},
+      );
+
+  /// Declines an assignment offer (5.2).
+  _ida.Future<_i902s9sm.TutorOffer> declineOffer(String offerId) =>
+      caller.callServerEndpoint<_i902s9sm.TutorOffer>(
+        'tutorManagement',
+        'declineOffer',
+        {'offerId': offerId},
+      );
+
+  /// Tutor earnings: wallet + PND breakdown + per-session accruals (5.4).
+  _ida.Future<_i7t2hjq5.TutorEarningsSummary> getEarnings(String tutorId) =>
+      caller.callServerEndpoint<_i7t2hjq5.TutorEarningsSummary>(
+        'tutorManagement',
+        'getEarnings',
+        {'tutorId': tutorId},
+      );
+
+  /// Requests a withdrawal under the hybrid rules (5.4 / 8.3).
+  _ida.Future<_imoiln8u.WithdrawalResult> requestWithdrawal(
+    String tutorId,
+    double amount,
+  ) => caller.callServerEndpoint<_imoiln8u.WithdrawalResult>(
+    'tutorManagement',
+    'requestWithdrawal',
+    {
+      'tutorId': tutorId,
+      'amount': amount,
+    },
+  );
+
+  /// Reassigns a subject line to a replacement tutor, preserving history (5.5).
+  _ida.Future<_i3abkvni.SubjectLine> reassignTutor(
+    String subjectLineId,
+    String tutorId,
+    String tutorName,
+  ) => caller.callServerEndpoint<_i3abkvni.SubjectLine>(
+    'tutorManagement',
+    'reassignTutor',
+    {
+      'subjectLineId': subjectLineId,
+      'tutorId': tutorId,
+      'tutorName': tutorName,
+    },
+  );
+}
+
 /// This is an example endpoint that returns a greeting message through
 /// its [hello] method.
 /// {@category Endpoint}
@@ -639,6 +743,7 @@ class Client extends _isc.ServerpodClientShared {
     home = EndpointHome(this);
     live = EndpointLive(this);
     tutor = EndpointTutor(this);
+    tutorManagement = EndpointTutorManagement(this);
     greeting = EndpointGreeting(this);
   }
 
@@ -656,6 +761,8 @@ class Client extends _isc.ServerpodClientShared {
 
   late final EndpointTutor tutor;
 
+  late final EndpointTutorManagement tutorManagement;
+
   late final EndpointGreeting greeting;
 
   @override
@@ -667,6 +774,7 @@ class Client extends _isc.ServerpodClientShared {
     'home': home,
     'live': live,
     'tutor': tutor,
+    'tutorManagement': tutorManagement,
     'greeting': greeting,
   };
 

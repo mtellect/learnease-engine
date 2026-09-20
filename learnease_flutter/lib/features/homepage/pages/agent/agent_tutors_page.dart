@@ -1,8 +1,10 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:learnease_client/learnease_client.dart';
 import 'package:provider/provider.dart';
 
 import '../../providers/agent/agent_home_provider.dart';
+import '../../../tutor_management/providers/tutor_management_provider.dart';
 import '../../../../core/extensions/responsive_ext.dart';
 import '../../../../core/resources/app_colors.dart';
 import '../../../../core/resources/app_shadows.dart';
@@ -28,6 +30,9 @@ class _AgentTutorsPageState extends State<AgentTutorsPage> {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _load();
+      context.read<TutorManagementProvider>().loadApplications(
+        status: 'pending',
+      );
     });
   }
 
@@ -107,6 +112,11 @@ class _AgentTutorsPageState extends State<AgentTutorsPage> {
               ),
             ),
             const SizedBox(height: 20),
+            _PendingApprovals(
+              applications: context
+                  .watch<TutorManagementProvider>()
+                  .applications,
+            ),
             if (loading)
               const Center(child: CircularProgressIndicator())
             else if (error != null)
@@ -271,6 +281,132 @@ class _TutorCard extends StatelessWidget {
                       ),
                     ),
                   ],
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Pending tutor applications awaiting agent approval (POC ch.5.1).
+class _PendingApprovals extends StatelessWidget {
+  final List<TutorApplication> applications;
+
+  const _PendingApprovals({required this.applications});
+
+  @override
+  Widget build(BuildContext context) {
+    if (applications.isEmpty) return const SizedBox.shrink();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          'Pending approvals (${applications.length})',
+          style: AppTextStyles.tileTitle,
+        ),
+        const SizedBox(height: 12),
+        ...applications.map(
+          (a) => Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: HoverLift(child: _ApprovalCard(application: a)),
+          ),
+        ),
+        const SizedBox(height: 12),
+      ],
+    );
+  }
+}
+
+class _ApprovalCard extends StatelessWidget {
+  final TutorApplication application;
+
+  const _ApprovalCard({required this.application});
+
+  @override
+  Widget build(BuildContext context) {
+    final kycOk = application.kycStatus == KycStatus.verified;
+    return Material(
+      color: AppColors.surface,
+      borderRadius: BorderRadius.circular(16),
+      child: Container(
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: AppColors.line),
+          boxShadow: AppShadows.shadowSm,
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        application.fullName,
+                        style: AppTextStyles.tileTitle,
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        '${application.subjectCodes.join(', ')} · '
+                        '${application.email}',
+                        style: AppTextStyles.tileMeta,
+                      ),
+                    ],
+                  ),
+                ),
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 4,
+                  ),
+                  decoration: BoxDecoration(
+                    color: kycOk ? AppColors.surfaceTint : AppColors.goldSoft,
+                    borderRadius: BorderRadius.circular(999),
+                  ),
+                  child: Text(
+                    kycOk ? 'KYC verified' : 'KYC pending',
+                    style: AppTextStyles.label11Bold.copyWith(
+                      color: kycOk ? AppColors.deepGreen : AppColors.goldInk,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 14),
+            Row(
+              children: [
+                Expanded(
+                  child: OutlinedButton(
+                    onPressed: () => context
+                        .read<TutorManagementProvider>()
+                        .rejectApplication(application.id),
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: AppColors.error,
+                      side: const BorderSide(color: AppColors.error),
+                      shape: const StadiumBorder(),
+                    ),
+                    child: const Text('Reject'),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: FilledButton(
+                    onPressed: () => context
+                        .read<TutorManagementProvider>()
+                        .approveApplication(application.id),
+                    style: FilledButton.styleFrom(
+                      backgroundColor: AppColors.deepGreen,
+                      foregroundColor: Colors.white,
+                    ),
+                    child: const Text('Approve'),
+                  ),
                 ),
               ],
             ),

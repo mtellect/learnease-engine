@@ -10,6 +10,7 @@ abstract class TutorHomeState with _$TutorHomeState {
     String? error,
     @Default([]) List<ClassSession> sessions,
     @Default([]) List<TakeHome> takeHomes,
+    @Default([]) List<TutorStudent> students,
     Wallet? wallet,
   }) = _TutorHomeState;
 }

@@ -18,6 +18,7 @@ class TutorHomeProvider extends SafeValueNotifier<TutorHomeState> {
   String? get error => value.error;
   List<ClassSession> get sessions => value.sessions;
   List<TakeHome> get takeHomes => value.takeHomes;
+  List<TutorStudent> get students => value.students;
   Wallet? get wallet => value.wallet;
 
   void _updateState(
@@ -31,12 +32,14 @@ class TutorHomeProvider extends SafeValueNotifier<TutorHomeState> {
       final sessions = await _service.tutorSessions();
       final takeHomes = await _service.tutorTakeHomes();
       final wallet = await _service.tutorWallet();
+      final students = (await _service.getTutorStudents()).items;
       _loaded = true;
       _updateState(
         (s) => s.copyWith(
           sessions: sessions,
           takeHomes: takeHomes,
           wallet: wallet,
+          students: students,
           loading: false,
         ),
       );

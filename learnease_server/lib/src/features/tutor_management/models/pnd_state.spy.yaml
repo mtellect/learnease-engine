@@ -1,0 +1,7 @@
+# PND state machine: posted (locked) -> releasable -> withdrawable (ch.5.4/8.2).
+enum: PndState
+values:
+  - posted
+  - releasable
+  - withdrawable
+  - contested

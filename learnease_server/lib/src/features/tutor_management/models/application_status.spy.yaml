@@ -1,0 +1,6 @@
+# Tutor application review state (POC ch.5.1).
+enum: ApplicationStatus
+values:
+  - pending
+  - approved
+  - rejected

@@ -2,7 +2,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../providers/agent/agent_home_provider.dart';
+import '../../providers/tutor/tutor_home_provider.dart';
 import '../../../../core/extensions/responsive_ext.dart';
 import '../../../../core/resources/app_colors.dart';
 import '../../../../core/resources/app_shadows.dart';
@@ -32,7 +32,7 @@ class _TutorStudentsPageState extends State<TutorStudentsPage> {
   }
 
   void _load() {
-    context.read<AgentHomeProvider>().loadAll(search: _searchQuery);
+    context.read<TutorHomeProvider>().loadAll();
   }
 
   String _relativeTime(DateTime dt) {
@@ -50,8 +50,18 @@ class _TutorStudentsPageState extends State<TutorStudentsPage> {
 
   @override
   Widget build(BuildContext context) {
-    final provider = context.watch<AgentHomeProvider>();
-    final tutors = provider.tutors;
+    final provider = context.watch<TutorHomeProvider>();
+    final all = provider.students;
+    final query = _searchQuery.toLowerCase();
+    final tutors = query.isEmpty
+        ? all
+        : all
+              .where(
+                (s) =>
+                    s.name.toLowerCase().contains(query) ||
+                    s.subjects.any((sub) => sub.toLowerCase().contains(query)),
+              )
+              .toList();
     final loading = provider.loading;
     final error = provider.error;
 

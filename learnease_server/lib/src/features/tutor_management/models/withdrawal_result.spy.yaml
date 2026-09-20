@@ -1,0 +1,7 @@
+# Result of a tutor withdrawal request (POC ch.5.4 / 8.3).
+class: WithdrawalResult
+fields:
+  id: String
+  amount: double
+  status: WithdrawalStatus
+  message: String

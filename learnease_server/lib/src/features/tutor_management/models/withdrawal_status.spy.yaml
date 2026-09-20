@@ -1,0 +1,6 @@
+# Hybrid withdrawal outcome: auto-approved or manual 48h review (ch.8.3).
+enum: WithdrawalStatus
+values:
+  - autoApproved
+  - underReview
+  - awaitingFunds

@@ -37,6 +37,10 @@ import 'package:learnease_server/src/generated/features/tutor/models/tutor_slot_
     as _ii4lbtbx;
 import 'package:learnease_server/src/generated/features/tutor/models/tutor_subject_option.dart'
     as _i3okxvsy;
+import 'package:learnease_server/src/generated/features/tutor_management/models/tutor_application.dart'
+    as _iz23zqw9;
+import 'package:learnease_server/src/generated/features/tutor_management/models/tutor_offer.dart'
+    as _i2y5om2g;
 import 'package:serverpod/protocol.dart' as _isp;
 import 'package:serverpod/serverpod.dart' as _is;
 import 'features/agent/models/agent_application_request.dart' as _ixkygguu;
@@ -94,6 +98,16 @@ import 'features/tutor/models/tutor_application_request.dart' as _i53im2ri;
 import 'features/tutor/models/tutor_application_result.dart' as _i5tole5j;
 import 'features/tutor/models/tutor_slot_option.dart' as _i3tfg0sf;
 import 'features/tutor/models/tutor_subject_option.dart' as _ic4tqu40;
+import 'features/tutor_management/models/application_status.dart' as _ipr3b0fc;
+import 'features/tutor_management/models/kyc_status.dart' as _i2tgup2p;
+import 'features/tutor_management/models/pnd_state.dart' as _iijx3w19;
+import 'features/tutor_management/models/tutor_application.dart' as _ibhw8vc6;
+import 'features/tutor_management/models/tutor_earning.dart' as _i5cacf68;
+import 'features/tutor_management/models/tutor_earnings_summary.dart'
+    as _i00sjas1;
+import 'features/tutor_management/models/tutor_offer.dart' as _i0zfrlzt;
+import 'features/tutor_management/models/withdrawal_result.dart' as _i3a0j25m;
+import 'features/tutor_management/models/withdrawal_status.dart' as _iejtmec7;
 import 'greetings/greeting.dart' as _izw8z7ou;
 export 'features/agent/models/agent_application_request.dart';
 export 'features/agent/models/agent_application_result.dart';
@@ -150,6 +164,15 @@ export 'features/tutor/models/tutor_application_request.dart';
 export 'features/tutor/models/tutor_application_result.dart';
 export 'features/tutor/models/tutor_slot_option.dart';
 export 'features/tutor/models/tutor_subject_option.dart';
+export 'features/tutor_management/models/application_status.dart';
+export 'features/tutor_management/models/kyc_status.dart';
+export 'features/tutor_management/models/pnd_state.dart';
+export 'features/tutor_management/models/tutor_application.dart';
+export 'features/tutor_management/models/tutor_earning.dart';
+export 'features/tutor_management/models/tutor_earnings_summary.dart';
+export 'features/tutor_management/models/tutor_offer.dart';
+export 'features/tutor_management/models/withdrawal_result.dart';
+export 'features/tutor_management/models/withdrawal_status.dart';
 export 'greetings/greeting.dart';
 
 class Protocol extends _is.DatabaseSerializationManager {
@@ -354,6 +377,33 @@ class Protocol extends _is.DatabaseSerializationManager {
     }
     if (t == _ic4tqu40.TutorSubjectOption) {
       return _ic4tqu40.TutorSubjectOption.fromJson(data) as T;
+    }
+    if (t == _ipr3b0fc.ApplicationStatus) {
+      return _ipr3b0fc.ApplicationStatus.fromJson(data) as T;
+    }
+    if (t == _i2tgup2p.KycStatus) {
+      return _i2tgup2p.KycStatus.fromJson(data) as T;
+    }
+    if (t == _iijx3w19.PndState) {
+      return _iijx3w19.PndState.fromJson(data) as T;
+    }
+    if (t == _ibhw8vc6.TutorApplication) {
+      return _ibhw8vc6.TutorApplication.fromJson(data) as T;
+    }
+    if (t == _i5cacf68.TutorEarning) {
+      return _i5cacf68.TutorEarning.fromJson(data) as T;
+    }
+    if (t == _i00sjas1.TutorEarningsSummary) {
+      return _i00sjas1.TutorEarningsSummary.fromJson(data) as T;
+    }
+    if (t == _i0zfrlzt.TutorOffer) {
+      return _i0zfrlzt.TutorOffer.fromJson(data) as T;
+    }
+    if (t == _i3a0j25m.WithdrawalResult) {
+      return _i3a0j25m.WithdrawalResult.fromJson(data) as T;
+    }
+    if (t == _iejtmec7.WithdrawalStatus) {
+      return _iejtmec7.WithdrawalStatus.fromJson(data) as T;
     }
     if (t == _izw8z7ou.Greeting) {
       return _izw8z7ou.Greeting.fromJson(data) as T;
@@ -585,6 +635,40 @@ class Protocol extends _is.DatabaseSerializationManager {
       return (data != null ? _ic4tqu40.TutorSubjectOption.fromJson(data) : null)
           as T;
     }
+    if (t == _is.getType<_ipr3b0fc.ApplicationStatus?>()) {
+      return (data != null ? _ipr3b0fc.ApplicationStatus.fromJson(data) : null)
+          as T;
+    }
+    if (t == _is.getType<_i2tgup2p.KycStatus?>()) {
+      return (data != null ? _i2tgup2p.KycStatus.fromJson(data) : null) as T;
+    }
+    if (t == _is.getType<_iijx3w19.PndState?>()) {
+      return (data != null ? _iijx3w19.PndState.fromJson(data) : null) as T;
+    }
+    if (t == _is.getType<_ibhw8vc6.TutorApplication?>()) {
+      return (data != null ? _ibhw8vc6.TutorApplication.fromJson(data) : null)
+          as T;
+    }
+    if (t == _is.getType<_i5cacf68.TutorEarning?>()) {
+      return (data != null ? _i5cacf68.TutorEarning.fromJson(data) : null) as T;
+    }
+    if (t == _is.getType<_i00sjas1.TutorEarningsSummary?>()) {
+      return (data != null
+              ? _i00sjas1.TutorEarningsSummary.fromJson(data)
+              : null)
+          as T;
+    }
+    if (t == _is.getType<_i0zfrlzt.TutorOffer?>()) {
+      return (data != null ? _i0zfrlzt.TutorOffer.fromJson(data) : null) as T;
+    }
+    if (t == _is.getType<_i3a0j25m.WithdrawalResult?>()) {
+      return (data != null ? _i3a0j25m.WithdrawalResult.fromJson(data) : null)
+          as T;
+    }
+    if (t == _is.getType<_iejtmec7.WithdrawalStatus?>()) {
+      return (data != null ? _iejtmec7.WithdrawalStatus.fromJson(data) : null)
+          as T;
+    }
     if (t == _is.getType<_izw8z7ou.Greeting?>()) {
       return (data != null ? _izw8z7ou.Greeting.fromJson(data) : null) as T;
     }
@@ -636,6 +720,12 @@ class Protocol extends _is.DatabaseSerializationManager {
     if (t == List<_izby2yu8.WalletTransaction>) {
       return (data as List)
               .map((e) => deserialize<_izby2yu8.WalletTransaction>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_i5cacf68.TutorEarning>) {
+      return (data as List)
+              .map((e) => deserialize<_i5cacf68.TutorEarning>(e))
               .toList()
           as T;
     }
@@ -715,6 +805,18 @@ class Protocol extends _is.DatabaseSerializationManager {
               .toList()
           as T;
     }
+    if (t == List<_iz23zqw9.TutorApplication>) {
+      return (data as List)
+              .map((e) => deserialize<_iz23zqw9.TutorApplication>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_i2y5om2g.TutorOffer>) {
+      return (data as List)
+              .map((e) => deserialize<_i2y5om2g.TutorOffer>(e))
+              .toList()
+          as T;
+    }
     try {
       return _isp.Protocol().deserialize<T>(data, t);
     } on _is.DeserializationTypeNotFoundException catch (_) {}
@@ -778,6 +880,15 @@ class Protocol extends _is.DatabaseSerializationManager {
       _i5tole5j.TutorApplicationResult => 'TutorApplicationResult',
       _i3tfg0sf.TutorSlotOption => 'TutorSlotOption',
       _ic4tqu40.TutorSubjectOption => 'TutorSubjectOption',
+      _ipr3b0fc.ApplicationStatus => 'ApplicationStatus',
+      _i2tgup2p.KycStatus => 'KycStatus',
+      _iijx3w19.PndState => 'PndState',
+      _ibhw8vc6.TutorApplication => 'TutorApplication',
+      _i5cacf68.TutorEarning => 'TutorEarning',
+      _i00sjas1.TutorEarningsSummary => 'TutorEarningsSummary',
+      _i0zfrlzt.TutorOffer => 'TutorOffer',
+      _i3a0j25m.WithdrawalResult => 'WithdrawalResult',
+      _iejtmec7.WithdrawalStatus => 'WithdrawalStatus',
       _izw8z7ou.Greeting => 'Greeting',
       _ => null,
     };
@@ -903,6 +1014,24 @@ class Protocol extends _is.DatabaseSerializationManager {
         return 'TutorSlotOption';
       case _ic4tqu40.TutorSubjectOption():
         return 'TutorSubjectOption';
+      case _ipr3b0fc.ApplicationStatus():
+        return 'ApplicationStatus';
+      case _i2tgup2p.KycStatus():
+        return 'KycStatus';
+      case _iijx3w19.PndState():
+        return 'PndState';
+      case _ibhw8vc6.TutorApplication():
+        return 'TutorApplication';
+      case _i5cacf68.TutorEarning():
+        return 'TutorEarning';
+      case _i00sjas1.TutorEarningsSummary():
+        return 'TutorEarningsSummary';
+      case _i0zfrlzt.TutorOffer():
+        return 'TutorOffer';
+      case _i3a0j25m.WithdrawalResult():
+        return 'WithdrawalResult';
+      case _iejtmec7.WithdrawalStatus():
+        return 'WithdrawalStatus';
       case _izw8z7ou.Greeting():
         return 'Greeting';
     }
@@ -1083,6 +1212,33 @@ class Protocol extends _is.DatabaseSerializationManager {
     }
     if (dataClassName == 'TutorSubjectOption') {
       return deserialize<_ic4tqu40.TutorSubjectOption>(data['data']);
+    }
+    if (dataClassName == 'ApplicationStatus') {
+      return deserialize<_ipr3b0fc.ApplicationStatus>(data['data']);
+    }
+    if (dataClassName == 'KycStatus') {
+      return deserialize<_i2tgup2p.KycStatus>(data['data']);
+    }
+    if (dataClassName == 'PndState') {
+      return deserialize<_iijx3w19.PndState>(data['data']);
+    }
+    if (dataClassName == 'TutorApplication') {
+      return deserialize<_ibhw8vc6.TutorApplication>(data['data']);
+    }
+    if (dataClassName == 'TutorEarning') {
+      return deserialize<_i5cacf68.TutorEarning>(data['data']);
+    }
+    if (dataClassName == 'TutorEarningsSummary') {
+      return deserialize<_i00sjas1.TutorEarningsSummary>(data['data']);
+    }
+    if (dataClassName == 'TutorOffer') {
+      return deserialize<_i0zfrlzt.TutorOffer>(data['data']);
+    }
+    if (dataClassName == 'WithdrawalResult') {
+      return deserialize<_i3a0j25m.WithdrawalResult>(data['data']);
+    }
+    if (dataClassName == 'WithdrawalStatus') {
+      return deserialize<_iejtmec7.WithdrawalStatus>(data['data']);
     }
     if (dataClassName == 'Greeting') {
       return deserialize<_izw8z7ou.Greeting>(data['data']);

@@ -1,7 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:learnease_client/learnease_client.dart';
 
-import '../../models/tutor_application.dart';
+import '../../models/tutor_application_draft.dart';
 
 part 'tutor_wizard_provider_state.freezed.dart';
 
@@ -13,6 +13,6 @@ abstract class TutorWizardProviderState with _$TutorWizardProviderState {
     @Default([]) List<TutorSubjectOption> subjects,
     @Default([]) List<TutorSlotOption> slots,
     TutorApplicationResult? result,
-    @Default(TutorApplication()) TutorApplication application,
+    @Default(TutorApplicationDraft()) TutorApplicationDraft application,
   }) = _TutorWizardProviderState;
 }

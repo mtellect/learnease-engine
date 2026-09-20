@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$TutorWizardProviderState {
 
- bool get loading; String? get error; List<TutorSubjectOption> get subjects; List<TutorSlotOption> get slots; TutorApplicationResult? get result; TutorApplication get application;
+ bool get loading; String? get error; List<TutorSubjectOption> get subjects; List<TutorSlotOption> get slots; TutorApplicationResult? get result; TutorApplicationDraft get application;
 /// Create a copy of TutorWizardProviderState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -45,11 +45,11 @@ abstract mixin class $TutorWizardProviderStateCopyWith<$Res>  {
   factory $TutorWizardProviderStateCopyWith(TutorWizardProviderState value, $Res Function(TutorWizardProviderState) _then) = _$TutorWizardProviderStateCopyWithImpl;
 @useResult
 $Res call({
- bool loading, String? error, List<TutorSubjectOption> subjects, List<TutorSlotOption> slots, TutorApplicationResult? result, TutorApplication application
+ bool loading, String? error, List<TutorSubjectOption> subjects, List<TutorSlotOption> slots, TutorApplicationResult? result, TutorApplicationDraft application
 });
 
 
-$TutorApplicationCopyWith<$Res> get application;
+$TutorApplicationDraftCopyWith<$Res> get application;
 
 }
 /// @nodoc
@@ -70,16 +70,16 @@ as String?,subjects: null == subjects ? _self.subjects : subjects // ignore: cas
 as List<TutorSubjectOption>,slots: null == slots ? _self.slots : slots // ignore: cast_nullable_to_non_nullable
 as List<TutorSlotOption>,result: freezed == result ? _self.result : result // ignore: cast_nullable_to_non_nullable
 as TutorApplicationResult?,application: null == application ? _self.application : application // ignore: cast_nullable_to_non_nullable
-as TutorApplication,
+as TutorApplicationDraft,
   ));
 }
 /// Create a copy of TutorWizardProviderState
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')
-$TutorApplicationCopyWith<$Res> get application {
+$TutorApplicationDraftCopyWith<$Res> get application {
   
-  return $TutorApplicationCopyWith<$Res>(_self.application, (value) {
+  return $TutorApplicationDraftCopyWith<$Res>(_self.application, (value) {
     return _then(_self.copyWith(application: value));
   });
 }
@@ -164,7 +164,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool loading,  String? error,  List<TutorSubjectOption> subjects,  List<TutorSlotOption> slots,  TutorApplicationResult? result,  TutorApplication application)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool loading,  String? error,  List<TutorSubjectOption> subjects,  List<TutorSlotOption> slots,  TutorApplicationResult? result,  TutorApplicationDraft application)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _TutorWizardProviderState() when $default != null:
 return $default(_that.loading,_that.error,_that.subjects,_that.slots,_that.result,_that.application);case _:
@@ -185,7 +185,7 @@ return $default(_that.loading,_that.error,_that.subjects,_that.slots,_that.resul
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool loading,  String? error,  List<TutorSubjectOption> subjects,  List<TutorSlotOption> slots,  TutorApplicationResult? result,  TutorApplication application)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool loading,  String? error,  List<TutorSubjectOption> subjects,  List<TutorSlotOption> slots,  TutorApplicationResult? result,  TutorApplicationDraft application)  $default,) {final _that = this;
 switch (_that) {
 case _TutorWizardProviderState():
 return $default(_that.loading,_that.error,_that.subjects,_that.slots,_that.result,_that.application);case _:
@@ -205,7 +205,7 @@ return $default(_that.loading,_that.error,_that.subjects,_that.slots,_that.resul
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool loading,  String? error,  List<TutorSubjectOption> subjects,  List<TutorSlotOption> slots,  TutorApplicationResult? result,  TutorApplication application)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool loading,  String? error,  List<TutorSubjectOption> subjects,  List<TutorSlotOption> slots,  TutorApplicationResult? result,  TutorApplicationDraft application)?  $default,) {final _that = this;
 switch (_that) {
 case _TutorWizardProviderState() when $default != null:
 return $default(_that.loading,_that.error,_that.subjects,_that.slots,_that.result,_that.application);case _:
@@ -220,7 +220,7 @@ return $default(_that.loading,_that.error,_that.subjects,_that.slots,_that.resul
 
 
 class _TutorWizardProviderState implements TutorWizardProviderState {
-  const _TutorWizardProviderState({this.loading = false, this.error, final  List<TutorSubjectOption> subjects = const [], final  List<TutorSlotOption> slots = const [], this.result, this.application = const TutorApplication()}): _subjects = subjects,_slots = slots;
+  const _TutorWizardProviderState({this.loading = false, this.error, final  List<TutorSubjectOption> subjects = const [], final  List<TutorSlotOption> slots = const [], this.result, this.application = const TutorApplicationDraft()}): _subjects = subjects,_slots = slots;
   
 
 @override@JsonKey() final  bool loading;
@@ -240,7 +240,7 @@ class _TutorWizardProviderState implements TutorWizardProviderState {
 }
 
 @override final  TutorApplicationResult? result;
-@override@JsonKey() final  TutorApplication application;
+@override@JsonKey() final  TutorApplicationDraft application;
 
 /// Create a copy of TutorWizardProviderState
 /// with the given fields replaced by the non-null parameter values.
@@ -272,11 +272,11 @@ abstract mixin class _$TutorWizardProviderStateCopyWith<$Res> implements $TutorW
   factory _$TutorWizardProviderStateCopyWith(_TutorWizardProviderState value, $Res Function(_TutorWizardProviderState) _then) = __$TutorWizardProviderStateCopyWithImpl;
 @override @useResult
 $Res call({
- bool loading, String? error, List<TutorSubjectOption> subjects, List<TutorSlotOption> slots, TutorApplicationResult? result, TutorApplication application
+ bool loading, String? error, List<TutorSubjectOption> subjects, List<TutorSlotOption> slots, TutorApplicationResult? result, TutorApplicationDraft application
 });
 
 
-@override $TutorApplicationCopyWith<$Res> get application;
+@override $TutorApplicationDraftCopyWith<$Res> get application;
 
 }
 /// @nodoc
@@ -297,7 +297,7 @@ as String?,subjects: null == subjects ? _self._subjects : subjects // ignore: ca
 as List<TutorSubjectOption>,slots: null == slots ? _self._slots : slots // ignore: cast_nullable_to_non_nullable
 as List<TutorSlotOption>,result: freezed == result ? _self.result : result // ignore: cast_nullable_to_non_nullable
 as TutorApplicationResult?,application: null == application ? _self.application : application // ignore: cast_nullable_to_non_nullable
-as TutorApplication,
+as TutorApplicationDraft,
   ));
 }
 
@@ -305,9 +305,9 @@ as TutorApplication,
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')
-$TutorApplicationCopyWith<$Res> get application {
+$TutorApplicationDraftCopyWith<$Res> get application {
   
-  return $TutorApplicationCopyWith<$Res>(_self.application, (value) {
+  return $TutorApplicationDraftCopyWith<$Res>(_self.application, (value) {
     return _then(_self.copyWith(application: value));
   });
 }

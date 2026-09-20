@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$TutorHomeState {
 
- bool get loading; String? get error; List<ClassSession> get sessions; List<TakeHome> get takeHomes; Wallet? get wallet;
+ bool get loading; String? get error; List<ClassSession> get sessions; List<TakeHome> get takeHomes; List<TutorStudent> get students; Wallet? get wallet;
 /// Create a copy of TutorHomeState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -25,16 +25,16 @@ $TutorHomeStateCopyWith<TutorHomeState> get copyWith => _$TutorHomeStateCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is TutorHomeState&&(identical(other.loading, loading) || other.loading == loading)&&(identical(other.error, error) || other.error == error)&&const DeepCollectionEquality().equals(other.sessions, sessions)&&const DeepCollectionEquality().equals(other.takeHomes, takeHomes)&&(identical(other.wallet, wallet) || other.wallet == wallet));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TutorHomeState&&(identical(other.loading, loading) || other.loading == loading)&&(identical(other.error, error) || other.error == error)&&const DeepCollectionEquality().equals(other.sessions, sessions)&&const DeepCollectionEquality().equals(other.takeHomes, takeHomes)&&const DeepCollectionEquality().equals(other.students, students)&&(identical(other.wallet, wallet) || other.wallet == wallet));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,loading,error,const DeepCollectionEquality().hash(sessions),const DeepCollectionEquality().hash(takeHomes),wallet);
+int get hashCode => Object.hash(runtimeType,loading,error,const DeepCollectionEquality().hash(sessions),const DeepCollectionEquality().hash(takeHomes),const DeepCollectionEquality().hash(students),wallet);
 
 @override
 String toString() {
-  return 'TutorHomeState(loading: $loading, error: $error, sessions: $sessions, takeHomes: $takeHomes, wallet: $wallet)';
+  return 'TutorHomeState(loading: $loading, error: $error, sessions: $sessions, takeHomes: $takeHomes, students: $students, wallet: $wallet)';
 }
 
 
@@ -45,7 +45,7 @@ abstract mixin class $TutorHomeStateCopyWith<$Res>  {
   factory $TutorHomeStateCopyWith(TutorHomeState value, $Res Function(TutorHomeState) _then) = _$TutorHomeStateCopyWithImpl;
 @useResult
 $Res call({
- bool loading, String? error, List<ClassSession> sessions, List<TakeHome> takeHomes, Wallet? wallet
+ bool loading, String? error, List<ClassSession> sessions, List<TakeHome> takeHomes, List<TutorStudent> students, Wallet? wallet
 });
 
 
@@ -62,13 +62,14 @@ class _$TutorHomeStateCopyWithImpl<$Res>
 
 /// Create a copy of TutorHomeState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? loading = null,Object? error = freezed,Object? sessions = null,Object? takeHomes = null,Object? wallet = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? loading = null,Object? error = freezed,Object? sessions = null,Object? takeHomes = null,Object? students = null,Object? wallet = freezed,}) {
   return _then(_self.copyWith(
 loading: null == loading ? _self.loading : loading // ignore: cast_nullable_to_non_nullable
 as bool,error: freezed == error ? _self.error : error // ignore: cast_nullable_to_non_nullable
 as String?,sessions: null == sessions ? _self.sessions : sessions // ignore: cast_nullable_to_non_nullable
 as List<ClassSession>,takeHomes: null == takeHomes ? _self.takeHomes : takeHomes // ignore: cast_nullable_to_non_nullable
-as List<TakeHome>,wallet: freezed == wallet ? _self.wallet : wallet // ignore: cast_nullable_to_non_nullable
+as List<TakeHome>,students: null == students ? _self.students : students // ignore: cast_nullable_to_non_nullable
+as List<TutorStudent>,wallet: freezed == wallet ? _self.wallet : wallet // ignore: cast_nullable_to_non_nullable
 as Wallet?,
   ));
 }
@@ -154,10 +155,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool loading,  String? error,  List<ClassSession> sessions,  List<TakeHome> takeHomes,  Wallet? wallet)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool loading,  String? error,  List<ClassSession> sessions,  List<TakeHome> takeHomes,  List<TutorStudent> students,  Wallet? wallet)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _TutorHomeState() when $default != null:
-return $default(_that.loading,_that.error,_that.sessions,_that.takeHomes,_that.wallet);case _:
+return $default(_that.loading,_that.error,_that.sessions,_that.takeHomes,_that.students,_that.wallet);case _:
   return orElse();
 
 }
@@ -175,10 +176,10 @@ return $default(_that.loading,_that.error,_that.sessions,_that.takeHomes,_that.w
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool loading,  String? error,  List<ClassSession> sessions,  List<TakeHome> takeHomes,  Wallet? wallet)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool loading,  String? error,  List<ClassSession> sessions,  List<TakeHome> takeHomes,  List<TutorStudent> students,  Wallet? wallet)  $default,) {final _that = this;
 switch (_that) {
 case _TutorHomeState():
-return $default(_that.loading,_that.error,_that.sessions,_that.takeHomes,_that.wallet);case _:
+return $default(_that.loading,_that.error,_that.sessions,_that.takeHomes,_that.students,_that.wallet);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -195,10 +196,10 @@ return $default(_that.loading,_that.error,_that.sessions,_that.takeHomes,_that.w
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool loading,  String? error,  List<ClassSession> sessions,  List<TakeHome> takeHomes,  Wallet? wallet)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool loading,  String? error,  List<ClassSession> sessions,  List<TakeHome> takeHomes,  List<TutorStudent> students,  Wallet? wallet)?  $default,) {final _that = this;
 switch (_that) {
 case _TutorHomeState() when $default != null:
-return $default(_that.loading,_that.error,_that.sessions,_that.takeHomes,_that.wallet);case _:
+return $default(_that.loading,_that.error,_that.sessions,_that.takeHomes,_that.students,_that.wallet);case _:
   return null;
 
 }
@@ -210,7 +211,7 @@ return $default(_that.loading,_that.error,_that.sessions,_that.takeHomes,_that.w
 
 
 class _TutorHomeState implements TutorHomeState {
-  const _TutorHomeState({this.loading = false, this.error, final  List<ClassSession> sessions = const [], final  List<TakeHome> takeHomes = const [], this.wallet}): _sessions = sessions,_takeHomes = takeHomes;
+  const _TutorHomeState({this.loading = false, this.error, final  List<ClassSession> sessions = const [], final  List<TakeHome> takeHomes = const [], final  List<TutorStudent> students = const [], this.wallet}): _sessions = sessions,_takeHomes = takeHomes,_students = students;
   
 
 @override@JsonKey() final  bool loading;
@@ -229,6 +230,13 @@ class _TutorHomeState implements TutorHomeState {
   return EqualUnmodifiableListView(_takeHomes);
 }
 
+ final  List<TutorStudent> _students;
+@override@JsonKey() List<TutorStudent> get students {
+  if (_students is EqualUnmodifiableListView) return _students;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_students);
+}
+
 @override final  Wallet? wallet;
 
 /// Create a copy of TutorHomeState
@@ -241,16 +249,16 @@ _$TutorHomeStateCopyWith<_TutorHomeState> get copyWith => __$TutorHomeStateCopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _TutorHomeState&&(identical(other.loading, loading) || other.loading == loading)&&(identical(other.error, error) || other.error == error)&&const DeepCollectionEquality().equals(other._sessions, _sessions)&&const DeepCollectionEquality().equals(other._takeHomes, _takeHomes)&&(identical(other.wallet, wallet) || other.wallet == wallet));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _TutorHomeState&&(identical(other.loading, loading) || other.loading == loading)&&(identical(other.error, error) || other.error == error)&&const DeepCollectionEquality().equals(other._sessions, _sessions)&&const DeepCollectionEquality().equals(other._takeHomes, _takeHomes)&&const DeepCollectionEquality().equals(other._students, _students)&&(identical(other.wallet, wallet) || other.wallet == wallet));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,loading,error,const DeepCollectionEquality().hash(_sessions),const DeepCollectionEquality().hash(_takeHomes),wallet);
+int get hashCode => Object.hash(runtimeType,loading,error,const DeepCollectionEquality().hash(_sessions),const DeepCollectionEquality().hash(_takeHomes),const DeepCollectionEquality().hash(_students),wallet);
 
 @override
 String toString() {
-  return 'TutorHomeState(loading: $loading, error: $error, sessions: $sessions, takeHomes: $takeHomes, wallet: $wallet)';
+  return 'TutorHomeState(loading: $loading, error: $error, sessions: $sessions, takeHomes: $takeHomes, students: $students, wallet: $wallet)';
 }
 
 
@@ -261,7 +269,7 @@ abstract mixin class _$TutorHomeStateCopyWith<$Res> implements $TutorHomeStateCo
   factory _$TutorHomeStateCopyWith(_TutorHomeState value, $Res Function(_TutorHomeState) _then) = __$TutorHomeStateCopyWithImpl;
 @override @useResult
 $Res call({
- bool loading, String? error, List<ClassSession> sessions, List<TakeHome> takeHomes, Wallet? wallet
+ bool loading, String? error, List<ClassSession> sessions, List<TakeHome> takeHomes, List<TutorStudent> students, Wallet? wallet
 });
 
 
@@ -278,13 +286,14 @@ class __$TutorHomeStateCopyWithImpl<$Res>
 
 /// Create a copy of TutorHomeState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? loading = null,Object? error = freezed,Object? sessions = null,Object? takeHomes = null,Object? wallet = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? loading = null,Object? error = freezed,Object? sessions = null,Object? takeHomes = null,Object? students = null,Object? wallet = freezed,}) {
   return _then(_TutorHomeState(
 loading: null == loading ? _self.loading : loading // ignore: cast_nullable_to_non_nullable
 as bool,error: freezed == error ? _self.error : error // ignore: cast_nullable_to_non_nullable
 as String?,sessions: null == sessions ? _self._sessions : sessions // ignore: cast_nullable_to_non_nullable
 as List<ClassSession>,takeHomes: null == takeHomes ? _self._takeHomes : takeHomes // ignore: cast_nullable_to_non_nullable
-as List<TakeHome>,wallet: freezed == wallet ? _self.wallet : wallet // ignore: cast_nullable_to_non_nullable
+as List<TakeHome>,students: null == students ? _self._students : students // ignore: cast_nullable_to_non_nullable
+as List<TutorStudent>,wallet: freezed == wallet ? _self.wallet : wallet // ignore: cast_nullable_to_non_nullable
 as Wallet?,
   ));
 }
