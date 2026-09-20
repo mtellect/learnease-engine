@@ -38,6 +38,18 @@ import 'package:learnease_client/src/protocol/features/demo/models/demo_tutor.da
     as _i5xkac21;
 import 'package:learnease_client/src/protocol/features/demo/models/demo_ward.dart'
     as _ijkjl1qx;
+import 'package:learnease_client/src/protocol/features/enrollment/models/cycle.dart'
+    as _i8i6ytqq;
+import 'package:learnease_client/src/protocol/features/enrollment/models/enrollment.dart'
+    as _i7itae0c;
+import 'package:learnease_client/src/protocol/features/enrollment/models/enrollment_list_response.dart'
+    as _iu2qnwce;
+import 'package:learnease_client/src/protocol/features/enrollment/models/enrollment_offer.dart'
+    as _itmlh0yv;
+import 'package:learnease_client/src/protocol/features/enrollment/models/reschedule_request.dart'
+    as _ihoqd8jd;
+import 'package:learnease_client/src/protocol/features/enrollment/models/session_attendance.dart'
+    as _isf0q0dc;
 import 'package:learnease_client/src/protocol/features/home/models/class_session.dart'
     as _i7ol5je3;
 import 'package:learnease_client/src/protocol/features/home/models/course_list_response.dart'
@@ -195,6 +207,140 @@ class EndpointDemo extends _isc.EndpointRef {
         'demoResult',
         {'bookingId': bookingId},
       );
+}
+
+/// Cycles, subject lines, enrollments, offers, reschedules, retakes.
+/// {@category Endpoint}
+class EndpointEnrollment extends _isc.EndpointRef {
+  EndpointEnrollment(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'enrollment';
+
+  /// Agent console: enrollments with optional status filter/search/paging.
+  _ida.Future<_iu2qnwce.EnrollmentListResponse> listEnrollments({
+    String? status,
+    String? search,
+    required int pageNo,
+    required int pageSize,
+    required String orderBy,
+    required bool ascending,
+  }) => caller.callServerEndpoint<_iu2qnwce.EnrollmentListResponse>(
+    'enrollment',
+    'listEnrollments',
+    {
+      'status': status,
+      'search': search,
+      'pageNo': pageNo,
+      'pageSize': pageSize,
+      'orderBy': orderBy,
+      'ascending': ascending,
+    },
+  );
+
+  /// A single enrollment by id.
+  _ida.Future<_i7itae0c.Enrollment> getEnrollment(String id) =>
+      caller.callServerEndpoint<_i7itae0c.Enrollment>(
+        'enrollment',
+        'getEnrollment',
+        {'id': id},
+      );
+
+  /// All cycles for one child (parent/student view).
+  _ida.Future<List<_i8i6ytqq.Cycle>> listChildCycles(String childId) =>
+      caller.callServerEndpoint<List<_i8i6ytqq.Cycle>>(
+        'enrollment',
+        'listChildCycles',
+        {'childId': childId},
+      );
+
+  /// A single cycle by id.
+  _ida.Future<_i8i6ytqq.Cycle> getCycle(String id) =>
+      caller.callServerEndpoint<_i8i6ytqq.Cycle>(
+        'enrollment',
+        'getCycle',
+        {'id': id},
+      );
+
+  /// The Step-3 offer a parent is being asked to accept.
+  _ida.Future<_itmlh0yv.EnrollmentOffer> getOffer(String offerId) =>
+      caller.callServerEndpoint<_itmlh0yv.EnrollmentOffer>(
+        'enrollment',
+        'getOffer',
+        {'offerId': offerId},
+      );
+
+  /// Accepts [offerId] and creates the active enrollment + cycle (ch.4.3).
+  _ida.Future<_i7itae0c.Enrollment> acceptOffer(String offerId) =>
+      caller.callServerEndpoint<_i7itae0c.Enrollment>(
+        'enrollment',
+        'acceptOffer',
+        {'offerId': offerId},
+      );
+
+  /// Adds a subject line, or throws [CycleLockedException] when locked (ch.4.4).
+  _ida.Future<_i8i6ytqq.Cycle> attemptAddSubject(
+    String cycleId,
+    String subject,
+  ) => caller.callServerEndpoint<_i8i6ytqq.Cycle>(
+    'enrollment',
+    'attemptAddSubject',
+    {
+      'cycleId': cycleId,
+      'subject': subject,
+    },
+  );
+
+  /// Requests a reschedule for agent approval (ch.4.5).
+  _ida.Future<_ihoqd8jd.RescheduleRequest> requestReschedule(
+    _ihoqd8jd.RescheduleRequest request,
+  ) => caller.callServerEndpoint<_ihoqd8jd.RescheduleRequest>(
+    'enrollment',
+    'requestReschedule',
+    {'request': request},
+  );
+
+  /// Approves a pending reschedule (ch.4.5).
+  _ida.Future<_ihoqd8jd.RescheduleRequest> approveReschedule(
+    String requestId,
+  ) => caller.callServerEndpoint<_ihoqd8jd.RescheduleRequest>(
+    'enrollment',
+    'approveReschedule',
+    {'requestId': requestId},
+  );
+
+  /// Offers a free retake of a completed cycle (ch.4.7).
+  _ida.Future<_i8i6ytqq.Cycle> requestRetake(String cycleId) =>
+      caller.callServerEndpoint<_i8i6ytqq.Cycle>(
+        'enrollment',
+        'requestRetake',
+        {'cycleId': cycleId},
+      );
+
+  /// Approves the retake: clones the cycle into a fresh active cycle (ch.4.7).
+  _ida.Future<_i8i6ytqq.Cycle> approveRetake(String cycleId) =>
+      caller.callServerEndpoint<_i8i6ytqq.Cycle>(
+        'enrollment',
+        'approveRetake',
+        {'cycleId': cycleId},
+      );
+
+  /// Completes a cycle (ch.4.8).
+  _ida.Future<_i8i6ytqq.Cycle> completeCycle(String cycleId) =>
+      caller.callServerEndpoint<_i8i6ytqq.Cycle>(
+        'enrollment',
+        'completeCycle',
+        {'cycleId': cycleId},
+      );
+
+  /// Attendance records for a cycle (ch.4.6).
+  _ida.Future<List<_isf0q0dc.SessionAttendance>> listAttendance(
+    String cycleId,
+  ) => caller.callServerEndpoint<List<_isf0q0dc.SessionAttendance>>(
+    'enrollment',
+    'listAttendance',
+    {'cycleId': cycleId},
+  );
 }
 
 /// Homepage data endpoint: thin delegation layer over [IHomeService].
@@ -489,6 +635,7 @@ class Client extends _isc.ServerpodClientShared {
     agent = EndpointAgent(this);
     authentication = EndpointAuthentication(this);
     demo = EndpointDemo(this);
+    enrollment = EndpointEnrollment(this);
     home = EndpointHome(this);
     live = EndpointLive(this);
     tutor = EndpointTutor(this);
@@ -500,6 +647,8 @@ class Client extends _isc.ServerpodClientShared {
   late final EndpointAuthentication authentication;
 
   late final EndpointDemo demo;
+
+  late final EndpointEnrollment enrollment;
 
   late final EndpointHome home;
 
@@ -514,6 +663,7 @@ class Client extends _isc.ServerpodClientShared {
     'agent': agent,
     'authentication': authentication,
     'demo': demo,
+    'enrollment': enrollment,
     'home': home,
     'live': live,
     'tutor': tutor,

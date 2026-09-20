@@ -167,6 +167,15 @@ class AppRouter extends RootStackRouter {
       page: StrengthsRoute.page,
       path: AppRoutePath.demoResult.path,
     ),
+    // Cycles & enrollment
+    TransitionRoute.fadeIn(
+      page: EnrollmentOfferRoute.page,
+      path: AppRoutePath.enrollmentOffer.path,
+    ),
+    TransitionRoute.fadeIn(
+      page: CycleDetailRoute.page,
+      path: AppRoutePath.cycleDetail.path,
+    ),
     // Tutor wizard shell + children
     TransitionRoute.fadeIn(
       page: TutorWizardShellRoute.page,

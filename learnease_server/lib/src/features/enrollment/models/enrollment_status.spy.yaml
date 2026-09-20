@@ -1,0 +1,7 @@
+# Enrollment lifecycle (POC ch.4.3).
+enum: EnrollmentStatus
+values:
+  - pending
+  - active
+  - completed
+  - cancelled

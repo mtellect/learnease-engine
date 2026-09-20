@@ -1,0 +1,7 @@
+# Session attendance outcome (POC ch.4.6 / 6.4).
+enum: AttendanceStatus
+values:
+  - present
+  - late
+  - absent
+  - leftEarly

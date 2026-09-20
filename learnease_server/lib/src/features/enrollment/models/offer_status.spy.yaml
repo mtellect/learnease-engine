@@ -1,0 +1,7 @@
+# Step-3 enrollment offer lifecycle (POC ch.3.2).
+enum: OfferStatus
+values:
+  - pending
+  - accepted
+  - declined
+  - expired

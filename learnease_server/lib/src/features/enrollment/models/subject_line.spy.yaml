@@ -1,0 +1,12 @@
+# One subject within a cycle, with its own tutor and cadence (POC ch.4.2).
+class: SubjectLine
+fields:
+  id: String
+  cycleId: String
+  subject: String
+  tutorId: String
+  tutorName: String
+  daysPerWeek: int
+  sessionCount: int
+  tutorRate: double
+  parentPrice: double

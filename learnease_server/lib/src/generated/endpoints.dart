@@ -14,6 +14,8 @@ import 'package:learnease_server/src/generated/features/agent/models/agent_appli
     as _i7q6fo5m;
 import 'package:learnease_server/src/generated/features/auth/models/login_request.dart'
     as _ifjnv8bs;
+import 'package:learnease_server/src/generated/features/enrollment/models/reschedule_request.dart'
+    as _i0jl8fap;
 import 'package:learnease_server/src/generated/features/live/models/live_join_request.dart'
     as _iagjd8us;
 import 'package:learnease_server/src/generated/features/tutor/models/tutor_application_request.dart'
@@ -22,6 +24,7 @@ import 'package:serverpod/serverpod.dart' as _is;
 import '../features/agent/endpoints/agent_endpoint.dart' as _inr20sn6;
 import '../features/auth/endpoints/authentication_endpoint.dart' as _i3vhwbq3;
 import '../features/demo/endpoints/demo_endpoint.dart' as _i4m24q7n;
+import '../features/enrollment/endpoints/enrollment_endpoint.dart' as _i1u3wd5m;
 import '../features/home/endpoints/home_endpoint.dart' as _i0mdzs76;
 import '../features/live/endpoints/live_endpoint.dart' as _ik6zlz2e;
 import '../features/tutor/endpoints/tutor_endpoint.dart' as _i01o0ssn;
@@ -47,6 +50,12 @@ class Endpoints extends _is.EndpointDispatch {
         ..initialize(
           server,
           'demo',
+          null,
+        ),
+      'enrollment': _i1u3wd5m.EnrollmentEndpoint()
+        ..initialize(
+          server,
+          'enrollment',
           null,
         ),
       'home': _i0mdzs76.HomeEndpoint()
@@ -276,6 +285,308 @@ class Endpoints extends _is.EndpointDispatch {
                     session,
                     params['bookingId'],
                   ),
+        ),
+      },
+    );
+    connectors['enrollment'] = _is.EndpointConnector(
+      name: 'enrollment',
+      endpoint: endpoints['enrollment']!,
+      methodConnectors: {
+        'listEnrollments': _is.MethodConnector(
+          name: 'listEnrollments',
+          params: {
+            'status': _is.ParameterDescription(
+              name: 'status',
+              type: _is.getType<String?>(),
+              nullable: true,
+            ),
+            'search': _is.ParameterDescription(
+              name: 'search',
+              type: _is.getType<String?>(),
+              nullable: true,
+            ),
+            'pageNo': _is.ParameterDescription(
+              name: 'pageNo',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'pageSize': _is.ParameterDescription(
+              name: 'pageSize',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'orderBy': _is.ParameterDescription(
+              name: 'orderBy',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'ascending': _is.ParameterDescription(
+              name: 'ascending',
+              type: _is.getType<bool>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['enrollment'] as _i1u3wd5m.EnrollmentEndpoint)
+                      .listEnrollments(
+                        session,
+                        status: params['status'],
+                        search: params['search'],
+                        pageNo: params['pageNo'],
+                        pageSize: params['pageSize'],
+                        orderBy: params['orderBy'],
+                        ascending: params['ascending'],
+                      ),
+        ),
+        'getEnrollment': _is.MethodConnector(
+          name: 'getEnrollment',
+          params: {
+            'id': _is.ParameterDescription(
+              name: 'id',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['enrollment'] as _i1u3wd5m.EnrollmentEndpoint)
+                      .getEnrollment(
+                        session,
+                        params['id'],
+                      ),
+        ),
+        'listChildCycles': _is.MethodConnector(
+          name: 'listChildCycles',
+          params: {
+            'childId': _is.ParameterDescription(
+              name: 'childId',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['enrollment'] as _i1u3wd5m.EnrollmentEndpoint)
+                      .listChildCycles(
+                        session,
+                        params['childId'],
+                      ),
+        ),
+        'getCycle': _is.MethodConnector(
+          name: 'getCycle',
+          params: {
+            'id': _is.ParameterDescription(
+              name: 'id',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['enrollment'] as _i1u3wd5m.EnrollmentEndpoint)
+                      .getCycle(
+                        session,
+                        params['id'],
+                      ),
+        ),
+        'getOffer': _is.MethodConnector(
+          name: 'getOffer',
+          params: {
+            'offerId': _is.ParameterDescription(
+              name: 'offerId',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['enrollment'] as _i1u3wd5m.EnrollmentEndpoint)
+                      .getOffer(
+                        session,
+                        params['offerId'],
+                      ),
+        ),
+        'acceptOffer': _is.MethodConnector(
+          name: 'acceptOffer',
+          params: {
+            'offerId': _is.ParameterDescription(
+              name: 'offerId',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['enrollment'] as _i1u3wd5m.EnrollmentEndpoint)
+                      .acceptOffer(
+                        session,
+                        params['offerId'],
+                      ),
+        ),
+        'attemptAddSubject': _is.MethodConnector(
+          name: 'attemptAddSubject',
+          params: {
+            'cycleId': _is.ParameterDescription(
+              name: 'cycleId',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'subject': _is.ParameterDescription(
+              name: 'subject',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['enrollment'] as _i1u3wd5m.EnrollmentEndpoint)
+                      .attemptAddSubject(
+                        session,
+                        params['cycleId'],
+                        params['subject'],
+                      ),
+        ),
+        'requestReschedule': _is.MethodConnector(
+          name: 'requestReschedule',
+          params: {
+            'request': _is.ParameterDescription(
+              name: 'request',
+              type: _is.getType<_i0jl8fap.RescheduleRequest>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['enrollment'] as _i1u3wd5m.EnrollmentEndpoint)
+                      .requestReschedule(
+                        session,
+                        params['request'],
+                      ),
+        ),
+        'approveReschedule': _is.MethodConnector(
+          name: 'approveReschedule',
+          params: {
+            'requestId': _is.ParameterDescription(
+              name: 'requestId',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['enrollment'] as _i1u3wd5m.EnrollmentEndpoint)
+                      .approveReschedule(
+                        session,
+                        params['requestId'],
+                      ),
+        ),
+        'requestRetake': _is.MethodConnector(
+          name: 'requestRetake',
+          params: {
+            'cycleId': _is.ParameterDescription(
+              name: 'cycleId',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['enrollment'] as _i1u3wd5m.EnrollmentEndpoint)
+                      .requestRetake(
+                        session,
+                        params['cycleId'],
+                      ),
+        ),
+        'approveRetake': _is.MethodConnector(
+          name: 'approveRetake',
+          params: {
+            'cycleId': _is.ParameterDescription(
+              name: 'cycleId',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['enrollment'] as _i1u3wd5m.EnrollmentEndpoint)
+                      .approveRetake(
+                        session,
+                        params['cycleId'],
+                      ),
+        ),
+        'completeCycle': _is.MethodConnector(
+          name: 'completeCycle',
+          params: {
+            'cycleId': _is.ParameterDescription(
+              name: 'cycleId',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['enrollment'] as _i1u3wd5m.EnrollmentEndpoint)
+                      .completeCycle(
+                        session,
+                        params['cycleId'],
+                      ),
+        ),
+        'listAttendance': _is.MethodConnector(
+          name: 'listAttendance',
+          params: {
+            'cycleId': _is.ParameterDescription(
+              name: 'cycleId',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['enrollment'] as _i1u3wd5m.EnrollmentEndpoint)
+                      .listAttendance(
+                        session,
+                        params['cycleId'],
+                      ),
         ),
       },
     );

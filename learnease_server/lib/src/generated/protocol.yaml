@@ -12,6 +12,20 @@ demo:
   - tutorSlots:
   - requestDemo:
   - demoResult:
+enrollment:
+  - listEnrollments:
+  - getEnrollment:
+  - listChildCycles:
+  - getCycle:
+  - getOffer:
+  - acceptOffer:
+  - attemptAddSubject:
+  - requestReschedule:
+  - approveReschedule:
+  - requestRetake:
+  - approveRetake:
+  - completeCycle:
+  - listAttendance:
 home:
   - studentSessions:
   - tutorSessions:

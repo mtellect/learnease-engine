@@ -1,0 +1,6 @@
+# Reschedule request lifecycle (POC ch.4.5).
+enum: RescheduleStatus
+values:
+  - pending
+  - approved
+  - declined

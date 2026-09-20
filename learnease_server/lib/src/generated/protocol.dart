@@ -23,6 +23,10 @@ import 'package:learnease_server/src/generated/features/demo/models/demo_tutor.d
     as _ick0dj92;
 import 'package:learnease_server/src/generated/features/demo/models/demo_ward.dart'
     as _itifazya;
+import 'package:learnease_server/src/generated/features/enrollment/models/cycle.dart'
+    as _i888bn0s;
+import 'package:learnease_server/src/generated/features/enrollment/models/session_attendance.dart'
+    as _ij8ghyml;
 import 'package:learnease_server/src/generated/features/home/models/class_session.dart'
     as _imrfq3ad;
 import 'package:learnease_server/src/generated/features/home/models/take_home.dart'
@@ -50,6 +54,19 @@ import 'features/demo/models/demo_subject.dart' as _idgvylmn;
 import 'features/demo/models/demo_tutor.dart' as _ibnar2xq;
 import 'features/demo/models/demo_tutor_reason.dart' as _iutbwxrp;
 import 'features/demo/models/demo_ward.dart' as _i9guv6qf;
+import 'features/enrollment/models/attendance_status.dart' as _ia1eqzav;
+import 'features/enrollment/models/cycle.dart' as _i6l7fu3g;
+import 'features/enrollment/models/cycle_locked_exception.dart' as _i9ldti0e;
+import 'features/enrollment/models/cycle_status.dart' as _ik3nc7hc;
+import 'features/enrollment/models/enrollment.dart' as _i0ntauqp;
+import 'features/enrollment/models/enrollment_list_response.dart' as _iz5dadui;
+import 'features/enrollment/models/enrollment_offer.dart' as _il9pcgug;
+import 'features/enrollment/models/enrollment_status.dart' as _iinno5us;
+import 'features/enrollment/models/offer_status.dart' as _id4wsfid;
+import 'features/enrollment/models/reschedule_request.dart' as _iy4d5vhe;
+import 'features/enrollment/models/reschedule_status.dart' as _i5du1p77;
+import 'features/enrollment/models/session_attendance.dart' as _ionribax;
+import 'features/enrollment/models/subject_line.dart' as _iil0zk9g;
 import 'features/home/models/class_session.dart' as _ioermhj5;
 import 'features/home/models/course_list_response.dart' as _ijlakur3;
 import 'features/home/models/course_summary.dart' as _ibsfyvfu;
@@ -93,6 +110,19 @@ export 'features/demo/models/demo_subject.dart';
 export 'features/demo/models/demo_tutor.dart';
 export 'features/demo/models/demo_tutor_reason.dart';
 export 'features/demo/models/demo_ward.dart';
+export 'features/enrollment/models/attendance_status.dart';
+export 'features/enrollment/models/cycle.dart';
+export 'features/enrollment/models/cycle_locked_exception.dart';
+export 'features/enrollment/models/cycle_status.dart';
+export 'features/enrollment/models/enrollment.dart';
+export 'features/enrollment/models/enrollment_list_response.dart';
+export 'features/enrollment/models/enrollment_offer.dart';
+export 'features/enrollment/models/enrollment_status.dart';
+export 'features/enrollment/models/offer_status.dart';
+export 'features/enrollment/models/reschedule_request.dart';
+export 'features/enrollment/models/reschedule_status.dart';
+export 'features/enrollment/models/session_attendance.dart';
+export 'features/enrollment/models/subject_line.dart';
 export 'features/home/models/class_session.dart';
 export 'features/home/models/course_list_response.dart';
 export 'features/home/models/course_summary.dart';
@@ -204,6 +234,45 @@ class Protocol extends _is.DatabaseSerializationManager {
     }
     if (t == _i9guv6qf.DemoWard) {
       return _i9guv6qf.DemoWard.fromJson(data) as T;
+    }
+    if (t == _ia1eqzav.AttendanceStatus) {
+      return _ia1eqzav.AttendanceStatus.fromJson(data) as T;
+    }
+    if (t == _i6l7fu3g.Cycle) {
+      return _i6l7fu3g.Cycle.fromJson(data) as T;
+    }
+    if (t == _i9ldti0e.CycleLockedException) {
+      return _i9ldti0e.CycleLockedException.fromJson(data) as T;
+    }
+    if (t == _ik3nc7hc.CycleStatus) {
+      return _ik3nc7hc.CycleStatus.fromJson(data) as T;
+    }
+    if (t == _i0ntauqp.Enrollment) {
+      return _i0ntauqp.Enrollment.fromJson(data) as T;
+    }
+    if (t == _iz5dadui.EnrollmentListResponse) {
+      return _iz5dadui.EnrollmentListResponse.fromJson(data) as T;
+    }
+    if (t == _il9pcgug.EnrollmentOffer) {
+      return _il9pcgug.EnrollmentOffer.fromJson(data) as T;
+    }
+    if (t == _iinno5us.EnrollmentStatus) {
+      return _iinno5us.EnrollmentStatus.fromJson(data) as T;
+    }
+    if (t == _id4wsfid.OfferStatus) {
+      return _id4wsfid.OfferStatus.fromJson(data) as T;
+    }
+    if (t == _iy4d5vhe.RescheduleRequest) {
+      return _iy4d5vhe.RescheduleRequest.fromJson(data) as T;
+    }
+    if (t == _i5du1p77.RescheduleStatus) {
+      return _i5du1p77.RescheduleStatus.fromJson(data) as T;
+    }
+    if (t == _ionribax.SessionAttendance) {
+      return _ionribax.SessionAttendance.fromJson(data) as T;
+    }
+    if (t == _iil0zk9g.SubjectLine) {
+      return _iil0zk9g.SubjectLine.fromJson(data) as T;
     }
     if (t == _ioermhj5.ClassSession) {
       return _ioermhj5.ClassSession.fromJson(data) as T;
@@ -344,6 +413,57 @@ class Protocol extends _is.DatabaseSerializationManager {
     if (t == _is.getType<_i9guv6qf.DemoWard?>()) {
       return (data != null ? _i9guv6qf.DemoWard.fromJson(data) : null) as T;
     }
+    if (t == _is.getType<_ia1eqzav.AttendanceStatus?>()) {
+      return (data != null ? _ia1eqzav.AttendanceStatus.fromJson(data) : null)
+          as T;
+    }
+    if (t == _is.getType<_i6l7fu3g.Cycle?>()) {
+      return (data != null ? _i6l7fu3g.Cycle.fromJson(data) : null) as T;
+    }
+    if (t == _is.getType<_i9ldti0e.CycleLockedException?>()) {
+      return (data != null
+              ? _i9ldti0e.CycleLockedException.fromJson(data)
+              : null)
+          as T;
+    }
+    if (t == _is.getType<_ik3nc7hc.CycleStatus?>()) {
+      return (data != null ? _ik3nc7hc.CycleStatus.fromJson(data) : null) as T;
+    }
+    if (t == _is.getType<_i0ntauqp.Enrollment?>()) {
+      return (data != null ? _i0ntauqp.Enrollment.fromJson(data) : null) as T;
+    }
+    if (t == _is.getType<_iz5dadui.EnrollmentListResponse?>()) {
+      return (data != null
+              ? _iz5dadui.EnrollmentListResponse.fromJson(data)
+              : null)
+          as T;
+    }
+    if (t == _is.getType<_il9pcgug.EnrollmentOffer?>()) {
+      return (data != null ? _il9pcgug.EnrollmentOffer.fromJson(data) : null)
+          as T;
+    }
+    if (t == _is.getType<_iinno5us.EnrollmentStatus?>()) {
+      return (data != null ? _iinno5us.EnrollmentStatus.fromJson(data) : null)
+          as T;
+    }
+    if (t == _is.getType<_id4wsfid.OfferStatus?>()) {
+      return (data != null ? _id4wsfid.OfferStatus.fromJson(data) : null) as T;
+    }
+    if (t == _is.getType<_iy4d5vhe.RescheduleRequest?>()) {
+      return (data != null ? _iy4d5vhe.RescheduleRequest.fromJson(data) : null)
+          as T;
+    }
+    if (t == _is.getType<_i5du1p77.RescheduleStatus?>()) {
+      return (data != null ? _i5du1p77.RescheduleStatus.fromJson(data) : null)
+          as T;
+    }
+    if (t == _is.getType<_ionribax.SessionAttendance?>()) {
+      return (data != null ? _ionribax.SessionAttendance.fromJson(data) : null)
+          as T;
+    }
+    if (t == _is.getType<_iil0zk9g.SubjectLine?>()) {
+      return (data != null ? _iil0zk9g.SubjectLine.fromJson(data) : null) as T;
+    }
     if (t == _is.getType<_ioermhj5.ClassSession?>()) {
       return (data != null ? _ioermhj5.ClassSession.fromJson(data) : null) as T;
     }
@@ -477,6 +597,18 @@ class Protocol extends _is.DatabaseSerializationManager {
               .toList()
           as T;
     }
+    if (t == List<_iil0zk9g.SubjectLine>) {
+      return (data as List)
+              .map((e) => deserialize<_iil0zk9g.SubjectLine>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_i0ntauqp.Enrollment>) {
+      return (data as List)
+              .map((e) => deserialize<_i0ntauqp.Enrollment>(e))
+              .toList()
+          as T;
+    }
     if (t == List<_ibsfyvfu.CourseSummary>) {
       return (data as List)
               .map((e) => deserialize<_ibsfyvfu.CourseSummary>(e))
@@ -543,6 +675,16 @@ class Protocol extends _is.DatabaseSerializationManager {
               .toList()
           as T;
     }
+    if (t == List<_i888bn0s.Cycle>) {
+      return (data as List).map((e) => deserialize<_i888bn0s.Cycle>(e)).toList()
+          as T;
+    }
+    if (t == List<_ij8ghyml.SessionAttendance>) {
+      return (data as List)
+              .map((e) => deserialize<_ij8ghyml.SessionAttendance>(e))
+              .toList()
+          as T;
+    }
     if (t == List<_imrfq3ad.ClassSession>) {
       return (data as List)
               .map((e) => deserialize<_imrfq3ad.ClassSession>(e))
@@ -596,6 +738,19 @@ class Protocol extends _is.DatabaseSerializationManager {
       _ibnar2xq.DemoTutor => 'DemoTutor',
       _iutbwxrp.DemoTutorReason => 'DemoTutorReason',
       _i9guv6qf.DemoWard => 'DemoWard',
+      _ia1eqzav.AttendanceStatus => 'AttendanceStatus',
+      _i6l7fu3g.Cycle => 'Cycle',
+      _i9ldti0e.CycleLockedException => 'CycleLockedException',
+      _ik3nc7hc.CycleStatus => 'CycleStatus',
+      _i0ntauqp.Enrollment => 'Enrollment',
+      _iz5dadui.EnrollmentListResponse => 'EnrollmentListResponse',
+      _il9pcgug.EnrollmentOffer => 'EnrollmentOffer',
+      _iinno5us.EnrollmentStatus => 'EnrollmentStatus',
+      _id4wsfid.OfferStatus => 'OfferStatus',
+      _iy4d5vhe.RescheduleRequest => 'RescheduleRequest',
+      _i5du1p77.RescheduleStatus => 'RescheduleStatus',
+      _ionribax.SessionAttendance => 'SessionAttendance',
+      _iil0zk9g.SubjectLine => 'SubjectLine',
       _ioermhj5.ClassSession => 'ClassSession',
       _ijlakur3.CourseListResponse => 'CourseListResponse',
       _ibsfyvfu.CourseSummary => 'CourseSummary',
@@ -668,6 +823,32 @@ class Protocol extends _is.DatabaseSerializationManager {
         return 'DemoTutorReason';
       case _i9guv6qf.DemoWard():
         return 'DemoWard';
+      case _ia1eqzav.AttendanceStatus():
+        return 'AttendanceStatus';
+      case _i6l7fu3g.Cycle():
+        return 'Cycle';
+      case _i9ldti0e.CycleLockedException():
+        return 'CycleLockedException';
+      case _ik3nc7hc.CycleStatus():
+        return 'CycleStatus';
+      case _i0ntauqp.Enrollment():
+        return 'Enrollment';
+      case _iz5dadui.EnrollmentListResponse():
+        return 'EnrollmentListResponse';
+      case _il9pcgug.EnrollmentOffer():
+        return 'EnrollmentOffer';
+      case _iinno5us.EnrollmentStatus():
+        return 'EnrollmentStatus';
+      case _id4wsfid.OfferStatus():
+        return 'OfferStatus';
+      case _iy4d5vhe.RescheduleRequest():
+        return 'RescheduleRequest';
+      case _i5du1p77.RescheduleStatus():
+        return 'RescheduleStatus';
+      case _ionribax.SessionAttendance():
+        return 'SessionAttendance';
+      case _iil0zk9g.SubjectLine():
+        return 'SubjectLine';
       case _ioermhj5.ClassSession():
         return 'ClassSession';
       case _ijlakur3.CourseListResponse():
@@ -782,6 +963,45 @@ class Protocol extends _is.DatabaseSerializationManager {
     }
     if (dataClassName == 'DemoWard') {
       return deserialize<_i9guv6qf.DemoWard>(data['data']);
+    }
+    if (dataClassName == 'AttendanceStatus') {
+      return deserialize<_ia1eqzav.AttendanceStatus>(data['data']);
+    }
+    if (dataClassName == 'Cycle') {
+      return deserialize<_i6l7fu3g.Cycle>(data['data']);
+    }
+    if (dataClassName == 'CycleLockedException') {
+      return deserialize<_i9ldti0e.CycleLockedException>(data['data']);
+    }
+    if (dataClassName == 'CycleStatus') {
+      return deserialize<_ik3nc7hc.CycleStatus>(data['data']);
+    }
+    if (dataClassName == 'Enrollment') {
+      return deserialize<_i0ntauqp.Enrollment>(data['data']);
+    }
+    if (dataClassName == 'EnrollmentListResponse') {
+      return deserialize<_iz5dadui.EnrollmentListResponse>(data['data']);
+    }
+    if (dataClassName == 'EnrollmentOffer') {
+      return deserialize<_il9pcgug.EnrollmentOffer>(data['data']);
+    }
+    if (dataClassName == 'EnrollmentStatus') {
+      return deserialize<_iinno5us.EnrollmentStatus>(data['data']);
+    }
+    if (dataClassName == 'OfferStatus') {
+      return deserialize<_id4wsfid.OfferStatus>(data['data']);
+    }
+    if (dataClassName == 'RescheduleRequest') {
+      return deserialize<_iy4d5vhe.RescheduleRequest>(data['data']);
+    }
+    if (dataClassName == 'RescheduleStatus') {
+      return deserialize<_i5du1p77.RescheduleStatus>(data['data']);
+    }
+    if (dataClassName == 'SessionAttendance') {
+      return deserialize<_ionribax.SessionAttendance>(data['data']);
+    }
+    if (dataClassName == 'SubjectLine') {
+      return deserialize<_iil0zk9g.SubjectLine>(data['data']);
     }
     if (dataClassName == 'ClassSession') {
       return deserialize<_ioermhj5.ClassSession>(data['data']);

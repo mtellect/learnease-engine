@@ -1,0 +1,7 @@
+# Lifecycle of a rolling 4-week cycle (POC ch.4.1).
+enum: CycleStatus
+values:
+  - pending
+  - active
+  - completed
+  - retakeOffered

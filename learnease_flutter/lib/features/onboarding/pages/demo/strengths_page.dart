@@ -2,6 +2,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../../core/navigation/app_router.gr.dart';
 import '../../../../core/widgets/cta_button.dart';
 import '../../../../core/widgets/empty_state.dart';
 import '../../../../core/widgets/section_title.dart';
@@ -58,16 +59,25 @@ class _StrengthsPageState extends State<StrengthsPage> {
               StrengthsCard(assessment: assessment),
               const SizedBox(height: 16),
               LearneaseButton(
-                label: 'Continue to discovery call',
-                onPressed: () {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                      content: Text(
-                        'Discovery calls land in Sprint 1 (Step 2).',
+                label: 'Review offer',
+                onPressed: () => context.router.push(
+                  EnrollmentOfferRoute(offerId: 'offer-1'),
+                ),
+              ),
+              const SizedBox(height: 12),
+              Center(
+                child: TextButton(
+                  onPressed: () {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                        content: Text(
+                          'Discovery calls land in Sprint 1 (Step 2).',
+                        ),
                       ),
-                    ),
-                  );
-                },
+                    );
+                  },
+                  child: const Text('Continue to discovery call'),
+                ),
               ),
             ],
           );

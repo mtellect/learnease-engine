@@ -1,0 +1,4 @@
+# Thrown when a subject is added/removed on a locked (active) cycle (POC ch.4.4).
+exception: CycleLockedException
+fields:
+  message: String

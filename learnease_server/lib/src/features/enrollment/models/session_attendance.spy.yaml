@@ -1,0 +1,8 @@
+# Attendance record for one student in one session (POC ch.4.6 / 6.4).
+class: SessionAttendance
+fields:
+  sessionId: String
+  studentId: String
+  status: AttendanceStatus
+  joinAt: DateTime?
+  leaveAt: DateTime?

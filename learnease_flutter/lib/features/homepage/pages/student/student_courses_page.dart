@@ -2,10 +2,12 @@ import 'dart:async';
 
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'package:learnease_client/learnease_client.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../core/extensions/responsive_ext.dart';
+import '../../../../core/navigation/app_router.gr.dart';
 import '../../../../core/resources/app_colors.dart';
 import '../../../../core/resources/app_shadows.dart';
 import '../../../../core/resources/app_text_styles.dart';
@@ -15,6 +17,7 @@ import '../../../../core/widgets/load_error_views.dart';
 import '../../../../core/widgets/page_header.dart';
 import '../../../../core/widgets/stat_card.dart';
 import '../../providers/student/student_home_provider.dart';
+import '../../../enrollment/providers/enrollment_provider.dart';
 
 @RoutePage()
 class StudentCoursesPage extends StatefulWidget {
@@ -33,6 +36,7 @@ class _StudentCoursesPageState extends State<StudentCoursesPage> {
   void initState() {
     super.initState();
     context.read<StudentHomeProvider>().loadCourses();
+    context.read<EnrollmentProvider>().loadChildCycles('ward-1');
     _scrollController.addListener(_onScroll);
   }
 
@@ -63,6 +67,7 @@ class _StudentCoursesPageState extends State<StudentCoursesPage> {
   @override
   Widget build(BuildContext context) {
     final provider = context.watch<StudentHomeProvider>();
+    final enrollment = context.watch<EnrollmentProvider>();
 
     if (provider.loading && provider.courses.isEmpty) {
       return const LoadingView();
@@ -101,6 +106,15 @@ class _StudentCoursesPageState extends State<StudentCoursesPage> {
               title: 'My Courses',
               subtitle: 'All enrolled subjects and upcoming sessions',
             ),
+            if (enrollment.childCycles.isNotEmpty) ...[
+              const SizedBox(height: 20),
+              _CycleBanner(
+                cycle: enrollment.childCycles.first,
+                onTap: () => context.router.push(
+                  CycleDetailRoute(cycleId: enrollment.childCycles.first.id),
+                ),
+              ),
+            ],
             const SizedBox(height: 20),
             LayoutBuilder(
               builder: (context, constraints) {
@@ -332,6 +346,58 @@ class _CourseCard extends StatelessWidget {
               ],
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Compact active-cycle banner linking to the cycle detail (POC ch.4).
+class _CycleBanner extends StatelessWidget {
+  final Cycle cycle;
+  final VoidCallback onTap;
+
+  const _CycleBanner({required this.cycle, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: AppColors.surfaceTint,
+      borderRadius: BorderRadius.circular(16),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(16),
+        child: Container(
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: AppColors.line),
+          ),
+          child: Row(
+            children: [
+              const Icon(Icons.event_repeat, color: AppColors.deepGreen),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Current cycle · ${cycle.status.name}',
+                      style: AppTextStyles.tileTitle,
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      '${DateFormat('d MMM').format(cycle.startDate)} → '
+                      '${DateFormat('d MMM yyyy').format(cycle.endDate)} · '
+                      '${cycle.subjectLines.length} subjects',
+                      style: AppTextStyles.tileMeta,
+                    ),
+                  ],
+                ),
+              ),
+              const Icon(Icons.chevron_right, color: AppColors.muted),
+            ],
+          ),
         ),
       ),
     );

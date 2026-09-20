@@ -1,0 +1,9 @@
+# A tutor-absence reschedule awaiting agent approval (POC ch.4.5).
+class: RescheduleRequest
+fields:
+  id: String
+  cycleId: String
+  sessionId: String
+  originalStart: DateTime
+  proposedStart: DateTime
+  status: RescheduleStatus

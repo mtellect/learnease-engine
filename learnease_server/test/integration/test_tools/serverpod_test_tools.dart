@@ -39,6 +39,18 @@ import 'package:learnease_server/src/generated/features/demo/models/demo_tutor.d
     as _ick0dj92;
 import 'package:learnease_server/src/generated/features/demo/models/demo_ward.dart'
     as _itifazya;
+import 'package:learnease_server/src/generated/features/enrollment/models/cycle.dart'
+    as _i888bn0s;
+import 'package:learnease_server/src/generated/features/enrollment/models/enrollment.dart'
+    as _i0qfkyec;
+import 'package:learnease_server/src/generated/features/enrollment/models/enrollment_list_response.dart'
+    as _ivt8l1di;
+import 'package:learnease_server/src/generated/features/enrollment/models/enrollment_offer.dart'
+    as _isf3a4xx;
+import 'package:learnease_server/src/generated/features/enrollment/models/reschedule_request.dart'
+    as _i0jl8fap;
+import 'package:learnease_server/src/generated/features/enrollment/models/session_attendance.dart'
+    as _ij8ghyml;
 import 'package:learnease_server/src/generated/features/home/models/class_session.dart'
     as _imrfq3ad;
 import 'package:learnease_server/src/generated/features/home/models/course_list_response.dart'
@@ -207,6 +219,8 @@ class TestEndpoints {
 
   late final _DemoEndpoint demo;
 
+  late final _EnrollmentEndpoint enrollment;
+
   late final _HomeEndpoint home;
 
   late final _LiveEndpoint live;
@@ -232,6 +246,10 @@ class _InternalTestEndpoints extends TestEndpoints
       serializationManager,
     );
     demo = _DemoEndpoint(
+      endpoints,
+      serializationManager,
+    );
+    enrollment = _EnrollmentEndpoint(
       endpoints,
       serializationManager,
     );
@@ -623,6 +641,436 @@ class _DemoEndpoint {
                   _localCallContext.arguments,
                 )
                 as _ida.Future<_i6und4b1.DemoAssessmentView>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+}
+
+class _EnrollmentEndpoint {
+  _EnrollmentEndpoint(
+    this._endpointDispatch,
+    this._serializationManager,
+  );
+
+  final _is.EndpointDispatch _endpointDispatch;
+
+  final _is.SerializationManager _serializationManager;
+
+  _ida.Future<_ivt8l1di.EnrollmentListResponse> listEnrollments(
+    _ist.TestSessionBuilder sessionBuilder, {
+    String? status,
+    String? search,
+    required int pageNo,
+    required int pageSize,
+    required String orderBy,
+    required bool ascending,
+  }) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'enrollment',
+            method: 'listEnrollments',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'enrollment',
+          methodName: 'listEnrollments',
+          parameters: _ist.testObjectToJson({
+            'status': status,
+            'search': search,
+            'pageNo': pageNo,
+            'pageSize': pageSize,
+            'orderBy': orderBy,
+            'ascending': ascending,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_ivt8l1di.EnrollmentListResponse>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_i0qfkyec.Enrollment> getEnrollment(
+    _ist.TestSessionBuilder sessionBuilder,
+    String id,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'enrollment',
+            method: 'getEnrollment',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'enrollment',
+          methodName: 'getEnrollment',
+          parameters: _ist.testObjectToJson({'id': id}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_i0qfkyec.Enrollment>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<List<_i888bn0s.Cycle>> listChildCycles(
+    _ist.TestSessionBuilder sessionBuilder,
+    String childId,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'enrollment',
+            method: 'listChildCycles',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'enrollment',
+          methodName: 'listChildCycles',
+          parameters: _ist.testObjectToJson({'childId': childId}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<List<_i888bn0s.Cycle>>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_i888bn0s.Cycle> getCycle(
+    _ist.TestSessionBuilder sessionBuilder,
+    String id,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'enrollment',
+            method: 'getCycle',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'enrollment',
+          methodName: 'getCycle',
+          parameters: _ist.testObjectToJson({'id': id}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_i888bn0s.Cycle>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_isf3a4xx.EnrollmentOffer> getOffer(
+    _ist.TestSessionBuilder sessionBuilder,
+    String offerId,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'enrollment',
+            method: 'getOffer',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'enrollment',
+          methodName: 'getOffer',
+          parameters: _ist.testObjectToJson({'offerId': offerId}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_isf3a4xx.EnrollmentOffer>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_i0qfkyec.Enrollment> acceptOffer(
+    _ist.TestSessionBuilder sessionBuilder,
+    String offerId,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'enrollment',
+            method: 'acceptOffer',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'enrollment',
+          methodName: 'acceptOffer',
+          parameters: _ist.testObjectToJson({'offerId': offerId}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_i0qfkyec.Enrollment>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_i888bn0s.Cycle> attemptAddSubject(
+    _ist.TestSessionBuilder sessionBuilder,
+    String cycleId,
+    String subject,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'enrollment',
+            method: 'attemptAddSubject',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'enrollment',
+          methodName: 'attemptAddSubject',
+          parameters: _ist.testObjectToJson({
+            'cycleId': cycleId,
+            'subject': subject,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_i888bn0s.Cycle>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_i0jl8fap.RescheduleRequest> requestReschedule(
+    _ist.TestSessionBuilder sessionBuilder,
+    _i0jl8fap.RescheduleRequest request,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'enrollment',
+            method: 'requestReschedule',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'enrollment',
+          methodName: 'requestReschedule',
+          parameters: _ist.testObjectToJson({'request': request}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_i0jl8fap.RescheduleRequest>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_i0jl8fap.RescheduleRequest> approveReschedule(
+    _ist.TestSessionBuilder sessionBuilder,
+    String requestId,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'enrollment',
+            method: 'approveReschedule',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'enrollment',
+          methodName: 'approveReschedule',
+          parameters: _ist.testObjectToJson({'requestId': requestId}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_i0jl8fap.RescheduleRequest>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_i888bn0s.Cycle> requestRetake(
+    _ist.TestSessionBuilder sessionBuilder,
+    String cycleId,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'enrollment',
+            method: 'requestRetake',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'enrollment',
+          methodName: 'requestRetake',
+          parameters: _ist.testObjectToJson({'cycleId': cycleId}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_i888bn0s.Cycle>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_i888bn0s.Cycle> approveRetake(
+    _ist.TestSessionBuilder sessionBuilder,
+    String cycleId,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'enrollment',
+            method: 'approveRetake',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'enrollment',
+          methodName: 'approveRetake',
+          parameters: _ist.testObjectToJson({'cycleId': cycleId}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_i888bn0s.Cycle>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_i888bn0s.Cycle> completeCycle(
+    _ist.TestSessionBuilder sessionBuilder,
+    String cycleId,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'enrollment',
+            method: 'completeCycle',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'enrollment',
+          methodName: 'completeCycle',
+          parameters: _ist.testObjectToJson({'cycleId': cycleId}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_i888bn0s.Cycle>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<List<_ij8ghyml.SessionAttendance>> listAttendance(
+    _ist.TestSessionBuilder sessionBuilder,
+    String cycleId,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'enrollment',
+            method: 'listAttendance',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'enrollment',
+          methodName: 'listAttendance',
+          parameters: _ist.testObjectToJson({'cycleId': cycleId}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<List<_ij8ghyml.SessionAttendance>>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();

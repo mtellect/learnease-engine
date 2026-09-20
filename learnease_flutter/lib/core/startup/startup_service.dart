@@ -9,6 +9,8 @@ import 'package:learnease_flutter/features/onboarding/services/tutor_join_servic
 import 'package:learnease_flutter/features/onboarding/services/agent_join_service.dart';
 import 'package:learnease_flutter/features/authentication/services/authentication_service.dart';
 import 'package:learnease_flutter/features/authentication/providers/authentication_provider.dart';
+import 'package:learnease_flutter/features/enrollment/services/enrollment_service.dart';
+import 'package:learnease_flutter/features/enrollment/providers/enrollment_provider.dart';
 import 'package:learnease_flutter/features/homepage/services/home_service.dart';
 import 'package:learnease_flutter/features/whiteboard/services/room_service.dart';
 import 'package:learnease_flutter/features/whiteboard/services/livekit_room_adapter.dart';
@@ -100,6 +102,11 @@ class StartUpService implements IStartUpService {
         ),
       );
     }
+    if (!getIt.isRegistered<IEnrollmentService>()) {
+      getIt.registerLazySingleton<IEnrollmentService>(
+        () => EnrollmentService(enrollment: getIt<Client>().enrollment),
+      );
+    }
   }
 
   @override
@@ -137,6 +144,11 @@ class StartUpService implements IStartUpService {
     if (!getIt.isRegistered<AgentHomeProvider>()) {
       getIt.registerLazySingleton<AgentHomeProvider>(
         () => AgentHomeProvider(getIt<IHomeService>()),
+      );
+    }
+    if (!getIt.isRegistered<EnrollmentProvider>()) {
+      getIt.registerLazySingleton<EnrollmentProvider>(
+        () => EnrollmentProvider(getIt<IEnrollmentService>()),
       );
     }
     // RoomProvider is per-session (created by the whiteboard shell with its

@@ -1,21 +1,48 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
+import 'package:learnease_client/learnease_client.dart';
+import 'package:provider/provider.dart';
 
 import '../../../../core/extensions/responsive_ext.dart';
+import '../../../../core/navigation/app_router.gr.dart';
 import '../../../../core/resources/app_colors.dart';
 import '../../../../core/resources/app_shadows.dart';
 import '../../../../core/resources/app_text_styles.dart';
 import '../../../../core/widgets/empty_state.dart';
+import '../../../../core/widgets/filter_chips.dart';
 import '../../../../core/widgets/hover_lift.dart';
 import '../../../../core/widgets/page_header.dart';
 import '../../../../core/widgets/stat_card.dart';
+import '../../../enrollment/providers/enrollment_provider.dart';
 
 @RoutePage()
-class AgentEnrollmentsPage extends StatelessWidget {
+class AgentEnrollmentsPage extends StatefulWidget {
   const AgentEnrollmentsPage({super.key});
 
   @override
+  State<AgentEnrollmentsPage> createState() => _AgentEnrollmentsPageState();
+}
+
+class _AgentEnrollmentsPageState extends State<AgentEnrollmentsPage> {
+  EnrollmentStatus? _filter;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      context.read<EnrollmentProvider>().loadEnrollments();
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final provider = context.watch<EnrollmentProvider>();
+    final enrollments = provider.enrollments;
+
+    int countOf(EnrollmentStatus status) =>
+        enrollments.where((e) => e.status == status).length;
+
     return Align(
       alignment: Alignment.topCenter,
       child: ConstrainedBox(
@@ -23,10 +50,23 @@ class AgentEnrollmentsPage extends StatelessWidget {
         child: ListView(
           padding: EdgeInsets.all(context.pagePadding),
           children: [
-            const PageHeader(
-              eyebrow: '5 enrolled',
+            PageHeader(
+              eyebrow: '${enrollments.length} enrolled',
               title: 'Enrollments',
-              subtitle: 'Active students and their progress',
+              subtitle: 'Active students and their cycles',
+              bottom: FilterChips<EnrollmentStatus?>(
+                options: const [
+                  ('All', null),
+                  ('Active', EnrollmentStatus.active),
+                  ('Pending', EnrollmentStatus.pending),
+                  ('Completed', EnrollmentStatus.completed),
+                ],
+                selected: _filter,
+                onSelected: (v) {
+                  setState(() => _filter = v);
+                  context.read<EnrollmentProvider>().setStatusFilter(v);
+                },
+              ),
             ),
             const SizedBox(height: 20),
             LayoutBuilder(
@@ -38,34 +78,34 @@ class AgentEnrollmentsPage extends StatelessWidget {
                   children: [
                     SizedBox(
                       width: cardWidth,
-                      child: const StatCard(
+                      child: StatCard(
                         icon: Icons.check_circle_outline,
                         iconBackground: AppColors.surfaceTint,
                         iconColor: AppColors.deepGreen,
-                        value: '8',
+                        value: '${countOf(EnrollmentStatus.active)}',
                         label: 'Active',
                       ),
                     ),
                     const SizedBox(width: spacing),
                     SizedBox(
                       width: cardWidth,
-                      child: const StatCard(
+                      child: StatCard(
                         icon: Icons.hourglass_top_outlined,
                         iconBackground: AppColors.goldSoft,
                         iconColor: AppColors.goldInk,
-                        value: '3',
+                        value: '${countOf(EnrollmentStatus.pending)}',
                         label: 'Pending',
                       ),
                     ),
                     const SizedBox(width: spacing),
                     SizedBox(
                       width: cardWidth,
-                      child: const StatCard(
-                        icon: Icons.event_busy_outlined,
+                      child: StatCard(
+                        icon: Icons.event_available_outlined,
                         iconBackground: AppColors.errorBg,
                         iconColor: AppColors.error,
-                        value: '2',
-                        label: 'Expired',
+                        value: '${countOf(EnrollmentStatus.completed)}',
+                        label: 'Completed',
                       ),
                     ),
                   ],
@@ -73,56 +113,34 @@ class AgentEnrollmentsPage extends StatelessWidget {
               },
             ),
             const SizedBox(height: 24),
-            HoverLift(
-              child: const _EnrollmentCard(
-                studentName: 'Alice Johnson',
-                subject: 'Mathematics',
-                status: _EnrollmentStatus.active,
-                date: 'Sep 10, 2026',
+            if (provider.loading && enrollments.isEmpty)
+              const Center(child: CircularProgressIndicator())
+            else if (provider.error != null && enrollments.isEmpty)
+              EmptyState(
+                icon: Icons.error_outline,
+                title: 'Failed to load enrollments',
+                message: provider.error!,
+              )
+            else if (enrollments.isEmpty)
+              const EmptyState(
+                icon: Icons.how_to_reg_outlined,
+                title: 'No enrollments',
+                message: 'Enrolled students will appear here.',
+              )
+            else
+              ...enrollments.map(
+                (e) => Padding(
+                  padding: const EdgeInsets.only(bottom: 12),
+                  child: HoverLift(
+                    child: _EnrollmentCard(
+                      enrollment: e,
+                      onTap: () => context.router.push(
+                        CycleDetailRoute(cycleId: e.cycleId),
+                      ),
+                    ),
+                  ),
+                ),
               ),
-            ),
-            const SizedBox(height: 12),
-            HoverLift(
-              child: const _EnrollmentCard(
-                studentName: 'Bob Martinez',
-                subject: 'Physics',
-                status: _EnrollmentStatus.pending,
-                date: 'Sep 15, 2026',
-              ),
-            ),
-            const SizedBox(height: 12),
-            HoverLift(
-              child: const _EnrollmentCard(
-                studentName: 'Carol Chen',
-                subject: 'English Literature',
-                status: _EnrollmentStatus.active,
-                date: 'Sep 5, 2026',
-              ),
-            ),
-            const SizedBox(height: 12),
-            HoverLift(
-              child: const _EnrollmentCard(
-                studentName: 'David Kim',
-                subject: 'Chemistry',
-                status: _EnrollmentStatus.expired,
-                date: 'Aug 20, 2026',
-              ),
-            ),
-            const SizedBox(height: 12),
-            HoverLift(
-              child: const _EnrollmentCard(
-                studentName: 'Fatima Yusuf',
-                subject: 'Biology',
-                status: _EnrollmentStatus.active,
-                date: 'Sep 12, 2026',
-              ),
-            ),
-            const SizedBox(height: 16),
-            const EmptyState(
-              icon: Icons.how_to_reg_outlined,
-              title: 'No more enrollments',
-              message: 'Enrolled students will appear here.',
-            ),
           ],
         ),
       ),
@@ -130,117 +148,106 @@ class AgentEnrollmentsPage extends StatelessWidget {
   }
 }
 
-enum _EnrollmentStatus { active, pending, expired }
-
 class _EnrollmentCard extends StatelessWidget {
-  final String studentName;
-  final String subject;
-  final _EnrollmentStatus status;
-  final String date;
+  final Enrollment enrollment;
+  final VoidCallback? onTap;
 
-  const _EnrollmentCard({
-    required this.studentName,
-    required this.subject,
-    required this.status,
-    required this.date,
-  });
+  const _EnrollmentCard({required this.enrollment, this.onTap});
 
-  String get _statusLabel {
-    switch (status) {
-      case _EnrollmentStatus.active:
-        return 'Active';
-      case _EnrollmentStatus.pending:
-        return 'Pending';
-      case _EnrollmentStatus.expired:
-        return 'Expired';
-    }
-  }
+  String get _statusLabel => switch (enrollment.status) {
+    EnrollmentStatus.active => 'Active',
+    EnrollmentStatus.pending => 'Pending',
+    EnrollmentStatus.completed => 'Completed',
+    EnrollmentStatus.cancelled => 'Cancelled',
+  };
 
-  Color get _statusBg {
-    switch (status) {
-      case _EnrollmentStatus.active:
-        return AppColors.surfaceTint;
-      case _EnrollmentStatus.pending:
-        return AppColors.goldSoft;
-      case _EnrollmentStatus.expired:
-        return AppColors.errorBg;
-    }
-  }
+  Color get _statusBg => switch (enrollment.status) {
+    EnrollmentStatus.active => AppColors.surfaceTint,
+    EnrollmentStatus.pending => AppColors.goldSoft,
+    EnrollmentStatus.completed => AppColors.surfaceSoft,
+    EnrollmentStatus.cancelled => AppColors.errorBg,
+  };
 
-  Color get _statusColor {
-    switch (status) {
-      case _EnrollmentStatus.active:
-        return AppColors.deepGreen;
-      case _EnrollmentStatus.pending:
-        return AppColors.goldInk;
-      case _EnrollmentStatus.expired:
-        return AppColors.error;
-    }
-  }
+  Color get _statusColor => switch (enrollment.status) {
+    EnrollmentStatus.active => AppColors.deepGreen,
+    EnrollmentStatus.pending => AppColors.goldInk,
+    EnrollmentStatus.completed => AppColors.muted,
+    EnrollmentStatus.cancelled => AppColors.error,
+  };
 
   @override
   Widget build(BuildContext context) {
     return Material(
       color: AppColors.surface,
       borderRadius: BorderRadius.circular(16),
-      child: Container(
-        padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: AppColors.line),
-          boxShadow: AppShadows.shadowSm,
-        ),
-        child: Row(
-          children: [
-            Container(
-              width: 40,
-              height: 40,
-              decoration: BoxDecoration(
-                color: AppColors.surfaceTint,
-                borderRadius: BorderRadius.circular(12),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(16),
+        child: Container(
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: AppColors.line),
+            boxShadow: AppShadows.shadowSm,
+          ),
+          child: Row(
+            children: [
+              Container(
+                width: 40,
+                height: 40,
+                decoration: BoxDecoration(
+                  color: AppColors.surfaceTint,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: const Icon(
+                  Icons.menu_book_outlined,
+                  color: AppColors.deepGreen,
+                  size: 20,
+                ),
               ),
-              child: const Icon(
-                Icons.menu_book_outlined,
-                color: AppColors.deepGreen,
-                size: 20,
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(enrollment.childName, style: AppTextStyles.tileTitle),
+                    const SizedBox(height: 2),
+                    Text(
+                      '₦${enrollment.totalFee.toStringAsFixed(0)} cycle fee',
+                      style: AppTextStyles.tileMeta,
+                    ),
+                  ],
+                ),
               ),
-            ),
-            const SizedBox(width: 14),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
-                  Text(studentName, style: AppTextStyles.tileTitle),
-                  const SizedBox(height: 2),
-                  Text(subject, style: AppTextStyles.tileMeta),
-                ],
-              ),
-            ),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.end,
-              children: [
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 10,
-                    vertical: 4,
-                  ),
-                  decoration: BoxDecoration(
-                    color: _statusBg,
-                    borderRadius: BorderRadius.circular(999),
-                  ),
-                  child: Text(
-                    _statusLabel,
-                    style: AppTextStyles.label11Bold.copyWith(
-                      color: _statusColor,
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 4,
+                    ),
+                    decoration: BoxDecoration(
+                      color: _statusBg,
+                      borderRadius: BorderRadius.circular(999),
+                    ),
+                    child: Text(
+                      _statusLabel,
+                      style: AppTextStyles.label11Bold.copyWith(
+                        color: _statusColor,
+                      ),
                     ),
                   ),
-                ),
-                const SizedBox(height: 4),
-                Text(date, style: AppTextStyles.tileMeta),
-              ],
-            ),
-          ],
+                  const SizedBox(height: 4),
+                  Text(
+                    DateFormat('d MMM yyyy').format(enrollment.createdAt),
+                    style: AppTextStyles.tileMeta,
+                  ),
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_web_plugins/url_strategy.dart';
 import 'package:learnease_flutter/features/authentication/providers/authentication_provider.dart';
+import 'package:learnease_flutter/features/enrollment/providers/enrollment_provider.dart';
 import 'package:learnease_flutter/features/homepage/providers/agent/agent_home_provider.dart';
 import 'package:learnease_flutter/features/homepage/providers/student/student_home_provider.dart';
 import 'package:learnease_flutter/features/homepage/providers/tutor/tutor_home_provider.dart';
@@ -40,6 +41,7 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider.value(value: getIt<StudentHomeProvider>()),
         ChangeNotifierProvider.value(value: getIt<TutorHomeProvider>()),
         ChangeNotifierProvider.value(value: getIt<AgentHomeProvider>()),
+        ChangeNotifierProvider.value(value: getIt<EnrollmentProvider>()),
       ],
       child: MaterialApp.router(
         title: 'Learnease',

@@ -1,0 +1,11 @@
+# Step-3 offer from agent to parent; acceptance creates the enrollment (POC ch.3.2).
+class: EnrollmentOffer
+fields:
+  id: String
+  childId: String
+  childName: String
+  subjectLines: List<SubjectLine>
+  price: double
+  status: OfferStatus
+  expiresAt: DateTime
+  createdAt: DateTime

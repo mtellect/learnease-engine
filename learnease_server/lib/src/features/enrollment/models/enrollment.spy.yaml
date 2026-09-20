@@ -1,0 +1,11 @@
+# Acceptance of a Step-3 offer creates an enrollment (POC ch.4.3).
+class: Enrollment
+fields:
+  id: String
+  cycleId: String
+  childId: String
+  childName: String
+  parentId: String
+  status: EnrollmentStatus
+  totalFee: double
+  createdAt: DateTime

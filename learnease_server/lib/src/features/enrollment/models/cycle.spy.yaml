@@ -1,0 +1,13 @@
+# A rolling 4-week cycle for one child (POC ch.4.1). Locked while active (4.4).
+class: Cycle
+fields:
+  id: String
+  childId: String
+  childName: String
+  agentId: String
+  status: CycleStatus
+  startDate: DateTime
+  endDate: DateTime
+  lengthWeeks: int
+  locked: bool
+  subjectLines: List<SubjectLine>

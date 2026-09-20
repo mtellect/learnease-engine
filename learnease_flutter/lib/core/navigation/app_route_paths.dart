@@ -28,6 +28,10 @@ enum AppRoutePath {
   homeAdminPayments('payments'),
   homeAdminSettings('settings'),
 
+  // Cycles & enrollment
+  enrollmentOffer('/offer/:offerId'),
+  cycleDetail('/cycle/:cycleId'),
+
   // Live class shell
   classSession('/class/:sessionId'),
   classRoom(''),

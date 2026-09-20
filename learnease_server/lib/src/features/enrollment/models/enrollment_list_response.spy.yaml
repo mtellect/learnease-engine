@@ -1,0 +1,8 @@
+# Paginated enrollment list (agent console).
+class: EnrollmentListResponse
+fields:
+  items: List<Enrollment>
+  pageNo: int
+  pageSize: int
+  total: int
+  hasMore: bool

@@ -8,6 +8,8 @@ import 'package:learnease_server/src/features/auth/services/authentication_servi
 import 'package:learnease_server/src/features/auth/services/i_authentication_service.dart';
 import 'package:learnease_server/src/features/demo/services/demo_service.dart';
 import 'package:learnease_server/src/features/demo/services/i_demo_service.dart';
+import 'package:learnease_server/src/features/enrollment/services/enrollment_service.dart';
+import 'package:learnease_server/src/features/enrollment/services/i_enrollment_service.dart';
 import 'package:learnease_server/src/features/home/services/home_service.dart';
 import 'package:learnease_server/src/features/home/services/i_home_service.dart';
 import 'package:learnease_server/src/features/live/services/i_live_service.dart';
@@ -61,6 +63,9 @@ class StartupService implements IStartUpService {
       getIt.registerLazySingleton<IAuthenticationService>(
         AuthenticationService.new,
       );
+    }
+    if (!getIt.isRegistered<IEnrollmentService>()) {
+      getIt.registerLazySingleton<IEnrollmentService>(EnrollmentService.new);
     }
   }
 
