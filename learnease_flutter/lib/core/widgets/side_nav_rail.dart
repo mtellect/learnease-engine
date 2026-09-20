@@ -122,77 +122,91 @@ class _SideNavRailState extends State<SideNavRail> {
 
   @override
   Widget build(BuildContext context) {
-    final width = context.isDesktop ? 220.0 : 72.0;
-    final isDesktop = context.isDesktop;
+    final targetWidth = context.isDesktop ? 220.0 : 72.0;
 
     return AnimatedContainer(
       duration: const Duration(milliseconds: 200),
-      width: width,
+      width: targetWidth,
       decoration: const BoxDecoration(
         color: AppColors.surface,
         border: Border(right: BorderSide(color: AppColors.line, width: 1)),
       ),
-      child: Column(
-        children: [
-          // ── Logo ──
-          const SizedBox(height: 16),
-          _LogoSection(),
-          const SizedBox(height: 8),
-          // ── Divider ──
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20),
-            child: Divider(color: AppColors.line, height: 1, thickness: 1),
-          ),
-          const SizedBox(height: 12),
-          // ── Nav items ──
-          Expanded(
-            child: ListView.builder(
-              itemCount: widget.destinations.length,
-              padding: const EdgeInsets.symmetric(horizontal: 10),
-              itemBuilder: (context, index) {
-                final d = widget.destinations[index];
-                final isGroup = isDesktop && d.children.isNotEmpty;
-                if (!isGroup) {
-                  return _RailItem(
-                    destination: d,
-                    isSelected: _isActive(d.route),
-                    onTap: () => _onDestinationTap(index),
-                  );
-                }
-                final isExpanded = _expanded.contains(index);
-                final hasActive =
-                    _isActive(d.route) ||
-                    d.children.any((c) => _isActive(c.route));
-                return _RailGroup(
-                  destination: d,
-                  isExpanded: isExpanded,
-                  isSelected: hasActive,
-                  isActive: _isActive,
-                  onParentTap: () => _onDestinationTap(index),
-                  onToggle: () => _toggleGroup(index),
-                  onChildTap: (sub) => _router?.navigate(sub.route),
-                );
-              },
-            ),
-          ),
-          // ── Footer: User profile card ──
-          if (widget.userName != null) ...[
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20),
-              child: Divider(color: AppColors.line, height: 1, thickness: 1),
-            ),
-            const SizedBox(height: 12),
-            _UserProfileFooter(
-              name: widget.userName!,
-              role: widget.userRole ?? '',
-              initial: widget.userInitial ?? '?',
-              isSelected: widget.isSettingsSelected,
-              onSettingsTap: widget.onSettingsTap,
-            ),
-            const SizedBox(height: 16),
-          ] else
-            const SizedBox(height: 16),
-        ],
+      // Derive the wide/compact layout from the *actual* width so the content
+      // never mismatches the rail mid-resize (which overflowed the rows).
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final isWide = constraints.maxWidth >= 160;
+          return Column(
+            children: [
+              // ── Logo ──
+              const SizedBox(height: 16),
+              _LogoSection(isWide: isWide),
+              const SizedBox(height: 8),
+              // ── Divider ──
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 20),
+                child: Divider(color: AppColors.line, height: 1, thickness: 1),
+              ),
+              const SizedBox(height: 12),
+              // ── Nav items ──
+              Expanded(
+                child: ListView.builder(
+                  itemCount: widget.destinations.length,
+                  padding: const EdgeInsets.symmetric(horizontal: 10),
+                  itemBuilder: (context, index) {
+                    final d = widget.destinations[index];
+                    // The parent stays active when its own route is active OR
+                    // any child is (empty children → just the parent route).
+                    final hasActive =
+                        _isActive(d.route) ||
+                        d.children.any((c) => _isActive(c.route));
+                    final isGroup = isWide && d.children.isNotEmpty;
+                    if (!isGroup) {
+                      return _RailItem(
+                        destination: d,
+                        isWide: isWide,
+                        isSelected: hasActive,
+                        onTap: () => _onDestinationTap(index),
+                      );
+                    }
+                    return _RailGroup(
+                      destination: d,
+                      isWide: isWide,
+                      isExpanded: _expanded.contains(index),
+                      isSelected: hasActive,
+                      isActive: _isActive,
+                      onParentTap: () => _onDestinationTap(index),
+                      onToggle: () => _toggleGroup(index),
+                      onChildTap: (sub) => _router?.navigate(sub.route),
+                    );
+                  },
+                ),
+              ),
+              // ── Footer: User profile card ──
+              if (widget.userName != null) ...[
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 20),
+                  child: Divider(
+                    color: AppColors.line,
+                    height: 1,
+                    thickness: 1,
+                  ),
+                ),
+                const SizedBox(height: 12),
+                _UserProfileFooter(
+                  isWide: isWide,
+                  name: widget.userName!,
+                  role: widget.userRole ?? '',
+                  initial: widget.userInitial ?? '?',
+                  isSelected: widget.isSettingsSelected,
+                  onSettingsTap: widget.onSettingsTap,
+                ),
+                const SizedBox(height: 16),
+              ] else
+                const SizedBox(height: 16),
+            ],
+          );
+        },
       ),
     );
   }
@@ -201,9 +215,13 @@ class _SideNavRailState extends State<SideNavRail> {
 // ── Logo ──
 
 class _LogoSection extends StatelessWidget {
+  final bool isWide;
+
+  const _LogoSection({required this.isWide});
+
   @override
   Widget build(BuildContext context) {
-    final isDesktop = context.isDesktop;
+    final isDesktop = isWide;
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 10),
@@ -275,12 +293,14 @@ class _LogoSection extends StatelessWidget {
 
 class _RailItem extends StatefulWidget {
   final NavRailDestination destination;
+  final bool isWide;
   final bool isSelected;
   final VoidCallback onTap;
   final Widget? trailing;
 
   const _RailItem({
     required this.destination,
+    required this.isWide,
     required this.isSelected,
     required this.onTap,
     this.trailing,
@@ -318,7 +338,7 @@ class _RailItemState extends State<_RailItem>
   Widget build(BuildContext context) {
     final d = widget.destination;
     final isSelected = widget.isSelected;
-    final isDesktop = context.isDesktop;
+    final isDesktop = widget.isWide;
 
     return Padding(
       padding: const EdgeInsets.only(bottom: 4),
@@ -468,6 +488,7 @@ class _RailItemState extends State<_RailItem>
 // ── User profile footer ──
 
 class _UserProfileFooter extends StatelessWidget {
+  final bool isWide;
   final String name;
   final String role;
   final String initial;
@@ -475,6 +496,7 @@ class _UserProfileFooter extends StatelessWidget {
   final VoidCallback? onSettingsTap;
 
   const _UserProfileFooter({
+    required this.isWide,
     required this.name,
     required this.role,
     required this.initial,
@@ -484,7 +506,7 @@ class _UserProfileFooter extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isDesktop = context.isDesktop;
+    final isDesktop = isWide;
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 10),
@@ -682,6 +704,7 @@ class _Badge extends StatelessWidget {
 
 class _RailGroup extends StatelessWidget {
   final NavRailDestination destination;
+  final bool isWide;
   final bool isExpanded;
   final bool isSelected;
   final bool Function(PageRouteInfo route) isActive;
@@ -691,6 +714,7 @@ class _RailGroup extends StatelessWidget {
 
   const _RailGroup({
     required this.destination,
+    required this.isWide,
     required this.isExpanded,
     required this.isSelected,
     required this.isActive,
@@ -705,6 +729,7 @@ class _RailGroup extends StatelessWidget {
       children: [
         _RailItem(
           destination: destination,
+          isWide: isWide,
           isSelected: isSelected,
           onTap: onParentTap,
           trailing: _GroupChevron(isExpanded: isExpanded, onTap: onToggle),

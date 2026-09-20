@@ -16,17 +16,19 @@ class StudentHomePage extends StatelessWidget {
       label: 'Today',
       route: StudentTodayRoute(),
     ),
+    // Route is the shell so the parent stays active on its nested tabs too
+    // (e.g. /student/courses and /student/courses/cycle).
     NavRailDestination(
       icon: Icons.menu_book_outlined,
       selectedIcon: Icons.menu_book,
       label: 'Courses',
-      route: StudentCoursesRoute(),
+      route: StudentCoursesShellRoute(),
     ),
     NavRailDestination(
       icon: Icons.assignment_outlined,
       selectedIcon: Icons.assignment,
       label: 'Homework',
-      route: StudentHomeworkRoute(),
+      route: StudentHomeworkShellRoute(),
     ),
   ];
 
