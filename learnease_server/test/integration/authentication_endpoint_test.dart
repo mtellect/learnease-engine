@@ -57,5 +57,16 @@ void main() {
       expect(res.displayName, 'adaeze');
       expect(res.token, isNotEmpty);
     });
+
+    test('getProfile reflects the last authenticated user', () async {
+      await endpoints.authentication.authenticate(
+        sessionBuilder,
+        LoginRequest(email: 'jane.tutor@example.com', password: 'secret'),
+      );
+      final profile = await endpoints.authentication.getProfile(sessionBuilder);
+      expect(profile.displayName, 'jane.tutor');
+      expect(profile.email, 'jane.tutor@example.com');
+      expect(profile.role, UserRole.tutor);
+    });
   });
 }

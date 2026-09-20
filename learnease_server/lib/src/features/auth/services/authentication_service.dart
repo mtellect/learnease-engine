@@ -8,6 +8,10 @@ import 'i_authentication_service.dart';
 ///
 /// Persisted/real logic replaces these bodies WITHOUT changing the signature.
 class AuthenticationService implements IAuthenticationService {
+  /// POC mock session: the last authenticated user. A real implementation
+  /// reads the caller from `session.authenticated` instead.
+  UserProfile? _current;
+
   @override
   Future<LoginResult> authenticate(
     Session session,
@@ -19,12 +23,30 @@ class AuthenticationService implements IAuthenticationService {
 
     // POC stub — accept any non-empty credentials
     final role = _inferRole(request.email);
-    return LoginResult(
+    final profile = UserProfile(
       userId: 'user_${request.email.hashCode.toRadixString(16)}',
       displayName: request.email.split('@').first,
+      email: request.email,
       role: role,
+    );
+    _current = profile;
+    return LoginResult(
+      userId: profile.userId,
+      displayName: profile.displayName,
+      role: profile.role,
       token: 'stub_token_${DateTime.now().millisecondsSinceEpoch}',
     );
+  }
+
+  @override
+  Future<UserProfile> getProfile(Session session) async {
+    return _current ??
+        UserProfile(
+          userId: 'user_adaeze',
+          displayName: 'Adaeze',
+          email: 'adaeze@example.com',
+          role: UserRole.student,
+        );
   }
 
   UserRole _inferRole(String email) {

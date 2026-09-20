@@ -1,0 +1,6 @@
+class: UserProfile
+fields:
+  userId: String
+  displayName: String
+  email: String
+  role: UserRole

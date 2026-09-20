@@ -989,7 +989,12 @@ class WhiteboardShellRoute
           sessionId: pathParams.getString('sessionId'),
         ),
       );
-      return _i48.WhiteboardShellPage(key: args.key, sessionId: args.sessionId);
+      return _i50.WrappedRoute(
+        child: _i48.WhiteboardShellPage(
+          key: args.key,
+          sessionId: args.sessionId,
+        ),
+      );
     },
   );
 }

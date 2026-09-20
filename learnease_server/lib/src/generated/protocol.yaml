@@ -4,6 +4,7 @@ agent:
   - submitApplication:
 authentication:
   - authenticate:
+  - getProfile:
 demo:
   - listSubjects:
   - myWards:

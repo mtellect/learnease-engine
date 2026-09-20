@@ -1,14 +1,14 @@
 import 'package:flutter/foundation.dart';
 import 'package:learnease_client/learnease_client.dart';
 
-import '../services/i_auth_service.dart';
+import '../services/i_authentication_service.dart';
 import 'authentication_provider_state.dart';
 
 export 'authentication_provider_state.dart';
 
 class AuthenticationProvider
     extends ValueNotifier<AuthenticationProviderState> {
-  final IAuthService _service;
+  final IAuthenticationService _service;
 
   AuthenticationProvider(this._service)
     : super(const AuthenticationProviderState());
@@ -18,9 +18,9 @@ class AuthenticationProvider
   String? get email => value.email;
   String? get password => value.password;
   LoginResult? get result => value.result;
+  UserProfile? get profile => value.profile;
   bool get loggedIn => value.result != null;
-  // UserRole? get role => value.result?.role; // TODO: Uncomment this
-  UserRole? get role => UserRole.student;
+  UserRole? get role => value.profile?.role ?? value.result?.role;
   bool get canSubmit =>
       (value.email?.isNotEmpty ?? false) &&
       (value.password?.isNotEmpty ?? false) &&
@@ -40,9 +40,19 @@ class AuthenticationProvider
         value.password!,
       );
       value = value.copyWith(loading: false, result: res);
+      await loadProfile();
     } catch (e) {
       value = value.copyWith(loading: false, error: e.toString());
     }
+  }
+
+  /// Fetches the signed-in user's profile (`me`). Best-effort: login stays
+  /// valid if the profile call fails.
+  Future<void> loadProfile() async {
+    try {
+      final profile = await _service.getProfile();
+      value = value.copyWith(profile: profile);
+    } catch (_) {}
   }
 
   void logout() {

@@ -41,6 +41,7 @@ import 'features/agent/models/agent_seat_tier.dart' as _iew8oidq;
 import 'features/agent/models/agent_subject_option.dart' as _i296sf7p;
 import 'features/auth/models/login_request.dart' as _i95g2jxx;
 import 'features/auth/models/login_result.dart' as _inaxhzv8;
+import 'features/auth/models/user_profile.dart' as _ismk73gt;
 import 'features/auth/models/user_role.dart' as _ibzm4nkn;
 import 'features/demo/models/demo_assessment_view.dart' as _i8disqq0;
 import 'features/demo/models/demo_booking.dart' as _i170oo69;
@@ -83,6 +84,7 @@ export 'features/agent/models/agent_seat_tier.dart';
 export 'features/agent/models/agent_subject_option.dart';
 export 'features/auth/models/login_request.dart';
 export 'features/auth/models/login_result.dart';
+export 'features/auth/models/user_profile.dart';
 export 'features/auth/models/user_role.dart';
 export 'features/demo/models/demo_assessment_view.dart';
 export 'features/demo/models/demo_booking.dart';
@@ -175,6 +177,9 @@ class Protocol extends _is.DatabaseSerializationManager {
     }
     if (t == _inaxhzv8.LoginResult) {
       return _inaxhzv8.LoginResult.fromJson(data) as T;
+    }
+    if (t == _ismk73gt.UserProfile) {
+      return _ismk73gt.UserProfile.fromJson(data) as T;
     }
     if (t == _ibzm4nkn.UserRole) {
       return _ibzm4nkn.UserRole.fromJson(data) as T;
@@ -309,6 +314,9 @@ class Protocol extends _is.DatabaseSerializationManager {
     }
     if (t == _is.getType<_inaxhzv8.LoginResult?>()) {
       return (data != null ? _inaxhzv8.LoginResult.fromJson(data) : null) as T;
+    }
+    if (t == _is.getType<_ismk73gt.UserProfile?>()) {
+      return (data != null ? _ismk73gt.UserProfile.fromJson(data) : null) as T;
     }
     if (t == _is.getType<_ibzm4nkn.UserRole?>()) {
       return (data != null ? _ibzm4nkn.UserRole.fromJson(data) : null) as T;
@@ -579,6 +587,7 @@ class Protocol extends _is.DatabaseSerializationManager {
       _i296sf7p.AgentSubjectOption => 'AgentSubjectOption',
       _i95g2jxx.LoginRequest => 'LoginRequest',
       _inaxhzv8.LoginResult => 'LoginResult',
+      _ismk73gt.UserProfile => 'UserProfile',
       _ibzm4nkn.UserRole => 'UserRole',
       _i8disqq0.DemoAssessmentView => 'DemoAssessmentView',
       _i170oo69.DemoBooking => 'DemoBooking',
@@ -641,6 +650,8 @@ class Protocol extends _is.DatabaseSerializationManager {
         return 'LoginRequest';
       case _inaxhzv8.LoginResult():
         return 'LoginResult';
+      case _ismk73gt.UserProfile():
+        return 'UserProfile';
       case _ibzm4nkn.UserRole():
         return 'UserRole';
       case _i8disqq0.DemoAssessmentView():
@@ -744,6 +755,9 @@ class Protocol extends _is.DatabaseSerializationManager {
     }
     if (dataClassName == 'LoginResult') {
       return deserialize<_inaxhzv8.LoginResult>(data['data']);
+    }
+    if (dataClassName == 'UserProfile') {
+      return deserialize<_ismk73gt.UserProfile>(data['data']);
     }
     if (dataClassName == 'UserRole') {
       return deserialize<_ibzm4nkn.UserRole>(data['data']);

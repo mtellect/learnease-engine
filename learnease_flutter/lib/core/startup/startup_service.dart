@@ -7,7 +7,7 @@ import 'package:learnease_flutter/features/onboarding/providers/agent/agent_wiza
 import 'package:learnease_flutter/features/onboarding/services/demo_service.dart';
 import 'package:learnease_flutter/features/onboarding/services/tutor_join_service.dart';
 import 'package:learnease_flutter/features/onboarding/services/agent_join_service.dart';
-import 'package:learnease_flutter/features/authentication/services/auth_service.dart';
+import 'package:learnease_flutter/features/authentication/services/authentication_service.dart';
 import 'package:learnease_flutter/features/authentication/providers/authentication_provider.dart';
 import 'package:learnease_flutter/features/homepage/services/home_service.dart';
 import 'package:learnease_flutter/features/whiteboard/services/room_service.dart';
@@ -63,9 +63,9 @@ class StartUpService implements IStartUpService {
         () => AgentJoinService(agent: getIt<Client>().agent),
       );
     }
-    if (!getIt.isRegistered<IAuthService>()) {
-      getIt.registerLazySingleton<IAuthService>(
-        () => AuthService(auth: getIt<Client>().authentication),
+    if (!getIt.isRegistered<IAuthenticationService>()) {
+      getIt.registerLazySingleton<IAuthenticationService>(
+        () => AuthenticationService(auth: getIt<Client>().authentication),
       );
     }
     if (!getIt.isRegistered<IHomeService>()) {
@@ -121,7 +121,7 @@ class StartUpService implements IStartUpService {
     }
     if (!getIt.isRegistered<AuthenticationProvider>()) {
       getIt.registerLazySingleton<AuthenticationProvider>(
-        () => AuthenticationProvider(getIt<IAuthService>()),
+        () => AuthenticationProvider(getIt<IAuthenticationService>()),
       );
     }
     if (!getIt.isRegistered<StudentHomeProvider>()) {

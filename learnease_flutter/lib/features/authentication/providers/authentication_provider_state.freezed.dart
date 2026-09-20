@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$AuthenticationProviderState {
 
- bool get loading; String? get error; String? get email; String? get password; LoginResult? get result;
+ bool get loading; String? get error; String? get email; String? get password; LoginResult? get result; UserProfile? get profile;
 /// Create a copy of AuthenticationProviderState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -25,16 +25,16 @@ $AuthenticationProviderStateCopyWith<AuthenticationProviderState> get copyWith =
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AuthenticationProviderState&&(identical(other.loading, loading) || other.loading == loading)&&(identical(other.error, error) || other.error == error)&&(identical(other.email, email) || other.email == email)&&(identical(other.password, password) || other.password == password)&&(identical(other.result, result) || other.result == result));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AuthenticationProviderState&&(identical(other.loading, loading) || other.loading == loading)&&(identical(other.error, error) || other.error == error)&&(identical(other.email, email) || other.email == email)&&(identical(other.password, password) || other.password == password)&&(identical(other.result, result) || other.result == result)&&(identical(other.profile, profile) || other.profile == profile));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,loading,error,email,password,result);
+int get hashCode => Object.hash(runtimeType,loading,error,email,password,result,profile);
 
 @override
 String toString() {
-  return 'AuthenticationProviderState(loading: $loading, error: $error, email: $email, password: $password, result: $result)';
+  return 'AuthenticationProviderState(loading: $loading, error: $error, email: $email, password: $password, result: $result, profile: $profile)';
 }
 
 
@@ -45,7 +45,7 @@ abstract mixin class $AuthenticationProviderStateCopyWith<$Res>  {
   factory $AuthenticationProviderStateCopyWith(AuthenticationProviderState value, $Res Function(AuthenticationProviderState) _then) = _$AuthenticationProviderStateCopyWithImpl;
 @useResult
 $Res call({
- bool loading, String? error, String? email, String? password, LoginResult? result
+ bool loading, String? error, String? email, String? password, LoginResult? result, UserProfile? profile
 });
 
 
@@ -62,14 +62,15 @@ class _$AuthenticationProviderStateCopyWithImpl<$Res>
 
 /// Create a copy of AuthenticationProviderState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? loading = null,Object? error = freezed,Object? email = freezed,Object? password = freezed,Object? result = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? loading = null,Object? error = freezed,Object? email = freezed,Object? password = freezed,Object? result = freezed,Object? profile = freezed,}) {
   return _then(_self.copyWith(
 loading: null == loading ? _self.loading : loading // ignore: cast_nullable_to_non_nullable
 as bool,error: freezed == error ? _self.error : error // ignore: cast_nullable_to_non_nullable
 as String?,email: freezed == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
 as String?,password: freezed == password ? _self.password : password // ignore: cast_nullable_to_non_nullable
 as String?,result: freezed == result ? _self.result : result // ignore: cast_nullable_to_non_nullable
-as LoginResult?,
+as LoginResult?,profile: freezed == profile ? _self.profile : profile // ignore: cast_nullable_to_non_nullable
+as UserProfile?,
   ));
 }
 
@@ -154,10 +155,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool loading,  String? error,  String? email,  String? password,  LoginResult? result)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool loading,  String? error,  String? email,  String? password,  LoginResult? result,  UserProfile? profile)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _AuthenticationProviderState() when $default != null:
-return $default(_that.loading,_that.error,_that.email,_that.password,_that.result);case _:
+return $default(_that.loading,_that.error,_that.email,_that.password,_that.result,_that.profile);case _:
   return orElse();
 
 }
@@ -175,10 +176,10 @@ return $default(_that.loading,_that.error,_that.email,_that.password,_that.resul
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool loading,  String? error,  String? email,  String? password,  LoginResult? result)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool loading,  String? error,  String? email,  String? password,  LoginResult? result,  UserProfile? profile)  $default,) {final _that = this;
 switch (_that) {
 case _AuthenticationProviderState():
-return $default(_that.loading,_that.error,_that.email,_that.password,_that.result);case _:
+return $default(_that.loading,_that.error,_that.email,_that.password,_that.result,_that.profile);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -195,10 +196,10 @@ return $default(_that.loading,_that.error,_that.email,_that.password,_that.resul
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool loading,  String? error,  String? email,  String? password,  LoginResult? result)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool loading,  String? error,  String? email,  String? password,  LoginResult? result,  UserProfile? profile)?  $default,) {final _that = this;
 switch (_that) {
 case _AuthenticationProviderState() when $default != null:
-return $default(_that.loading,_that.error,_that.email,_that.password,_that.result);case _:
+return $default(_that.loading,_that.error,_that.email,_that.password,_that.result,_that.profile);case _:
   return null;
 
 }
@@ -210,7 +211,7 @@ return $default(_that.loading,_that.error,_that.email,_that.password,_that.resul
 
 
 class _AuthenticationProviderState implements AuthenticationProviderState {
-  const _AuthenticationProviderState({this.loading = false, this.error, this.email, this.password, this.result});
+  const _AuthenticationProviderState({this.loading = false, this.error, this.email, this.password, this.result, this.profile});
   
 
 @override@JsonKey() final  bool loading;
@@ -218,6 +219,7 @@ class _AuthenticationProviderState implements AuthenticationProviderState {
 @override final  String? email;
 @override final  String? password;
 @override final  LoginResult? result;
+@override final  UserProfile? profile;
 
 /// Create a copy of AuthenticationProviderState
 /// with the given fields replaced by the non-null parameter values.
@@ -229,16 +231,16 @@ _$AuthenticationProviderStateCopyWith<_AuthenticationProviderState> get copyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AuthenticationProviderState&&(identical(other.loading, loading) || other.loading == loading)&&(identical(other.error, error) || other.error == error)&&(identical(other.email, email) || other.email == email)&&(identical(other.password, password) || other.password == password)&&(identical(other.result, result) || other.result == result));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AuthenticationProviderState&&(identical(other.loading, loading) || other.loading == loading)&&(identical(other.error, error) || other.error == error)&&(identical(other.email, email) || other.email == email)&&(identical(other.password, password) || other.password == password)&&(identical(other.result, result) || other.result == result)&&(identical(other.profile, profile) || other.profile == profile));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,loading,error,email,password,result);
+int get hashCode => Object.hash(runtimeType,loading,error,email,password,result,profile);
 
 @override
 String toString() {
-  return 'AuthenticationProviderState(loading: $loading, error: $error, email: $email, password: $password, result: $result)';
+  return 'AuthenticationProviderState(loading: $loading, error: $error, email: $email, password: $password, result: $result, profile: $profile)';
 }
 
 
@@ -249,7 +251,7 @@ abstract mixin class _$AuthenticationProviderStateCopyWith<$Res> implements $Aut
   factory _$AuthenticationProviderStateCopyWith(_AuthenticationProviderState value, $Res Function(_AuthenticationProviderState) _then) = __$AuthenticationProviderStateCopyWithImpl;
 @override @useResult
 $Res call({
- bool loading, String? error, String? email, String? password, LoginResult? result
+ bool loading, String? error, String? email, String? password, LoginResult? result, UserProfile? profile
 });
 
 
@@ -266,14 +268,15 @@ class __$AuthenticationProviderStateCopyWithImpl<$Res>
 
 /// Create a copy of AuthenticationProviderState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? loading = null,Object? error = freezed,Object? email = freezed,Object? password = freezed,Object? result = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? loading = null,Object? error = freezed,Object? email = freezed,Object? password = freezed,Object? result = freezed,Object? profile = freezed,}) {
   return _then(_AuthenticationProviderState(
 loading: null == loading ? _self.loading : loading // ignore: cast_nullable_to_non_nullable
 as bool,error: freezed == error ? _self.error : error // ignore: cast_nullable_to_non_nullable
 as String?,email: freezed == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
 as String?,password: freezed == password ? _self.password : password // ignore: cast_nullable_to_non_nullable
 as String?,result: freezed == result ? _self.result : result // ignore: cast_nullable_to_non_nullable
-as LoginResult?,
+as LoginResult?,profile: freezed == profile ? _self.profile : profile // ignore: cast_nullable_to_non_nullable
+as UserProfile?,
   ));
 }
 

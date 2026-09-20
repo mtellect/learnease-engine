@@ -11,5 +11,6 @@ abstract class AuthenticationProviderState with _$AuthenticationProviderState {
     String? email,
     String? password,
     LoginResult? result,
+    UserProfile? profile,
   }) = _AuthenticationProviderState;
 }

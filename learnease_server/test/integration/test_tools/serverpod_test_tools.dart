@@ -25,6 +25,8 @@ import 'package:learnease_server/src/generated/features/auth/models/login_reques
     as _ifjnv8bs;
 import 'package:learnease_server/src/generated/features/auth/models/login_result.dart'
     as _iadkzjle;
+import 'package:learnease_server/src/generated/features/auth/models/user_profile.dart'
+    as _ig956bp0;
 import 'package:learnease_server/src/generated/features/demo/models/demo_assessment_view.dart'
     as _i6und4b1;
 import 'package:learnease_server/src/generated/features/demo/models/demo_booking.dart'
@@ -388,6 +390,36 @@ class _AuthenticationEndpoint {
                   _localCallContext.arguments,
                 )
                 as _ida.Future<_iadkzjle.LoginResult>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_ig956bp0.UserProfile> getProfile(
+    _ist.TestSessionBuilder sessionBuilder,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'authentication',
+            method: 'getProfile',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'authentication',
+          methodName: 'getProfile',
+          parameters: _ist.testObjectToJson({}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_ig956bp0.UserProfile>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();

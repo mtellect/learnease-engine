@@ -18,4 +18,8 @@ class AuthenticationEndpoint extends Endpoint {
     Session session,
     LoginRequest request,
   ) => _service.authenticate(session, request);
+
+  /// The currently authenticated user's profile (`me`).
+  Future<UserProfile> getProfile(Session session) =>
+      _service.getProfile(session);
 }

@@ -24,6 +24,8 @@ import 'package:learnease_client/src/protocol/features/auth/models/login_request
     as _i63plte6;
 import 'package:learnease_client/src/protocol/features/auth/models/login_result.dart'
     as _i611kbla;
+import 'package:learnease_client/src/protocol/features/auth/models/user_profile.dart'
+    as _iw5mu4bn;
 import 'package:learnease_client/src/protocol/features/demo/models/demo_assessment_view.dart'
     as _iqkozsng;
 import 'package:learnease_client/src/protocol/features/demo/models/demo_booking.dart'
@@ -119,6 +121,14 @@ class EndpointAuthentication extends _isc.EndpointRef {
     'authenticate',
     {'request': request},
   );
+
+  /// The currently authenticated user's profile (`me`).
+  _ida.Future<_iw5mu4bn.UserProfile> getProfile() =>
+      caller.callServerEndpoint<_iw5mu4bn.UserProfile>(
+        'authentication',
+        'getProfile',
+        {},
+      );
 }
 
 /// Step-1 demo funnel (free per-subject demos, tutor matching, booking).

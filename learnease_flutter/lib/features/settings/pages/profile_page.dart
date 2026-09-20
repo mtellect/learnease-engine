@@ -16,8 +16,9 @@ class ProfilePage extends StatelessWidget {
   Widget build(BuildContext context) {
     final auth = getIt<AuthenticationProvider>();
     final role = auth.role;
-    final name = auth.result?.displayName ?? 'User';
-    final email = auth.email ?? 'user@example.com';
+    final name =
+        auth.profile?.displayName ?? auth.result?.displayName ?? 'User';
+    final email = auth.profile?.email ?? auth.email ?? 'user@example.com';
 
     return ListView(
       padding: EdgeInsets.all(context.pagePadding),

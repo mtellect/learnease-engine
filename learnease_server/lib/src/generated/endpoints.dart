@@ -144,6 +144,18 @@ class Endpoints extends _is.EndpointDispatch {
                         params['request'],
                       ),
         ),
+        'getProfile': _is.MethodConnector(
+          name: 'getProfile',
+          params: {},
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['authentication']
+                          as _i3vhwbq3.AuthenticationEndpoint)
+                      .getProfile(session),
+        ),
       },
     );
     connectors['demo'] = _is.EndpointConnector(
