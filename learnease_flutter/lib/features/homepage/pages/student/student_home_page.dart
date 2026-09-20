@@ -58,19 +58,20 @@ class StudentHomePage extends StatelessWidget {
           userInitial: 'M',
           isSettingsSelected: tabsRouter.activeIndex == _destinations.length,
           onSettingsTap: () => tabsRouter.setActiveIndex(_destinations.length),
-          appBar: AppBar(
-            title: context.isMobile
-                ? Text('Learnease', style: AppTextStyles.topBarTitle)
-                : null,
-            backgroundColor: AppColors.surface,
-            elevation: 0,
-            actions: [
-              IconButton(
-                icon: const Icon(Icons.notifications_outlined),
-                onPressed: () {},
-              ),
-            ],
-          ),
+          // To be determined
+          // appBar: AppBar(
+          //   title: context.isMobile
+          //       ? Text('Learnease', style: AppTextStyles.topBarTitle)
+          //       : null,
+          //   backgroundColor: AppColors.surface,
+          //   elevation: 0,
+          //   actions: [
+          //     IconButton(
+          //       icon: const Icon(Icons.notifications_outlined),
+          //       onPressed: () {},
+          //     ),
+          //   ],
+          // ),
           body: child,
         );
       },

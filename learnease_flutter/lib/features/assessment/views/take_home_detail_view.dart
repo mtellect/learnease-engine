@@ -85,12 +85,12 @@ class _TakeHomeDetailViewState extends State<TakeHomeDetailView> {
     return Align(
       alignment: Alignment.topCenter,
       child: Container(
-        // padding: EdgeInsets.all(context.pagePadding),
-        padding: EdgeInsets.only(
-          bottom: context.pagePadding,
-          left: context.pagePadding,
-          right: context.pagePadding,
-        ),
+        padding: EdgeInsets.all(context.pagePadding),
+        // padding: EdgeInsets.only(
+        //   bottom: context.pagePadding,
+        //   left: context.pagePadding,
+        //   right: context.pagePadding,
+        // ),
         constraints: BoxConstraints(maxWidth: context.maxContentWidth),
         child: Column(
           children: [

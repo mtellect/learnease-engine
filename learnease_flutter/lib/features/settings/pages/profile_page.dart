@@ -24,58 +24,58 @@ class ProfilePage extends StatelessWidget {
       padding: EdgeInsets.all(context.pagePadding),
       children: [
         // Avatar + name
-        Center(
-          child: Column(
-            children: [
-              Container(
-                width: 80,
-                height: 80,
-                decoration: BoxDecoration(
-                  color: AppColors.deepGreen,
-                  shape: BoxShape.circle,
-                  boxShadow: [
-                    BoxShadow(
-                      color: AppColors.deepGreen.withValues(alpha: 0.3),
-                      blurRadius: 12,
-                      offset: const Offset(0, 4),
-                    ),
-                  ],
-                ),
-                child: Center(
-                  child: Text(
-                    _initial(role),
-                    style: const TextStyle(
-                      color: AppColors.surface,
-                      fontSize: 32,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 16),
-              Text(name, style: context.headingLarge),
-              const SizedBox(height: 4),
-              Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 10,
-                  vertical: 4,
-                ),
-                decoration: BoxDecoration(
-                  color: AppColors.deepGreen.withValues(alpha: 0.1),
-                  borderRadius: BorderRadius.circular(999),
-                ),
-                child: Text(
-                  (role?.name ?? 'user').toUpperCase(),
-                  style: AppTextStyles.label11Bold.copyWith(
-                    color: AppColors.deepGreen,
-                    letterSpacing: 0.5,
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 32),
+        // Center(
+        //   child: Column(
+        //     children: [
+        //       Container(
+        //         width: 80,
+        //         height: 80,
+        //         decoration: BoxDecoration(
+        //           color: AppColors.deepGreen,
+        //           shape: BoxShape.circle,
+        //           boxShadow: [
+        //             BoxShadow(
+        //               color: AppColors.deepGreen.withValues(alpha: 0.3),
+        //               blurRadius: 12,
+        //               offset: const Offset(0, 4),
+        //             ),
+        //           ],
+        //         ),
+        //         child: Center(
+        //           child: Text(
+        //             _initial(role),
+        //             style: const TextStyle(
+        //               color: AppColors.surface,
+        //               fontSize: 32,
+        //               fontWeight: FontWeight.w700,
+        //             ),
+        //           ),
+        //         ),
+        //       ),
+        //       const SizedBox(height: 16),
+        //       Text(name, style: context.headingLarge),
+        //       const SizedBox(height: 4),
+        //       Container(
+        //         padding: const EdgeInsets.symmetric(
+        //           horizontal: 10,
+        //           vertical: 4,
+        //         ),
+        //         decoration: BoxDecoration(
+        //           color: AppColors.deepGreen.withValues(alpha: 0.1),
+        //           borderRadius: BorderRadius.circular(999),
+        //         ),
+        //         child: Text(
+        //           (role?.name ?? 'user').toUpperCase(),
+        //           style: AppTextStyles.label11Bold.copyWith(
+        //             color: AppColors.deepGreen,
+        //             letterSpacing: 0.5,
+        //           ),
+        //         ),
+        //       ),
+        //     ],
+        //   ),
+        // ),
+        // const SizedBox(height: 32),
 
         // Info cards
         _InfoCard(

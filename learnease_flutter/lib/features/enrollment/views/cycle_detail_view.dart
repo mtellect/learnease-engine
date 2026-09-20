@@ -62,11 +62,12 @@ class _CycleDetailViewState extends State<CycleDetailView> {
     return Align(
       alignment: Alignment.topCenter,
       child: Container(
-        padding: EdgeInsets.only(
-          bottom: context.pagePadding,
-          left: context.pagePadding,
-          right: context.pagePadding,
-        ),
+        padding: EdgeInsets.all(context.pagePadding),
+        // padding: EdgeInsets.only(
+        //   bottom: context.pagePadding,
+        //   left: context.pagePadding,
+        //   right: context.pagePadding,
+        // ),
         constraints: BoxConstraints(maxWidth: context.maxContentWidth),
         child: Column(
           children: [
