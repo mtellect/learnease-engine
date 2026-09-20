@@ -30,9 +30,10 @@ enum AppRoutePath {
 
   // Live class shell
   classSession('/class/:sessionId'),
-
-  // Whiteboard
-  whiteboard('/whiteboard'),
+  classRoom(''),
+  classBoard('board'),
+  classChat('chat'),
+  classTakeHome('take-home'),
 
   // Demo wizard
   demo('/demo'),

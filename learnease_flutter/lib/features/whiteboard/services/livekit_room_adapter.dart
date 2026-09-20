@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:typed_data';
 
 import 'package:livekit_client/livekit_client.dart';
 import 'package:learnease_client/learnease_client.dart';
@@ -27,6 +28,10 @@ class LiveKitRoomAdapter implements IRoomAdapter {
   final _cameraCtrl = StreamController<bool>.broadcast();
   final _sharingCtrl = StreamController<bool>.broadcast();
   final _connCtrl = StreamController<RoomConnectionState>.broadcast();
+  final _dataCtrl = StreamController<RoomDataMessage>.broadcast();
+
+  /// LiveKit data-packet topic for whiteboard/control messages.
+  static const dataTopic = 'learnease.wb';
 
   Room? _room;
   EventsListener<RoomEvent>? _listener;
@@ -48,6 +53,22 @@ class LiveKitRoomAdapter implements IRoomAdapter {
 
   @override
   Stream<RoomConnectionState> get connectionState => _connCtrl.stream;
+
+  @override
+  Stream<RoomDataMessage> get dataMessages => _dataCtrl.stream;
+
+  @override
+  Future<void> sendData(List<int> bytes, {bool reliable = true}) async {
+    try {
+      await _room?.localParticipant?.publishData(
+        bytes,
+        reliable: reliable,
+        topic: dataTopic,
+      );
+    } catch (_) {
+      // Data channel unavailable / permission denied — ignore for POC.
+    }
+  }
 
   // ── Lifecycle ────────────────────────────────────────────────────
 
@@ -103,6 +124,16 @@ class LiveKitRoomAdapter implements IRoomAdapter {
       ..on<AudioPlaybackStatusChanged>((event) {
         // Web autoplay: browsers block audio until a user gesture.
         if (!event.isPlaying) unawaited(room.startAudio());
+      })
+      ..on<DataReceivedEvent>((event) {
+        _emit(
+          _dataCtrl,
+          RoomDataMessage(
+            topic: event.topic,
+            data: Uint8List.fromList(event.data),
+            senderIdentity: event.participant?.identity,
+          ),
+        );
       });
   }
 
@@ -134,6 +165,7 @@ class LiveKitRoomAdapter implements IRoomAdapter {
     await _cameraCtrl.close();
     await _sharingCtrl.close();
     await _connCtrl.close();
+    await _dataCtrl.close();
   }
 
   // ── Local media ──────────────────────────────────────────────────

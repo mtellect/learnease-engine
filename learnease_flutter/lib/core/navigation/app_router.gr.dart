@@ -10,9 +10,9 @@
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 
-import 'package:auto_route/auto_route.dart' as _i49;
-import 'package:flutter/material.dart' as _i50;
-import 'package:learnease_client/learnease_client.dart' as _i51;
+import 'package:auto_route/auto_route.dart' as _i50;
+import 'package:flutter/material.dart' as _i51;
+import 'package:learnease_client/learnease_client.dart' as _i52;
 import 'package:learnease_flutter/features/authentication/pages/login_page.dart'
     as _i20;
 import 'package:learnease_flutter/features/authentication/pages/sign_up_page.dart'
@@ -101,24 +101,26 @@ import 'package:learnease_flutter/features/settings/pages/settings_page.dart'
     as _i23;
 import 'package:learnease_flutter/features/settings/pages/settings_shell_page.dart'
     as _i24;
-import 'package:learnease_flutter/features/whiteboard/pages/whiteboard_chat_page.dart'
+import 'package:learnease_flutter/features/whiteboard/pages/whiteboard_board_page.dart'
     as _i45;
-import 'package:learnease_flutter/features/whiteboard/pages/whiteboard_room_page.dart'
+import 'package:learnease_flutter/features/whiteboard/pages/whiteboard_chat_page.dart'
     as _i46;
-import 'package:learnease_flutter/features/whiteboard/pages/whiteboard_shell_page.dart'
+import 'package:learnease_flutter/features/whiteboard/pages/whiteboard_room_page.dart'
     as _i47;
-import 'package:learnease_flutter/features/whiteboard/pages/whiteboard_take_home_page.dart'
+import 'package:learnease_flutter/features/whiteboard/pages/whiteboard_shell_page.dart'
     as _i48;
+import 'package:learnease_flutter/features/whiteboard/pages/whiteboard_take_home_page.dart'
+    as _i49;
 
 /// generated route for
 /// [_i1.AdminHomePage]
-class AdminHomeRoute extends _i49.PageRouteInfo<void> {
-  const AdminHomeRoute({List<_i49.PageRouteInfo>? children})
+class AdminHomeRoute extends _i50.PageRouteInfo<void> {
+  const AdminHomeRoute({List<_i50.PageRouteInfo>? children})
     : super(AdminHomeRoute.name, initialChildren: children);
 
   static const String name = 'AdminHomeRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
       return const _i1.AdminHomePage();
@@ -128,13 +130,13 @@ class AdminHomeRoute extends _i49.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i2.AgentAcademyPage]
-class AgentAcademyRoute extends _i49.PageRouteInfo<void> {
-  const AgentAcademyRoute({List<_i49.PageRouteInfo>? children})
+class AgentAcademyRoute extends _i50.PageRouteInfo<void> {
+  const AgentAcademyRoute({List<_i50.PageRouteInfo>? children})
     : super(AgentAcademyRoute.name, initialChildren: children);
 
   static const String name = 'AgentAcademyRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
       return const _i2.AgentAcademyPage();
@@ -144,13 +146,13 @@ class AgentAcademyRoute extends _i49.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i3.AgentContactPage]
-class AgentContactRoute extends _i49.PageRouteInfo<void> {
-  const AgentContactRoute({List<_i49.PageRouteInfo>? children})
+class AgentContactRoute extends _i50.PageRouteInfo<void> {
+  const AgentContactRoute({List<_i50.PageRouteInfo>? children})
     : super(AgentContactRoute.name, initialChildren: children);
 
   static const String name = 'AgentContactRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
       return const _i3.AgentContactPage();
@@ -160,13 +162,13 @@ class AgentContactRoute extends _i49.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i4.AgentEnrollmentsPage]
-class AgentEnrollmentsRoute extends _i49.PageRouteInfo<void> {
-  const AgentEnrollmentsRoute({List<_i49.PageRouteInfo>? children})
+class AgentEnrollmentsRoute extends _i50.PageRouteInfo<void> {
+  const AgentEnrollmentsRoute({List<_i50.PageRouteInfo>? children})
     : super(AgentEnrollmentsRoute.name, initialChildren: children);
 
   static const String name = 'AgentEnrollmentsRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
       return const _i4.AgentEnrollmentsPage();
@@ -176,13 +178,13 @@ class AgentEnrollmentsRoute extends _i49.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i5.AgentHomePage]
-class AgentHomeRoute extends _i49.PageRouteInfo<void> {
-  const AgentHomeRoute({List<_i49.PageRouteInfo>? children})
+class AgentHomeRoute extends _i50.PageRouteInfo<void> {
+  const AgentHomeRoute({List<_i50.PageRouteInfo>? children})
     : super(AgentHomeRoute.name, initialChildren: children);
 
   static const String name = 'AgentHomeRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
       return const _i5.AgentHomePage();
@@ -192,13 +194,13 @@ class AgentHomeRoute extends _i49.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i6.AgentLeadsPage]
-class AgentLeadsRoute extends _i49.PageRouteInfo<void> {
-  const AgentLeadsRoute({List<_i49.PageRouteInfo>? children})
+class AgentLeadsRoute extends _i50.PageRouteInfo<void> {
+  const AgentLeadsRoute({List<_i50.PageRouteInfo>? children})
     : super(AgentLeadsRoute.name, initialChildren: children);
 
   static const String name = 'AgentLeadsRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
       return const _i6.AgentLeadsPage();
@@ -208,13 +210,13 @@ class AgentLeadsRoute extends _i49.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i7.AgentPaymentsPage]
-class AgentPaymentsRoute extends _i49.PageRouteInfo<void> {
-  const AgentPaymentsRoute({List<_i49.PageRouteInfo>? children})
+class AgentPaymentsRoute extends _i50.PageRouteInfo<void> {
+  const AgentPaymentsRoute({List<_i50.PageRouteInfo>? children})
     : super(AgentPaymentsRoute.name, initialChildren: children);
 
   static const String name = 'AgentPaymentsRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
       return const _i7.AgentPaymentsPage();
@@ -224,13 +226,13 @@ class AgentPaymentsRoute extends _i49.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i8.AgentPayoutsPage]
-class AgentPayoutsRoute extends _i49.PageRouteInfo<void> {
-  const AgentPayoutsRoute({List<_i49.PageRouteInfo>? children})
+class AgentPayoutsRoute extends _i50.PageRouteInfo<void> {
+  const AgentPayoutsRoute({List<_i50.PageRouteInfo>? children})
     : super(AgentPayoutsRoute.name, initialChildren: children);
 
   static const String name = 'AgentPayoutsRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
       return const _i8.AgentPayoutsPage();
@@ -240,13 +242,13 @@ class AgentPayoutsRoute extends _i49.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i9.AgentReportsPage]
-class AgentReportsRoute extends _i49.PageRouteInfo<void> {
-  const AgentReportsRoute({List<_i49.PageRouteInfo>? children})
+class AgentReportsRoute extends _i50.PageRouteInfo<void> {
+  const AgentReportsRoute({List<_i50.PageRouteInfo>? children})
     : super(AgentReportsRoute.name, initialChildren: children);
 
   static const String name = 'AgentReportsRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
       return const _i9.AgentReportsPage();
@@ -256,13 +258,13 @@ class AgentReportsRoute extends _i49.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i10.AgentSeatPage]
-class AgentSeatRoute extends _i49.PageRouteInfo<void> {
-  const AgentSeatRoute({List<_i49.PageRouteInfo>? children})
+class AgentSeatRoute extends _i50.PageRouteInfo<void> {
+  const AgentSeatRoute({List<_i50.PageRouteInfo>? children})
     : super(AgentSeatRoute.name, initialChildren: children);
 
   static const String name = 'AgentSeatRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
       return const _i10.AgentSeatPage();
@@ -272,13 +274,13 @@ class AgentSeatRoute extends _i49.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i11.AgentSubjectsPage]
-class AgentSubjectsRoute extends _i49.PageRouteInfo<void> {
-  const AgentSubjectsRoute({List<_i49.PageRouteInfo>? children})
+class AgentSubjectsRoute extends _i50.PageRouteInfo<void> {
+  const AgentSubjectsRoute({List<_i50.PageRouteInfo>? children})
     : super(AgentSubjectsRoute.name, initialChildren: children);
 
   static const String name = 'AgentSubjectsRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
       return const _i11.AgentSubjectsPage();
@@ -288,13 +290,13 @@ class AgentSubjectsRoute extends _i49.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i12.AgentTutorsPage]
-class AgentTutorsRoute extends _i49.PageRouteInfo<void> {
-  const AgentTutorsRoute({List<_i49.PageRouteInfo>? children})
+class AgentTutorsRoute extends _i50.PageRouteInfo<void> {
+  const AgentTutorsRoute({List<_i50.PageRouteInfo>? children})
     : super(AgentTutorsRoute.name, initialChildren: children);
 
   static const String name = 'AgentTutorsRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
       return const _i12.AgentTutorsPage();
@@ -304,43 +306,43 @@ class AgentTutorsRoute extends _i49.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i13.AgentWizardShellPage]
-class AgentWizardShellRoute extends _i49.PageRouteInfo<void> {
-  const AgentWizardShellRoute({List<_i49.PageRouteInfo>? children})
+class AgentWizardShellRoute extends _i50.PageRouteInfo<void> {
+  const AgentWizardShellRoute({List<_i50.PageRouteInfo>? children})
     : super(AgentWizardShellRoute.name, initialChildren: children);
 
   static const String name = 'AgentWizardShellRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
-      return _i49.WrappedRoute(child: const _i13.AgentWizardShellPage());
+      return _i50.WrappedRoute(child: const _i13.AgentWizardShellPage());
     },
   );
 }
 
 /// generated route for
 /// [_i14.AgentWizardSubmittedPage]
-class AgentWizardSubmittedRoute extends _i49.PageRouteInfo<void> {
-  const AgentWizardSubmittedRoute({List<_i49.PageRouteInfo>? children})
+class AgentWizardSubmittedRoute extends _i50.PageRouteInfo<void> {
+  const AgentWizardSubmittedRoute({List<_i50.PageRouteInfo>? children})
     : super(AgentWizardSubmittedRoute.name, initialChildren: children);
 
   static const String name = 'AgentWizardSubmittedRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
-      return _i49.WrappedRoute(child: const _i14.AgentWizardSubmittedPage());
+      return _i50.WrappedRoute(child: const _i14.AgentWizardSubmittedPage());
     },
   );
 }
 
 /// generated route for
 /// [_i15.BookedPage]
-class BookedRoute extends _i49.PageRouteInfo<BookedRouteArgs> {
+class BookedRoute extends _i50.PageRouteInfo<BookedRouteArgs> {
   BookedRoute({
-    _i50.Key? key,
-    required _i51.DemoBooking booking,
-    List<_i49.PageRouteInfo>? children,
+    _i51.Key? key,
+    required _i52.DemoBooking booking,
+    List<_i50.PageRouteInfo>? children,
   }) : super(
          BookedRoute.name,
          args: BookedRouteArgs(key: key, booking: booking),
@@ -349,7 +351,7 @@ class BookedRoute extends _i49.PageRouteInfo<BookedRouteArgs> {
 
   static const String name = 'BookedRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<BookedRouteArgs>();
@@ -361,9 +363,9 @@ class BookedRoute extends _i49.PageRouteInfo<BookedRouteArgs> {
 class BookedRouteArgs {
   const BookedRouteArgs({this.key, required this.booking});
 
-  final _i50.Key? key;
+  final _i51.Key? key;
 
-  final _i51.DemoBooking booking;
+  final _i52.DemoBooking booking;
 
   @override
   String toString() {
@@ -383,13 +385,13 @@ class BookedRouteArgs {
 
 /// generated route for
 /// [_i16.ChildSubjectPage]
-class ChildSubjectRoute extends _i49.PageRouteInfo<void> {
-  const ChildSubjectRoute({List<_i49.PageRouteInfo>? children})
+class ChildSubjectRoute extends _i50.PageRouteInfo<void> {
+  const ChildSubjectRoute({List<_i50.PageRouteInfo>? children})
     : super(ChildSubjectRoute.name, initialChildren: children);
 
   static const String name = 'ChildSubjectRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
       return const _i16.ChildSubjectPage();
@@ -399,13 +401,13 @@ class ChildSubjectRoute extends _i49.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i17.ConfirmDemoPage]
-class ConfirmDemoRoute extends _i49.PageRouteInfo<void> {
-  const ConfirmDemoRoute({List<_i49.PageRouteInfo>? children})
+class ConfirmDemoRoute extends _i50.PageRouteInfo<void> {
+  const ConfirmDemoRoute({List<_i50.PageRouteInfo>? children})
     : super(ConfirmDemoRoute.name, initialChildren: children);
 
   static const String name = 'ConfirmDemoRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
       return const _i17.ConfirmDemoPage();
@@ -415,29 +417,29 @@ class ConfirmDemoRoute extends _i49.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i18.DemoWizardShellPage]
-class DemoWizardShellRoute extends _i49.PageRouteInfo<void> {
-  const DemoWizardShellRoute({List<_i49.PageRouteInfo>? children})
+class DemoWizardShellRoute extends _i50.PageRouteInfo<void> {
+  const DemoWizardShellRoute({List<_i50.PageRouteInfo>? children})
     : super(DemoWizardShellRoute.name, initialChildren: children);
 
   static const String name = 'DemoWizardShellRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
-      return _i49.WrappedRoute(child: const _i18.DemoWizardShellPage());
+      return _i50.WrappedRoute(child: const _i18.DemoWizardShellPage());
     },
   );
 }
 
 /// generated route for
 /// [_i19.HomeShellPage]
-class HomeShellRoute extends _i49.PageRouteInfo<void> {
-  const HomeShellRoute({List<_i49.PageRouteInfo>? children})
+class HomeShellRoute extends _i50.PageRouteInfo<void> {
+  const HomeShellRoute({List<_i50.PageRouteInfo>? children})
     : super(HomeShellRoute.name, initialChildren: children);
 
   static const String name = 'HomeShellRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
       return const _i19.HomeShellPage();
@@ -447,13 +449,13 @@ class HomeShellRoute extends _i49.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i20.LoginPage]
-class LoginRoute extends _i49.PageRouteInfo<void> {
-  const LoginRoute({List<_i49.PageRouteInfo>? children})
+class LoginRoute extends _i50.PageRouteInfo<void> {
+  const LoginRoute({List<_i50.PageRouteInfo>? children})
     : super(LoginRoute.name, initialChildren: children);
 
   static const String name = 'LoginRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
       return const _i20.LoginPage();
@@ -463,13 +465,13 @@ class LoginRoute extends _i49.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i21.NotificationsPage]
-class NotificationsRoute extends _i49.PageRouteInfo<void> {
-  const NotificationsRoute({List<_i49.PageRouteInfo>? children})
+class NotificationsRoute extends _i50.PageRouteInfo<void> {
+  const NotificationsRoute({List<_i50.PageRouteInfo>? children})
     : super(NotificationsRoute.name, initialChildren: children);
 
   static const String name = 'NotificationsRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
       return const _i21.NotificationsPage();
@@ -479,13 +481,13 @@ class NotificationsRoute extends _i49.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i22.ProfilePage]
-class ProfileRoute extends _i49.PageRouteInfo<void> {
-  const ProfileRoute({List<_i49.PageRouteInfo>? children})
+class ProfileRoute extends _i50.PageRouteInfo<void> {
+  const ProfileRoute({List<_i50.PageRouteInfo>? children})
     : super(ProfileRoute.name, initialChildren: children);
 
   static const String name = 'ProfileRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
       return const _i22.ProfilePage();
@@ -495,13 +497,13 @@ class ProfileRoute extends _i49.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i23.SettingsPage]
-class SettingsRoute extends _i49.PageRouteInfo<void> {
-  const SettingsRoute({List<_i49.PageRouteInfo>? children})
+class SettingsRoute extends _i50.PageRouteInfo<void> {
+  const SettingsRoute({List<_i50.PageRouteInfo>? children})
     : super(SettingsRoute.name, initialChildren: children);
 
   static const String name = 'SettingsRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
       return const _i23.SettingsPage();
@@ -511,13 +513,13 @@ class SettingsRoute extends _i49.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i24.SettingsShellPage]
-class SettingsShellRoute extends _i49.PageRouteInfo<void> {
-  const SettingsShellRoute({List<_i49.PageRouteInfo>? children})
+class SettingsShellRoute extends _i50.PageRouteInfo<void> {
+  const SettingsShellRoute({List<_i50.PageRouteInfo>? children})
     : super(SettingsShellRoute.name, initialChildren: children);
 
   static const String name = 'SettingsShellRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
       return const _i24.SettingsShellPage();
@@ -527,13 +529,13 @@ class SettingsShellRoute extends _i49.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i25.SignUpPage]
-class SignUpRoute extends _i49.PageRouteInfo<void> {
-  const SignUpRoute({List<_i49.PageRouteInfo>? children})
+class SignUpRoute extends _i50.PageRouteInfo<void> {
+  const SignUpRoute({List<_i50.PageRouteInfo>? children})
     : super(SignUpRoute.name, initialChildren: children);
 
   static const String name = 'SignUpRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
       return const _i25.SignUpPage();
@@ -543,13 +545,13 @@ class SignUpRoute extends _i49.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i26.SlotPage]
-class SlotRoute extends _i49.PageRouteInfo<void> {
-  const SlotRoute({List<_i49.PageRouteInfo>? children})
+class SlotRoute extends _i50.PageRouteInfo<void> {
+  const SlotRoute({List<_i50.PageRouteInfo>? children})
     : super(SlotRoute.name, initialChildren: children);
 
   static const String name = 'SlotRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
       return const _i26.SlotPage();
@@ -559,11 +561,11 @@ class SlotRoute extends _i49.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i27.StrengthsPage]
-class StrengthsRoute extends _i49.PageRouteInfo<StrengthsRouteArgs> {
+class StrengthsRoute extends _i50.PageRouteInfo<StrengthsRouteArgs> {
   StrengthsRoute({
-    _i50.Key? key,
+    _i51.Key? key,
     required String bookingId,
-    List<_i49.PageRouteInfo>? children,
+    List<_i50.PageRouteInfo>? children,
   }) : super(
          StrengthsRoute.name,
          args: StrengthsRouteArgs(key: key, bookingId: bookingId),
@@ -572,7 +574,7 @@ class StrengthsRoute extends _i49.PageRouteInfo<StrengthsRouteArgs> {
 
   static const String name = 'StrengthsRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<StrengthsRouteArgs>();
@@ -584,7 +586,7 @@ class StrengthsRoute extends _i49.PageRouteInfo<StrengthsRouteArgs> {
 class StrengthsRouteArgs {
   const StrengthsRouteArgs({this.key, required this.bookingId});
 
-  final _i50.Key? key;
+  final _i51.Key? key;
 
   final String bookingId;
 
@@ -606,13 +608,13 @@ class StrengthsRouteArgs {
 
 /// generated route for
 /// [_i28.StudentCoursesPage]
-class StudentCoursesRoute extends _i49.PageRouteInfo<void> {
-  const StudentCoursesRoute({List<_i49.PageRouteInfo>? children})
+class StudentCoursesRoute extends _i50.PageRouteInfo<void> {
+  const StudentCoursesRoute({List<_i50.PageRouteInfo>? children})
     : super(StudentCoursesRoute.name, initialChildren: children);
 
   static const String name = 'StudentCoursesRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
       return const _i28.StudentCoursesPage();
@@ -622,13 +624,13 @@ class StudentCoursesRoute extends _i49.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i29.StudentHomePage]
-class StudentHomeRoute extends _i49.PageRouteInfo<void> {
-  const StudentHomeRoute({List<_i49.PageRouteInfo>? children})
+class StudentHomeRoute extends _i50.PageRouteInfo<void> {
+  const StudentHomeRoute({List<_i50.PageRouteInfo>? children})
     : super(StudentHomeRoute.name, initialChildren: children);
 
   static const String name = 'StudentHomeRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
       return const _i29.StudentHomePage();
@@ -638,13 +640,13 @@ class StudentHomeRoute extends _i49.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i30.StudentHomeworkPage]
-class StudentHomeworkRoute extends _i49.PageRouteInfo<void> {
-  const StudentHomeworkRoute({List<_i49.PageRouteInfo>? children})
+class StudentHomeworkRoute extends _i50.PageRouteInfo<void> {
+  const StudentHomeworkRoute({List<_i50.PageRouteInfo>? children})
     : super(StudentHomeworkRoute.name, initialChildren: children);
 
   static const String name = 'StudentHomeworkRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
       return const _i30.StudentHomeworkPage();
@@ -654,13 +656,13 @@ class StudentHomeworkRoute extends _i49.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i31.StudentTodayPage]
-class StudentTodayRoute extends _i49.PageRouteInfo<void> {
-  const StudentTodayRoute({List<_i49.PageRouteInfo>? children})
+class StudentTodayRoute extends _i50.PageRouteInfo<void> {
+  const StudentTodayRoute({List<_i50.PageRouteInfo>? children})
     : super(StudentTodayRoute.name, initialChildren: children);
 
   static const String name = 'StudentTodayRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
       return const _i31.StudentTodayPage();
@@ -670,13 +672,13 @@ class StudentTodayRoute extends _i49.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i32.TutorAvailabilityPage]
-class TutorAvailabilityRoute extends _i49.PageRouteInfo<void> {
-  const TutorAvailabilityRoute({List<_i49.PageRouteInfo>? children})
+class TutorAvailabilityRoute extends _i50.PageRouteInfo<void> {
+  const TutorAvailabilityRoute({List<_i50.PageRouteInfo>? children})
     : super(TutorAvailabilityRoute.name, initialChildren: children);
 
   static const String name = 'TutorAvailabilityRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
       return const _i32.TutorAvailabilityPage();
@@ -686,13 +688,13 @@ class TutorAvailabilityRoute extends _i49.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i33.TutorClassesPage]
-class TutorClassesRoute extends _i49.PageRouteInfo<void> {
-  const TutorClassesRoute({List<_i49.PageRouteInfo>? children})
+class TutorClassesRoute extends _i50.PageRouteInfo<void> {
+  const TutorClassesRoute({List<_i50.PageRouteInfo>? children})
     : super(TutorClassesRoute.name, initialChildren: children);
 
   static const String name = 'TutorClassesRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
       return const _i33.TutorClassesPage();
@@ -702,13 +704,13 @@ class TutorClassesRoute extends _i49.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i34.TutorEarningsPage]
-class TutorEarningsRoute extends _i49.PageRouteInfo<void> {
-  const TutorEarningsRoute({List<_i49.PageRouteInfo>? children})
+class TutorEarningsRoute extends _i50.PageRouteInfo<void> {
+  const TutorEarningsRoute({List<_i50.PageRouteInfo>? children})
     : super(TutorEarningsRoute.name, initialChildren: children);
 
   static const String name = 'TutorEarningsRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
       return const _i34.TutorEarningsPage();
@@ -718,13 +720,13 @@ class TutorEarningsRoute extends _i49.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i35.TutorHomePage]
-class TutorHomeRoute extends _i49.PageRouteInfo<void> {
-  const TutorHomeRoute({List<_i49.PageRouteInfo>? children})
+class TutorHomeRoute extends _i50.PageRouteInfo<void> {
+  const TutorHomeRoute({List<_i50.PageRouteInfo>? children})
     : super(TutorHomeRoute.name, initialChildren: children);
 
   static const String name = 'TutorHomeRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
       return const _i35.TutorHomePage();
@@ -734,13 +736,13 @@ class TutorHomeRoute extends _i49.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i36.TutorKycPage]
-class TutorKycRoute extends _i49.PageRouteInfo<void> {
-  const TutorKycRoute({List<_i49.PageRouteInfo>? children})
+class TutorKycRoute extends _i50.PageRouteInfo<void> {
+  const TutorKycRoute({List<_i50.PageRouteInfo>? children})
     : super(TutorKycRoute.name, initialChildren: children);
 
   static const String name = 'TutorKycRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
       return const _i36.TutorKycPage();
@@ -750,13 +752,13 @@ class TutorKycRoute extends _i49.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i37.TutorOffersPage]
-class TutorOffersRoute extends _i49.PageRouteInfo<void> {
-  const TutorOffersRoute({List<_i49.PageRouteInfo>? children})
+class TutorOffersRoute extends _i50.PageRouteInfo<void> {
+  const TutorOffersRoute({List<_i50.PageRouteInfo>? children})
     : super(TutorOffersRoute.name, initialChildren: children);
 
   static const String name = 'TutorOffersRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
       return const _i37.TutorOffersPage();
@@ -766,13 +768,13 @@ class TutorOffersRoute extends _i49.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i38.TutorPickPage]
-class TutorPickRoute extends _i49.PageRouteInfo<void> {
-  const TutorPickRoute({List<_i49.PageRouteInfo>? children})
+class TutorPickRoute extends _i50.PageRouteInfo<void> {
+  const TutorPickRoute({List<_i50.PageRouteInfo>? children})
     : super(TutorPickRoute.name, initialChildren: children);
 
   static const String name = 'TutorPickRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
       return const _i38.TutorPickPage();
@@ -782,13 +784,13 @@ class TutorPickRoute extends _i49.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i39.TutorProfilePage]
-class TutorProfileRoute extends _i49.PageRouteInfo<void> {
-  const TutorProfileRoute({List<_i49.PageRouteInfo>? children})
+class TutorProfileRoute extends _i50.PageRouteInfo<void> {
+  const TutorProfileRoute({List<_i50.PageRouteInfo>? children})
     : super(TutorProfileRoute.name, initialChildren: children);
 
   static const String name = 'TutorProfileRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
       return const _i39.TutorProfilePage();
@@ -798,13 +800,13 @@ class TutorProfileRoute extends _i49.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i40.TutorSchedulePage]
-class TutorScheduleRoute extends _i49.PageRouteInfo<void> {
-  const TutorScheduleRoute({List<_i49.PageRouteInfo>? children})
+class TutorScheduleRoute extends _i50.PageRouteInfo<void> {
+  const TutorScheduleRoute({List<_i50.PageRouteInfo>? children})
     : super(TutorScheduleRoute.name, initialChildren: children);
 
   static const String name = 'TutorScheduleRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
       return const _i40.TutorSchedulePage();
@@ -814,13 +816,13 @@ class TutorScheduleRoute extends _i49.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i41.TutorStudentsPage]
-class TutorStudentsRoute extends _i49.PageRouteInfo<void> {
-  const TutorStudentsRoute({List<_i49.PageRouteInfo>? children})
+class TutorStudentsRoute extends _i50.PageRouteInfo<void> {
+  const TutorStudentsRoute({List<_i50.PageRouteInfo>? children})
     : super(TutorStudentsRoute.name, initialChildren: children);
 
   static const String name = 'TutorStudentsRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
       return const _i41.TutorStudentsPage();
@@ -830,13 +832,13 @@ class TutorStudentsRoute extends _i49.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i42.TutorSubjectsPage]
-class TutorSubjectsRoute extends _i49.PageRouteInfo<void> {
-  const TutorSubjectsRoute({List<_i49.PageRouteInfo>? children})
+class TutorSubjectsRoute extends _i50.PageRouteInfo<void> {
+  const TutorSubjectsRoute({List<_i50.PageRouteInfo>? children})
     : super(TutorSubjectsRoute.name, initialChildren: children);
 
   static const String name = 'TutorSubjectsRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
       return const _i42.TutorSubjectsPage();
@@ -846,59 +848,75 @@ class TutorSubjectsRoute extends _i49.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i43.TutorWizardShellPage]
-class TutorWizardShellRoute extends _i49.PageRouteInfo<void> {
-  const TutorWizardShellRoute({List<_i49.PageRouteInfo>? children})
+class TutorWizardShellRoute extends _i50.PageRouteInfo<void> {
+  const TutorWizardShellRoute({List<_i50.PageRouteInfo>? children})
     : super(TutorWizardShellRoute.name, initialChildren: children);
 
   static const String name = 'TutorWizardShellRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
-      return _i49.WrappedRoute(child: const _i43.TutorWizardShellPage());
+      return _i50.WrappedRoute(child: const _i43.TutorWizardShellPage());
     },
   );
 }
 
 /// generated route for
 /// [_i44.TutorWizardSubmittedPage]
-class TutorWizardSubmittedRoute extends _i49.PageRouteInfo<void> {
-  const TutorWizardSubmittedRoute({List<_i49.PageRouteInfo>? children})
+class TutorWizardSubmittedRoute extends _i50.PageRouteInfo<void> {
+  const TutorWizardSubmittedRoute({List<_i50.PageRouteInfo>? children})
     : super(TutorWizardSubmittedRoute.name, initialChildren: children);
 
   static const String name = 'TutorWizardSubmittedRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
-      return _i49.WrappedRoute(child: const _i44.TutorWizardSubmittedPage());
+      return _i50.WrappedRoute(child: const _i44.TutorWizardSubmittedPage());
     },
   );
 }
 
 /// generated route for
-/// [_i45.WhiteboardChatPage]
-class WhiteboardChatRoute extends _i49.PageRouteInfo<void> {
-  const WhiteboardChatRoute({List<_i49.PageRouteInfo>? children})
+/// [_i45.WhiteboardBoardPage]
+class WhiteboardBoardRoute extends _i50.PageRouteInfo<void> {
+  const WhiteboardBoardRoute({List<_i50.PageRouteInfo>? children})
+    : super(WhiteboardBoardRoute.name, initialChildren: children);
+
+  static const String name = 'WhiteboardBoardRoute';
+
+  static _i50.PageInfo page = _i50.PageInfo(
+    name,
+    builder: (data) {
+      return const _i45.WhiteboardBoardPage();
+    },
+  );
+}
+
+/// generated route for
+/// [_i46.WhiteboardChatPage]
+class WhiteboardChatRoute extends _i50.PageRouteInfo<void> {
+  const WhiteboardChatRoute({List<_i50.PageRouteInfo>? children})
     : super(WhiteboardChatRoute.name, initialChildren: children);
 
   static const String name = 'WhiteboardChatRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
-      return const _i45.WhiteboardChatPage();
+      return const _i46.WhiteboardChatPage();
     },
   );
 }
 
 /// generated route for
-/// [_i46.WhiteboardRoomPage]
-class WhiteboardRoomRoute extends _i49.PageRouteInfo<WhiteboardRoomRouteArgs> {
+/// [_i47.WhiteboardRoomPage]
+class WhiteboardRoomRoute extends _i50.PageRouteInfo<WhiteboardRoomRouteArgs> {
   WhiteboardRoomRoute({
-    _i50.Key? key,
+    _i51.Key? key,
     required String sessionId,
-    List<_i49.PageRouteInfo>? children,
+    List<_i50.PageRouteInfo>? children,
   }) : super(
          WhiteboardRoomRoute.name,
          args: WhiteboardRoomRouteArgs(key: key, sessionId: sessionId),
@@ -908,7 +926,7 @@ class WhiteboardRoomRoute extends _i49.PageRouteInfo<WhiteboardRoomRouteArgs> {
 
   static const String name = 'WhiteboardRoomRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
       final pathParams = data.inheritedPathParams;
@@ -917,7 +935,7 @@ class WhiteboardRoomRoute extends _i49.PageRouteInfo<WhiteboardRoomRouteArgs> {
           sessionId: pathParams.getString('sessionId'),
         ),
       );
-      return _i46.WhiteboardRoomPage(key: args.key, sessionId: args.sessionId);
+      return _i47.WhiteboardRoomPage(key: args.key, sessionId: args.sessionId);
     },
   );
 }
@@ -925,7 +943,7 @@ class WhiteboardRoomRoute extends _i49.PageRouteInfo<WhiteboardRoomRouteArgs> {
 class WhiteboardRoomRouteArgs {
   const WhiteboardRoomRouteArgs({this.key, required this.sessionId});
 
-  final _i50.Key? key;
+  final _i51.Key? key;
 
   final String sessionId;
 
@@ -946,13 +964,13 @@ class WhiteboardRoomRouteArgs {
 }
 
 /// generated route for
-/// [_i47.WhiteboardShellPage]
+/// [_i48.WhiteboardShellPage]
 class WhiteboardShellRoute
-    extends _i49.PageRouteInfo<WhiteboardShellRouteArgs> {
+    extends _i50.PageRouteInfo<WhiteboardShellRouteArgs> {
   WhiteboardShellRoute({
-    _i50.Key? key,
+    _i51.Key? key,
     required String sessionId,
-    List<_i49.PageRouteInfo>? children,
+    List<_i50.PageRouteInfo>? children,
   }) : super(
          WhiteboardShellRoute.name,
          args: WhiteboardShellRouteArgs(key: key, sessionId: sessionId),
@@ -962,7 +980,7 @@ class WhiteboardShellRoute
 
   static const String name = 'WhiteboardShellRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
       final pathParams = data.inheritedPathParams;
@@ -971,7 +989,7 @@ class WhiteboardShellRoute
           sessionId: pathParams.getString('sessionId'),
         ),
       );
-      return _i47.WhiteboardShellPage(key: args.key, sessionId: args.sessionId);
+      return _i48.WhiteboardShellPage(key: args.key, sessionId: args.sessionId);
     },
   );
 }
@@ -979,7 +997,7 @@ class WhiteboardShellRoute
 class WhiteboardShellRouteArgs {
   const WhiteboardShellRouteArgs({this.key, required this.sessionId});
 
-  final _i50.Key? key;
+  final _i51.Key? key;
 
   final String sessionId;
 
@@ -1000,17 +1018,17 @@ class WhiteboardShellRouteArgs {
 }
 
 /// generated route for
-/// [_i48.WhiteboardTakeHomePage]
-class WhiteboardTakeHomeRoute extends _i49.PageRouteInfo<void> {
-  const WhiteboardTakeHomeRoute({List<_i49.PageRouteInfo>? children})
+/// [_i49.WhiteboardTakeHomePage]
+class WhiteboardTakeHomeRoute extends _i50.PageRouteInfo<void> {
+  const WhiteboardTakeHomeRoute({List<_i50.PageRouteInfo>? children})
     : super(WhiteboardTakeHomeRoute.name, initialChildren: children);
 
   static const String name = 'WhiteboardTakeHomeRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
-      return const _i48.WhiteboardTakeHomePage();
+      return const _i49.WhiteboardTakeHomePage();
     },
   );
 }

@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:typed_data';
 
 import 'package:learnease_client/learnease_client.dart';
 import 'package:learnease_flutter/features/whiteboard/providers/room_provider_state.dart';
@@ -20,6 +21,7 @@ class MockRoomAdapter implements IRoomAdapter {
   final _camera = StreamController<bool>.broadcast();
   final _sharing = StreamController<bool>.broadcast();
   final _connection = StreamController<RoomConnectionState>.broadcast();
+  final _data = StreamController<RoomDataMessage>.broadcast();
 
   List<LiveParticipant> _current = [];
   bool _micOn = true;
@@ -41,6 +43,16 @@ class MockRoomAdapter implements IRoomAdapter {
 
   @override
   Stream<RoomConnectionState> get connectionState => _connection.stream;
+
+  @override
+  Stream<RoomDataMessage> get dataMessages => _data.stream;
+
+  @override
+  Future<void> sendData(List<int> bytes, {bool reliable = true}) async {
+    // Loopback: the mock has no peers, so echo locally so a single client can
+    // still exercise the sync path end-to-end.
+    _emit(_data, RoomDataMessage(data: Uint8List.fromList(bytes)));
+  }
 
   @override
   Future<void> connect({required String url, required String token}) async {
@@ -177,5 +189,6 @@ class MockRoomAdapter implements IRoomAdapter {
     _camera.close();
     _sharing.close();
     _connection.close();
+    _data.close();
   }
 }

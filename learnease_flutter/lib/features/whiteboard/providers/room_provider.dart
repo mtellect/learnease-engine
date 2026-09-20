@@ -119,6 +119,9 @@ class RoomProvider extends ValueNotifier<RoomProviderState> {
     for (final sub in _subs) {
       sub.cancel();
     }
+    _subs.clear();
+    // The provider owns the session, so disposal must leave the transport.
+    unawaited(_service.roomAdapter.disconnect());
     super.dispose();
   }
 }

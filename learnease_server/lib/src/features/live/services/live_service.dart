@@ -77,6 +77,11 @@ class LiveService implements ILiveService {
       );
     }
 
+    final isTutor =
+        request.role == UserRole.tutor ||
+        request.role == UserRole.agent ||
+        request.role == UserRole.admin;
+
     final jwt = JWT(
       {
         'name': request.displayName,
@@ -87,6 +92,9 @@ class LiveService implements ILiveService {
           'canSubscribe': true,
           'canPublishData': true,
           'canUpdateOwnMetadata': true,
+          // Students may publish camera + mic only: screen share is off by
+          // default (spec 6.2), enforced at the token, not just the UI.
+          if (!isTutor) 'canPublishSources': ['camera', 'microphone'],
         },
         'attributes': {'role': request.role.name},
       },

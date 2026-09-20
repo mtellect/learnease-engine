@@ -1,7 +1,23 @@
 import 'dart:async';
+import 'dart:typed_data';
 
 import 'package:learnease_client/learnease_client.dart';
 import 'package:learnease_flutter/features/whiteboard/providers/room_provider_state.dart';
+
+/// An application-level data message carried over the room's data channel
+/// (whiteboard ops, chat, tutor controls). LiveKit's client SDK exposes this
+/// as `publishData` / `DataReceivedEvent`.
+class RoomDataMessage {
+  final String? topic;
+  final Uint8List data;
+  final String? senderIdentity;
+
+  const RoomDataMessage({
+    required this.data,
+    this.topic,
+    this.senderIdentity,
+  });
+}
 
 /// Transport seam for the live room.
 ///
@@ -40,4 +56,14 @@ abstract class IRoomAdapter {
 
   /// Raise/lower the local hand.
   Future<void> setHandRaised(bool raised);
+
+  /// Application-level data messages (whiteboard ops, chat, tutor controls).
+  ///
+  /// Broadcast; empty in the mock unless [sendData] echoes locally.
+  Stream<RoomDataMessage> get dataMessages;
+
+  /// Publish an application-level data message to the room.
+  ///
+  /// [reliable] maps to LiveKit's reliable (ordered) vs lossy (fast) delivery.
+  Future<void> sendData(List<int> bytes, {bool reliable = true});
 }

@@ -118,16 +118,20 @@ class AppRouter extends RootStackRouter {
       children: [
         TransitionRoute.fadeIn(
           page: WhiteboardRoomRoute.page,
-          path: '',
+          path: AppRoutePath.classRoom.path,
           initial: true,
         ),
         TransitionRoute.fadeIn(
+          page: WhiteboardBoardRoute.page,
+          path: AppRoutePath.classBoard.path,
+        ),
+        TransitionRoute.fadeIn(
           page: WhiteboardChatRoute.page,
-          path: 'chat',
+          path: AppRoutePath.classChat.path,
         ),
         TransitionRoute.fadeIn(
           page: WhiteboardTakeHomeRoute.page,
-          path: 'take-home',
+          path: AppRoutePath.classTakeHome.path,
         ),
       ],
     ),

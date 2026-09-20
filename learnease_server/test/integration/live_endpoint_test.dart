@@ -48,8 +48,27 @@ void main() {
       expect(video['canSubscribe'], isTrue);
       expect(video['canPublishData'], isTrue);
       expect(video['canUpdateOwnMetadata'], isTrue);
+      // Students may publish camera + mic only (no screen share).
+      expect(video['canPublishSources'], ['camera', 'microphone']);
 
       expect((payload['attributes'] as Map)['role'], 'student');
+    });
+
+    test('tutor token can publish all sources (incl. screen share)', () async {
+      final token = await endpoints.live.sessionToken(
+        sessionBuilder,
+        LiveJoinRequest(
+          sessionId: 'sess-42',
+          identity: 'tutor-jane',
+          displayName: 'Jane',
+          role: UserRole.tutor,
+        ),
+      );
+
+      final jwt = JWT.verify(token.token, SecretKey('secret'));
+      final video = (jwt.payload as Map)['video'] as Map;
+      expect(video['canPublish'], isTrue);
+      expect(video.containsKey('canPublishSources'), isFalse);
     });
 
     test('participants/sessionInfo return canned POC data', () async {
