@@ -64,39 +64,36 @@ class WhiteboardRoomPage extends StatelessWidget {
               ],
             ),
           ),
-          // Shared content overlay
-          Positioned(
-            bottom: 24,
-            left: 24,
-            child: Container(
-              width: 240,
-              height: 160,
-              decoration: BoxDecoration(
-                color: room.sharing
-                    ? AppColors.surface
-                    : AppColors.surface.withValues(alpha: 0.9),
-                borderRadius: BorderRadius.circular(12),
-                border: Border.all(
-                  color: room.sharing ? AppColors.deepGreen : AppColors.line,
+          // Shared content overlay — only while screen sharing.
+          if (room.sharing)
+            Positioned(
+              bottom: 24,
+              left: 24,
+              child: Container(
+                width: 240,
+                height: 160,
+                decoration: BoxDecoration(
+                  color: AppColors.surface,
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: AppColors.deepGreen),
+                ),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    const Icon(
+                      Icons.screen_share_outlined,
+                      size: 32,
+                      color: AppColors.deepGreen,
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      'Screen sharing (you)',
+                      style: AppTextStyles.tileMeta,
+                    ),
+                  ],
                 ),
               ),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(
-                    Icons.screen_share_outlined,
-                    size: 32,
-                    color: room.sharing ? AppColors.deepGreen : AppColors.muted,
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    room.sharing ? 'Screen sharing (you)' : 'Shared content',
-                    style: AppTextStyles.tileMeta,
-                  ),
-                ],
-              ),
             ),
-          ),
         ],
       ),
     );

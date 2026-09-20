@@ -1,0 +1,81 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:learnease_client/learnease_client.dart';
+import 'package:learnease_flutter/features/whiteboard/providers/room_provider.dart';
+import 'package:learnease_flutter/features/whiteboard/services/i_room_adapter.dart';
+import 'package:learnease_flutter/features/whiteboard/services/i_room_service.dart';
+import 'package:learnease_flutter/features/whiteboard/services/mock_room_adapter.dart';
+import 'package:learnease_flutter/features/whiteboard/widgets/whiteboard_bottom_bar.dart';
+import 'package:provider/provider.dart';
+
+class _FakeRoomService implements IRoomService {
+  final MockRoomAdapter adapter = MockRoomAdapter();
+
+  @override
+  IRoomAdapter get roomAdapter => adapter;
+
+  @override
+  Future<LiveSessionToken> sessionToken(LiveJoinRequest request) async =>
+      LiveSessionToken(
+        token: 'mock',
+        url: 'ws://mock',
+        roomName: 'class-${request.sessionId}',
+        identity: request.identity,
+        expiresAt: DateTime.now().add(const Duration(hours: 1)),
+      );
+
+  @override
+  Future<LiveSessionInfo> sessionInfo(String sessionId) async =>
+      LiveSessionInfo(
+        sessionId: sessionId,
+        roomName: 'class-$sessionId',
+        subject: 'Mathematics',
+        topic: 'Fractions',
+        status: 'live',
+        recordingEnabled: false,
+      );
+
+  @override
+  Future<List<LiveParticipant>> participants(String sessionId) async =>
+      const [];
+}
+
+Widget _wrap(RoomProvider room) => ChangeNotifierProvider<RoomProvider>.value(
+  value: room,
+  child: const MaterialApp(home: Scaffold(body: WhiteboardBottomBar())),
+);
+
+void main() {
+  testWidgets('media controls toggle room state', (tester) async {
+    final service = _FakeRoomService();
+    final room = RoomProvider(service)..join('s1');
+
+    await tester.pumpWidget(_wrap(room));
+    // join(): resolve token/info, subscribe, then mock connect (~800ms).
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 900));
+    await tester.pump();
+
+    expect(room.connection, RoomConnectionState.connected);
+    expect(room.cameraOn, isTrue);
+    expect(room.micOn, isTrue);
+
+    await tester.tap(find.text('Camera'));
+    await tester.pump();
+    expect(room.cameraOn, isFalse);
+
+    await tester.tap(find.text('Mic'));
+    await tester.pump();
+    expect(room.micOn, isFalse);
+
+    await tester.tap(find.text('Share'));
+    await tester.pump();
+    expect(room.sharing, isTrue);
+
+    await tester.tap(find.text('Raise hand'));
+    await tester.pump();
+    expect(room.roster.any((p) => p.isLocal && p.handRaised), isTrue);
+
+    room.dispose();
+  });
+}

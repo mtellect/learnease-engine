@@ -81,7 +81,7 @@ class WhiteboardShellPage extends StatelessWidget implements AutoRouteWrapper {
                   child: child,
                 ),
               ),
-              WhiteboardBottomBar(tabsRouter: tabsRouter),
+              WhiteboardBottomBar(),
             ],
           ),
         );

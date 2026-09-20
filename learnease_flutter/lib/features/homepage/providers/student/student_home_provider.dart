@@ -1,4 +1,4 @@
-import 'package:flutter/foundation.dart';
+import 'package:learnease_flutter/core/utils/safe_value_notifier.dart';
 import 'package:learnease_client/learnease_client.dart';
 
 import '../../services/i_home_service.dart';
@@ -9,7 +9,7 @@ import 'student_home_state.dart';
 /// dey_chop provider convention: ValueNotifier + freezed state.
 /// Query state (search/page/sort/filter) lives here, not in widgets —
 /// pages only render and call the intent methods below.
-class StudentHomeProvider extends ValueNotifier<StudentHomeState> {
+class StudentHomeProvider extends SafeValueNotifier<StudentHomeState> {
   final IHomeService _service;
 
   StudentHomeProvider(this._service) : super(const StudentHomeState());
@@ -26,7 +26,7 @@ class StudentHomeProvider extends ValueNotifier<StudentHomeState> {
 
   void _updateState(
     StudentHomeState Function(StudentHomeState) cb,
-  ) => value = cb(value);
+  ) => update(cb);
 
   // ── Queryable collections (server filters/sorts/pages) ───
   // Callers always state intent explicitly; null clears the filter.

@@ -12,9 +12,7 @@ import '../providers/room_provider.dart';
 ///
 /// On web/desktop it collapses to icon-only controls to stay compact.
 class WhiteboardBottomBar extends StatelessWidget {
-  final TabsRouter tabsRouter;
-
-  const WhiteboardBottomBar({super.key, required this.tabsRouter});
+  const WhiteboardBottomBar({super.key});
 
   static const _desktopBreakpoint = 900.0;
 

@@ -56,7 +56,7 @@ class MockRoomAdapter implements IRoomAdapter {
 
   @override
   Future<void> connect({required String url, required String token}) async {
-    _emit(_connection, 'connecting');
+    _emit(_connection, RoomConnectionState.connecting);
     await Future<void>.delayed(const Duration(milliseconds: 800));
     if (_disposed) return;
     _current = [
@@ -79,8 +79,11 @@ class MockRoomAdapter implements IRoomAdapter {
         isLocal: false,
       ),
     ];
-    _emit(_connection, 'connected');
+    _emit(_connection, RoomConnectionState.connected);
     _emit(_roster, _current);
+    // Publish the initial local media state so the UI reflects it.
+    _emit(_mic, _micOn);
+    _emit(_camera, _cameraOn);
     // Scripted liveness: tutor waves video/hand periodically.
     var tick = 0;
     _script = Timer.periodic(const Duration(seconds: 12), (_) {
@@ -108,7 +111,7 @@ class MockRoomAdapter implements IRoomAdapter {
   @override
   Future<void> disconnect() async {
     _script?.cancel();
-    _emit(_connection, 'disconnected');
+    _emit(_connection, RoomConnectionState.disconnected);
     _current = [];
   }
 

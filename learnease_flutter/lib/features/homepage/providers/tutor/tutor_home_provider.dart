@@ -1,4 +1,4 @@
-import 'package:flutter/foundation.dart';
+import 'package:learnease_flutter/core/utils/safe_value_notifier.dart';
 import 'package:learnease_client/learnease_client.dart';
 
 import '../../services/i_home_service.dart';
@@ -8,7 +8,7 @@ import 'tutor_home_state.dart';
 ///
 /// dey_chop provider convention: ValueNotifier + freezed state, guarded
 /// load so tab pages can each trigger it safely.
-class TutorHomeProvider extends ValueNotifier<TutorHomeState> {
+class TutorHomeProvider extends SafeValueNotifier<TutorHomeState> {
   final IHomeService _service;
   bool _loaded = false;
 
@@ -22,7 +22,7 @@ class TutorHomeProvider extends ValueNotifier<TutorHomeState> {
 
   void _updateState(
     TutorHomeState Function(TutorHomeState) cb,
-  ) => value = cb(value);
+  ) => update(cb);
 
   Future<void> loadAll() async {
     if (_loaded || value.loading) return;
