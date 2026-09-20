@@ -9,17 +9,25 @@ import '../providers/room_provider.dart';
 
 /// Bottom control bar for the live class: mic, camera, share, hand, leave.
 /// Binds to [RoomProvider] for state + toggles.
+///
+/// On web/desktop it collapses to icon-only controls to stay compact.
 class WhiteboardBottomBar extends StatelessWidget {
   final TabsRouter tabsRouter;
 
   const WhiteboardBottomBar({super.key, required this.tabsRouter});
 
+  static const _desktopBreakpoint = 900.0;
+
   @override
   Widget build(BuildContext context) {
     final room = context.watch<RoomProvider>();
+    final compact = MediaQuery.sizeOf(context).width >= _desktopBreakpoint;
 
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      padding: EdgeInsets.symmetric(
+        horizontal: 16,
+        vertical: compact ? 8 : 12,
+      ),
       decoration: const BoxDecoration(
         color: AppColors.surface,
         border: Border(top: BorderSide(color: AppColors.line)),
@@ -32,30 +40,34 @@ class WhiteboardBottomBar extends StatelessWidget {
             label: 'Mic',
             isActive: room.micOn,
             onTap: room.toggleMic,
+            compact: compact,
           ),
-          const SizedBox(width: 12),
+          SizedBox(width: compact ? 8 : 12),
           WhiteboardControlButton(
             icon: Icons.videocam,
             label: 'Camera',
             isActive: room.cameraOn,
             onTap: room.toggleCamera,
+            compact: compact,
           ),
-          const SizedBox(width: 12),
+          SizedBox(width: compact ? 8 : 12),
           WhiteboardControlButton(
             icon: Icons.screen_share_outlined,
             label: 'Share',
             isActive: room.sharing,
             onTap: room.toggleShare,
+            compact: compact,
           ),
-          const SizedBox(width: 12),
+          SizedBox(width: compact ? 8 : 12),
           WhiteboardControlButton(
             icon: Icons.back_hand_outlined,
             label: 'Raise hand',
             isActive: _localHandRaised(room),
             onTap: room.toggleHand,
+            compact: compact,
           ),
-          const SizedBox(width: 24),
-          const _LeaveButton(),
+          SizedBox(width: compact ? 16 : 24),
+          _LeaveButton(compact: compact),
         ],
       ),
     );
@@ -69,7 +81,9 @@ class WhiteboardBottomBar extends StatelessWidget {
 
 /// Red "Leave" pill with a confirmation dialog; pops the shell on confirm.
 class _LeaveButton extends StatelessWidget {
-  const _LeaveButton();
+  final bool compact;
+
+  const _LeaveButton({this.compact = false});
 
   @override
   Widget build(BuildContext context) {
@@ -85,7 +99,10 @@ class _LeaveButton extends StatelessWidget {
         onConfirm: () => context.router.maybePop(),
       ),
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+        padding: EdgeInsets.symmetric(
+          horizontal: compact ? 14 : 20,
+          vertical: compact ? 8 : 10,
+        ),
         decoration: BoxDecoration(
           color: AppColors.error,
           borderRadius: BorderRadius.circular(999),
@@ -102,12 +119,16 @@ class _LeaveButton extends StatelessWidget {
   }
 }
 
-/// Circular media-control button (active = filled brand green).
+/// Media-control button. Active = filled brand green.
+///
+/// When [compact] (web/desktop) it renders as an icon-only circle with a
+/// tooltip; otherwise the label shows beneath the icon.
 class WhiteboardControlButton extends StatelessWidget {
   final IconData icon;
   final String label;
   final bool isActive;
   final VoidCallback? onTap;
+  final bool compact;
 
   const WhiteboardControlButton({
     super.key,
@@ -115,28 +136,41 @@ class WhiteboardControlButton extends StatelessWidget {
     required this.label,
     required this.isActive,
     this.onTap,
+    this.compact = false,
   });
 
   @override
   Widget build(BuildContext context) {
+    final diameter = compact ? 36.0 : 44.0;
+
+    final button = Container(
+      width: diameter,
+      height: diameter,
+      decoration: BoxDecoration(
+        color: isActive ? AppColors.deepGreen : AppColors.surfaceSoft,
+        shape: BoxShape.circle,
+        border: Border.all(color: AppColors.line),
+      ),
+      child: Icon(
+        icon,
+        size: compact ? 18 : 24,
+        color: isActive ? AppColors.surface : AppColors.inkSoft,
+      ),
+    );
+
+    if (compact) {
+      return Tooltip(
+        message: label,
+        child: GestureDetector(onTap: onTap, child: button),
+      );
+    }
+
     return GestureDetector(
       onTap: onTap,
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Container(
-            width: 44,
-            height: 44,
-            decoration: BoxDecoration(
-              color: isActive ? AppColors.deepGreen : AppColors.surfaceSoft,
-              shape: BoxShape.circle,
-              border: Border.all(color: AppColors.line),
-            ),
-            child: Icon(
-              icon,
-              color: isActive ? AppColors.surface : AppColors.inkSoft,
-            ),
-          ),
+          button,
           const SizedBox(height: 4),
           Text(label, style: AppTextStyles.label11Bold),
         ],

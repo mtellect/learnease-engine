@@ -10,8 +10,7 @@ import '../providers/room_provider.dart';
 import '../providers/whiteboard_provider.dart';
 import '../services/room_service.dart';
 import '../widgets/whiteboard_bottom_bar.dart';
-import '../widgets/whiteboard_tab_strip.dart';
-import '../widgets/whiteboard_top_bar.dart';
+import '../widgets/whiteboard_class_header.dart';
 
 /// Shell for live class session — room, board, chat, take-home handoff.
 ///
@@ -72,8 +71,10 @@ class WhiteboardShellPage extends StatelessWidget implements AutoRouteWrapper {
           backgroundColor: AppColors.surfaceSoft,
           body: Column(
             children: [
-              WhiteboardTopBar(sessionId: sessionId),
-              WhiteboardTabStrip(tabsRouter: tabsRouter),
+              WhiteboardClassHeader(
+                sessionId: sessionId,
+                tabsRouter: tabsRouter,
+              ),
               Expanded(
                 child: _LeadingModeFollower(
                   tabsRouter: tabsRouter,
