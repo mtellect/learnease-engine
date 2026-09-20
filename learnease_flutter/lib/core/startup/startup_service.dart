@@ -11,6 +11,8 @@ import 'package:learnease_flutter/features/authentication/services/auth_service.
 import 'package:learnease_flutter/features/authentication/providers/authentication_provider.dart';
 import 'package:learnease_flutter/features/homepage/services/home_service.dart';
 import 'package:learnease_flutter/features/whiteboard/services/room_service.dart';
+import 'package:learnease_flutter/features/whiteboard/services/livekit_room_adapter.dart';
+import 'package:learnease_flutter/features/whiteboard/services/mock_room_adapter.dart';
 import 'package:learnease_flutter/features/homepage/providers/student/student_home_provider.dart';
 import 'package:learnease_flutter/features/homepage/providers/tutor/tutor_home_provider.dart';
 import 'package:learnease_flutter/features/homepage/providers/agent/agent_home_provider.dart';
@@ -71,11 +73,31 @@ class StartUpService implements IStartUpService {
         () => HomeService(home: getIt<Client>().home),
       );
     }
+    if (!getIt.isRegistered<IRoomAdapter>()) {
+      getIt.registerLazySingleton<IRoomAdapter>(() {
+        // Transport seam, chosen once here:
+        //  - MockRoomAdapter (default): scripted room, zero RTC, so the app
+        //    runs without LiveKit.
+        //  - LiveKitRoomAdapter: real SDK, wired to the `live` endpoint's
+        //    admin mute/remove. Opt in with `--dart-define=USE_LIVEKIT=true`.
+        if (const bool.fromEnvironment('USE_LIVEKIT')) {
+          final live = getIt<Client>().live;
+          return LiveKitRoomAdapter(
+            onMute: (roomName, identity) =>
+                live.muteParticipant(roomName, identity),
+            onRemove: (roomName, identity) =>
+                live.removeParticipant(roomName, identity),
+          );
+        }
+        return MockRoomAdapter();
+      });
+    }
     if (!getIt.isRegistered<IRoomService>()) {
       getIt.registerLazySingleton<IRoomService>(
-        // Transport defaults to MockRoomAdapter (no RTC dep). Build with
-        // `--dart-define=USE_LIVEKIT=true` to swap in LiveKitRoomAdapter.
-        () => RoomService(live: getIt<Client>().live),
+        () => RoomService(
+          live: getIt<Client>().live,
+          adapter: getIt<IRoomAdapter>(),
+        ),
       );
     }
   }

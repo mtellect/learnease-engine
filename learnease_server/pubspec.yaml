@@ -65,3 +65,11 @@ serverpod:
       displayName: "Learnease app"
       auto_launch: true
       target: lib/driver.dart
+      # Enable the real LiveKit transport (default is the scripted mock).
+      # Read in StartUpService.registerServices via
+      # `const bool.fromEnvironment('USE_LIVEKIT')`.
+      # Requires the LiveKit service to be running and the server's
+      # LIVEKIT_URL / LIVEKIT_API_URL to be set. Set to "false" (or remove)
+      # to fall back to MockRoomAdapter.
+      dart-define:
+        USE_LIVEKIT: "true"
