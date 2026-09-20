@@ -1,0 +1,10 @@
+# Request to join a live session room (server mints a LiveKit access token).
+#
+# [identity] must be an opaque, stable id (never PII) per LiveKit guidance;
+# [displayName] is shown in the room; [role] drives tutor-only controls.
+class: LiveJoinRequest
+fields:
+  sessionId: String
+  identity: String
+  displayName: String
+  role: UserRole

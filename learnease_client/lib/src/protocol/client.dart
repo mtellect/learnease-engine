@@ -50,6 +50,8 @@ import 'package:learnease_client/src/protocol/features/home/models/tutor_student
     as _i1o4peqx;
 import 'package:learnease_client/src/protocol/features/home/models/wallet.dart'
     as _ia8wbxze;
+import 'package:learnease_client/src/protocol/features/live/models/live_join_request.dart'
+    as _imasz1yf;
 import 'package:learnease_client/src/protocol/features/live/models/live_participant.dart'
     as _im2e4pv5;
 import 'package:learnease_client/src/protocol/features/live/models/live_session_info.dart'
@@ -342,17 +344,15 @@ class EndpointLive extends _isc.EndpointRef {
 
   /// Mints a join token for a live session room.
   ///
-  /// Real impl: sign a LiveKit AccessToken with apiKey/apiSecret from env,
-  /// roomName = 'class-{sessionId}', ttl 2h, grants{roomJoin, canPublish}.
-  /// The token and URL are consumed by [LiveKitRoomAdapter] on the Flutter side.
-  ///
-  /// POC: returns a canned token so the Flutter room is clickable end-to-end.
-  _ida.Future<_itxt62m3.LiveSessionToken> sessionToken(String sessionId) =>
-      caller.callServerEndpoint<_itxt62m3.LiveSessionToken>(
-        'live',
-        'sessionToken',
-        {'sessionId': sessionId},
-      );
+  /// The returned token/url are consumed by `LiveKitRoomAdapter` on the Flutter
+  /// side. [request] carries the opaque identity, display name and role.
+  _ida.Future<_itxt62m3.LiveSessionToken> sessionToken(
+    _imasz1yf.LiveJoinRequest request,
+  ) => caller.callServerEndpoint<_itxt62m3.LiveSessionToken>(
+    'live',
+    'sessionToken',
+    {'request': request},
+  );
 
   /// Roster for a live session room (POC: canned tutor + student).
   _ida.Future<List<_im2e4pv5.LiveParticipant>> participants(String sessionId) =>
@@ -369,6 +369,32 @@ class EndpointLive extends _isc.EndpointRef {
         'sessionInfo',
         {'sessionId': sessionId},
       );
+
+  /// Tutor-only: mute a remote participant's microphone.
+  _ida.Future<bool> muteParticipant(
+    String roomName,
+    String identity,
+  ) => caller.callServerEndpoint<bool>(
+    'live',
+    'muteParticipant',
+    {
+      'roomName': roomName,
+      'identity': identity,
+    },
+  );
+
+  /// Tutor-only: remove a remote participant from the room.
+  _ida.Future<bool> removeParticipant(
+    String roomName,
+    String identity,
+  ) => caller.callServerEndpoint<bool>(
+    'live',
+    'removeParticipant',
+    {
+      'roomName': roomName,
+      'identity': identity,
+    },
+  );
 }
 
 /// Tutor join flow: subjects, availability, application submission.

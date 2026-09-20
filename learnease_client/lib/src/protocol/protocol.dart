@@ -67,6 +67,7 @@ import 'features/home/models/tutor_student.dart' as _ii2zclbg;
 import 'features/home/models/tutor_student_list_response.dart' as _ilvmchbw;
 import 'features/home/models/wallet.dart' as _ia432c4l;
 import 'features/home/models/wallet_transaction.dart' as _izby2yu8;
+import 'features/live/models/live_join_request.dart' as _iss4t8tq;
 import 'features/live/models/live_participant.dart' as _iazptsjq;
 import 'features/live/models/live_session_info.dart' as _iih2g80c;
 import 'features/live/models/live_session_token.dart' as _if466re2;
@@ -108,6 +109,7 @@ export 'features/home/models/tutor_student.dart';
 export 'features/home/models/tutor_student_list_response.dart';
 export 'features/home/models/wallet.dart';
 export 'features/home/models/wallet_transaction.dart';
+export 'features/live/models/live_join_request.dart';
 export 'features/live/models/live_participant.dart';
 export 'features/live/models/live_session_info.dart';
 export 'features/live/models/live_session_token.dart';
@@ -250,6 +252,9 @@ class Protocol extends _isc.SerializationManager {
     }
     if (t == _izby2yu8.WalletTransaction) {
       return _izby2yu8.WalletTransaction.fromJson(data) as T;
+    }
+    if (t == _iss4t8tq.LiveJoinRequest) {
+      return _iss4t8tq.LiveJoinRequest.fromJson(data) as T;
     }
     if (t == _iazptsjq.LiveParticipant) {
       return _iazptsjq.LiveParticipant.fromJson(data) as T;
@@ -410,6 +415,10 @@ class Protocol extends _isc.SerializationManager {
     }
     if (t == _isc.getType<_izby2yu8.WalletTransaction?>()) {
       return (data != null ? _izby2yu8.WalletTransaction.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_iss4t8tq.LiveJoinRequest?>()) {
+      return (data != null ? _iss4t8tq.LiveJoinRequest.fromJson(data) : null)
           as T;
     }
     if (t == _isc.getType<_iazptsjq.LiveParticipant?>()) {
@@ -590,6 +599,7 @@ class Protocol extends _isc.SerializationManager {
       _ilvmchbw.TutorStudentListResponse => 'TutorStudentListResponse',
       _ia432c4l.Wallet => 'Wallet',
       _izby2yu8.WalletTransaction => 'WalletTransaction',
+      _iss4t8tq.LiveJoinRequest => 'LiveJoinRequest',
       _iazptsjq.LiveParticipant => 'LiveParticipant',
       _iih2g80c.LiveSessionInfo => 'LiveSessionInfo',
       _if466re2.LiveSessionToken => 'LiveSessionToken',
@@ -678,6 +688,8 @@ class Protocol extends _isc.SerializationManager {
         return 'Wallet';
       case _izby2yu8.WalletTransaction():
         return 'WalletTransaction';
+      case _iss4t8tq.LiveJoinRequest():
+        return 'LiveJoinRequest';
       case _iazptsjq.LiveParticipant():
         return 'LiveParticipant';
       case _iih2g80c.LiveSessionInfo():
@@ -802,6 +814,9 @@ class Protocol extends _isc.SerializationManager {
     }
     if (dataClassName == 'WalletTransaction') {
       return deserialize<_izby2yu8.WalletTransaction>(data['data']);
+    }
+    if (dataClassName == 'LiveJoinRequest') {
+      return deserialize<_iss4t8tq.LiveJoinRequest>(data['data']);
     }
     if (dataClassName == 'LiveParticipant') {
       return deserialize<_iazptsjq.LiveParticipant>(data['data']);

@@ -14,6 +14,8 @@ import 'package:learnease_server/src/generated/features/agent/models/agent_appli
     as _i7q6fo5m;
 import 'package:learnease_server/src/generated/features/auth/models/login_request.dart'
     as _ifjnv8bs;
+import 'package:learnease_server/src/generated/features/live/models/live_join_request.dart'
+    as _iagjd8us;
 import 'package:learnease_server/src/generated/features/tutor/models/tutor_application_request.dart'
     as _ilqyezys;
 import 'package:serverpod/serverpod.dart' as _is;
@@ -571,9 +573,9 @@ class Endpoints extends _is.EndpointDispatch {
         'sessionToken': _is.MethodConnector(
           name: 'sessionToken',
           params: {
-            'sessionId': _is.ParameterDescription(
-              name: 'sessionId',
-              type: _is.getType<String>(),
+            'request': _is.ParameterDescription(
+              name: 'request',
+              type: _is.getType<_iagjd8us.LiveJoinRequest>(),
               nullable: false,
             ),
           },
@@ -584,7 +586,7 @@ class Endpoints extends _is.EndpointDispatch {
               ) async =>
                   (endpoints['live'] as _ik6zlz2e.LiveEndpoint).sessionToken(
                     session,
-                    params['sessionId'],
+                    params['request'],
                   ),
         ),
         'participants': _is.MethodConnector(
@@ -623,6 +625,56 @@ class Endpoints extends _is.EndpointDispatch {
                   (endpoints['live'] as _ik6zlz2e.LiveEndpoint).sessionInfo(
                     session,
                     params['sessionId'],
+                  ),
+        ),
+        'muteParticipant': _is.MethodConnector(
+          name: 'muteParticipant',
+          params: {
+            'roomName': _is.ParameterDescription(
+              name: 'roomName',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'identity': _is.ParameterDescription(
+              name: 'identity',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['live'] as _ik6zlz2e.LiveEndpoint).muteParticipant(
+                    session,
+                    params['roomName'],
+                    params['identity'],
+                  ),
+        ),
+        'removeParticipant': _is.MethodConnector(
+          name: 'removeParticipant',
+          params: {
+            'roomName': _is.ParameterDescription(
+              name: 'roomName',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'identity': _is.ParameterDescription(
+              name: 'identity',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['live'] as _ik6zlz2e.LiveEndpoint)
+                  .removeParticipant(
+                    session,
+                    params['roomName'],
+                    params['identity'],
                   ),
         ),
       },

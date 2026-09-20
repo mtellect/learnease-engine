@@ -27,6 +27,8 @@ live:
   - sessionToken:
   - participants:
   - sessionInfo:
+  - muteParticipant:
+  - removeParticipant:
 tutor:
   - listSubjects:
   - listSlots:

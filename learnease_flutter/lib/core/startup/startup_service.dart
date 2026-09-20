@@ -73,8 +73,8 @@ class StartUpService implements IStartUpService {
     }
     if (!getIt.isRegistered<IRoomService>()) {
       getIt.registerLazySingleton<IRoomService>(
-        // Adapter defaults to MockRoomAdapter (no RTC dep). Swap the
-        // `adapter:` argument for the real LiveKit SDK when going live.
+        // Transport defaults to MockRoomAdapter (no RTC dep). Build with
+        // `--dart-define=USE_LIVEKIT=true` to swap in LiveKitRoomAdapter.
         () => RoomService(live: getIt<Client>().live),
       );
     }

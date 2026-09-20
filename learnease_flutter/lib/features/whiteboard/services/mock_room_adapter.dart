@@ -51,7 +51,7 @@ class MockRoomAdapter implements IRoomAdapter {
       LiveParticipant(
         identity: 'local-student',
         displayName: 'You',
-        role: 'student',
+        role: UserRole.student,
         audioEnabled: _micOn,
         videoEnabled: _cameraOn,
         handRaised: false,
@@ -60,7 +60,7 @@ class MockRoomAdapter implements IRoomAdapter {
       LiveParticipant(
         identity: 'tutor-jane',
         displayName: 'Jane (Tutor)',
-        role: 'tutor',
+        role: UserRole.tutor,
         audioEnabled: true,
         videoEnabled: true,
         handRaised: false,
@@ -76,7 +76,7 @@ class MockRoomAdapter implements IRoomAdapter {
       tick++;
       _current = [
         for (final p in _current)
-          if (p.role == 'tutor')
+          if (p.role == UserRole.tutor)
             LiveParticipant(
               identity: p.identity,
               displayName: p.displayName,

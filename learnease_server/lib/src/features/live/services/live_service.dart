@@ -1,0 +1,290 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:dart_jsonwebtoken/dart_jsonwebtoken.dart';
+import 'package:http/http.dart' as http;
+import 'package:learnease_server/src/generated/protocol.dart';
+import 'package:serverpod/serverpod.dart';
+
+import 'i_live_service.dart';
+
+/// LiveKit-backed live classroom service.
+///
+/// Token minting and RoomService admin calls are implemented directly here:
+/// the official `livekit_server_sdk` pins `protobuf ^3`, which conflicts with
+/// this workspace's protobuf 6. Access tokens are standard HS256 JWTs, and
+/// admin calls use LiveKit's Twirp HTTP API
+/// (`/twirp/livekit.RoomService/<Method>`).
+///
+/// Config (env overrides `config/passwords.yaml`):
+///  - `LIVEKIT_API_KEY`      / `livekitApiKey`   (default `devkey`)
+///  - `LIVEKIT_API_SECRET`   / `livekitApiSecret` (default `secret`)
+///  - `LIVEKIT_URL`          public ws URL handed to the client
+///  - `LIVEKIT_API_URL`      server -> LiveKit admin HTTP base
+class LiveService implements ILiveService {
+  static const _tokenTtl = Duration(hours: 2);
+  static const _adminTokenTtl = Duration(minutes: 5);
+  static const _roomPrefix = 'class-';
+
+  // ── Config ───────────────────────────────────────────────────────
+
+  String get _wsUrl =>
+      Platform.environment['LIVEKIT_URL'] ?? 'ws://localhost:7880';
+
+  String get _apiUrl =>
+      Platform.environment['LIVEKIT_API_URL'] ?? 'http://localhost:7880';
+
+  String? _apiKey(Session session) =>
+      _read(session, 'LIVEKIT_API_KEY', 'livekitApiKey');
+
+  String? _apiSecret(Session session) =>
+      _read(session, 'LIVEKIT_API_SECRET', 'livekitApiSecret');
+
+  String? _read(Session session, String envName, String passwordKey) {
+    final env = Platform.environment[envName];
+    if (env != null && env.isNotEmpty) return env;
+    final pw = session.passwords[passwordKey];
+    return (pw == null || pw.isEmpty) ? null : pw;
+  }
+
+  String _roomName(String sessionId) => '$_roomPrefix$sessionId';
+
+  // ── Join token ───────────────────────────────────────────────────
+
+  @override
+  Future<LiveSessionToken> sessionToken(
+    Session session,
+    LiveJoinRequest request,
+  ) async {
+    final apiKey = _apiKey(session);
+    final apiSecret = _apiSecret(session);
+    final sessionId = request.sessionId;
+    final roomName = _roomName(sessionId);
+    final expiresAt = DateTime.now().add(_tokenTtl);
+
+    // Mock fallback: no keys configured → canned token (no RTC).
+    if (apiKey == null || apiSecret == null) {
+      session.log(
+        'LiveKit keys not configured; returning mock join token.',
+        level: LogLevel.warning,
+      );
+      return LiveSessionToken(
+        token: 'mock-livekit-token-$sessionId',
+        url: _wsUrl,
+        roomName: roomName,
+        identity: request.identity,
+        expiresAt: expiresAt,
+      );
+    }
+
+    final jwt = JWT(
+      {
+        'name': request.displayName,
+        'video': {
+          'room': roomName,
+          'roomJoin': true,
+          'canPublish': true,
+          'canSubscribe': true,
+          'canPublishData': true,
+          'canUpdateOwnMetadata': true,
+        },
+        'attributes': {'role': request.role.name},
+      },
+      issuer: apiKey,
+      subject: request.identity,
+      jwtId: request.identity,
+    );
+
+    final token = jwt.sign(
+      SecretKey(apiSecret),
+      algorithm: JWTAlgorithm.HS256,
+      expiresIn: _tokenTtl,
+      notBefore: Duration.zero,
+    );
+
+    return LiveSessionToken(
+      token: token,
+      url: _wsUrl,
+      roomName: roomName,
+      identity: request.identity,
+      expiresAt: expiresAt,
+    );
+  }
+
+  // ── Session info / roster (mock-backed) ──────────────────────────
+
+  @override
+  Future<LiveSessionInfo> sessionInfo(Session session, String sessionId) async {
+    return LiveSessionInfo(
+      sessionId: sessionId,
+      roomName: _roomName(sessionId),
+      subject: 'Mathematics',
+      topic: 'Fractions',
+      status: 'live',
+      recordingEnabled: true,
+    );
+  }
+
+  @override
+  Future<List<LiveParticipant>> participants(
+    Session session,
+    String sessionId,
+  ) async {
+    return [
+      LiveParticipant(
+        identity: 'tutor-jane',
+        displayName: 'Jane (Tutor)',
+        role: UserRole.tutor,
+        audioEnabled: true,
+        videoEnabled: true,
+        handRaised: false,
+        isLocal: false,
+      ),
+      LiveParticipant(
+        identity: 'student-adaeze',
+        displayName: 'Adaeze',
+        role: UserRole.student,
+        audioEnabled: true,
+        videoEnabled: false,
+        handRaised: false,
+        isLocal: true,
+      ),
+    ];
+  }
+
+  // ── Admin: mute / remove ─────────────────────────────────────────
+
+  @override
+  Future<bool> muteParticipant(
+    Session session,
+    String roomName,
+    String identity,
+  ) async {
+    final auth = _adminAuth(session, roomName);
+    if (auth == null) {
+      session.log(
+        'LiveKit not configured; ignoring mute for $identity.',
+        level: LogLevel.warning,
+      );
+      return false;
+    }
+
+    try {
+      final participants = await _twirp(session, auth, 'ListParticipants', {
+        'room': roomName,
+      });
+      final list = (participants['participants'] as List?) ?? const [];
+      String? trackSid;
+      for (final p in list) {
+        if (p is! Map) continue;
+        if (p['identity'] != identity) continue;
+        final tracks = (p['tracks'] as List?) ?? const [];
+        for (final t in tracks) {
+          if (t is! Map) continue;
+          final type = t['type']?.toString().toUpperCase();
+          if (type == 'AUDIO') {
+            trackSid = t['sid']?.toString();
+            break;
+          }
+        }
+        break;
+      }
+      if (trackSid == null || trackSid.isEmpty) {
+        session.log('No audio track for $identity in $roomName.');
+        return false;
+      }
+
+      await _twirp(session, auth, 'MutePublishedTrack', {
+        'room': roomName,
+        'identity': identity,
+        'trackSid': trackSid,
+        'muted': true,
+      });
+      return true;
+    } catch (e) {
+      session.log('LiveKit muteParticipant failed: $e');
+      return false;
+    }
+  }
+
+  @override
+  Future<bool> removeParticipant(
+    Session session,
+    String roomName,
+    String identity,
+  ) async {
+    final auth = _adminAuth(session, roomName);
+    if (auth == null) {
+      session.log(
+        'LiveKit not configured; ignoring remove for $identity.',
+        level: LogLevel.warning,
+      );
+      return false;
+    }
+
+    try {
+      await _twirp(session, auth, 'RemoveParticipant', {
+        'room': roomName,
+        'identity': identity,
+      });
+      return true;
+    } catch (e) {
+      session.log('LiveKit removeParticipant failed: $e');
+      return false;
+    }
+  }
+
+  // ── Helpers ──────────────────────────────────────────────────────
+
+  String? _adminAuth(Session session, String roomName) {
+    final apiKey = _apiKey(session);
+    final apiSecret = _apiSecret(session);
+    if (apiKey == null || apiSecret == null) return null;
+
+    final jwt = JWT(
+      {
+        'video': {
+          'room': roomName,
+          'roomAdmin': true,
+          'roomList': true,
+        },
+      },
+      issuer: apiKey,
+      subject: 'learnease-server',
+    );
+    return jwt.sign(
+      SecretKey(apiSecret),
+      algorithm: JWTAlgorithm.HS256,
+      expiresIn: _adminTokenTtl,
+    );
+  }
+
+  Future<Map<String, dynamic>> _twirp(
+    Session session,
+    String authToken,
+    String method,
+    Map<String, dynamic> body,
+  ) async {
+    final uri = Uri.parse('$_apiUrl/twirp/livekit.RoomService/$method');
+    final res = await http
+        .post(
+          uri,
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer $authToken',
+          },
+          body: jsonEncode(body),
+        )
+        .timeout(const Duration(seconds: 8));
+
+    if (res.statusCode < 200 || res.statusCode >= 300) {
+      throw HttpException(
+        'LiveKit $method ${res.statusCode}: ${res.body}',
+        uri: uri,
+      );
+    }
+    if (res.body.isEmpty) return const {};
+    final decoded = jsonDecode(res.body);
+    return decoded is Map<String, dynamic> ? decoded : const {};
+  }
+}

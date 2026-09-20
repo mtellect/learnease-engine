@@ -11,6 +11,7 @@
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 import 'package:serverpod/serverpod.dart' as _is;
+import '../../../features/auth/models/user_role.dart' as _it1fawf0;
 
 abstract class LiveParticipant
     implements _is.SerializableModel, _is.ProtocolSerialization {
@@ -27,7 +28,7 @@ abstract class LiveParticipant
   factory LiveParticipant({
     required String identity,
     required String displayName,
-    required String role,
+    required _it1fawf0.UserRole role,
     required bool audioEnabled,
     required bool videoEnabled,
     required bool handRaised,
@@ -38,7 +39,7 @@ abstract class LiveParticipant
     return LiveParticipant(
       identity: jsonSerialization['identity'] as String,
       displayName: jsonSerialization['displayName'] as String,
-      role: jsonSerialization['role'] as String,
+      role: _it1fawf0.UserRole.fromJson((jsonSerialization['role'] as String)),
       audioEnabled: _is.BoolJsonExtension.fromJson(
         jsonSerialization['audioEnabled'],
       ),
@@ -56,7 +57,7 @@ abstract class LiveParticipant
 
   String displayName;
 
-  String role;
+  _it1fawf0.UserRole role;
 
   bool audioEnabled;
 
@@ -72,7 +73,7 @@ abstract class LiveParticipant
   LiveParticipant copyWith({
     String? identity,
     String? displayName,
-    String? role,
+    _it1fawf0.UserRole? role,
     bool? audioEnabled,
     bool? videoEnabled,
     bool? handRaised,
@@ -84,7 +85,7 @@ abstract class LiveParticipant
       '__className__': 'LiveParticipant',
       'identity': identity,
       'displayName': displayName,
-      'role': role,
+      'role': role.toJson(),
       'audioEnabled': audioEnabled,
       'videoEnabled': videoEnabled,
       'handRaised': handRaised,
@@ -98,7 +99,7 @@ abstract class LiveParticipant
       '__className__': 'LiveParticipant',
       'identity': identity,
       'displayName': displayName,
-      'role': role,
+      'role': role.toJson(),
       'audioEnabled': audioEnabled,
       'videoEnabled': videoEnabled,
       'handRaised': handRaised,
@@ -116,7 +117,7 @@ class _LiveParticipantImpl extends LiveParticipant {
   _LiveParticipantImpl({
     required String identity,
     required String displayName,
-    required String role,
+    required _it1fawf0.UserRole role,
     required bool audioEnabled,
     required bool videoEnabled,
     required bool handRaised,
@@ -138,7 +139,7 @@ class _LiveParticipantImpl extends LiveParticipant {
   LiveParticipant copyWith({
     String? identity,
     String? displayName,
-    String? role,
+    _it1fawf0.UserRole? role,
     bool? audioEnabled,
     bool? videoEnabled,
     bool? handRaised,

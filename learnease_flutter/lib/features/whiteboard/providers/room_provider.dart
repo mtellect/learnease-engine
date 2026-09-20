@@ -32,11 +32,26 @@ class RoomProvider extends ValueNotifier<RoomProviderState> {
       value = cb(value);
 
   /// Join a session room (idempotent per instance).
-  Future<void> join(String sessionId) async {
+  ///
+  /// [identity]/[displayName]/[role] are minted into the join token; defaults
+  /// are POC placeholders until auth supplies the real profile.
+  Future<void> join(
+    String sessionId, {
+    String identity = 'student-adaeze',
+    String displayName = 'Adaeze',
+    UserRole role = UserRole.student,
+  }) async {
     if (_joined || value.loading) return;
     _update((s) => s.copyWith(loading: true, error: null));
     try {
-      final token = await _service.sessionToken(sessionId);
+      final token = await _service.sessionToken(
+        LiveJoinRequest(
+          sessionId: sessionId,
+          identity: identity,
+          displayName: displayName,
+          role: role,
+        ),
+      );
       final info = await _service.sessionInfo(sessionId);
       final adapter = _service.roomAdapter;
 

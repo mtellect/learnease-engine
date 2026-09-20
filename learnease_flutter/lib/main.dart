@@ -4,6 +4,7 @@ import 'package:learnease_flutter/features/authentication/providers/authenticati
 import 'package:learnease_flutter/features/homepage/providers/agent/agent_home_provider.dart';
 import 'package:learnease_flutter/features/homepage/providers/student/student_home_provider.dart';
 import 'package:learnease_flutter/features/homepage/providers/tutor/tutor_home_provider.dart';
+import 'package:livekit_client/livekit_client.dart';
 import 'package:provider/provider.dart';
 
 import 'core/navigation/app_router.dart';
@@ -12,6 +13,9 @@ import 'core/resources/theme.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  // Initialize the WebRTC plugin once (no-op on web). Safe when the app runs
+  // with the mock room adapter — the SDK is only used when USE_LIVEKIT=true.
+  await LiveKitClient.initialize();
   // Path URLs (no hash): /demo resolves directly in debug, and /app/demo
   // in the production serving (base-href /app/).
   usePathUrlStrategy();

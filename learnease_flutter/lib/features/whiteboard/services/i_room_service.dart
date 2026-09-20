@@ -10,8 +10,9 @@ import 'i_room_adapter.dart';
 /// changes (mock → LiveKitRoomAdapter) — pages and providers never touch
 /// the SDK.
 abstract class IRoomService {
-  /// Join token + URL for a session room (server-minted, mocked for now).
-  Future<LiveSessionToken> sessionToken(String sessionId);
+  /// Join token + URL for a session room (server-minted; mock when LiveKit is
+  /// not configured server-side).
+  Future<LiveSessionToken> sessionToken(LiveJoinRequest request);
 
   /// Session header info (subject/topic/status/recording flag).
   Future<LiveSessionInfo> sessionInfo(String sessionId);

@@ -51,6 +51,8 @@ import 'package:learnease_server/src/generated/features/home/models/tutor_studen
     as _ik564hhm;
 import 'package:learnease_server/src/generated/features/home/models/wallet.dart'
     as _i5oy7sv1;
+import 'package:learnease_server/src/generated/features/live/models/live_join_request.dart'
+    as _iagjd8us;
 import 'package:learnease_server/src/generated/features/live/models/live_participant.dart'
     as _iyj4cxr4;
 import 'package:learnease_server/src/generated/features/live/models/live_session_info.dart'
@@ -1011,7 +1013,7 @@ class _LiveEndpoint {
 
   _ida.Future<_irj1jz8g.LiveSessionToken> sessionToken(
     _ist.TestSessionBuilder sessionBuilder,
-    String sessionId,
+    _iagjd8us.LiveJoinRequest request,
   ) async {
     return _ist.callAwaitableFunctionAndHandleExceptions(() async {
       var _localUniqueSession =
@@ -1024,7 +1026,7 @@ class _LiveEndpoint {
           createSessionCallback: (_) => _localUniqueSession,
           endpointPath: 'live',
           methodName: 'sessionToken',
-          parameters: _ist.testObjectToJson({'sessionId': sessionId}),
+          parameters: _ist.testObjectToJson({'request': request}),
           serializationManager: _serializationManager,
         );
         var _localReturnValue =
@@ -1095,6 +1097,76 @@ class _LiveEndpoint {
                   _localCallContext.arguments,
                 )
                 as _ida.Future<_ilrow3r3.LiveSessionInfo>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<bool> muteParticipant(
+    _ist.TestSessionBuilder sessionBuilder,
+    String roomName,
+    String identity,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'live',
+            method: 'muteParticipant',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'live',
+          methodName: 'muteParticipant',
+          parameters: _ist.testObjectToJson({
+            'roomName': roomName,
+            'identity': identity,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<bool>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<bool> removeParticipant(
+    _ist.TestSessionBuilder sessionBuilder,
+    String roomName,
+    String identity,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'live',
+            method: 'removeParticipant',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'live',
+          methodName: 'removeParticipant',
+          parameters: _ist.testObjectToJson({
+            'roomName': roomName,
+            'identity': identity,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<bool>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();

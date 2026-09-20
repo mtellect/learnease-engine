@@ -4,6 +4,8 @@ import 'package:serverpod/serverpod.dart';
 import 'package:learnease_server/src/core/startup/i_startup_service.dart';
 import 'package:learnease_server/src/features/home/services/home_service.dart';
 import 'package:learnease_server/src/features/home/services/i_home_service.dart';
+import 'package:learnease_server/src/features/live/services/i_live_service.dart';
+import 'package:learnease_server/src/features/live/services/live_service.dart';
 
 final getIt = GetIt.instance;
 
@@ -34,6 +36,9 @@ class StartupService implements IStartUpService {
   Future<void> registerServices() async {
     if (!getIt.isRegistered<IHomeService>()) {
       getIt.registerLazySingleton<IHomeService>(HomeService.new);
+    }
+    if (!getIt.isRegistered<ILiveService>()) {
+      getIt.registerLazySingleton<ILiveService>(LiveService.new);
     }
   }
 

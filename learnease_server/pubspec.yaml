@@ -11,7 +11,10 @@ resolution: workspace
 dependencies:
   serverpod: 4.0.0
   serverpod_cloud_storage: 4.0.0
-  get_it: ^9.2.1  
+  get_it: ^9.2.1
+  # LiveKit access-token minting (HS256 JWT) + server admin HTTP calls.
+  dart_jsonwebtoken: ^3.4.1
+  http: ^1.6.0
 
 dev_dependencies:
   lints: '>=3.0.0 <7.0.0'

@@ -3,7 +3,7 @@ class: LiveParticipant
 fields:
   identity: String
   displayName: String
-  role: String
+  role: UserRole
   audioEnabled: bool
   videoEnabled: bool
   handRaised: bool
