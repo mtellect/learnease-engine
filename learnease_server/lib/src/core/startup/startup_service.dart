@@ -2,10 +2,18 @@ import 'package:get_it/get_it.dart';
 import 'package:serverpod/serverpod.dart';
 
 import 'package:learnease_server/src/core/startup/i_startup_service.dart';
+import 'package:learnease_server/src/features/agent/services/agent_service.dart';
+import 'package:learnease_server/src/features/agent/services/i_agent_service.dart';
+import 'package:learnease_server/src/features/auth/services/authentication_service.dart';
+import 'package:learnease_server/src/features/auth/services/i_authentication_service.dart';
+import 'package:learnease_server/src/features/demo/services/demo_service.dart';
+import 'package:learnease_server/src/features/demo/services/i_demo_service.dart';
 import 'package:learnease_server/src/features/home/services/home_service.dart';
 import 'package:learnease_server/src/features/home/services/i_home_service.dart';
 import 'package:learnease_server/src/features/live/services/i_live_service.dart';
 import 'package:learnease_server/src/features/live/services/live_service.dart';
+import 'package:learnease_server/src/features/tutor/services/i_tutor_service.dart';
+import 'package:learnease_server/src/features/tutor/services/tutor_service.dart';
 
 final getIt = GetIt.instance;
 
@@ -39,6 +47,20 @@ class StartupService implements IStartUpService {
     }
     if (!getIt.isRegistered<ILiveService>()) {
       getIt.registerLazySingleton<ILiveService>(LiveService.new);
+    }
+    if (!getIt.isRegistered<IDemoService>()) {
+      getIt.registerLazySingleton<IDemoService>(DemoService.new);
+    }
+    if (!getIt.isRegistered<ITutorService>()) {
+      getIt.registerLazySingleton<ITutorService>(TutorService.new);
+    }
+    if (!getIt.isRegistered<IAgentService>()) {
+      getIt.registerLazySingleton<IAgentService>(AgentService.new);
+    }
+    if (!getIt.isRegistered<IAuthenticationService>()) {
+      getIt.registerLazySingleton<IAuthenticationService>(
+        AuthenticationService.new,
+      );
     }
   }
 
