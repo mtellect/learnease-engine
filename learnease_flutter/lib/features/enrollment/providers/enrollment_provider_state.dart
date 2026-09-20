@@ -17,6 +17,8 @@ abstract class EnrollmentProviderState with _$EnrollmentProviderState {
     // Cycle detail
     Cycle? cycle,
     @Default([]) List<SessionAttendance> attendance,
+    // Reschedule flow (ch.4.5)
+    RescheduleRequest? rescheduleRequest,
     // Step-3 offer
     EnrollmentOffer? offer,
   }) = _EnrollmentProviderState;

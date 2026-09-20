@@ -12,6 +12,7 @@ import '../../../core/widgets/empty_state.dart';
 import '../../../core/widgets/page_header.dart';
 import '../../../core/widgets/section_label.dart';
 import '../../assessment/providers/assessment_provider.dart';
+import '../../tutor_management/providers/tutor_management_provider.dart';
 import '../providers/enrollment_provider.dart';
 
 /// Shared cycle-detail UI (POC ch.4): subject lines, lock state, progress,
@@ -98,10 +99,23 @@ class _CycleDetailViewState extends State<CycleDetailView> {
                   ...cycle.subjectLines.map(
                     (line) => Padding(
                       padding: const EdgeInsets.only(bottom: 12),
-                      child: _SubjectLineCard(line: line),
+                      child: _SubjectLineCard(
+                        line: line,
+                        onReassign: () => _reassignTutor(line),
+                      ),
                     ),
                   ),
                   const SizedBox(height: 8),
+                  const SectionLabel('Cycle actions'),
+                  const SizedBox(height: 8),
+                  _CycleActionsCard(
+                    cycle: cycle,
+                    rescheduleRequest: provider.rescheduleRequest,
+                    onAddSubject: _addSubject,
+                    onRequestReschedule: () => _requestReschedule(cycle),
+                    onApproveReschedule: _approveReschedule,
+                  ),
+                  const SizedBox(height: 16),
                   const SectionLabel('Progress'),
                   const SizedBox(height: 8),
                   _ProgressCard(
@@ -121,6 +135,110 @@ class _CycleDetailViewState extends State<CycleDetailView> {
       ),
     );
   }
+
+  // ── Cycle actions (ch.4.4 lock, ch.4.5 reschedule, ch.5.5 replacement) ──
+
+  /// Attempts to add a subject line; a locked cycle throws
+  /// [CycleLockedException], which we surface as the reason (ch.4.4).
+  Future<void> _addSubject() async {
+    final controller = TextEditingController();
+    final subject = await showDialog<String>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Add subject'),
+        content: TextField(
+          controller: controller,
+          autofocus: true,
+          decoration: const InputDecoration(labelText: 'Subject'),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(context).pop(controller.text.trim()),
+            child: const Text('Add'),
+          ),
+        ],
+      ),
+    );
+    if (subject == null || subject.isEmpty || !mounted) return;
+    try {
+      await context.read<EnrollmentProvider>().attemptAddSubject(subject);
+      if (!mounted) return;
+      _snack('Added $subject.');
+    } on CycleLockedException catch (e) {
+      if (!mounted) return;
+      _snack(e.message);
+    } catch (e) {
+      if (!mounted) return;
+      _snack('Could not add subject: $e');
+    }
+  }
+
+  Future<void> _requestReschedule(Cycle cycle) async {
+    final provider = context.read<EnrollmentProvider>();
+    final now = DateTime.now();
+    await provider.requestReschedule(
+      RescheduleRequest(
+        id: '',
+        cycleId: cycle.id,
+        sessionId: provider.attendance.isNotEmpty
+            ? provider.attendance.first.sessionId
+            : 'sess-001',
+        originalStart: now,
+        proposedStart: now.add(const Duration(days: 2)),
+        status: RescheduleStatus.pending,
+      ),
+    );
+    if (!mounted) return;
+    _snack('Reschedule requested — awaiting agent approval.');
+  }
+
+  Future<void> _approveReschedule() async {
+    await context.read<EnrollmentProvider>().approveReschedule();
+    if (!mounted) return;
+    _snack('Reschedule approved.');
+  }
+
+  Future<void> _reassignTutor(SubjectLine line) async {
+    final controller = TextEditingController();
+    final name = await showDialog<String>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text('Reassign ${line.subject}'),
+        content: TextField(
+          controller: controller,
+          autofocus: true,
+          decoration: const InputDecoration(labelText: 'Replacement tutor'),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(context).pop(controller.text.trim()),
+            child: const Text('Reassign'),
+          ),
+        ],
+      ),
+    );
+    if (name == null || name.isEmpty || !mounted) return;
+    final tutorId = 'tutor-${name.toLowerCase().replaceAll(' ', '-')}';
+    await context.read<TutorManagementProvider>().reassignTutor(
+      line.id,
+      tutorId,
+      name,
+    );
+    if (!mounted) return;
+    _snack('${line.subject} reassigned to $name.');
+  }
+
+  void _snack(String message) => ScaffoldMessenger.of(
+    context,
+  ).showSnackBar(SnackBar(content: Text(message)));
 }
 
 class _Actions extends StatelessWidget {
@@ -220,8 +338,9 @@ class _Banner extends StatelessWidget {
 
 class _SubjectLineCard extends StatelessWidget {
   final SubjectLine line;
+  final VoidCallback? onReassign;
 
-  const _SubjectLineCard({required this.line});
+  const _SubjectLineCard({required this.line, this.onReassign});
 
   @override
   Widget build(BuildContext context) {
@@ -252,6 +371,85 @@ class _SubjectLineCard extends StatelessWidget {
             '₦${line.parentPrice.toStringAsFixed(0)}',
             style: AppTextStyles.tileTitle,
           ),
+          if (onReassign != null) ...[
+            const SizedBox(width: 4),
+            IconButton(
+              onPressed: onReassign,
+              icon: const Icon(Icons.swap_horiz, size: 18),
+              tooltip: 'Reassign tutor',
+              color: AppColors.deepGreen,
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+/// Cycle-level actions: add subject (lock demo, ch.4.4) and reschedule
+/// (ch.4.5).
+class _CycleActionsCard extends StatelessWidget {
+  final Cycle cycle;
+  final RescheduleRequest? rescheduleRequest;
+  final VoidCallback onAddSubject;
+  final VoidCallback onRequestReschedule;
+  final VoidCallback onApproveReschedule;
+
+  const _CycleActionsCard({
+    required this.cycle,
+    required this.rescheduleRequest,
+    required this.onAddSubject,
+    required this.onRequestReschedule,
+    required this.onApproveReschedule,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final request = rescheduleRequest;
+    final approved = request?.status == RescheduleStatus.approved;
+
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: AppColors.surface,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppColors.line),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              OutlinedButton.icon(
+                onPressed: onAddSubject,
+                icon: const Icon(Icons.add, size: 18),
+                label: const Text('Add subject'),
+              ),
+              if (request == null || approved)
+                OutlinedButton.icon(
+                  onPressed: onRequestReschedule,
+                  icon: const Icon(Icons.event_repeat, size: 18),
+                  label: const Text('Request reschedule'),
+                )
+              else
+                FilledButton.icon(
+                  onPressed: onApproveReschedule,
+                  icon: const Icon(Icons.check, size: 18),
+                  label: const Text('Approve reschedule'),
+                ),
+            ],
+          ),
+          if (request != null) ...[
+            const SizedBox(height: 12),
+            Text(
+              'Reschedule ${request.status.name} · session '
+              '${request.sessionId} → '
+              '${request.proposedStart.shortDate}',
+              style: AppTextStyles.tileMeta,
+            ),
+          ],
         ],
       ),
     );

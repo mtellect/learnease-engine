@@ -96,4 +96,13 @@ class TutorManagementProvider
     _update((s) => s.copyWith(withdrawal: result));
     await loadEarnings(tutorId);
   }
+
+  // ── Replacement (5.5) ────────────────────────────────────────────
+
+  /// Reassigns a subject line to a replacement tutor (history preserved).
+  Future<SubjectLine> reassignTutor(
+    String subjectLineId,
+    String tutorId,
+    String tutorName,
+  ) => _service.reassignTutor(subjectLineId, tutorId, tutorName);
 }

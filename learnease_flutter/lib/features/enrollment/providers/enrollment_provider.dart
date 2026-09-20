@@ -22,6 +22,7 @@ class EnrollmentProvider extends SafeValueNotifier<EnrollmentProviderState> {
   List<Cycle> get childCycles => value.childCycles;
   Cycle? get cycle => value.cycle;
   List<SessionAttendance> get attendance => value.attendance;
+  RescheduleRequest? get rescheduleRequest => value.rescheduleRequest;
   EnrollmentOffer? get offer => value.offer;
 
   void _update(EnrollmentProviderState Function(EnrollmentProviderState) cb) =>
@@ -116,12 +117,27 @@ class EnrollmentProvider extends SafeValueNotifier<EnrollmentProviderState> {
     _update((s) => s.copyWith(cycle: cycle));
   }
 
-  Future<void> requestReschedule(RescheduleRequest request) async {
-    await _service.requestReschedule(request);
+  /// Adds a subject line, or throws `CycleLockedException` when the cycle is
+  /// locked (ch.4.4). Callers surface the message.
+  Future<void> attemptAddSubject(String subject) async {
+    final id = value.cycle?.id;
+    if (id == null) return;
+    final cycle = await _service.attemptAddSubject(id, subject);
+    _update((s) => s.copyWith(cycle: cycle));
   }
 
-  Future<void> approveReschedule(String requestId) async {
-    await _service.approveReschedule(requestId);
+  /// Requests a reschedule and keeps it for agent approval (ch.4.5).
+  Future<void> requestReschedule(RescheduleRequest request) async {
+    final saved = await _service.requestReschedule(request);
+    _update((s) => s.copyWith(rescheduleRequest: saved));
+  }
+
+  /// Approves the pending reschedule, if any (ch.4.5).
+  Future<void> approveReschedule() async {
+    final id = value.rescheduleRequest?.id;
+    if (id == null) return;
+    final saved = await _service.approveReschedule(id);
+    _update((s) => s.copyWith(rescheduleRequest: saved));
   }
 
   // ── Step-3 offer ─────────────────────────────────────────────────
