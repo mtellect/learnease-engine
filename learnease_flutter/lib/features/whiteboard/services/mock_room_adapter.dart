@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:typed_data';
 
+import 'package:flutter/widgets.dart';
 import 'package:learnease_client/learnease_client.dart';
 import 'package:learnease_flutter/features/whiteboard/providers/room_provider_state.dart';
 
@@ -53,6 +54,12 @@ class MockRoomAdapter implements IRoomAdapter {
     // still exercise the sync path end-to-end.
     _emit(_data, RoomDataMessage(data: Uint8List.fromList(bytes)));
   }
+
+  @override
+  Widget? videoViewFor(String identity) => null;
+
+  @override
+  Widget? screenShareView() => null;
 
   @override
   Future<void> connect({required String url, required String token}) async {

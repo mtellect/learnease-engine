@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
 import 'package:learnease_client/learnease_client.dart';
 
 import '../services/i_room_service.dart';
@@ -103,14 +103,28 @@ class RoomProvider extends ValueNotifier<RoomProviderState> {
   Future<void> removeParticipant(String identity) =>
       _service.roomAdapter.removeParticipant(identity);
 
-  /// Leave the room and drop subscriptions (call from page dispose).
+  /// A view for a participant's camera, or null (caller shows a placeholder).
+  Widget? videoViewFor(String identity) =>
+      _service.roomAdapter.videoViewFor(identity);
+
+  /// A view for the room's active screen share (local or remote), or null.
+  Widget? screenShareView() => _service.roomAdapter.screenShareView();
+
+  /// Leave the room and drop subscriptions (call from the Leave control).
+  ///
+  /// Best-effort disables local media first so the camera/mic stop before the
+  /// transport is torn down, then disconnects.
   Future<void> leave() async {
     _joined = false;
+    final adapter = _service.roomAdapter;
+    await adapter.setCameraEnabled(false);
+    await adapter.setMicEnabled(false);
+    await adapter.setScreenShare(false);
     for (final sub in _subs) {
       await sub.cancel();
     }
     _subs.clear();
-    await _service.roomAdapter.disconnect();
+    await adapter.disconnect();
     _update((s) => s.copyWith(connection: RoomConnectionState.disconnected));
   }
 

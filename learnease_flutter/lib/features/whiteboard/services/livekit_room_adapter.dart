@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:typed_data';
 
+import 'package:flutter/widgets.dart';
 import 'package:livekit_client/livekit_client.dart';
 import 'package:learnease_client/learnease_client.dart';
 import 'package:learnease_flutter/features/whiteboard/providers/room_provider_state.dart';
@@ -68,6 +69,38 @@ class LiveKitRoomAdapter implements IRoomAdapter {
     } catch (_) {
       // Data channel unavailable / permission denied — ignore for POC.
     }
+  }
+
+  @override
+  Widget? videoViewFor(String identity) {
+    final participant = _room?.getParticipantByIdentity(identity);
+    if (participant == null) return null;
+    for (final pub in participant.videoTrackPublications) {
+      final track = pub.track;
+      if (!pub.isScreenShare && track is VideoTrack && !pub.muted) {
+        return VideoTrackRenderer(track, fit: VideoViewFit.cover);
+      }
+    }
+    return null;
+  }
+
+  @override
+  Widget? screenShareView() {
+    final room = _room;
+    if (room == null) return null;
+    final participants = <Participant>[
+      if (room.localParticipant != null) room.localParticipant!,
+      ...room.remoteParticipants.values,
+    ];
+    for (final p in participants) {
+      for (final pub in p.videoTrackPublications) {
+        final track = pub.track;
+        if (pub.isScreenShare && track is VideoTrack && !pub.muted) {
+          return VideoTrackRenderer(track, fit: VideoViewFit.contain);
+        }
+      }
+    }
+    return null;
   }
 
   // ── Lifecycle ────────────────────────────────────────────────────
@@ -174,30 +207,34 @@ class LiveKitRoomAdapter implements IRoomAdapter {
   Future<void> setMicEnabled(bool enabled) async {
     try {
       await _room?.localParticipant?.setMicrophoneEnabled(enabled);
+      _emit(_micCtrl, _isLocalEnabled(TrackType.AUDIO));
     } catch (_) {
-      // Permission denied / no device — keep the UI responsive.
+      // Permission denied / no device — report the actual state.
+      _emit(_micCtrl, false);
     }
-    _emit(_micCtrl, enabled);
   }
 
   @override
   Future<void> setCameraEnabled(bool enabled) async {
     try {
       await _room?.localParticipant?.setCameraEnabled(enabled);
+      _emit(_cameraCtrl, _isLocalEnabled(TrackType.VIDEO));
     } catch (_) {
-      // Permission denied / no device — keep the UI responsive.
+      // Permission denied / no device — report the actual state.
+      _emit(_cameraCtrl, false);
     }
-    _emit(_cameraCtrl, enabled);
   }
 
   @override
   Future<void> setScreenShare(bool enabled) async {
     try {
       await _room?.localParticipant?.setScreenShareEnabled(enabled);
+      final room = _room;
+      _emit(_sharingCtrl, room != null && _isLocalScreenSharing(room));
     } catch (_) {
-      // Screen share unsupported (e.g. mobile web) — ignore for POC.
+      // Unsupported / user cancelled the picker — not sharing.
+      _emit(_sharingCtrl, false);
     }
-    _emit(_sharingCtrl, enabled);
   }
 
   // ── Participant controls ─────────────────────────────────────────
@@ -280,6 +317,12 @@ class LiveKitRoomAdapter implements IRoomAdapter {
       if (pub.kind == kind && !pub.muted) return true;
     }
     return false;
+  }
+
+  bool _isLocalEnabled(TrackType kind) {
+    final local = _room?.localParticipant;
+    if (local == null) return false;
+    return _hasEnabledTrack(local, kind);
   }
 
   bool _isLocalScreenSharing(Room room) {

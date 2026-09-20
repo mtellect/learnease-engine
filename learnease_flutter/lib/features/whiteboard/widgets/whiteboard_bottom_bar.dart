@@ -94,7 +94,11 @@ class _LeaveButton extends StatelessWidget {
         confirmLabel: 'Leave',
         destructive: true,
         icon: Icons.logout_outlined,
-        onConfirm: () => context.router.maybePop(),
+        onConfirm: () async {
+          // Turn off local media and disconnect before leaving the route.
+          await context.read<RoomProvider>().leave();
+          if (context.mounted) context.router.maybePop();
+        },
       ),
       child: Container(
         padding: EdgeInsets.symmetric(

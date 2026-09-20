@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:typed_data';
 
+import 'package:flutter/widgets.dart';
 import 'package:learnease_client/learnease_client.dart';
 import 'package:learnease_flutter/features/whiteboard/providers/room_provider_state.dart';
 
@@ -66,4 +67,11 @@ abstract class IRoomAdapter {
   ///
   /// [reliable] maps to LiveKit's reliable (ordered) vs lossy (fast) delivery.
   Future<void> sendData(List<int> bytes, {bool reliable = true});
+
+  /// A view for [identity]'s camera video track, or null when there is none
+  /// (callers render a placeholder). Keeps the RTC SDK out of the UI.
+  Widget? videoViewFor(String identity);
+
+  /// A view for the room's active screen share (local or remote), or null.
+  Widget? screenShareView();
 }

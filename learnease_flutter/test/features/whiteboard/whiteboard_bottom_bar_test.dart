@@ -78,4 +78,28 @@ void main() {
 
     room.dispose();
   });
+
+  testWidgets('leave turns off media and disconnects', (tester) async {
+    final service = _FakeRoomService();
+    final room = RoomProvider(service)..join('s1');
+
+    await tester.pumpWidget(_wrap(room));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 900));
+    await tester.pump();
+
+    expect(room.connection, RoomConnectionState.connected);
+    expect(room.cameraOn, isTrue);
+    expect(room.micOn, isTrue);
+
+    await tester.runAsync(() => room.leave());
+    await tester.pump();
+
+    expect(room.cameraOn, isFalse);
+    expect(room.micOn, isFalse);
+    expect(room.sharing, isFalse);
+    expect(room.connection, RoomConnectionState.disconnected);
+
+    room.dispose();
+  });
 }

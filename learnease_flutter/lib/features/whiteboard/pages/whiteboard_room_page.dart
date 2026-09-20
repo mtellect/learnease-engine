@@ -1,15 +1,16 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:learnease_client/learnease_client.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../core/resources/app_colors.dart';
 import '../../../../core/resources/app_text_styles.dart';
 import '../providers/room_provider.dart';
 
-/// The video room — camera grid + shared content overlay.
+/// The video room — camera grid + shared-content overlay.
 ///
-/// Renders from [RoomProvider] (roster streams from the mock adapter
-/// today, from LiveKit tomorrow). Connection state drives the overlay.
+/// Renders from [RoomProvider]; camera tiles use the adapter's video views
+/// (LiveKit) and fall back to a placeholder when no track exists.
 @RoutePage()
 class WhiteboardRoomPage extends StatelessWidget {
   final String sessionId;
@@ -25,6 +26,7 @@ class WhiteboardRoomPage extends StatelessWidget {
 
     // Grid: local participant last, max 4 visible for POC.
     final participants = room.roster.take(4).toList();
+    final share = room.screenShareView();
 
     return Container(
       color: AppColors.ink,
@@ -45,9 +47,9 @@ class WhiteboardRoomPage extends StatelessWidget {
                       for (var i = 0; i < participants.length; i++) ...[
                         if (i > 0) const SizedBox(width: 12),
                         Expanded(
-                          child: _CameraPlaceholder(
-                            label: participants[i].displayName,
-                            active: participants[i].videoEnabled,
+                          child: _ParticipantTile(
+                            participant: participants[i],
+                            view: room.videoViewFor(participants[i].identity),
                           ),
                         ),
                       ],
@@ -64,35 +66,18 @@ class WhiteboardRoomPage extends StatelessWidget {
               ],
             ),
           ),
-          // Shared content overlay — only while screen sharing.
-          if (room.sharing)
+          // Shared screen overlay — renders the actual share (local or remote).
+          if (share != null)
             Positioned(
               bottom: 24,
               left: 24,
-              child: Container(
-                width: 240,
-                height: 160,
-                decoration: BoxDecoration(
-                  color: AppColors.surface,
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: AppColors.deepGreen),
-                ),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    const Icon(
-                      Icons.screen_share_outlined,
-                      size: 32,
-                      color: AppColors.deepGreen,
-                    ),
-                    const SizedBox(height: 8),
-                    Text(
-                      'Screen sharing (you)',
-                      style: AppTextStyles.tileMeta,
-                    ),
-                  ],
-                ),
-              ),
+              child: _SharedScreen(view: share),
+            )
+          else if (room.sharing)
+            const Positioned(
+              bottom: 24,
+              left: 24,
+              child: _SharedScreenPlaceholder(),
             ),
         ],
       ),
@@ -113,6 +98,39 @@ class _ConnectionOverlay extends StatelessWidget {
           'Connecting…',
           style: AppTextStyles.label14Bold.copyWith(color: AppColors.surface),
         ),
+      ),
+    );
+  }
+}
+
+/// A participant tile: the camera video (with a name pill) or a placeholder.
+class _ParticipantTile extends StatelessWidget {
+  final LiveParticipant participant;
+  final Widget? view;
+
+  const _ParticipantTile({required this.participant, this.view});
+
+  @override
+  Widget build(BuildContext context) {
+    final view = this.view;
+    if (view == null) {
+      return _CameraPlaceholder(
+        label: participant.displayName,
+        active: participant.videoEnabled,
+      );
+    }
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(12),
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          view,
+          Positioned(
+            left: 8,
+            bottom: 8,
+            child: _NamePill(participant.displayName),
+          ),
+        ],
       ),
     );
   }
@@ -151,6 +169,78 @@ class _CameraPlaceholder extends StatelessWidget {
             label,
             style: AppTextStyles.label14Bold.copyWith(color: AppColors.surface),
           ),
+        ],
+      ),
+    );
+  }
+}
+
+class _NamePill extends StatelessWidget {
+  final String label;
+
+  const _NamePill(this.label);
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+      decoration: BoxDecoration(
+        color: AppColors.ink.withValues(alpha: 0.6),
+        borderRadius: BorderRadius.circular(999),
+      ),
+      child: Text(
+        label,
+        style: AppTextStyles.label11Bold.copyWith(color: AppColors.surface),
+      ),
+    );
+  }
+}
+
+/// Picture-in-picture shared screen (the real video track).
+class _SharedScreen extends StatelessWidget {
+  final Widget view;
+
+  const _SharedScreen({required this.view});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 360,
+      height: 220,
+      clipBehavior: Clip.antiAlias,
+      decoration: BoxDecoration(
+        color: AppColors.inkSoft,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: AppColors.deepGreen, width: 2),
+      ),
+      child: view,
+    );
+  }
+}
+
+class _SharedScreenPlaceholder extends StatelessWidget {
+  const _SharedScreenPlaceholder();
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 360,
+      height: 220,
+      decoration: BoxDecoration(
+        color: AppColors.surface,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: AppColors.deepGreen),
+      ),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          const Icon(
+            Icons.screen_share_outlined,
+            size: 32,
+            color: AppColors.deepGreen,
+          ),
+          const SizedBox(height: 8),
+          Text('Screen sharing…', style: AppTextStyles.tileMeta),
         ],
       ),
     );

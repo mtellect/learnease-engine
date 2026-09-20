@@ -58,6 +58,12 @@ class _FakeRoomAdapter implements IRoomAdapter {
     sent.add(bytes);
   }
 
+  @override
+  Widget? videoViewFor(String identity) => null;
+
+  @override
+  Widget? screenShareView() => null;
+
   /// Simulate a message arriving from a remote participant.
   void emitRemote(List<int> bytes) =>
       _data.add(RoomDataMessage(data: Uint8List.fromList(bytes)));
