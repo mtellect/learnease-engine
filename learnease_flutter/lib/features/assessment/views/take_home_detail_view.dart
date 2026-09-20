@@ -84,10 +84,10 @@ class _TakeHomeDetailViewState extends State<TakeHomeDetailView> {
 
     return Align(
       alignment: Alignment.topCenter,
-      child: ConstrainedBox(
+      child: Container(
+        padding: EdgeInsets.all(context.pagePadding),
         constraints: BoxConstraints(maxWidth: context.maxContentWidth),
-        child: ListView(
-          padding: EdgeInsets.all(context.pagePadding),
+        child: Column(
           children: [
             PageHeader(
               leading: DetailBackButton(onBack: widget.onBack),
@@ -95,27 +95,33 @@ class _TakeHomeDetailViewState extends State<TakeHomeDetailView> {
               title: th.title,
               subtitle: '${th.subject} · due ${th.dueDate.shortDate}',
             ),
-            const SizedBox(height: 20),
-            if (submission?.autoGrade != null)
-              _ResultBanner(grade: submission!.autoGrade!),
-            if (th.feedback != null) ...[
-              const SizedBox(height: 12),
-              _FeedbackCard(feedback: th.feedback!),
-            ],
-            const SizedBox(height: 8),
-            ...List.generate(detail.questions.length, (i) {
-              final q = detail.questions[i];
-              return Padding(
-                padding: const EdgeInsets.only(bottom: 16),
-                child: _QuestionCard(
-                  index: i + 1,
-                  question: q,
-                  selected: _answers[i],
-                  enabled: submission == null,
-                  onSelected: (v) => setState(() => _answers[i] = v),
-                ),
-              );
-            }),
+            SizedBox(height: 20),
+            Expanded(
+              child: ListView(
+                 children: [
+                  if (submission?.autoGrade != null)
+                    _ResultBanner(grade: submission!.autoGrade!),
+                  if (th.feedback != null) ...[
+                    const SizedBox(height: 12),
+                    _FeedbackCard(feedback: th.feedback!),
+                  ],
+                  const SizedBox(height: 8),
+                  ...List.generate(detail.questions.length, (i) {
+                    final q = detail.questions[i];
+                    return Padding(
+                      padding: const EdgeInsets.only(bottom: 16),
+                      child: _QuestionCard(
+                        index: i + 1,
+                        question: q,
+                        selected: _answers[i],
+                        enabled: submission == null,
+                        onSelected: (v) => setState(() => _answers[i] = v),
+                      ),
+                    );
+                  }),
+                ],
+              ),
+            ),
             const SizedBox(height: 8),
             if (submission == null)
               LearneaseButton(

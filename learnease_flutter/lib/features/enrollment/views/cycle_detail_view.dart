@@ -61,10 +61,10 @@ class _CycleDetailViewState extends State<CycleDetailView> {
 
     return Align(
       alignment: Alignment.topCenter,
-      child: ConstrainedBox(
+      child: Container(
+        padding: EdgeInsets.all(context.pagePadding),
         constraints: BoxConstraints(maxWidth: context.maxContentWidth),
-        child: ListView(
-          padding: EdgeInsets.all(context.pagePadding),
+        child: Column(
           children: [
             PageHeader(
               leading: DetailBackButton(onBack: widget.onBack),
@@ -75,35 +75,42 @@ class _CycleDetailViewState extends State<CycleDetailView> {
               bottom: Row(children: [_StatusBadge(status: cycle.status)]),
             ),
             const SizedBox(height: 16),
-            if (cycle.locked) ...[
-              _Banner(
-                icon: Icons.lock_outline,
-                text:
-                    'Cycle locked while active. Subjects can only change '
-                    'next cycle.',
-              ),
-              const SizedBox(height: 16),
-            ],
-            const SectionLabel('Subject lines'),
-            const SizedBox(height: 8),
-            ...cycle.subjectLines.map(
-              (line) => Padding(
-                padding: const EdgeInsets.only(bottom: 12),
-                child: _SubjectLineCard(line: line),
+            Expanded(
+              child: ListView(
+                // padding: EdgeInsets.all(context.pagePadding),
+                children: [
+                  if (cycle.locked) ...[
+                    _Banner(
+                      icon: Icons.lock_outline,
+                      text:
+                          'Cycle locked while active. Subjects can only change '
+                          'next cycle.',
+                    ),
+                    const SizedBox(height: 16),
+                  ],
+                  const SectionLabel('Subject lines'),
+                  const SizedBox(height: 8),
+                  ...cycle.subjectLines.map(
+                    (line) => Padding(
+                      padding: const EdgeInsets.only(bottom: 12),
+                      child: _SubjectLineCard(line: line),
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  const SectionLabel('Progress'),
+                  const SizedBox(height: 8),
+                  _ProgressCard(
+                    progress: context.watch<AssessmentProvider>().progress,
+                  ),
+                  const SizedBox(height: 16),
+                  const SectionLabel('Attendance'),
+                  const SizedBox(height: 8),
+                  _AttendanceSummary(records: provider.attendance),
+                  const SizedBox(height: 24),
+                  _Actions(provider: provider, cycle: cycle),
+                ],
               ),
             ),
-            const SizedBox(height: 8),
-            const SectionLabel('Progress'),
-            const SizedBox(height: 8),
-            _ProgressCard(
-              progress: context.watch<AssessmentProvider>().progress,
-            ),
-            const SizedBox(height: 16),
-            const SectionLabel('Attendance'),
-            const SizedBox(height: 8),
-            _AttendanceSummary(records: provider.attendance),
-            const SizedBox(height: 24),
-            _Actions(provider: provider, cycle: cycle),
           ],
         ),
       ),
