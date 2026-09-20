@@ -85,7 +85,12 @@ class _TakeHomeDetailViewState extends State<TakeHomeDetailView> {
     return Align(
       alignment: Alignment.topCenter,
       child: Container(
-        padding: EdgeInsets.all(context.pagePadding),
+        // padding: EdgeInsets.all(context.pagePadding),
+        padding: EdgeInsets.only(
+          bottom: context.pagePadding,
+          left: context.pagePadding,
+          right: context.pagePadding,
+        ),
         constraints: BoxConstraints(maxWidth: context.maxContentWidth),
         child: Column(
           children: [
@@ -98,7 +103,7 @@ class _TakeHomeDetailViewState extends State<TakeHomeDetailView> {
             SizedBox(height: 20),
             Expanded(
               child: ListView(
-                 children: [
+                children: [
                   if (submission?.autoGrade != null)
                     _ResultBanner(grade: submission!.autoGrade!),
                   if (th.feedback != null) ...[
@@ -172,29 +177,40 @@ class _QuestionCard extends StatelessWidget {
         children: [
           Text('$index. ${question.prompt}', style: AppTextStyles.tileTitle),
           const SizedBox(height: 8),
-          ...List.generate(question.options.length, (i) {
-            final isSelected = selected == i;
-            return InkWell(
-              onTap: enabled ? () => onSelected(i) : null,
-              borderRadius: BorderRadius.circular(8),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: 6),
-                child: Row(
-                  children: [
-                    Icon(
-                      isSelected
-                          ? Icons.radio_button_checked
-                          : Icons.radio_button_unchecked,
-                      size: 20,
-                      color: isSelected ? AppColors.deepGreen : AppColors.muted,
+          Row(
+            children: [
+              ...List.generate(question.options.length, (i) {
+                final isSelected = selected == i;
+                return Expanded(
+                  child: InkWell(
+                    onTap: enabled ? () => onSelected(i) : null,
+                    borderRadius: BorderRadius.circular(8),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 6),
+                      child: Row(
+                        children: [
+                          Icon(
+                            isSelected
+                                ? Icons.radio_button_checked
+                                : Icons.radio_button_unchecked,
+                            size: 20,
+                            color: isSelected
+                                ? AppColors.deepGreen
+                                : AppColors.muted,
+                          ),
+                          const SizedBox(width: 10),
+                          Text(
+                            question.options[i],
+                            style: AppTextStyles.body14,
+                          ),
+                        ],
+                      ),
                     ),
-                    const SizedBox(width: 10),
-                    Text(question.options[i], style: AppTextStyles.body14),
-                  ],
-                ),
-              ),
-            );
-          }),
+                  ),
+                );
+              }),
+            ],
+          ),
         ],
       ),
     );
