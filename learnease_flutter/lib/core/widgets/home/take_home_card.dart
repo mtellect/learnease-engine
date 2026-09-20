@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 import 'package:learnease_client/learnease_client.dart';
 
+import '../../extensions/date_ext.dart';
 import '../../resources/app_colors.dart';
 import '../../resources/app_text_styles.dart';
 
@@ -65,7 +65,7 @@ class TakeHomeCard extends StatelessWidget {
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    'Due ${DateFormat('d MMM').format(takeHome.dueDate)}',
+                    'Due ${takeHome.dueDate.shortDate}',
                     style: AppTextStyles.label13.copyWith(
                       color: isLate ? AppColors.error : AppColors.muted,
                     ),

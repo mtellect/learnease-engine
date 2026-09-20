@@ -11,6 +11,12 @@ extension DateExt on DateTime {
   /// server collection endpoints (e.g. `getStudentSessions(day: …)`).
   String get apiDayKey => DateFormat('yyyy-MM-dd').format(this);
 
+  /// Short display date, e.g. `23 Sep`.
+  String get shortDate => DateFormat('d MMM').format(this);
+
+  /// Medium display date, e.g. `23 Sep 2026`.
+  String get mediumDate => DateFormat('d MMM yyyy').format(this);
+
   /// Midnight of this date (local time) — for day-boundary comparisons
   /// such as "is this due date in the past?".
   DateTime get dateOnly => DateTime(year, month, day);

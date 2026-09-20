@@ -1,13 +1,15 @@
-import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 import 'package:learnease_client/learnease_client.dart';
 import 'package:provider/provider.dart';
 
+import '../../../core/extensions/responsive_ext.dart';
+import '../../../core/extensions/date_ext.dart';
 import '../../../core/resources/app_colors.dart';
 import '../../../core/resources/app_text_styles.dart';
 import '../../../core/widgets/cta_button.dart';
+import '../../../core/widgets/detail_back_button.dart';
 import '../../../core/widgets/empty_state.dart';
+import '../../../core/widgets/page_header.dart';
 import '../../../core/widgets/section_label.dart';
 import '../../assessment/providers/assessment_provider.dart';
 import '../providers/enrollment_provider.dart';
@@ -57,82 +59,54 @@ class _CycleDetailViewState extends State<CycleDetailView> {
       );
     }
 
-    return ListView(
-      padding: const EdgeInsets.all(24),
-      children: [
-        _ViewHeader(title: 'Cycle', onBack: widget.onBack),
-        const SizedBox(height: 16),
-        Row(
+    return Align(
+      alignment: Alignment.topCenter,
+      child: ConstrainedBox(
+        constraints: BoxConstraints(maxWidth: context.maxContentWidth),
+        child: ListView(
+          padding: EdgeInsets.all(context.pagePadding),
           children: [
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(cycle.childName, style: AppTextStyles.topBarTitle),
-                  const SizedBox(height: 4),
-                  Text(
-                    '${DateFormat('d MMM').format(cycle.startDate)} → '
-                    '${DateFormat('d MMM yyyy').format(cycle.endDate)}',
-                    style: AppTextStyles.tileMeta,
-                  ),
-                ],
+            PageHeader(
+              leading: DetailBackButton(onBack: widget.onBack),
+              eyebrow: 'Cycle',
+              title: cycle.childName,
+              subtitle:
+                  '${cycle.startDate.shortDate} → ${cycle.endDate.mediumDate}',
+              bottom: Row(children: [_StatusBadge(status: cycle.status)]),
+            ),
+            const SizedBox(height: 16),
+            if (cycle.locked) ...[
+              _Banner(
+                icon: Icons.lock_outline,
+                text:
+                    'Cycle locked while active. Subjects can only change '
+                    'next cycle.',
+              ),
+              const SizedBox(height: 16),
+            ],
+            const SectionLabel('Subject lines'),
+            const SizedBox(height: 8),
+            ...cycle.subjectLines.map(
+              (line) => Padding(
+                padding: const EdgeInsets.only(bottom: 12),
+                child: _SubjectLineCard(line: line),
               ),
             ),
-            _StatusBadge(status: cycle.status),
+            const SizedBox(height: 8),
+            const SectionLabel('Progress'),
+            const SizedBox(height: 8),
+            _ProgressCard(
+              progress: context.watch<AssessmentProvider>().progress,
+            ),
+            const SizedBox(height: 16),
+            const SectionLabel('Attendance'),
+            const SizedBox(height: 8),
+            _AttendanceSummary(records: provider.attendance),
+            const SizedBox(height: 24),
+            _Actions(provider: provider, cycle: cycle),
           ],
         ),
-        const SizedBox(height: 16),
-        if (cycle.locked)
-          _Banner(
-            icon: Icons.lock_outline,
-            text:
-                'Cycle locked while active. Subjects can only change '
-                'next cycle.',
-          ),
-        if (cycle.locked) const SizedBox(height: 16),
-        const SectionLabel('Subject lines'),
-        const SizedBox(height: 8),
-        ...cycle.subjectLines.map(
-          (line) => Padding(
-            padding: const EdgeInsets.only(bottom: 12),
-            child: _SubjectLineCard(line: line),
-          ),
-        ),
-        const SizedBox(height: 8),
-        const SectionLabel('Progress'),
-        const SizedBox(height: 8),
-        _ProgressCard(progress: context.watch<AssessmentProvider>().progress),
-        const SizedBox(height: 16),
-        const SectionLabel('Attendance'),
-        const SizedBox(height: 8),
-        _AttendanceSummary(records: provider.attendance),
-        const SizedBox(height: 24),
-        _Actions(provider: provider, cycle: cycle),
-      ],
-    );
-  }
-}
-
-/// In-body header (back + title) so the view nests cleanly under the home
-/// shell without adding a second AppBar.
-class _ViewHeader extends StatelessWidget {
-  final String title;
-  final VoidCallback? onBack;
-
-  const _ViewHeader({required this.title, this.onBack});
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      children: [
-        IconButton(
-          onPressed: onBack ?? () => context.router.maybePop(),
-          icon: const Icon(Icons.arrow_back),
-          tooltip: 'Back',
-        ),
-        const SizedBox(width: 4),
-        Text(title, style: AppTextStyles.topBarTitle),
-      ],
+      ),
     );
   }
 }

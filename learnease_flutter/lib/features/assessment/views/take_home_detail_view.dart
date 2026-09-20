@@ -1,13 +1,15 @@
-import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 import 'package:learnease_client/learnease_client.dart';
 import 'package:provider/provider.dart';
 
+import '../../../core/extensions/responsive_ext.dart';
+import '../../../core/extensions/date_ext.dart';
 import '../../../core/resources/app_colors.dart';
 import '../../../core/resources/app_text_styles.dart';
 import '../../../core/widgets/cta_button.dart';
+import '../../../core/widgets/detail_back_button.dart';
 import '../../../core/widgets/empty_state.dart';
+import '../../../core/widgets/page_header.dart';
 import '../providers/assessment_provider.dart';
 
 /// Shared take-home detail UI: objective questions, submission, feedback
@@ -80,77 +82,57 @@ class _TakeHomeDetailViewState extends State<TakeHomeDetailView> {
       _answers = List<int?>.filled(detail.questions.length, null);
     }
 
-    return ListView(
-      padding: const EdgeInsets.all(24),
-      children: [
-        _ViewHeader(title: 'Take-home', onBack: widget.onBack),
-        const SizedBox(height: 16),
-        Text(th.title, style: AppTextStyles.topBarTitle),
-        const SizedBox(height: 4),
-        Text(
-          '${th.subject} · due ${DateFormat('d MMM').format(th.dueDate)}',
-          style: AppTextStyles.tileMeta,
-        ),
-        const SizedBox(height: 20),
-        if (submission?.autoGrade != null)
-          _ResultBanner(grade: submission!.autoGrade!),
-        if (th.feedback != null) ...[
-          const SizedBox(height: 12),
-          _FeedbackCard(feedback: th.feedback!),
-        ],
-        const SizedBox(height: 8),
-        ...List.generate(detail.questions.length, (i) {
-          final q = detail.questions[i];
-          return Padding(
-            padding: const EdgeInsets.only(bottom: 16),
-            child: _QuestionCard(
-              index: i + 1,
-              question: q,
-              selected: _answers[i],
-              enabled: submission == null,
-              onSelected: (v) => setState(() => _answers[i] = v),
+    return Align(
+      alignment: Alignment.topCenter,
+      child: ConstrainedBox(
+        constraints: BoxConstraints(maxWidth: context.maxContentWidth),
+        child: ListView(
+          padding: EdgeInsets.all(context.pagePadding),
+          children: [
+            PageHeader(
+              leading: DetailBackButton(onBack: widget.onBack),
+              eyebrow: 'Take-home',
+              title: th.title,
+              subtitle: '${th.subject} · due ${th.dueDate.shortDate}',
             ),
-          );
-        }),
-        const SizedBox(height: 8),
-        if (submission == null)
-          LearneaseButton(
-            label: 'Submit',
-            isLoading: _submitting,
-            isEnabled: !_answers.contains(null),
-            onPressed: _answers.contains(null) ? null : _submit,
-          )
-        else
-          const EmptyState(
-            icon: Icons.check_circle_outline,
-            title: 'Submitted',
-            message: 'Your answers are in. Nice work!',
-          ),
-      ],
-    );
-  }
-}
-
-/// In-body header (back + title) so the view nests cleanly under the home
-/// shell without adding a second AppBar.
-class _ViewHeader extends StatelessWidget {
-  final String title;
-  final VoidCallback? onBack;
-
-  const _ViewHeader({required this.title, this.onBack});
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      children: [
-        IconButton(
-          onPressed: onBack ?? () => context.router.maybePop(),
-          icon: const Icon(Icons.arrow_back),
-          tooltip: 'Back',
+            const SizedBox(height: 20),
+            if (submission?.autoGrade != null)
+              _ResultBanner(grade: submission!.autoGrade!),
+            if (th.feedback != null) ...[
+              const SizedBox(height: 12),
+              _FeedbackCard(feedback: th.feedback!),
+            ],
+            const SizedBox(height: 8),
+            ...List.generate(detail.questions.length, (i) {
+              final q = detail.questions[i];
+              return Padding(
+                padding: const EdgeInsets.only(bottom: 16),
+                child: _QuestionCard(
+                  index: i + 1,
+                  question: q,
+                  selected: _answers[i],
+                  enabled: submission == null,
+                  onSelected: (v) => setState(() => _answers[i] = v),
+                ),
+              );
+            }),
+            const SizedBox(height: 8),
+            if (submission == null)
+              LearneaseButton(
+                label: 'Submit',
+                isLoading: _submitting,
+                isEnabled: !_answers.contains(null),
+                onPressed: _answers.contains(null) ? null : _submit,
+              )
+            else
+              const EmptyState(
+                icon: Icons.check_circle_outline,
+                title: 'Submitted',
+                message: 'Your answers are in. Nice work!',
+              ),
+          ],
         ),
-        const SizedBox(width: 4),
-        Text(title, style: AppTextStyles.topBarTitle),
-      ],
+      ),
     );
   }
 }

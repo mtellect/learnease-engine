@@ -1,9 +1,9 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 import 'package:learnease_client/learnease_client.dart';
 import 'package:provider/provider.dart';
 
+import '../../../../core/extensions/date_ext.dart';
 import '../../../../core/extensions/responsive_ext.dart';
 import '../../../../core/resources/app_colors.dart';
 import '../../../../core/resources/app_shadows.dart';
@@ -250,7 +250,7 @@ class _EnrollmentCard extends StatelessWidget {
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    DateFormat('d MMM yyyy').format(enrollment.createdAt),
+                    enrollment.createdAt.mediumDate,
                     style: AppTextStyles.tileMeta,
                   ),
                 ],

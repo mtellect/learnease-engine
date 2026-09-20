@@ -1,8 +1,8 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
+import '../../../core/extensions/date_ext.dart';
 import '../../../core/navigation/app_router.gr.dart';
 import '../../../core/resources/app_colors.dart';
 import '../../../core/resources/app_text_styles.dart';
@@ -78,7 +78,7 @@ class _EnrollmentOfferPageState extends State<EnrollmentOfferPage> {
               const SizedBox(height: 4),
               Text(
                 'Accepting starts the next cycle. Expires '
-                '${DateFormat('d MMM yyyy').format(offer.expiresAt)}.',
+                '${offer.expiresAt.mediumDate}.',
                 style: AppTextStyles.tileMeta,
               ),
               const SizedBox(height: 20),

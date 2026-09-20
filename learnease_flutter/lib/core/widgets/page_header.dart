@@ -13,12 +13,17 @@ class PageHeader extends StatelessWidget {
   final String? subtitle;
   final Widget? bottom;
 
+  /// Optional widget shown above the eyebrow — e.g. a back button on a
+  /// detail view that renders inside a shell.
+  final Widget? leading;
+
   const PageHeader({
     super.key,
     required this.title,
     this.eyebrow,
     this.subtitle,
     this.bottom,
+    this.leading,
   });
 
   @override
@@ -26,6 +31,10 @@ class PageHeader extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        if (leading != null) ...[
+          leading!,
+          const SizedBox(height: 8),
+        ],
         if (eyebrow != null) ...[
           Text(
             eyebrow!.toUpperCase(),
