@@ -8,12 +8,13 @@ log_level: info
 
 rtc:
   tcp_port: 7881
-  # Local Docker Desktop: UDP range NOT published (TCP fallback is enough for POC).
-  # Prod (Linux, host networking): open 50000-60000/udp + set use_external_ip: true.
+  # Local Docker Desktop: publish the UDP range in docker-compose and enable
+  # loopback candidates so the host browser can reach the container's media.
+  # Prod (Linux, host networking): open 50000-60000/udp + use_external_ip: true.
   port_range_start: 50000
   port_range_end: 50010
   use_external_ip: false
-  enable_loopback_candidate: false
+  enable_loopback_candidate: true
 
 # Shared `redis` service from docker-compose.yaml (Serverpod cache + LiveKit).
 # Password must match the compose `redis` service `--requirepass`.

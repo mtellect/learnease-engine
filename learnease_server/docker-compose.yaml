@@ -118,6 +118,9 @@ services:
     ports:
       - "7880:7880"
       - "7881:7881"
+      # WebRTC media (UDP). Required so the host browser can reach the
+      # container's RTC ports for localhost dev (with enable_loopback_candidate).
+      - "50000-50010:50000-50010/udp"
     volumes:
       - ./livekit.yaml:/etc/livekit.yaml:ro
     depends_on:
