@@ -74,4 +74,3 @@ class _WhiteboardShellPageState extends State<WhiteboardShellPage> {
     );
   }
 }
-

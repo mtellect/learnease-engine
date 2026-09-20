@@ -11,8 +11,7 @@ class AgentJoinService implements IAgentJoinService {
   AgentJoinService({required this._agent});
 
   @override
-  Future<List<AgentSubjectOption>> availableSubjects() =>
-      _agent.listSubjects();
+  Future<List<AgentSubjectOption>> availableSubjects() => _agent.listSubjects();
 
   @override
   Future<List<AgentSeatTier>> availableTiers() => _agent.listTiers();

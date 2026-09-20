@@ -27,8 +27,7 @@ class DemoService implements IDemoService {
       _demo.rankTutors(subjectCode);
 
   @override
-  Future<List<DemoSlot>> slots(String tutorId) =>
-      _demo.tutorSlots(tutorId);
+  Future<List<DemoSlot>> slots(String tutorId) => _demo.tutorSlots(tutorId);
 
   @override
   Future<DemoBooking> book({

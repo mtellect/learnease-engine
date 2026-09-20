@@ -55,7 +55,11 @@ class _SlotPageState extends State<SlotPage> {
         const SizedBox(height: 6),
         Text(
           '30 minutes each, recorded.',
-          style: TextStyle(fontSize: context.bodySize, color: AppColors.muted, height: 1.5),
+          style: TextStyle(
+            fontSize: context.bodySize,
+            color: AppColors.muted,
+            height: 1.5,
+          ),
         ),
         const SizedBox(height: 20),
         WizardCard(

@@ -18,7 +18,11 @@ extension ResponsiveExt on BuildContext {
   bool get isDesktop => _width > 960;
 
   /// Horizontal page padding that scales with breakpoint.
-  double get pagePadding => isMobile ? 16 : isTablet ? 24 : 28;
+  double get pagePadding => isMobile
+      ? 16
+      : isTablet
+      ? 24
+      : 28;
 
   /// Max content width (matches landing `--max: 1120px`).
   double get maxContentWidth => 1120;
@@ -30,7 +34,8 @@ extension ResponsiveExt on BuildContext {
 /// Convenience widget that rebuilds when the responsive breakpoint changes.
 /// Use this to wrap any subtree that needs to respond to width changes.
 class ResponsiveBuilder extends StatelessWidget {
-  final Widget Function(BuildContext context, bool isMobile, bool isTablet) builder;
+  final Widget Function(BuildContext context, bool isMobile, bool isTablet)
+  builder;
 
   const ResponsiveBuilder({super.key, required this.builder});
 

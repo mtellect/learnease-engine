@@ -16,8 +16,7 @@ abstract class AgentApplication with _$AgentApplication {
 }
 
 extension AgentApplicationX on AgentApplication {
-  bool get canAdvanceContact =>
-      academyName != null && academyName!.isNotEmpty;
+  bool get canAdvanceContact => academyName != null && academyName!.isNotEmpty;
 
   bool get canAdvanceSubjects =>
       canAdvanceContact && phone != null && email != null;

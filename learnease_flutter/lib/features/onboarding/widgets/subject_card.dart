@@ -29,8 +29,10 @@ class SubjectCard extends StatelessWidget {
         child: ListTile(
           title: Text(subject.name, style: AppTextStyles.label14Bold),
           subtitle: atCap
-              ? const Text('Demo limit reached — pick another subject',
-                  style: AppTextStyles.tileMetaError)
+              ? const Text(
+                  'Demo limit reached — pick another subject',
+                  style: AppTextStyles.tileMetaError,
+                )
               : Text(
                   '${subject.demosMax - subject.demosUsed} of ${subject.demosMax} free demos left',
                   style: AppTextStyles.tileMeta,

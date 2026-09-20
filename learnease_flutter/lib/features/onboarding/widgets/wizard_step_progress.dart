@@ -73,10 +73,8 @@ class _StepDot extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final bgColor =
-        active || done ? AppColors.deepGreen : AppColors.line;
-    final textColor =
-        active || done ? Colors.white : AppColors.dotInactive;
+    final bgColor = active || done ? AppColors.deepGreen : AppColors.line;
+    final textColor = active || done ? Colors.white : AppColors.dotInactive;
 
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -99,14 +97,18 @@ class _StepDot extends StatelessWidget {
           ),
           child: Center(
             child: done
-                ? Icon(Icons.check_rounded,
-                    size: showLabel ? 14 : 12, color: Colors.white)
+                ? Icon(
+                    Icons.check_rounded,
+                    size: showLabel ? 14 : 12,
+                    color: Colors.white,
+                  )
                 : Text(
                     '$number',
-                    style: (showLabel
-                            ? AppTextStyles.stepDot
-                            : AppTextStyles.stepDotSmall)
-                        .copyWith(color: textColor),
+                    style:
+                        (showLabel
+                                ? AppTextStyles.stepDot
+                                : AppTextStyles.stepDotSmall)
+                            .copyWith(color: textColor),
                   ),
           ),
         ),

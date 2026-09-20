@@ -45,7 +45,7 @@ class AgentWizardShellPage extends StatelessWidget implements AutoRouteWrapper {
                     ? () => tabsRouter.setActiveIndex(
                         tabsRouter.activeIndex - 1,
                       )
-                    : ()  => onBackPressed(context),
+                    : () => onBackPressed(context),
               ),
               Expanded(
                 child: Center(

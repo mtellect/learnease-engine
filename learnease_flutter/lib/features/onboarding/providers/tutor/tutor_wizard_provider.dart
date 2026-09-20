@@ -11,8 +11,7 @@ export '../../models/tutor_application.dart';
 class TutorWizardProvider extends ValueNotifier<TutorWizardProviderState> {
   final ITutorJoinService _service;
 
-  TutorWizardProvider(this._service)
-      : super(const TutorWizardProviderState());
+  TutorWizardProvider(this._service) : super(const TutorWizardProviderState());
 
   bool get loading => value.loading;
   String? get error => value.error;
@@ -46,13 +45,15 @@ class TutorWizardProvider extends ValueNotifier<TutorWizardProviderState> {
   }
 
   void updateProfile({String? fullName, String? phone, String? email}) {
-    _updateState((s) => s.copyWith(
-      application: s.application.copyWith(
-        fullName: fullName ?? s.application.fullName,
-        phone: phone ?? s.application.phone,
-        email: email ?? s.application.email,
+    _updateState(
+      (s) => s.copyWith(
+        application: s.application.copyWith(
+          fullName: fullName ?? s.application.fullName,
+          phone: phone ?? s.application.phone,
+          email: email ?? s.application.email,
+        ),
       ),
-    ));
+    );
   }
 
   void toggleSubject(String code) {
@@ -84,9 +85,11 @@ class TutorWizardProvider extends ValueNotifier<TutorWizardProviderState> {
   }
 
   void submitKyc() {
-    _updateState((s) => s.copyWith(
-      application: s.application.copyWith(kycSubmitted: true),
-    ));
+    _updateState(
+      (s) => s.copyWith(
+        application: s.application.copyWith(kycSubmitted: true),
+      ),
+    );
   }
 
   Future<void> submit({
@@ -97,14 +100,16 @@ class TutorWizardProvider extends ValueNotifier<TutorWizardProviderState> {
     assert(app.isComplete, 'submit needs a complete application');
     _updateState((s) => s.copyWith(loading: true, error: null));
     try {
-      final result = await _service.submit(TutorApplicationRequest(
-        fullName: app.fullName!,
-        phone: app.phone!,
-        email: app.email!,
-        subjectCodes: app.subjectCodes,
-        availableSlots: app.availableSlots,
-        kycSubmitted: app.kycSubmitted,
-      ));
+      final result = await _service.submit(
+        TutorApplicationRequest(
+          fullName: app.fullName!,
+          phone: app.phone!,
+          email: app.email!,
+          subjectCodes: app.subjectCodes,
+          availableSlots: app.availableSlots,
+          kycSubmitted: app.kycSubmitted,
+        ),
+      );
       _updateState((s) => s.copyWith(result: result, loading: false));
       onSuccess();
     } catch (e) {

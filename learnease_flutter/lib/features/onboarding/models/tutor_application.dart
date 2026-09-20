@@ -23,6 +23,5 @@ extension TutorApplicationX on TutorApplication {
 
   bool get canAdvanceKyc => availableSlots.isNotEmpty;
 
-  bool get isComplete =>
-      canAdvanceKyc && kycSubmitted;
+  bool get isComplete => canAdvanceKyc && kycSubmitted;
 }

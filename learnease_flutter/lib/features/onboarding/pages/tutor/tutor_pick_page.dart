@@ -61,7 +61,11 @@ class _TutorPickPageState extends State<TutorPickPage> {
         const SizedBox(height: 6),
         Text(
           'Ranked openly — every reason shown, no black box.',
-          style: TextStyle(fontSize: context.bodySize, color: AppColors.muted, height: 1.5),
+          style: TextStyle(
+            fontSize: context.bodySize,
+            color: AppColors.muted,
+            height: 1.5,
+          ),
         ),
         const SizedBox(height: 20),
         if (context.isDesktop)
@@ -158,7 +162,9 @@ class _TutorTile extends StatelessWidget {
                       children: [
                         Container(
                           padding: const EdgeInsets.symmetric(
-                              horizontal: 8, vertical: 3),
+                            horizontal: 8,
+                            vertical: 3,
+                          ),
                           decoration: BoxDecoration(
                             color: AppColors.goldSoft,
                             borderRadius: BorderRadius.circular(999),
@@ -177,8 +183,11 @@ class _TutorTile extends StatelessWidget {
                     const SizedBox(height: 4),
                     Row(
                       children: [
-                        const Icon(Icons.star_rounded,
-                            size: 16, color: AppColors.gold),
+                        const Icon(
+                          Icons.star_rounded,
+                          size: 16,
+                          color: AppColors.gold,
+                        ),
                         const SizedBox(width: 4),
                         Text(
                           rating.toStringAsFixed(1),
@@ -193,8 +202,10 @@ class _TutorTile extends StatelessWidget {
               GestureDetector(
                 onTap: onSelect,
                 child: Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 16, vertical: 9),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 9,
+                  ),
                   decoration: BoxDecoration(
                     gradient: const LinearGradient(
                       colors: [AppColors.brandDeep, AppColors.brandDark],
@@ -208,8 +219,7 @@ class _TutorTile extends StatelessWidget {
                       ),
                     ],
                   ),
-                  child: const Text('Choose',
-                      style: AppTextStyles.buttonText),
+                  child: const Text('Choose', style: AppTextStyles.buttonText),
                 ),
               ),
             ],
@@ -232,11 +242,17 @@ class _TutorTile extends StatelessWidget {
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Icon(Icons.check_circle_rounded,
-                              size: 14, color: AppColors.deepGreen),
+                          const Icon(
+                            Icons.check_circle_rounded,
+                            size: 14,
+                            color: AppColors.deepGreen,
+                          ),
                           const SizedBox(width: 8),
                           Expanded(
-                            child: Text(reason, style: AppTextStyles.reasonText),
+                            child: Text(
+                              reason,
+                              style: AppTextStyles.reasonText,
+                            ),
                           ),
                         ],
                       ),

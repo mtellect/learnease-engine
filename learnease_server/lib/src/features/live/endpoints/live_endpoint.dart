@@ -14,10 +14,13 @@ import 'package:serverpod/serverpod.dart';
 
 /// Live classroom session data: tokens, roster and session info.
 class LiveEndpoint extends Endpoint {
-  /// Mints (POC: returns a canned) join token for a live session room.
+  /// Mints a join token for a live session room.
   ///
   /// Real impl: sign a LiveKit AccessToken with apiKey/apiSecret from env,
   /// roomName = 'class-{sessionId}', ttl 2h, grants{roomJoin, canPublish}.
+  /// The token and URL are consumed by [LiveKitRoomAdapter] on the Flutter side.
+  ///
+  /// POC: returns a canned token so the Flutter room is clickable end-to-end.
   Future<LiveSessionToken> sessionToken(
     Session session,
     String sessionId,

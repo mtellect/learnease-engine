@@ -50,7 +50,11 @@ class _ChildSubjectPageState extends State<ChildSubjectPage> {
         const SizedBox(height: 6),
         Text(
           'One free 30-minute demo per subject, up to 3 per child.',
-          style: TextStyle(fontSize: context.bodySize, color: AppColors.muted, height: 1.5),
+          style: TextStyle(
+            fontSize: context.bodySize,
+            color: AppColors.muted,
+            height: 1.5,
+          ),
         ),
         const SizedBox(height: 20),
         WizardCard(
@@ -226,20 +230,31 @@ class _SubjectTile extends StatelessWidget {
                       atCap
                           ? 'Demo limit reached'
                           : '${subject.demosMax - subject.demosUsed} of ${subject.demosMax} free demos left',
-                      style: atCap ? AppTextStyles.tileMetaError : AppTextStyles.tileMeta,
+                      style: atCap
+                          ? AppTextStyles.tileMetaError
+                          : AppTextStyles.tileMeta,
                     ),
                   ],
                 ),
               ),
               if (selected)
-                const Icon(Icons.check_circle_rounded,
-                    size: 20, color: AppColors.deepGreen)
+                const Icon(
+                  Icons.check_circle_rounded,
+                  size: 20,
+                  color: AppColors.deepGreen,
+                )
               else if (!atCap)
-                Icon(Icons.radio_button_unchecked_rounded,
-                    size: 20, color: AppColors.dotInactive)
+                Icon(
+                  Icons.radio_button_unchecked_rounded,
+                  size: 20,
+                  color: AppColors.dotInactive,
+                )
               else
-                const Icon(Icons.block_rounded,
-                    size: 20, color: AppColors.error),
+                const Icon(
+                  Icons.block_rounded,
+                  size: 20,
+                  color: AppColors.error,
+                ),
             ],
           ),
         ),

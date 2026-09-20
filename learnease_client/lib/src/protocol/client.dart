@@ -340,10 +340,13 @@ class EndpointLive extends _isc.EndpointRef {
   @override
   String get name => 'live';
 
-  /// Mints (POC: returns a canned) join token for a live session room.
+  /// Mints a join token for a live session room.
   ///
   /// Real impl: sign a LiveKit AccessToken with apiKey/apiSecret from env,
   /// roomName = 'class-{sessionId}', ttl 2h, grants{roomJoin, canPublish}.
+  /// The token and URL are consumed by [LiveKitRoomAdapter] on the Flutter side.
+  ///
+  /// POC: returns a canned token so the Flutter room is clickable end-to-end.
   _ida.Future<_itxt62m3.LiveSessionToken> sessionToken(String sessionId) =>
       caller.callServerEndpoint<_itxt62m3.LiveSessionToken>(
         'live',

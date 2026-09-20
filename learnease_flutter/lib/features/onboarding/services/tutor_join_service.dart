@@ -11,8 +11,7 @@ class TutorJoinService implements ITutorJoinService {
   TutorJoinService({required this._tutor});
 
   @override
-  Future<List<TutorSubjectOption>> availableSubjects() =>
-      _tutor.listSubjects();
+  Future<List<TutorSubjectOption>> availableSubjects() => _tutor.listSubjects();
 
   @override
   Future<List<TutorSlotOption>> availableSlots() => _tutor.listSlots();

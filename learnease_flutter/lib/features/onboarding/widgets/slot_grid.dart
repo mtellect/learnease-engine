@@ -31,8 +31,9 @@ class SlotGrid extends StatelessWidget {
             selectedColor: AppColors.deepGreen,
             backgroundColor: AppColors.surface,
             side: BorderSide(
-              color:
-                  slot.id == selectedSlotId ? AppColors.deepGreen : AppColors.line,
+              color: slot.id == selectedSlotId
+                  ? AppColors.deepGreen
+                  : AppColors.line,
             ),
             labelStyle: AppTextStyles.chipText.copyWith(
               color: slot.id == selectedSlotId

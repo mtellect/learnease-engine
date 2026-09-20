@@ -2,7 +2,7 @@ import 'package:learnease_client/learnease_client.dart';
 
 import 'i_room_adapter.dart';
 import 'i_room_service.dart';
-import 'mock_room_adapter.dart';
+import 'livekit_room_adapter.dart';
 
 export 'i_room_adapter.dart';
 export 'i_room_service.dart';
@@ -19,7 +19,7 @@ class RoomService implements IRoomService {
   final IRoomAdapter _adapter;
 
   RoomService({required this.live, IRoomAdapter? adapter})
-    : _adapter = adapter ?? MockRoomAdapter();
+    : _adapter = adapter ?? LiveKitRoomAdapter();
 
   @override
   Future<LiveSessionToken> sessionToken(String sessionId) =>

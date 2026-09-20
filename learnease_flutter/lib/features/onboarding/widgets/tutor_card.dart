@@ -34,8 +34,9 @@ class TutorCard extends StatelessWidget {
                   backgroundColor: AppColors.deepGreen,
                   child: Text(
                     tutor.name[0],
-                    style: AppTextStyles.label14Bold
-                        .copyWith(color: AppColors.surface),
+                    style: AppTextStyles.label14Bold.copyWith(
+                      color: AppColors.surface,
+                    ),
                   ),
                 ),
                 const SizedBox(width: 12),
@@ -49,8 +50,11 @@ class TutorCard extends StatelessWidget {
                       ),
                       Row(
                         children: [
-                          const Icon(Icons.star,
-                              size: 14, color: AppColors.gold),
+                          const Icon(
+                            Icons.star,
+                            size: 14,
+                            color: AppColors.gold,
+                          ),
                           const SizedBox(width: 4),
                           Text(
                             tutor.rating.toStringAsFixed(1),
@@ -73,8 +77,11 @@ class TutorCard extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(vertical: 2),
                 child: Row(
                   children: [
-                    const Icon(Icons.check,
-                        size: 14, color: AppColors.deepGreen),
+                    const Icon(
+                      Icons.check,
+                      size: 14,
+                      color: AppColors.deepGreen,
+                    ),
                     const SizedBox(width: 6),
                     Expanded(
                       child: Text(reason.text, style: AppTextStyles.tileMeta),

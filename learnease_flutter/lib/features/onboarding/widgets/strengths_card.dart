@@ -37,8 +37,11 @@ class StrengthsCard extends StatelessWidget {
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Icon(Icons.star_outline,
-                        size: 18, color: AppColors.gold),
+                    const Icon(
+                      Icons.star_outline,
+                      size: 18,
+                      color: AppColors.gold,
+                    ),
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(strength, style: AppTextStyles.body15),

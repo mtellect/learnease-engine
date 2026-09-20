@@ -34,6 +34,7 @@ abstract class IHomeService {
     String orderBy = 'scheduledAt',
     bool ascending = true,
   });
+
   /// Queryable tutor-student / agent-tutor collections (server filters/sorts/pages).
   Future<TutorStudentListResponse> getTutorStudents({
     String? search,

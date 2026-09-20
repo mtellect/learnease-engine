@@ -25,8 +25,9 @@ class StatusTimeline extends StatelessWidget {
               backgroundColor: AppColors.deepGreen,
               child: Text(
                 '${i + 1}',
-                style: AppTextStyles.stepDotSmall
-                    .copyWith(color: AppColors.surface),
+                style: AppTextStyles.stepDotSmall.copyWith(
+                  color: AppColors.surface,
+                ),
               ),
             ),
             title: Text(_steps[i].$1, style: AppTextStyles.label14Bold),

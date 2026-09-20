@@ -52,8 +52,7 @@ class TutorAvailabilityPage extends StatelessWidget {
                     spacing: 10,
                     runSpacing: 10,
                     children: provider.slots.map((s) {
-                      final selected =
-                          app.availableSlots.contains(s.id);
+                      final selected = app.availableSlots.contains(s.id);
                       return WizardChoiceChip(
                         label: s.label,
                         selected: selected,

@@ -105,7 +105,10 @@ class AgentWizardSubmittedPage extends StatelessWidget
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(label, style: AppTextStyles.body14.copyWith(color: AppColors.muted)),
+        Text(
+          label,
+          style: AppTextStyles.body14.copyWith(color: AppColors.muted),
+        ),
         Text(value, style: AppTextStyles.label14Bold),
       ],
     );
