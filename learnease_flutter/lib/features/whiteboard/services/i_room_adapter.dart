@@ -49,6 +49,12 @@ abstract class IRoomAdapter {
   Future<void> setCameraEnabled(bool enabled);
   Future<void> setScreenShare(bool enabled);
 
+  /// Whether enabling the camera has failed (permission denied / no device).
+  ///
+  /// Callers should not retry `setCameraEnabled(true)` while true, to avoid
+  /// re-prompting. Resets when the adapter reconnects.
+  bool get cameraPermissionDenied;
+
   /// Tutor-only: mute a remote participant.
   Future<void> muteParticipant(String identity);
 

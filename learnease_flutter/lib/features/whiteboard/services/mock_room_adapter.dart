@@ -62,6 +62,9 @@ class MockRoomAdapter implements IRoomAdapter {
   Widget? screenShareView() => null;
 
   @override
+  bool get cameraPermissionDenied => false;
+
+  @override
   Future<void> connect({required String url, required String token}) async {
     _emit(_connection, RoomConnectionState.connecting);
     await Future<void>.delayed(const Duration(milliseconds: 800));

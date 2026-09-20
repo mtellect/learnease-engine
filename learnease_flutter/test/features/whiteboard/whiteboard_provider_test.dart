@@ -64,6 +64,9 @@ class _FakeRoomAdapter implements IRoomAdapter {
   @override
   Widget? screenShareView() => null;
 
+  @override
+  bool cameraPermissionDenied = false;
+
   /// Simulate a message arriving from a remote participant.
   void emitRemote(List<int> bytes) =>
       _data.add(RoomDataMessage(data: Uint8List.fromList(bytes)));

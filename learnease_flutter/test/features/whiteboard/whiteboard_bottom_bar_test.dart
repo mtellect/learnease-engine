@@ -9,7 +9,10 @@ import 'package:learnease_flutter/features/whiteboard/widgets/whiteboard_bottom_
 import 'package:provider/provider.dart';
 
 class _FakeRoomService implements IRoomService {
-  final MockRoomAdapter adapter = MockRoomAdapter();
+  _FakeRoomService({IRoomAdapter? adapter})
+    : adapter = adapter ?? MockRoomAdapter();
+
+  final IRoomAdapter adapter;
 
   @override
   IRoomAdapter get roomAdapter => adapter;
@@ -38,6 +41,20 @@ class _FakeRoomService implements IRoomService {
   @override
   Future<List<LiveParticipant>> participants(String sessionId) async =>
       const [];
+}
+
+/// Mock adapter with camera permission denied; records `setCameraEnabled` calls.
+class _DeniedCameraAdapter extends MockRoomAdapter {
+  final cameraCalls = <bool>[];
+
+  @override
+  bool get cameraPermissionDenied => true;
+
+  @override
+  Future<void> setCameraEnabled(bool enabled) async {
+    cameraCalls.add(enabled);
+    await super.setCameraEnabled(enabled);
+  }
 }
 
 Widget _wrap(RoomProvider room) => ChangeNotifierProvider<RoomProvider>.value(
@@ -99,6 +116,31 @@ void main() {
     expect(room.micOn, isFalse);
     expect(room.sharing, isFalse);
     expect(room.connection, RoomConnectionState.disconnected);
+
+    room.dispose();
+  });
+
+  testWidgets('camera toggle skips retry once permission is denied', (
+    tester,
+  ) async {
+    final adapter = _DeniedCameraAdapter();
+    final room = RoomProvider(_FakeRoomService(adapter: adapter))..join('s1');
+
+    await tester.pumpWidget(_wrap(room));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 900));
+    await tester.pump();
+
+    // Mock connects with the camera on; turning it off is allowed.
+    await room.toggleCamera();
+    await tester.pump();
+    expect(room.cameraOn, isFalse);
+    expect(adapter.cameraCalls, [false]);
+
+    // Turning it back on is skipped while permission is denied.
+    await room.toggleCamera();
+    await tester.pump();
+    expect(adapter.cameraCalls, [false]);
 
     room.dispose();
   });

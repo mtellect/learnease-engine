@@ -85,8 +85,15 @@ class RoomProvider extends ValueNotifier<RoomProviderState> {
 
   Future<void> toggleMic() => _service.roomAdapter.setMicEnabled(!value.micOn);
 
-  Future<void> toggleCamera() =>
-      _service.roomAdapter.setCameraEnabled(!value.cameraOn);
+  Future<void> toggleCamera() async {
+    final adapter = _service.roomAdapter;
+    if (value.cameraOn) {
+      await adapter.setCameraEnabled(false);
+    } else if (!adapter.cameraPermissionDenied) {
+      // Skip once denied so we don't re-prompt on every tap.
+      await adapter.setCameraEnabled(true);
+    }
+  }
 
   Future<void> toggleShare() =>
       _service.roomAdapter.setScreenShare(!value.sharing);

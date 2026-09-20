@@ -37,6 +37,10 @@ class LiveKitRoomAdapter implements IRoomAdapter {
   Room? _room;
   EventsListener<RoomEvent>? _listener;
   bool _disposed = false;
+  bool _cameraDenied = false;
+
+  @override
+  bool get cameraPermissionDenied => _cameraDenied;
 
   // ── Streams ──────────────────────────────────────────────────────
 
@@ -108,6 +112,7 @@ class LiveKitRoomAdapter implements IRoomAdapter {
   @override
   Future<void> connect({required String url, required String token}) async {
     _setConnection(RoomConnectionState.connecting);
+    _cameraDenied = false;
 
     final room = Room(
       roomOptions: const RoomOptions(adaptiveStream: true, dynacast: true),
@@ -177,13 +182,20 @@ class LiveKitRoomAdapter implements IRoomAdapter {
     _room = null;
     _listener = null;
 
+    // Stop + unpublish every local track first, so the camera/mic capture (and
+    // its hardware LED) turns off even if the room teardown is interrupted.
+    final local = room?.localParticipant;
+    if (local != null) {
+      for (final pub in local.trackPublications.values.toList(
+        growable: false,
+      )) {
+        await _stopPublication(local, pub);
+      }
+    }
+
     await listener?.dispose();
     if (room != null) {
-      try {
-        await room.disconnect();
-      } catch (_) {
-        // Already disconnected / engine closed — nothing to do.
-      }
+      await _tryAndSwallow(room.disconnect);
       await room.dispose();
     }
     _setConnection(RoomConnectionState.disconnected);
@@ -205,8 +217,17 @@ class LiveKitRoomAdapter implements IRoomAdapter {
 
   @override
   Future<void> setMicEnabled(bool enabled) async {
+    final local = _room?.localParticipant;
+    if (local == null) {
+      _emit(_micCtrl, false);
+      return;
+    }
     try {
-      await _room?.localParticipant?.setMicrophoneEnabled(enabled);
+      if (enabled) {
+        await local.setMicrophoneEnabled(true);
+      } else {
+        await _stopSource(TrackSource.microphone);
+      }
       _emit(_micCtrl, _isLocalEnabled(TrackType.AUDIO));
     } catch (_) {
       // Permission denied / no device — report the actual state.
@@ -216,24 +237,91 @@ class LiveKitRoomAdapter implements IRoomAdapter {
 
   @override
   Future<void> setCameraEnabled(bool enabled) async {
+    final local = _room?.localParticipant;
+    if (local == null) {
+      _emit(_cameraCtrl, false);
+      return;
+    }
+    if (!enabled) {
+      // Use the SDK's own path AND explicitly stop + unpublish, since
+      // `setCameraEnabled(false)` only mutes and web teardown can be partial.
+      await _tryAndSwallow(() => local.setCameraEnabled(false));
+      await _stopSource(TrackSource.camera);
+      _emit(_cameraCtrl, false);
+      return;
+    }
+    // Don't re-attempt while denied (avoids re-prompting on every tap).
+    if (_cameraDenied) {
+      _emit(_cameraCtrl, false);
+      return;
+    }
     try {
-      await _room?.localParticipant?.setCameraEnabled(enabled);
-      _emit(_cameraCtrl, _isLocalEnabled(TrackType.VIDEO));
+      await local.setCameraEnabled(true);
+      _cameraDenied = false;
+      _emit(_cameraCtrl, _hasCameraTrack(local));
     } catch (_) {
-      // Permission denied / no device — report the actual state.
+      // Permission denied / no device — stay off.
+      _cameraDenied = true;
       _emit(_cameraCtrl, false);
     }
   }
 
   @override
   Future<void> setScreenShare(bool enabled) async {
+    final local = _room?.localParticipant;
+    if (local == null) {
+      _emit(_sharingCtrl, false);
+      return;
+    }
     try {
-      await _room?.localParticipant?.setScreenShareEnabled(enabled);
+      if (enabled) {
+        await local.setScreenShareEnabled(true);
+      } else {
+        await _stopSource(TrackSource.screenShareVideo);
+      }
       final room = _room;
       _emit(_sharingCtrl, room != null && _isLocalScreenSharing(room));
     } catch (_) {
       // Unsupported / user cancelled the picker — not sharing.
       _emit(_sharingCtrl, false);
+    }
+  }
+
+  /// Stops and unpublishes every local publication for [source], if any.
+  Future<void> _stopSource(TrackSource source) async {
+    final local = _room?.localParticipant;
+    if (local == null) return;
+    final pubs = local.trackPublications.values
+        .where((p) => p.source == source)
+        .toList(growable: false);
+    for (final pub in pubs) {
+      await _stopPublication(local, pub);
+    }
+  }
+
+  /// Stops a single local publication and removes it.
+  ///
+  /// Also calls the raw `mediaStreamTrack.stop()` so the browser/OS releases
+  /// the capture device (camera LED off) even if the SDK teardown is partial.
+  Future<void> _stopPublication(
+    LocalParticipant local,
+    TrackPublication pub,
+  ) async {
+    final track = pub.track;
+    if (track != null) {
+      await _tryAndSwallow(track.stop);
+      await _tryAndSwallow(track.mediaStreamTrack.stop);
+    }
+    await _tryAndSwallow(() => local.removePublishedTrack(pub.sid));
+  }
+
+  /// Runs [action], swallowing errors — media teardown is best-effort and must
+  /// not break the caller.
+  Future<void> _tryAndSwallow(Future<void> Function() action) async {
+    try {
+      await action();
+    } catch (_) {
+      // Ignore.
     }
   }
 
@@ -299,7 +387,7 @@ class LiveKitRoomAdapter implements IRoomAdapter {
       displayName: p.name.isEmpty ? p.identity : p.name,
       role: _roleFromAttribute(p.attributes['role']),
       audioEnabled: _hasEnabledTrack(p, TrackType.AUDIO),
-      videoEnabled: _hasEnabledTrack(p, TrackType.VIDEO),
+      videoEnabled: _hasCameraTrack(p),
       handRaised: p.attributes['handRaised'] == 'true',
       isLocal: isLocal,
     );
@@ -315,6 +403,16 @@ class LiveKitRoomAdapter implements IRoomAdapter {
   bool _hasEnabledTrack(Participant p, TrackType kind) {
     for (final pub in p.trackPublications.values) {
       if (pub.kind == kind && !pub.muted) return true;
+    }
+    return false;
+  }
+
+  /// True when the participant has an unmuted **camera** video track.
+  ///
+  /// Excludes screen-share video, so `cameraOn` never reflects a share.
+  bool _hasCameraTrack(Participant p) {
+    for (final pub in p.videoTrackPublications) {
+      if (!pub.isScreenShare && !pub.muted && pub.track != null) return true;
     }
     return false;
   }
