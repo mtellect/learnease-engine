@@ -1,10 +1,15 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import '../../../../core/resources/app_colors.dart';
 import '../../../../core/resources/app_text_styles.dart';
+import '../providers/room_provider.dart';
 
 /// The video room — camera grid + shared content overlay.
+///
+/// Renders from [RoomProvider] (roster streams from the mock adapter
+/// today, from LiveKit tomorrow). Connection state drives the overlay.
 @RoutePage()
 class WhiteboardRoomPage extends StatelessWidget {
   final String sessionId;
@@ -16,11 +21,19 @@ class WhiteboardRoomPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final room = context.watch<RoomProvider>();
+
+    // Grid: local participant last, max 4 visible for POC.
+    final participants = room.roster.take(4).toList();
+
     return Container(
       color: AppColors.ink,
       child: Stack(
         alignment: Alignment.center,
         children: [
+          // Connection overlay (connecting/reconnecting states)
+          if (room.connection != RoomConnectionState.connected)
+            const _ConnectionOverlay(),
           // Camera grid
           Padding(
             padding: const EdgeInsets.all(24),
@@ -29,9 +42,22 @@ class WhiteboardRoomPage extends StatelessWidget {
                 Expanded(
                   child: Row(
                     children: [
-                      Expanded(child: _CameraPlaceholder(label: 'Tutor')),
-                      const SizedBox(width: 12),
-                      Expanded(child: _CameraPlaceholder(label: 'Student')),
+                      for (var i = 0; i < participants.length; i++) ...[
+                        if (i > 0) const SizedBox(width: 12),
+                        Expanded(
+                          child: _CameraPlaceholder(
+                            label: participants[i].displayName,
+                            active: participants[i].videoEnabled,
+                          ),
+                        ),
+                      ],
+                      // Keep at least two tiles so the grid doesn't collapse.
+                      if (participants.length < 2) ...[
+                        const SizedBox(width: 12),
+                        const Expanded(
+                          child: _CameraPlaceholder(label: 'Waiting…'),
+                        ),
+                      ],
                     ],
                   ),
                 ),
@@ -46,16 +72,27 @@ class WhiteboardRoomPage extends StatelessWidget {
               width: 240,
               height: 160,
               decoration: BoxDecoration(
-                color: AppColors.surface.withValues(alpha: 0.9),
+                color: room.sharing
+                    ? AppColors.surface
+                    : AppColors.surface.withValues(alpha: 0.9),
                 borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: AppColors.line),
+                border: Border.all(
+                  color: room.sharing ? AppColors.deepGreen : AppColors.line,
+                ),
               ),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Icon(Icons.screen_share_outlined, size: 32, color: AppColors.muted),
+                  Icon(
+                    Icons.screen_share_outlined,
+                    size: 32,
+                    color: room.sharing ? AppColors.deepGreen : AppColors.muted,
+                  ),
                   const SizedBox(height: 8),
-                  Text('Shared content', style: AppTextStyles.tileMeta),
+                  Text(
+                    room.sharing ? 'Screen sharing (you)' : 'Shared content',
+                    style: AppTextStyles.tileMeta,
+                  ),
                 ],
               ),
             ),
@@ -66,9 +103,29 @@ class WhiteboardRoomPage extends StatelessWidget {
   }
 }
 
+class _ConnectionOverlay extends StatelessWidget {
+  const _ConnectionOverlay();
+
+  @override
+  Widget build(BuildContext context) {
+    return IgnorePointer(
+      child: Container(
+        color: AppColors.ink.withValues(alpha: 0.6),
+        alignment: Alignment.center,
+        child: Text(
+          'Connecting…',
+          style: AppTextStyles.label14Bold.copyWith(color: AppColors.surface),
+        ),
+      ),
+    );
+  }
+}
+
 class _CameraPlaceholder extends StatelessWidget {
   final String label;
-  const _CameraPlaceholder({required this.label});
+  final bool active;
+
+  const _CameraPlaceholder({required this.label, this.active = false});
 
   @override
   Widget build(BuildContext context) {
@@ -76,7 +133,9 @@ class _CameraPlaceholder extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.inkSoft,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: AppColors.line),
+        border: Border.all(
+          color: active ? AppColors.deepGreen : AppColors.line,
+        ),
       ),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,

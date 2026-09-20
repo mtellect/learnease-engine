@@ -1,0 +1,9 @@
+# Live session info (mock-backed; real RTC state comes from LiveKit).
+class: LiveSessionInfo
+fields:
+  sessionId: String
+  roomName: String
+  subject: String
+  topic: String
+  status: String
+  recordingEnabled: bool

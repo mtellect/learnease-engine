@@ -50,6 +50,12 @@ import 'package:learnease_client/src/protocol/features/home/models/tutor_student
     as _i1o4peqx;
 import 'package:learnease_client/src/protocol/features/home/models/wallet.dart'
     as _ia8wbxze;
+import 'package:learnease_client/src/protocol/features/live/models/live_participant.dart'
+    as _im2e4pv5;
+import 'package:learnease_client/src/protocol/features/live/models/live_session_info.dart'
+    as _i8xbetcq;
+import 'package:learnease_client/src/protocol/features/live/models/live_session_token.dart'
+    as _itxt62m3;
 import 'package:learnease_client/src/protocol/features/tutor/models/tutor_application_request.dart'
     as _i23fx91q;
 import 'package:learnease_client/src/protocol/features/tutor/models/tutor_application_result.dart'
@@ -326,6 +332,42 @@ class EndpointHome extends _isc.EndpointRef {
   );
 }
 
+/// Live classroom session data: tokens, roster and session info.
+/// {@category Endpoint}
+class EndpointLive extends _isc.EndpointRef {
+  EndpointLive(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'live';
+
+  /// Mints (POC: returns a canned) join token for a live session room.
+  ///
+  /// Real impl: sign a LiveKit AccessToken with apiKey/apiSecret from env,
+  /// roomName = 'class-{sessionId}', ttl 2h, grants{roomJoin, canPublish}.
+  _ida.Future<_itxt62m3.LiveSessionToken> sessionToken(String sessionId) =>
+      caller.callServerEndpoint<_itxt62m3.LiveSessionToken>(
+        'live',
+        'sessionToken',
+        {'sessionId': sessionId},
+      );
+
+  /// Roster for a live session room (POC: canned tutor + student).
+  _ida.Future<List<_im2e4pv5.LiveParticipant>> participants(String sessionId) =>
+      caller.callServerEndpoint<List<_im2e4pv5.LiveParticipant>>(
+        'live',
+        'participants',
+        {'sessionId': sessionId},
+      );
+
+  /// Session info for the room header (POC: canned subject/topic).
+  _ida.Future<_i8xbetcq.LiveSessionInfo> sessionInfo(String sessionId) =>
+      caller.callServerEndpoint<_i8xbetcq.LiveSessionInfo>(
+        'live',
+        'sessionInfo',
+        {'sessionId': sessionId},
+      );
+}
+
 /// Tutor join flow: subjects, availability, application submission.
 /// {@category Endpoint}
 class EndpointTutor extends _isc.EndpointRef {
@@ -409,6 +451,7 @@ class Client extends _isc.ServerpodClientShared {
     authentication = EndpointAuthentication(this);
     demo = EndpointDemo(this);
     home = EndpointHome(this);
+    live = EndpointLive(this);
     tutor = EndpointTutor(this);
     greeting = EndpointGreeting(this);
   }
@@ -421,6 +464,8 @@ class Client extends _isc.ServerpodClientShared {
 
   late final EndpointHome home;
 
+  late final EndpointLive live;
+
   late final EndpointTutor tutor;
 
   late final EndpointGreeting greeting;
@@ -431,6 +476,7 @@ class Client extends _isc.ServerpodClientShared {
     'authentication': authentication,
     'demo': demo,
     'home': home,
+    'live': live,
     'tutor': tutor,
     'greeting': greeting,
   };

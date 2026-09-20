@@ -1,0 +1,10 @@
+# A participant visible in the room roster (mock-backed for now).
+class: LiveParticipant
+fields:
+  identity: String
+  displayName: String
+  role: String
+  audioEnabled: bool
+  videoEnabled: bool
+  handRaised: bool
+  isLocal: bool

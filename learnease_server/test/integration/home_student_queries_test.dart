@@ -1,5 +1,7 @@
 import 'package:test/test.dart';
 
+import 'package:learnease_server/src/core/startup/startup_service.dart';
+
 // Import the generated test helper file, it contains everything you need.
 import 'test_tools/serverpod_test_tools.dart';
 
@@ -7,7 +9,14 @@ import 'test_tools/serverpod_test_tools.dart';
 ///
 /// Canned POC data must honour the query params (filter/sort/search/page) so
 /// the client contract holds when persistence replaces the stub bodies.
+///
+/// The endpoint delegates to [IHomeService] via get_it, so tests must
+/// register services first (same as `lib/server.dart` does at boot).
 void main() {
+  setUpAll(() async {
+    await StartupService.instance.register();
+  });
+
   withServerpod('Given Home endpoint student queries', (
     sessionBuilder,
     endpoints,

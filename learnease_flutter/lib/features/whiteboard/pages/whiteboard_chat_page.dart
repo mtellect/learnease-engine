@@ -23,7 +23,10 @@ class WhiteboardChatPage extends StatelessWidget {
                 children: [
                   Icon(Icons.chat_outlined, size: 32, color: AppColors.muted),
                   const SizedBox(height: 8),
-                  Text('Chat messages will appear here', style: AppTextStyles.tileMeta),
+                  Text(
+                    'Chat messages will appear here',
+                    style: AppTextStyles.tileMeta,
+                  ),
                 ],
               ),
             ),
@@ -38,14 +41,19 @@ class WhiteboardChatPage extends StatelessWidget {
               children: [
                 Expanded(
                   child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 14,
+                      vertical: 10,
+                    ),
                     decoration: BoxDecoration(
                       color: AppColors.surfaceSoft,
                       borderRadius: BorderRadius.circular(999),
                     ),
                     child: Text(
                       'Type a message...',
-                      style: AppTextStyles.body14.copyWith(color: AppColors.muted),
+                      style: AppTextStyles.body14.copyWith(
+                        color: AppColors.muted,
+                      ),
                     ),
                   ),
                 ),
@@ -57,7 +65,11 @@ class WhiteboardChatPage extends StatelessWidget {
                     color: AppColors.deepGreen,
                     shape: BoxShape.circle,
                   ),
-                  child: const Icon(Icons.send, color: AppColors.surface, size: 18),
+                  child: const Icon(
+                    Icons.send,
+                    color: AppColors.surface,
+                    size: 18,
+                  ),
                 ),
               ],
             ),

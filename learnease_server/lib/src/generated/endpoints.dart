@@ -21,6 +21,7 @@ import '../features/agent/endpoints/agent_endpoint.dart' as _inr20sn6;
 import '../features/auth/endpoints/authentication_endpoint.dart' as _i3vhwbq3;
 import '../features/demo/endpoints/demo_endpoint.dart' as _i4m24q7n;
 import '../features/home/endpoints/home_endpoint.dart' as _i0mdzs76;
+import '../features/live/endpoints/live_endpoint.dart' as _ik6zlz2e;
 import '../features/tutor/endpoints/tutor_endpoint.dart' as _i01o0ssn;
 import '../greetings/greeting_endpoint.dart' as _il624ik7;
 
@@ -50,6 +51,12 @@ class Endpoints extends _is.EndpointDispatch {
         ..initialize(
           server,
           'home',
+          null,
+        ),
+      'live': _ik6zlz2e.LiveEndpoint()
+        ..initialize(
+          server,
+          'live',
           null,
         ),
       'tutor': _i01o0ssn.TutorEndpoint()
@@ -553,6 +560,69 @@ class Endpoints extends _is.EndpointDispatch {
                     pageSize: params['pageSize'],
                     orderBy: params['orderBy'],
                     ascending: params['ascending'],
+                  ),
+        ),
+      },
+    );
+    connectors['live'] = _is.EndpointConnector(
+      name: 'live',
+      endpoint: endpoints['live']!,
+      methodConnectors: {
+        'sessionToken': _is.MethodConnector(
+          name: 'sessionToken',
+          params: {
+            'sessionId': _is.ParameterDescription(
+              name: 'sessionId',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['live'] as _ik6zlz2e.LiveEndpoint).sessionToken(
+                    session,
+                    params['sessionId'],
+                  ),
+        ),
+        'participants': _is.MethodConnector(
+          name: 'participants',
+          params: {
+            'sessionId': _is.ParameterDescription(
+              name: 'sessionId',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['live'] as _ik6zlz2e.LiveEndpoint).participants(
+                    session,
+                    params['sessionId'],
+                  ),
+        ),
+        'sessionInfo': _is.MethodConnector(
+          name: 'sessionInfo',
+          params: {
+            'sessionId': _is.ParameterDescription(
+              name: 'sessionId',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['live'] as _ik6zlz2e.LiveEndpoint).sessionInfo(
+                    session,
+                    params['sessionId'],
                   ),
         ),
       },

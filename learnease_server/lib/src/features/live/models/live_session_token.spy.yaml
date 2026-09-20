@@ -1,0 +1,9 @@
+# Live session token (minted by the server; LiveKit signs it later).
+# POC: canned token + URL so the Flutter room is clickable end-to-end.
+class: LiveSessionToken
+fields:
+  token: String
+  url: String
+  roomName: String
+  identity: String
+  expiresAt: DateTime

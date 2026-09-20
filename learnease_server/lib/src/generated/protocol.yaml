@@ -23,6 +23,10 @@ home:
   - getStudentSessions:
   - getTutorStudents:
   - getAgentTutors:
+live:
+  - sessionToken:
+  - participants:
+  - sessionInfo:
 tutor:
   - listSubjects:
   - listSlots:

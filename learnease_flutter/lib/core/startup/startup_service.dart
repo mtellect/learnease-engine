@@ -10,6 +10,7 @@ import 'package:learnease_flutter/features/onboarding/services/agent_join_servic
 import 'package:learnease_flutter/features/authentication/services/auth_service.dart';
 import 'package:learnease_flutter/features/authentication/providers/authentication_provider.dart';
 import 'package:learnease_flutter/features/homepage/services/home_service.dart';
+import 'package:learnease_flutter/features/whiteboard/services/room_service.dart';
 import 'package:learnease_flutter/features/homepage/providers/student/student_home_provider.dart';
 import 'package:learnease_flutter/features/homepage/providers/tutor/tutor_home_provider.dart';
 import 'package:learnease_flutter/features/homepage/providers/agent/agent_home_provider.dart';
@@ -70,6 +71,13 @@ class StartUpService implements IStartUpService {
         () => HomeService(home: getIt<Client>().home),
       );
     }
+    if (!getIt.isRegistered<IRoomService>()) {
+      getIt.registerLazySingleton<IRoomService>(
+        // Adapter defaults to MockRoomAdapter (no RTC dep). Swap the
+        // `adapter:` argument for the real LiveKit SDK when going live.
+        () => RoomService(live: getIt<Client>().live),
+      );
+    }
   }
 
   @override
@@ -109,6 +117,8 @@ class StartUpService implements IStartUpService {
         () => AgentHomeProvider(getIt<IHomeService>()),
       );
     }
+    // RoomProvider is per-session (created by the whiteboard shell with its
+    // sessionId), so it is NOT a get_it singleton.
   }
 
   @override

@@ -51,6 +51,12 @@ import 'package:learnease_server/src/generated/features/home/models/tutor_studen
     as _ik564hhm;
 import 'package:learnease_server/src/generated/features/home/models/wallet.dart'
     as _i5oy7sv1;
+import 'package:learnease_server/src/generated/features/live/models/live_participant.dart'
+    as _iyj4cxr4;
+import 'package:learnease_server/src/generated/features/live/models/live_session_info.dart'
+    as _ilrow3r3;
+import 'package:learnease_server/src/generated/features/live/models/live_session_token.dart'
+    as _irj1jz8g;
 import 'package:learnease_server/src/generated/features/tutor/models/tutor_application_request.dart'
     as _ilqyezys;
 import 'package:learnease_server/src/generated/features/tutor/models/tutor_application_result.dart'
@@ -199,6 +205,8 @@ class TestEndpoints {
 
   late final _HomeEndpoint home;
 
+  late final _LiveEndpoint live;
+
   late final _TutorEndpoint tutor;
 
   late final _GreetingEndpoint greeting;
@@ -224,6 +232,10 @@ class _InternalTestEndpoints extends TestEndpoints
       serializationManager,
     );
     home = _HomeEndpoint(
+      endpoints,
+      serializationManager,
+    );
+    live = _LiveEndpoint(
       endpoints,
       serializationManager,
     );
@@ -979,6 +991,110 @@ class _HomeEndpoint {
                   _localCallContext.arguments,
                 )
                 as _ida.Future<_ik564hhm.TutorStudentListResponse>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+}
+
+class _LiveEndpoint {
+  _LiveEndpoint(
+    this._endpointDispatch,
+    this._serializationManager,
+  );
+
+  final _is.EndpointDispatch _endpointDispatch;
+
+  final _is.SerializationManager _serializationManager;
+
+  _ida.Future<_irj1jz8g.LiveSessionToken> sessionToken(
+    _ist.TestSessionBuilder sessionBuilder,
+    String sessionId,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'live',
+            method: 'sessionToken',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'live',
+          methodName: 'sessionToken',
+          parameters: _ist.testObjectToJson({'sessionId': sessionId}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_irj1jz8g.LiveSessionToken>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<List<_iyj4cxr4.LiveParticipant>> participants(
+    _ist.TestSessionBuilder sessionBuilder,
+    String sessionId,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'live',
+            method: 'participants',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'live',
+          methodName: 'participants',
+          parameters: _ist.testObjectToJson({'sessionId': sessionId}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<List<_iyj4cxr4.LiveParticipant>>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_ilrow3r3.LiveSessionInfo> sessionInfo(
+    _ist.TestSessionBuilder sessionBuilder,
+    String sessionId,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'live',
+            method: 'sessionInfo',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'live',
+          methodName: 'sessionInfo',
+          parameters: _ist.testObjectToJson({'sessionId': sessionId}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_ilrow3r3.LiveSessionInfo>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();
