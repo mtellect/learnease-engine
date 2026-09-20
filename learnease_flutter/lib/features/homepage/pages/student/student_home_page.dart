@@ -2,9 +2,6 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../core/navigation/app_router.gr.dart';
-import '../../../../core/resources/app_colors.dart';
-import '../../../../core/resources/app_text_styles.dart';
-import '../../../../core/extensions/responsive_ext.dart';
 import '../../../../core/widgets/responsive_shell_layout.dart';
 import '../../../../core/widgets/side_nav_rail.dart';
 
@@ -17,16 +14,19 @@ class StudentHomePage extends StatelessWidget {
       icon: Icons.today_outlined,
       selectedIcon: Icons.today,
       label: 'Today',
+      route: StudentTodayRoute(),
     ),
     NavRailDestination(
       icon: Icons.menu_book_outlined,
       selectedIcon: Icons.menu_book,
       label: 'Courses',
+      route: StudentCoursesRoute(),
     ),
     NavRailDestination(
       icon: Icons.assignment_outlined,
       selectedIcon: Icons.assignment,
       label: 'Homework',
+      route: StudentHomeworkRoute(),
     ),
   ];
 
@@ -34,6 +34,7 @@ class StudentHomePage extends StatelessWidget {
     icon: Icons.settings_outlined,
     selectedIcon: Icons.settings,
     label: 'Settings',
+    route: SettingsShellRoute(),
   );
 
   @override

@@ -17,31 +17,37 @@ class TutorHomePage extends StatelessWidget {
       icon: Icons.calendar_today_outlined,
       selectedIcon: Icons.calendar_today,
       label: 'Schedule',
+      route: TutorScheduleRoute(),
     ),
     NavRailDestination(
       icon: Icons.video_library_outlined,
       selectedIcon: Icons.video_library,
       label: 'Classes',
+      route: TutorClassesRoute(),
     ),
     NavRailDestination(
       icon: Icons.account_balance_wallet_outlined,
       selectedIcon: Icons.account_balance_wallet,
       label: 'Earnings',
+      route: TutorEarningsRoute(),
     ),
     NavRailDestination(
       icon: Icons.local_offer_outlined,
       selectedIcon: Icons.local_offer,
       label: 'Offers',
+      route: TutorOffersRoute(),
     ),
     NavRailDestination(
       icon: Icons.people_outlined,
       selectedIcon: Icons.people,
       label: 'Students',
+      route: TutorStudentsRoute(),
     ),
     NavRailDestination(
       icon: Icons.assignment_outlined,
       selectedIcon: Icons.assignment,
       label: 'Grading',
+      route: TutorGradingRoute(),
     ),
   ];
 
@@ -49,6 +55,7 @@ class TutorHomePage extends StatelessWidget {
     icon: Icons.settings_outlined,
     selectedIcon: Icons.settings,
     label: 'Settings',
+    route: SettingsShellRoute(),
   );
 
   @override

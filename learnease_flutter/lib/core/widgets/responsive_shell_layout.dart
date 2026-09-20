@@ -49,8 +49,6 @@ class ResponsiveShellLayout extends StatelessWidget {
     }
     return _DesktopLayout(
       destinations: destinations,
-      selectedIndex: selectedIndex,
-      onDestinationSelected: onDestinationSelected,
       appBar: appBar,
       body: body,
       userName: userName,
@@ -115,8 +113,6 @@ class _MobileLayout extends StatelessWidget {
 
 class _DesktopLayout extends StatelessWidget {
   final List<NavRailDestination> destinations;
-  final int selectedIndex;
-  final ValueChanged<int> onDestinationSelected;
   final PreferredSizeWidget? appBar;
   final Widget body;
   final String? userName;
@@ -127,8 +123,6 @@ class _DesktopLayout extends StatelessWidget {
 
   const _DesktopLayout({
     required this.destinations,
-    required this.selectedIndex,
-    required this.onDestinationSelected,
     this.appBar,
     required this.body,
     this.userName,
@@ -147,8 +141,6 @@ class _DesktopLayout extends StatelessWidget {
           // ── Side Rail ──
           SideNavRail(
             destinations: destinations,
-            selectedIndex: selectedIndex,
-            onDestinationSelected: onDestinationSelected,
             userName: userName,
             userRole: userRole,
             userInitial: userInitial,

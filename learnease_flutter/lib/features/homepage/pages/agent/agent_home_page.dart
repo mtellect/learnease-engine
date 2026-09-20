@@ -17,31 +17,37 @@ class AgentHomePage extends StatelessWidget {
       icon: Icons.person_add_outlined,
       selectedIcon: Icons.person_add,
       label: 'Leads',
+      route: AgentLeadsRoute(),
     ),
     NavRailDestination(
       icon: Icons.how_to_reg_outlined,
       selectedIcon: Icons.how_to_reg,
       label: 'Enroll',
+      route: AgentEnrollmentsRoute(),
     ),
     NavRailDestination(
       icon: Icons.school_outlined,
       selectedIcon: Icons.school,
       label: 'Tutors',
+      route: AgentTutorsRoute(),
     ),
     NavRailDestination(
       icon: Icons.payments_outlined,
       selectedIcon: Icons.payments,
       label: 'Payments',
+      route: AgentPaymentsRoute(),
     ),
     NavRailDestination(
       icon: Icons.account_balance_outlined,
       selectedIcon: Icons.account_balance,
       label: 'Payouts',
+      route: AgentPayoutsRoute(),
     ),
     NavRailDestination(
       icon: Icons.analytics_outlined,
       selectedIcon: Icons.analytics,
       label: 'Reports',
+      route: AgentReportsRoute(),
     ),
   ];
 
@@ -49,6 +55,7 @@ class AgentHomePage extends StatelessWidget {
     icon: Icons.settings_outlined,
     selectedIcon: Icons.settings,
     label: 'Settings',
+    route: SettingsShellRoute(),
   );
 
   @override

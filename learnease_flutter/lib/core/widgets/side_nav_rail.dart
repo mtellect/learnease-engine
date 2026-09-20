@@ -1,3 +1,4 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 
 import '../extensions/responsive_ext.dart';
@@ -5,29 +6,49 @@ import '../resources/app_assets.dart';
 import '../resources/app_colors.dart';
 import '../resources/app_text_styles.dart';
 
+/// A text-only sub-item of a [NavRailDestination] (desktop rail only).
+class NavRailSubDestination {
+  final String label;
+  final PageRouteInfo route;
+
+  const NavRailSubDestination({required this.label, required this.route});
+}
+
 /// A destination item for [SideNavRail].
+///
+/// [route] is the target the rail navigates to and uses to compute the active
+/// state. [children] (optional) render as text-only sub-items that expand
+/// under the parent on desktop.
 class NavRailDestination {
   final IconData icon;
   final IconData selectedIcon;
   final String label;
   final int? badgeCount;
+  final PageRouteInfo route;
+  final List<NavRailSubDestination> children;
 
   const NavRailDestination({
     required this.icon,
     required this.selectedIcon,
     required this.label,
+    required this.route,
     this.badgeCount,
+    this.children = const [],
   });
 }
 
 /// Reusable side navigation rail for desktop/tablet layouts.
 ///
+/// Route-based: destinations (and their optional [NavRailDestination.children])
+/// carry a [PageRouteInfo]; active state comes from
+/// `context.router.isRouteActive` and selection navigates via
+/// `context.router.navigate`. Groups expand only on the wide desktop rail —
+/// the icon-only tablet rail stays flat.
+///
 /// Use inside a [Row] — this widget is just the rail column.
 /// For a full layout with rail + content, use [ResponsiveShellLayout].
-class SideNavRail extends StatelessWidget {
+class SideNavRail extends StatefulWidget {
   final List<NavRailDestination> destinations;
-  final int selectedIndex;
-  final ValueChanged<int> onDestinationSelected;
   final String? userName;
   final String? userRole;
   final String? userInitial;
@@ -37,8 +58,6 @@ class SideNavRail extends StatelessWidget {
   const SideNavRail({
     super.key,
     required this.destinations,
-    required this.selectedIndex,
-    required this.onDestinationSelected,
     this.userName,
     this.userRole,
     this.userInitial,
@@ -47,8 +66,64 @@ class SideNavRail extends StatelessWidget {
   });
 
   @override
+  State<SideNavRail> createState() => _SideNavRailState();
+}
+
+class _SideNavRailState extends State<SideNavRail> {
+  final Set<int> _expanded = {};
+  StackRouter? _router;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_router == null) {
+      _router = context.router..addListener(_onRouteChanged);
+      _expandActiveGroup();
+    }
+  }
+
+  @override
+  void dispose() {
+    _router?.removeListener(_onRouteChanged);
+    super.dispose();
+  }
+
+  void _onRouteChanged() {
+    _expandActiveGroup();
+    if (mounted) setState(() {});
+  }
+
+  bool _isActive(PageRouteInfo route) =>
+      _router?.isRouteActive(route.routeName) ?? false;
+
+  /// Keeps the group that owns the active route expanded.
+  void _expandActiveGroup() {
+    for (var i = 0; i < widget.destinations.length; i++) {
+      final d = widget.destinations[i];
+      if (d.children.any((c) => _isActive(c.route))) {
+        _expanded.add(i);
+      }
+    }
+  }
+
+  void _onDestinationTap(int index) {
+    final d = widget.destinations[index];
+    _router?.navigate(d.route);
+    if (d.children.isNotEmpty) {
+      setState(() => _expanded.add(index));
+    }
+  }
+
+  void _toggleGroup(int index) {
+    setState(() {
+      if (!_expanded.remove(index)) _expanded.add(index);
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
     final width = context.isDesktop ? 220.0 : 72.0;
+    final isDesktop = context.isDesktop;
 
     return AnimatedContainer(
       duration: const Duration(milliseconds: 200),
@@ -72,32 +147,47 @@ class SideNavRail extends StatelessWidget {
           // ── Nav items ──
           Expanded(
             child: ListView.builder(
-              itemCount: destinations.length,
+              itemCount: widget.destinations.length,
               padding: const EdgeInsets.symmetric(horizontal: 10),
               itemBuilder: (context, index) {
-                final d = destinations[index];
-                final isSelected = selectedIndex == index;
-                return _RailItem(
+                final d = widget.destinations[index];
+                final isGroup = isDesktop && d.children.isNotEmpty;
+                if (!isGroup) {
+                  return _RailItem(
+                    destination: d,
+                    isSelected: _isActive(d.route),
+                    onTap: () => _onDestinationTap(index),
+                  );
+                }
+                final isExpanded = _expanded.contains(index);
+                final hasActive =
+                    _isActive(d.route) ||
+                    d.children.any((c) => _isActive(c.route));
+                return _RailGroup(
                   destination: d,
-                  isSelected: isSelected,
-                  onTap: () => onDestinationSelected(index),
+                  isExpanded: isExpanded,
+                  isSelected: hasActive,
+                  isActive: _isActive,
+                  onParentTap: () => _onDestinationTap(index),
+                  onToggle: () => _toggleGroup(index),
+                  onChildTap: (sub) => _router?.navigate(sub.route),
                 );
               },
             ),
           ),
           // ── Footer: User profile card ──
-          if (userName != null) ...[
+          if (widget.userName != null) ...[
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20),
               child: Divider(color: AppColors.line, height: 1, thickness: 1),
             ),
             const SizedBox(height: 12),
             _UserProfileFooter(
-              name: userName!,
-              role: userRole ?? '',
-              initial: userInitial ?? '?',
-              isSelected: isSettingsSelected,
-              onSettingsTap: onSettingsTap,
+              name: widget.userName!,
+              role: widget.userRole ?? '',
+              initial: widget.userInitial ?? '?',
+              isSelected: widget.isSettingsSelected,
+              onSettingsTap: widget.onSettingsTap,
             ),
             const SizedBox(height: 16),
           ] else
@@ -187,11 +277,13 @@ class _RailItem extends StatefulWidget {
   final NavRailDestination destination;
   final bool isSelected;
   final VoidCallback onTap;
+  final Widget? trailing;
 
   const _RailItem({
     required this.destination,
     required this.isSelected,
     required this.onTap,
+    this.trailing,
   });
 
   @override
@@ -328,6 +420,7 @@ class _RailItemState extends State<_RailItem>
                             ),
                             if (d.badgeCount != null && d.badgeCount! > 0)
                               _Badge(count: d.badgeCount!),
+                            if (widget.trailing != null) widget.trailing!,
                           ],
                         ],
                       ),
@@ -579,6 +672,147 @@ class _Badge extends StatelessWidget {
           fontSize: 9,
           fontWeight: FontWeight.w800,
           height: 1.2,
+        ),
+      ),
+    );
+  }
+}
+
+// ── Expandable group (desktop rail only) ──
+
+class _RailGroup extends StatelessWidget {
+  final NavRailDestination destination;
+  final bool isExpanded;
+  final bool isSelected;
+  final bool Function(PageRouteInfo route) isActive;
+  final VoidCallback onParentTap;
+  final VoidCallback onToggle;
+  final ValueChanged<NavRailSubDestination> onChildTap;
+
+  const _RailGroup({
+    required this.destination,
+    required this.isExpanded,
+    required this.isSelected,
+    required this.isActive,
+    required this.onParentTap,
+    required this.onToggle,
+    required this.onChildTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        _RailItem(
+          destination: destination,
+          isSelected: isSelected,
+          onTap: onParentTap,
+          trailing: _GroupChevron(isExpanded: isExpanded, onTap: onToggle),
+        ),
+        AnimatedSize(
+          duration: const Duration(milliseconds: 180),
+          curve: Curves.easeInOut,
+          alignment: Alignment.topCenter,
+          child: isExpanded
+              ? Padding(
+                  padding: const EdgeInsets.only(left: 40, top: 2, bottom: 4),
+                  child: Column(
+                    children: [
+                      for (final sub in destination.children)
+                        _RailSubItem(
+                          label: sub.label,
+                          isSelected: isActive(sub.route),
+                          onTap: () => onChildTap(sub),
+                        ),
+                    ],
+                  ),
+                )
+              : const SizedBox(width: double.infinity),
+        ),
+      ],
+    );
+  }
+}
+
+class _GroupChevron extends StatelessWidget {
+  final bool isExpanded;
+  final VoidCallback onTap;
+
+  const _GroupChevron({required this.isExpanded, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.only(left: 4),
+        child: Icon(
+          isExpanded ? Icons.expand_less : Icons.expand_more,
+          size: 18,
+          color: AppColors.muted,
+        ),
+      ),
+    );
+  }
+}
+
+/// Text-only sub-item: indented, muted, highlights when its route is active.
+class _RailSubItem extends StatefulWidget {
+  final String label;
+  final bool isSelected;
+  final VoidCallback onTap;
+
+  const _RailSubItem({
+    required this.label,
+    required this.isSelected,
+    required this.onTap,
+  });
+
+  @override
+  State<_RailSubItem> createState() => _RailSubItemState();
+}
+
+class _RailSubItemState extends State<_RailSubItem> {
+  bool _isHovered = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final isSelected = widget.isSelected;
+
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 2),
+      child: MouseRegion(
+        cursor: SystemMouseCursors.click,
+        onEnter: (_) => setState(() => _isHovered = true),
+        onExit: (_) => setState(() => _isHovered = false),
+        child: GestureDetector(
+          onTap: widget.onTap,
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 150),
+            height: 34,
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            decoration: BoxDecoration(
+              color: isSelected
+                  ? AppColors.deepGreen.withValues(alpha: 0.08)
+                  : _isHovered
+                  ? AppColors.surfaceTint
+                  : Colors.transparent,
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: Text(
+                widget.label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: AppTextStyles.label13.copyWith(
+                  color: isSelected ? AppColors.deepGreen : AppColors.muted,
+                  fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
+                ),
+              ),
+            ),
+          ),
         ),
       ),
     );
