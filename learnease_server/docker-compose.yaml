@@ -1,5 +1,15 @@
+# ── Learnease LOCAL DEV services ───────────────────────────────────────
+# Started by `serverpod start` (it auto-runs `docker compose up -d` when the
+# DB is Postgres on localhost with no `dataPath`) and by `docker compose up -d`
+# during development.
+#
+# Deliberately EXCLUDES the containerized `serverpod` and `caddy`: those live
+# in docker-compose.production.yaml (the Portainer stack) and would fight the
+# host `serverpod start` over ports 8080-8082 / 80 / 443.
+#
+#   Dev:   docker compose up -d        (this file)
+#   Prod:  docker compose -f docker-compose.production.yaml up -d
 services:
-  # ── Serverpod development services (managed by `serverpod start`) ──
   postgres:
     image: ghcr.io/serverpod/postgres:16
     ports:
@@ -19,7 +29,7 @@ services:
       retries: 5
 
   # Shared cache: Serverpod (`config/*.yaml` redis section) + LiveKit
-  # (`livekit.yaml` redis.address). Kept from scaffold, only healthcheck added.
+  # (`livekit.yaml` redis.address).
   redis:
     image: redis:6.2.6
     ports:
@@ -35,7 +45,8 @@ services:
       timeout: 5s
       retries: 5
 
-  # Test services (untouched, used by `dart test` via config/test.yaml ports)
+  # Test services (parity with the scaffold; `dart test` itself uses the
+  # embedded Postgres from config/test.yaml and does not need these).
   postgres_test:
     image: ghcr.io/serverpod/postgres:16
     ports:
@@ -59,45 +70,9 @@ services:
     networks:
       - learnease
 
-  # ── Learnease infra (Portainer stack) ──────────────────────────────
-  # Learning platform API. Built from learnease_server/Dockerfile.
-  # Local dev = `serverpod start` (dart on host, bypasses Caddy).
-  # Portainer  = this container (Caddy -> serverpod:8080/8081/8082).
-  # Do NOT run both at once (host ports 8080-8082 clash).
-  # Container talks to dev DB via host-gateway (no config edit needed).
-  # True prod: edit config/production.yaml host postgres/redis + runmode=production.
-  serverpod:
-    build:
-      context: ..
-      dockerfile: learnease_server/Dockerfile
-    image: learnease:latest
-    ports:
-      - "8080:8080"
-      - "8081:8081"
-      - "8082:8082"
-    environment:
-      runmode: development
-      serverid: default
-      logging: normal
-      role: monolith
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
-    depends_on:
-      postgres:
-        condition: service_healthy
-      redis:
-        condition: service_healthy
-    networks:
-      - learnease
-    restart: unless-stopped
-
-  # Application database lives in `postgres` above; this anchor keeps the
-  # Docker/Portainer tree explicit: Serverpod -> PostgreSQL.
-
   # Object storage: PDFs / videos / recordings / submissions.
-  # S3-compatible, Serverpod storage adapter points at http://minio:9000.
   minio:
-    image: minio/minio:RELEASE.2026-02-04T00-33-05Z
+    image: minio/minio:latest
     command: server /data --console-address ":9001"
     ports:
       - "9000:9000"
@@ -116,10 +91,9 @@ services:
       retries: 5
     restart: unless-stopped
 
-  # One-shot bucket seeding per Product Spec (recordings/submissions/materials/syllabi).
-  # Retention (demo 30d / cycle 90d, Q15) becomes MinIO lifecycle rules later.
+  # One-shot bucket seeding (recordings/submissions/materials/syllabi).
   minio-init:
-    image: minio/mc:RELEASE.2026-02-04T02-12-14Z
+    image: minio/mc:latest
     depends_on:
       minio:
         condition: service_healthy
@@ -136,19 +110,14 @@ services:
       MINIO_ROOT_USER: ${MINIO_ROOT_USER:-minioadmin}
       MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-minioadmin-secret-change-me}
 
-  # Live classroom / WebRTC. Flutter uses livekit_client against
-  # ws://livekit.localhost (via Caddy) with tokens minted by Serverpod.
-  # Local: --dev (devkey/secret) + TCP only. Prod: real keys, TURN, UDP range
-  # 50000-60000 + use_external_ip: true (see livekit.yaml comments).
+  # Live classroom / WebRTC. The Flutter app connects to ws://localhost:7880
+  # (host dev) with tokens minted by Serverpod.
   livekit:
     image: livekit/livekit-server:v1.8.4
     command: --config /etc/livekit.yaml --dev
     ports:
       - "7880:7880"
       - "7881:7881"
-      # Prod also needs: 3478/udp (TURN), 50000-60000/udp (WebRTC media).
-      # Uncomment on a Linux host with host networking for real calls:
-      # - "50000-50010:50000-50010/udp"
     volumes:
       - ./livekit.yaml:/etc/livekit.yaml:ro
     depends_on:
@@ -158,20 +127,27 @@ services:
       - learnease
     restart: unless-stopped
 
-  # HTTPS / domains / reverse proxy. Local = plain HTTP on *.localhost.
-  # Prod = real domains + auto-TLS (see Caddyfile comments).
+  # *.localhost reverse proxy for dev. Points the app/api/insights hosts at the
+  # HOST `serverpod start` via SERVERPOD_HOST=host.docker.internal (see the
+  # Caddyfile). Deliberately does NOT depend on a `serverpod` service, so it
+  # never starts a container that fights the host server on 8080-8082.
+  # Try: http://app.localhost  http://api.localhost  http://storage.localhost
+  #      http://livekit.localhost
   caddy:
     image: caddy:2-alpine
     ports:
       - "80:80"
       - "443:443"
       - "443:443/udp"
+    environment:
+      SERVERPOD_HOST: host.docker.internal
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy_data:/data
       - caddy_config:/config
     depends_on:
-      - serverpod
       - minio
       - livekit
     networks:

@@ -16,10 +16,11 @@ rtc:
   enable_loopback_candidate: false
 
 # Shared `redis` service from docker-compose.yaml (Serverpod cache + LiveKit).
+# Password must match the compose `redis` service `--requirepass`.
 redis:
   address: redis:6379
   username: ""
-  password: ""
+  password: "ZTYcun91FKEGIoWQcgyopYh8UolKAnL_"
   db: 0
 
 keys:

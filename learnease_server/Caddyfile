@@ -1,7 +1,12 @@
 # Learnease Caddyfile — local POC = plain HTTP on *.localhost (no TLS).
 # Serverpod API + Flutter web run EITHER via `serverpod start` on the host
-# (browser hits localhost:8080/8082 directly, Caddy bypassed) OR via the
-# Portainer `serverpod` container (Caddy -> serverpod:808X below, not both).
+# OR via the Portainer `serverpod` container (Caddy -> serverpod:808X below,
+# not both).
+#
+# `{$SERVERPOD_HOST:serverpod}` selects the serverpod upstream:
+#   - prod / Portainer: unset -> `serverpod` (the compose service).
+#   - local dev: set SERVERPOD_HOST=host.docker.internal so the *.localhost
+#     hosts reach the host `serverpod start` (see docker-compose.yaml caddy).
 {
 	auto_https off
 }
@@ -11,16 +16,16 @@
 # /api-style traffic goes straight to the API server. Both hosts serve both
 # paths; use www.* for marketing/ads links and app.* for product links.
 http://app.localhost {
-	reverse_proxy serverpod:8082
+	reverse_proxy {$SERVERPOD_HOST:serverpod}:8082
 }
 http://www.localhost {
-	reverse_proxy serverpod:8082
+	reverse_proxy {$SERVERPOD_HOST:serverpod}:8082
 }
 http://api.localhost {
-	reverse_proxy serverpod:8080
+	reverse_proxy {$SERVERPOD_HOST:serverpod}:8080
 }
 http://insights.localhost {
-	reverse_proxy serverpod:8081
+	reverse_proxy {$SERVERPOD_HOST:serverpod}:8081
 }
 
 # MinIO S3 API. Console stays on :9001 direct (dev only, never prod).
