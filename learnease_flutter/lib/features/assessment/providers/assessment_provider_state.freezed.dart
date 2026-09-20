@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$AssessmentProviderState {
 
- bool get loading; String? get error; TakeHomeDetail? get detail; TakeHomeSubmission? get submission; CycleProgress? get progress;
+ bool get loading; String? get error; TakeHomeDetail? get detail; TakeHomeSubmission? get submission; CycleProgress? get progress; String? get selectedTakeHomeId;
 /// Create a copy of AssessmentProviderState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -25,16 +25,16 @@ $AssessmentProviderStateCopyWith<AssessmentProviderState> get copyWith => _$Asse
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AssessmentProviderState&&(identical(other.loading, loading) || other.loading == loading)&&(identical(other.error, error) || other.error == error)&&(identical(other.detail, detail) || other.detail == detail)&&(identical(other.submission, submission) || other.submission == submission)&&(identical(other.progress, progress) || other.progress == progress));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AssessmentProviderState&&(identical(other.loading, loading) || other.loading == loading)&&(identical(other.error, error) || other.error == error)&&(identical(other.detail, detail) || other.detail == detail)&&(identical(other.submission, submission) || other.submission == submission)&&(identical(other.progress, progress) || other.progress == progress)&&(identical(other.selectedTakeHomeId, selectedTakeHomeId) || other.selectedTakeHomeId == selectedTakeHomeId));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,loading,error,detail,submission,progress);
+int get hashCode => Object.hash(runtimeType,loading,error,detail,submission,progress,selectedTakeHomeId);
 
 @override
 String toString() {
-  return 'AssessmentProviderState(loading: $loading, error: $error, detail: $detail, submission: $submission, progress: $progress)';
+  return 'AssessmentProviderState(loading: $loading, error: $error, detail: $detail, submission: $submission, progress: $progress, selectedTakeHomeId: $selectedTakeHomeId)';
 }
 
 
@@ -45,7 +45,7 @@ abstract mixin class $AssessmentProviderStateCopyWith<$Res>  {
   factory $AssessmentProviderStateCopyWith(AssessmentProviderState value, $Res Function(AssessmentProviderState) _then) = _$AssessmentProviderStateCopyWithImpl;
 @useResult
 $Res call({
- bool loading, String? error, TakeHomeDetail? detail, TakeHomeSubmission? submission, CycleProgress? progress
+ bool loading, String? error, TakeHomeDetail? detail, TakeHomeSubmission? submission, CycleProgress? progress, String? selectedTakeHomeId
 });
 
 
@@ -62,14 +62,15 @@ class _$AssessmentProviderStateCopyWithImpl<$Res>
 
 /// Create a copy of AssessmentProviderState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? loading = null,Object? error = freezed,Object? detail = freezed,Object? submission = freezed,Object? progress = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? loading = null,Object? error = freezed,Object? detail = freezed,Object? submission = freezed,Object? progress = freezed,Object? selectedTakeHomeId = freezed,}) {
   return _then(_self.copyWith(
 loading: null == loading ? _self.loading : loading // ignore: cast_nullable_to_non_nullable
 as bool,error: freezed == error ? _self.error : error // ignore: cast_nullable_to_non_nullable
 as String?,detail: freezed == detail ? _self.detail : detail // ignore: cast_nullable_to_non_nullable
 as TakeHomeDetail?,submission: freezed == submission ? _self.submission : submission // ignore: cast_nullable_to_non_nullable
 as TakeHomeSubmission?,progress: freezed == progress ? _self.progress : progress // ignore: cast_nullable_to_non_nullable
-as CycleProgress?,
+as CycleProgress?,selectedTakeHomeId: freezed == selectedTakeHomeId ? _self.selectedTakeHomeId : selectedTakeHomeId // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 
@@ -154,10 +155,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool loading,  String? error,  TakeHomeDetail? detail,  TakeHomeSubmission? submission,  CycleProgress? progress)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool loading,  String? error,  TakeHomeDetail? detail,  TakeHomeSubmission? submission,  CycleProgress? progress,  String? selectedTakeHomeId)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _AssessmentProviderState() when $default != null:
-return $default(_that.loading,_that.error,_that.detail,_that.submission,_that.progress);case _:
+return $default(_that.loading,_that.error,_that.detail,_that.submission,_that.progress,_that.selectedTakeHomeId);case _:
   return orElse();
 
 }
@@ -175,10 +176,10 @@ return $default(_that.loading,_that.error,_that.detail,_that.submission,_that.pr
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool loading,  String? error,  TakeHomeDetail? detail,  TakeHomeSubmission? submission,  CycleProgress? progress)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool loading,  String? error,  TakeHomeDetail? detail,  TakeHomeSubmission? submission,  CycleProgress? progress,  String? selectedTakeHomeId)  $default,) {final _that = this;
 switch (_that) {
 case _AssessmentProviderState():
-return $default(_that.loading,_that.error,_that.detail,_that.submission,_that.progress);case _:
+return $default(_that.loading,_that.error,_that.detail,_that.submission,_that.progress,_that.selectedTakeHomeId);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -195,10 +196,10 @@ return $default(_that.loading,_that.error,_that.detail,_that.submission,_that.pr
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool loading,  String? error,  TakeHomeDetail? detail,  TakeHomeSubmission? submission,  CycleProgress? progress)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool loading,  String? error,  TakeHomeDetail? detail,  TakeHomeSubmission? submission,  CycleProgress? progress,  String? selectedTakeHomeId)?  $default,) {final _that = this;
 switch (_that) {
 case _AssessmentProviderState() when $default != null:
-return $default(_that.loading,_that.error,_that.detail,_that.submission,_that.progress);case _:
+return $default(_that.loading,_that.error,_that.detail,_that.submission,_that.progress,_that.selectedTakeHomeId);case _:
   return null;
 
 }
@@ -210,7 +211,7 @@ return $default(_that.loading,_that.error,_that.detail,_that.submission,_that.pr
 
 
 class _AssessmentProviderState implements AssessmentProviderState {
-  const _AssessmentProviderState({this.loading = false, this.error, this.detail, this.submission, this.progress});
+  const _AssessmentProviderState({this.loading = false, this.error, this.detail, this.submission, this.progress, this.selectedTakeHomeId});
   
 
 @override@JsonKey() final  bool loading;
@@ -218,6 +219,7 @@ class _AssessmentProviderState implements AssessmentProviderState {
 @override final  TakeHomeDetail? detail;
 @override final  TakeHomeSubmission? submission;
 @override final  CycleProgress? progress;
+@override final  String? selectedTakeHomeId;
 
 /// Create a copy of AssessmentProviderState
 /// with the given fields replaced by the non-null parameter values.
@@ -229,16 +231,16 @@ _$AssessmentProviderStateCopyWith<_AssessmentProviderState> get copyWith => __$A
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AssessmentProviderState&&(identical(other.loading, loading) || other.loading == loading)&&(identical(other.error, error) || other.error == error)&&(identical(other.detail, detail) || other.detail == detail)&&(identical(other.submission, submission) || other.submission == submission)&&(identical(other.progress, progress) || other.progress == progress));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AssessmentProviderState&&(identical(other.loading, loading) || other.loading == loading)&&(identical(other.error, error) || other.error == error)&&(identical(other.detail, detail) || other.detail == detail)&&(identical(other.submission, submission) || other.submission == submission)&&(identical(other.progress, progress) || other.progress == progress)&&(identical(other.selectedTakeHomeId, selectedTakeHomeId) || other.selectedTakeHomeId == selectedTakeHomeId));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,loading,error,detail,submission,progress);
+int get hashCode => Object.hash(runtimeType,loading,error,detail,submission,progress,selectedTakeHomeId);
 
 @override
 String toString() {
-  return 'AssessmentProviderState(loading: $loading, error: $error, detail: $detail, submission: $submission, progress: $progress)';
+  return 'AssessmentProviderState(loading: $loading, error: $error, detail: $detail, submission: $submission, progress: $progress, selectedTakeHomeId: $selectedTakeHomeId)';
 }
 
 
@@ -249,7 +251,7 @@ abstract mixin class _$AssessmentProviderStateCopyWith<$Res> implements $Assessm
   factory _$AssessmentProviderStateCopyWith(_AssessmentProviderState value, $Res Function(_AssessmentProviderState) _then) = __$AssessmentProviderStateCopyWithImpl;
 @override @useResult
 $Res call({
- bool loading, String? error, TakeHomeDetail? detail, TakeHomeSubmission? submission, CycleProgress? progress
+ bool loading, String? error, TakeHomeDetail? detail, TakeHomeSubmission? submission, CycleProgress? progress, String? selectedTakeHomeId
 });
 
 
@@ -266,14 +268,15 @@ class __$AssessmentProviderStateCopyWithImpl<$Res>
 
 /// Create a copy of AssessmentProviderState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? loading = null,Object? error = freezed,Object? detail = freezed,Object? submission = freezed,Object? progress = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? loading = null,Object? error = freezed,Object? detail = freezed,Object? submission = freezed,Object? progress = freezed,Object? selectedTakeHomeId = freezed,}) {
   return _then(_AssessmentProviderState(
 loading: null == loading ? _self.loading : loading // ignore: cast_nullable_to_non_nullable
 as bool,error: freezed == error ? _self.error : error // ignore: cast_nullable_to_non_nullable
 as String?,detail: freezed == detail ? _self.detail : detail // ignore: cast_nullable_to_non_nullable
 as TakeHomeDetail?,submission: freezed == submission ? _self.submission : submission // ignore: cast_nullable_to_non_nullable
 as TakeHomeSubmission?,progress: freezed == progress ? _self.progress : progress // ignore: cast_nullable_to_non_nullable
-as CycleProgress?,
+as CycleProgress?,selectedTakeHomeId: freezed == selectedTakeHomeId ? _self.selectedTakeHomeId : selectedTakeHomeId // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 

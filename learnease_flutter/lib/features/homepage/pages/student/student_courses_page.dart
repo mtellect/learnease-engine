@@ -7,7 +7,6 @@ import 'package:learnease_client/learnease_client.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../core/extensions/responsive_ext.dart';
-import '../../../../core/navigation/app_router.gr.dart';
 import '../../../../core/resources/app_colors.dart';
 import '../../../../core/resources/app_shadows.dart';
 import '../../../../core/resources/app_text_styles.dart';
@@ -31,7 +30,6 @@ class _StudentCoursesPageState extends State<StudentCoursesPage> {
   final _searchController = TextEditingController();
   final _scrollController = ScrollController();
   Timer? _debounce;
-
   @override
   void initState() {
     super.initState();
@@ -110,9 +108,11 @@ class _StudentCoursesPageState extends State<StudentCoursesPage> {
               const SizedBox(height: 20),
               _CycleBanner(
                 cycle: enrollment.childCycles.first,
-                onTap: () => context.router.push(
-                  CycleDetailRoute(cycleId: enrollment.childCycles.first.id),
-                ),
+                onTap: () {
+                  final id = enrollment.childCycles.first.id;
+                  context.read<EnrollmentProvider>().loadCycle(id);
+                  AutoTabsRouter.of(context).setActiveIndex(1);
+                },
               ),
             ],
             const SizedBox(height: 20),

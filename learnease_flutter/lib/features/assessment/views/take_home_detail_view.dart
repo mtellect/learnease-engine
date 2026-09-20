@@ -10,19 +10,29 @@ import '../../../core/widgets/cta_button.dart';
 import '../../../core/widgets/empty_state.dart';
 import '../providers/assessment_provider.dart';
 
-/// Student take-home detail: objective questions, submission, feedback
+/// Shared take-home detail UI: objective questions, submission, feedback
 /// (POC ch.7.1).
-@RoutePage()
-class TakeHomeDetailPage extends StatefulWidget {
+///
+/// Route-agnostic — rendered by [TakeHomeDetailPage] and nested under the
+/// student Homework tab, so the home nav stays visible.
+class TakeHomeDetailView extends StatefulWidget {
   final String takeHomeId;
 
-  const TakeHomeDetailPage({super.key, required this.takeHomeId});
+  /// Back handler. Defaults to popping the ambient router; the homework tab
+  /// passes a callback that returns to its list so the home nav stays put.
+  final VoidCallback? onBack;
+
+  const TakeHomeDetailView({
+    super.key,
+    required this.takeHomeId,
+    this.onBack,
+  });
 
   @override
-  State<TakeHomeDetailPage> createState() => _TakeHomeDetailPageState();
+  State<TakeHomeDetailView> createState() => _TakeHomeDetailViewState();
 }
 
-class _TakeHomeDetailPageState extends State<TakeHomeDetailPage> {
+class _TakeHomeDetailViewState extends State<TakeHomeDetailView> {
   List<int?> _answers = const [];
   bool _submitting = false;
 
@@ -53,75 +63,94 @@ class _TakeHomeDetailPageState extends State<TakeHomeDetailPage> {
     final provider = context.watch<AssessmentProvider>();
     final detail = provider.detail;
 
-    return Scaffold(
-      appBar: AppBar(title: const Text('Take-home')),
-      body: Builder(
-        builder: (context) {
-          if (provider.loading && detail == null) {
-            return const Center(child: CircularProgressIndicator());
-          }
-          if (detail == null) {
-            return EmptyState(
-              icon: Icons.error_outline,
-              title: 'Take-home unavailable',
-              message: provider.error ?? 'This take-home could not be loaded.',
-            );
-          }
-          final th = detail.takeHome;
-          final submission = provider.submission;
-          if (_answers.length != detail.questions.length) {
-            _answers = List<int?>.filled(detail.questions.length, null);
-          }
+    if (provider.loading && detail == null) {
+      return const Center(child: CircularProgressIndicator());
+    }
+    if (detail == null) {
+      return EmptyState(
+        icon: Icons.error_outline,
+        title: 'Take-home unavailable',
+        message: provider.error ?? 'This take-home could not be loaded.',
+      );
+    }
 
-          return ListView(
-            padding: const EdgeInsets.all(24),
-            children: [
-              Text(th.title, style: AppTextStyles.topBarTitle),
-              const SizedBox(height: 4),
-              Text(
-                '${th.subject} · due '
-                '${DateFormat('d MMM').format(th.dueDate)}',
-                style: AppTextStyles.tileMeta,
-              ),
-              const SizedBox(height: 20),
-              if (submission?.autoGrade != null)
-                _ResultBanner(grade: submission!.autoGrade!),
-              if (th.feedback != null) ...[
-                const SizedBox(height: 12),
-                _FeedbackCard(feedback: th.feedback!),
-              ],
-              const SizedBox(height: 8),
-              ...List.generate(detail.questions.length, (i) {
-                final q = detail.questions[i];
-                return Padding(
-                  padding: const EdgeInsets.only(bottom: 16),
-                  child: _QuestionCard(
-                    index: i + 1,
-                    question: q,
-                    selected: _answers[i],
-                    enabled: submission == null,
-                    onSelected: (v) => setState(() => _answers[i] = v),
-                  ),
-                );
-              }),
-              const SizedBox(height: 8),
-              if (submission == null)
-                LearneaseButton(
-                  label: 'Submit',
-                  isLoading: _submitting,
-                  isEnabled: !_answers.contains(null),
-                  onPressed: _answers.contains(null) ? null : _submit,
-                )
-              else
-                const EmptyState(
-                  icon: Icons.check_circle_outline,
-                  title: 'Submitted',
-                  message: 'Your answers are in. Nice work!',
-                ),
-            ],
+    final th = detail.takeHome;
+    final submission = provider.submission;
+    if (_answers.length != detail.questions.length) {
+      _answers = List<int?>.filled(detail.questions.length, null);
+    }
+
+    return ListView(
+      padding: const EdgeInsets.all(24),
+      children: [
+        _ViewHeader(title: 'Take-home', onBack: widget.onBack),
+        const SizedBox(height: 16),
+        Text(th.title, style: AppTextStyles.topBarTitle),
+        const SizedBox(height: 4),
+        Text(
+          '${th.subject} · due ${DateFormat('d MMM').format(th.dueDate)}',
+          style: AppTextStyles.tileMeta,
+        ),
+        const SizedBox(height: 20),
+        if (submission?.autoGrade != null)
+          _ResultBanner(grade: submission!.autoGrade!),
+        if (th.feedback != null) ...[
+          const SizedBox(height: 12),
+          _FeedbackCard(feedback: th.feedback!),
+        ],
+        const SizedBox(height: 8),
+        ...List.generate(detail.questions.length, (i) {
+          final q = detail.questions[i];
+          return Padding(
+            padding: const EdgeInsets.only(bottom: 16),
+            child: _QuestionCard(
+              index: i + 1,
+              question: q,
+              selected: _answers[i],
+              enabled: submission == null,
+              onSelected: (v) => setState(() => _answers[i] = v),
+            ),
           );
-        },
-      ),
+        }),
+        const SizedBox(height: 8),
+        if (submission == null)
+          LearneaseButton(
+            label: 'Submit',
+            isLoading: _submitting,
+            isEnabled: !_answers.contains(null),
+            onPressed: _answers.contains(null) ? null : _submit,
+          )
+        else
+          const EmptyState(
+            icon: Icons.check_circle_outline,
+            title: 'Submitted',
+            message: 'Your answers are in. Nice work!',
+          ),
+      ],
+    );
+  }
+}
+
+/// In-body header (back + title) so the view nests cleanly under the home
+/// shell without adding a second AppBar.
+class _ViewHeader extends StatelessWidget {
+  final String title;
+  final VoidCallback? onBack;
+
+  const _ViewHeader({required this.title, this.onBack});
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        IconButton(
+          onPressed: onBack ?? () => context.router.maybePop(),
+          icon: const Icon(Icons.arrow_back),
+          tooltip: 'Back',
+        ),
+        const SizedBox(width: 4),
+        Text(title, style: AppTextStyles.topBarTitle),
+      ],
     );
   }
 }
@@ -201,10 +230,7 @@ class _ResultBanner extends StatelessWidget {
         children: [
           const Icon(Icons.grade_outlined, color: AppColors.deepGreen),
           const SizedBox(width: 10),
-          Text(
-            'Auto-graded: $grade%',
-            style: AppTextStyles.tileTitle,
-          ),
+          Text('Auto-graded: $grade%', style: AppTextStyles.tileTitle),
         ],
       ),
     );
@@ -228,9 +254,7 @@ class _FeedbackCard extends StatelessWidget {
         children: [
           const Icon(Icons.rate_review_outlined, color: AppColors.deepGreen),
           const SizedBox(width: 10),
-          Expanded(
-            child: Text(feedback, style: AppTextStyles.body14),
-          ),
+          Expanded(child: Text(feedback, style: AppTextStyles.body14)),
         ],
       ),
     );

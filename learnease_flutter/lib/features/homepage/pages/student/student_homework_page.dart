@@ -5,7 +5,6 @@ import 'package:provider/provider.dart';
 
 import '../../../../core/extensions/date_ext.dart';
 import '../../../../core/extensions/responsive_ext.dart';
-import '../../../../core/navigation/app_router.gr.dart';
 import '../../../../core/widgets/empty_state.dart';
 import '../../../../core/widgets/filter_chips.dart';
 import '../../../../core/widgets/home/take_home_card.dart';
@@ -13,6 +12,7 @@ import '../../../../core/widgets/hover_lift.dart';
 import '../../../../core/widgets/load_error_views.dart';
 import '../../../../core/widgets/page_header.dart';
 import '../../../../core/widgets/section_label.dart';
+import '../../../assessment/providers/assessment_provider.dart';
 import '../../providers/student/student_home_provider.dart';
 
 @RoutePage()
@@ -25,7 +25,6 @@ class StudentHomeworkPage extends StatefulWidget {
 
 class _StudentHomeworkPageState extends State<StudentHomeworkPage> {
   final _scrollController = ScrollController();
-
   static const _bucketOrder = ['Overdue', 'Due soon', 'Later', 'Graded'];
 
   @override
@@ -130,9 +129,12 @@ class _StudentHomeworkPageState extends State<StudentHomeworkPage> {
                   child: HoverLift(
                     child: TakeHomeCard(
                       takeHome: th,
-                      onTap: () => context.router.push(
-                        TakeHomeDetailRoute(takeHomeId: th.id),
-                      ),
+                      onTap: () {
+                        context.read<AssessmentProvider>().selectTakeHome(
+                          th.id,
+                        );
+                        AutoTabsRouter.of(context).setActiveIndex(1);
+                      },
                     ),
                   ),
                 ),
@@ -148,9 +150,12 @@ class _StudentHomeworkPageState extends State<StudentHomeworkPage> {
                       child: HoverLift(
                         child: TakeHomeCard(
                           takeHome: th,
-                          onTap: () => context.router.push(
-                            TakeHomeDetailRoute(takeHomeId: th.id),
-                          ),
+                          onTap: () {
+                            context.read<AssessmentProvider>().selectTakeHome(
+                              th.id,
+                            );
+                            AutoTabsRouter.of(context).setActiveIndex(1);
+                          },
                         ),
                       ),
                     ),

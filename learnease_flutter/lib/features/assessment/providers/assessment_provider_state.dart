@@ -11,5 +11,6 @@ abstract class AssessmentProviderState with _$AssessmentProviderState {
     TakeHomeDetail? detail,
     TakeHomeSubmission? submission,
     CycleProgress? progress,
+    String? selectedTakeHomeId,
   }) = _AssessmentProviderState;
 }

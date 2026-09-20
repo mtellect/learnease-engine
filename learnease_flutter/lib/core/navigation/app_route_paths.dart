@@ -6,7 +6,9 @@ enum AppRoutePath {
   homeStudent('student'),
   homeStudentToday('today'),
   homeStudentCourses('courses'),
+  homeStudentCycle('cycle'),
   homeStudentHomework('homework'),
+  homeStudentTakeHome('take-home'),
   homeTutor('tutor'),
   homeTutorSchedule('schedule'),
   homeTutorClasses('classes'),
@@ -29,12 +31,9 @@ enum AppRoutePath {
   homeAdminPayments('payments'),
   homeAdminSettings('settings'),
 
-  // Cycles & enrollment
+  // Cycles & enrollment (root — funnel / cross-shell)
   enrollmentOffer('/offer/:offerId'),
   cycleDetail('/cycle/:cycleId'),
-
-  // Learning & assessment
-  takeHomeDetail('/take-home/:takeHomeId'),
 
   // Live class shell
   classSession('/class/:sessionId'),

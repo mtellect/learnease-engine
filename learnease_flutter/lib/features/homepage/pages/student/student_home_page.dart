@@ -41,8 +41,8 @@ class StudentHomePage extends StatelessWidget {
     return AutoTabsRouter(
       routes: const [
         StudentTodayRoute(),
-        StudentCoursesRoute(),
-        StudentHomeworkRoute(),
+        StudentCoursesShellRoute(),
+        StudentHomeworkShellRoute(),
         SettingsShellRoute(),
       ],
       builder: (context, child) {

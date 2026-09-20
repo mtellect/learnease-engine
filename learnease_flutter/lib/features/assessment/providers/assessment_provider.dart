@@ -19,6 +19,11 @@ class AssessmentProvider extends SafeValueNotifier<AssessmentProviderState> {
   TakeHomeDetail? get detail => value.detail;
   TakeHomeSubmission? get submission => value.submission;
   CycleProgress? get progress => value.progress;
+  String? get selectedTakeHomeId => value.selectedTakeHomeId;
+
+  /// Selects the take-home shown by the homework shell's detail tab.
+  void selectTakeHome(String id) =>
+      _update((s) => s.copyWith(selectedTakeHomeId: id));
 
   void _update(AssessmentProviderState Function(AssessmentProviderState) cb) =>
       update(cb);

@@ -5,7 +5,6 @@ import 'package:learnease_client/learnease_client.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../core/extensions/responsive_ext.dart';
-import '../../../../core/navigation/app_router.gr.dart';
 import '../../../../core/resources/app_colors.dart';
 import '../../../../core/resources/app_shadows.dart';
 import '../../../../core/resources/app_text_styles.dart';
@@ -15,6 +14,7 @@ import '../../../../core/widgets/hover_lift.dart';
 import '../../../../core/widgets/page_header.dart';
 import '../../../../core/widgets/stat_card.dart';
 import '../../../enrollment/providers/enrollment_provider.dart';
+import '../../../enrollment/views/cycle_detail_view.dart';
 
 @RoutePage()
 class AgentEnrollmentsPage extends StatefulWidget {
@@ -27,6 +27,10 @@ class AgentEnrollmentsPage extends StatefulWidget {
 class _AgentEnrollmentsPageState extends State<AgentEnrollmentsPage> {
   EnrollmentStatus? _filter;
 
+  /// When set, the tab shows the cycle detail in place of the list, so the
+  /// home nav (rail / bottom bar) stays visible.
+  String? _selectedCycleId;
+
   @override
   void initState() {
     super.initState();
@@ -37,6 +41,13 @@ class _AgentEnrollmentsPageState extends State<AgentEnrollmentsPage> {
 
   @override
   Widget build(BuildContext context) {
+    if (_selectedCycleId != null) {
+      return CycleDetailView(
+        cycleId: _selectedCycleId!,
+        onBack: () => setState(() => _selectedCycleId = null),
+      );
+    }
+
     final provider = context.watch<EnrollmentProvider>();
     final enrollments = provider.enrollments;
 
@@ -134,9 +145,7 @@ class _AgentEnrollmentsPageState extends State<AgentEnrollmentsPage> {
                   child: HoverLift(
                     child: _EnrollmentCard(
                       enrollment: e,
-                      onTap: () => context.router.push(
-                        CycleDetailRoute(cycleId: e.cycleId),
-                      ),
+                      onTap: () => setState(() => _selectedCycleId = e.cycleId),
                     ),
                   ),
                 ),

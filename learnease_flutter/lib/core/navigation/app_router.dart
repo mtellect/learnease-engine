@@ -28,13 +28,37 @@ class AppRouter extends RootStackRouter {
               path: AppRoutePath.homeStudentToday.path,
               initial: true,
             ),
+            // Courses tab: list + cycle detail (nested tabs, nav stays).
             TransitionRoute.fadeIn(
-              page: StudentCoursesRoute.page,
+              page: StudentCoursesShellRoute.page,
               path: AppRoutePath.homeStudentCourses.path,
+              children: [
+                TransitionRoute.fadeIn(
+                  page: StudentCoursesRoute.page,
+                  path: '',
+                  initial: true,
+                ),
+                TransitionRoute.fadeIn(
+                  page: CourseCycleDetailRoute.page,
+                  path: AppRoutePath.homeStudentCycle.path,
+                ),
+              ],
             ),
+            // Homework tab: list + take-home detail (nested tabs, nav stays).
             TransitionRoute.fadeIn(
-              page: StudentHomeworkRoute.page,
+              page: StudentHomeworkShellRoute.page,
               path: AppRoutePath.homeStudentHomework.path,
+              children: [
+                TransitionRoute.fadeIn(
+                  page: StudentHomeworkRoute.page,
+                  path: '',
+                  initial: true,
+                ),
+                TransitionRoute.fadeIn(
+                  page: StudentTakeHomeDetailRoute.page,
+                  path: AppRoutePath.homeStudentTakeHome.path,
+                ),
+              ],
             ),
             // Settings
             ...sharedSettingsRoutes,
@@ -179,11 +203,6 @@ class AppRouter extends RootStackRouter {
     TransitionRoute.fadeIn(
       page: CycleDetailRoute.page,
       path: AppRoutePath.cycleDetail.path,
-    ),
-    // Learning & assessment
-    TransitionRoute.fadeIn(
-      page: TakeHomeDetailRoute.page,
-      path: AppRoutePath.takeHomeDetail.path,
     ),
     // Tutor wizard shell + children
     TransitionRoute.fadeIn(
