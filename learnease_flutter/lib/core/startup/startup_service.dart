@@ -11,6 +11,10 @@ import 'package:learnease_flutter/features/authentication/services/authenticatio
 import 'package:learnease_flutter/features/authentication/providers/authentication_provider.dart';
 import 'package:learnease_flutter/features/enrollment/services/enrollment_service.dart';
 import 'package:learnease_flutter/features/enrollment/providers/enrollment_provider.dart';
+import 'package:learnease_flutter/features/assessment/services/assessment_service.dart';
+import 'package:learnease_flutter/features/assessment/providers/assessment_provider.dart';
+import 'package:learnease_flutter/features/rating/services/rating_service.dart';
+import 'package:learnease_flutter/features/rating/providers/rating_provider.dart';
 import 'package:learnease_flutter/features/tutor_management/services/tutor_management_service.dart';
 import 'package:learnease_flutter/features/tutor_management/providers/tutor_management_provider.dart';
 import 'package:learnease_flutter/features/homepage/services/home_service.dart';
@@ -116,6 +120,16 @@ class StartUpService implements IStartUpService {
         ),
       );
     }
+    if (!getIt.isRegistered<IAssessmentService>()) {
+      getIt.registerLazySingleton<IAssessmentService>(
+        () => AssessmentService(assessment: getIt<Client>().assessment),
+      );
+    }
+    if (!getIt.isRegistered<IRatingService>()) {
+      getIt.registerLazySingleton<IRatingService>(
+        () => RatingService(rating: getIt<Client>().rating),
+      );
+    }
   }
 
   @override
@@ -163,6 +177,16 @@ class StartUpService implements IStartUpService {
     if (!getIt.isRegistered<TutorManagementProvider>()) {
       getIt.registerLazySingleton<TutorManagementProvider>(
         () => TutorManagementProvider(getIt<ITutorManagementService>()),
+      );
+    }
+    if (!getIt.isRegistered<AssessmentProvider>()) {
+      getIt.registerLazySingleton<AssessmentProvider>(
+        () => AssessmentProvider(getIt<IAssessmentService>()),
+      );
+    }
+    if (!getIt.isRegistered<RatingProvider>()) {
+      getIt.registerLazySingleton<RatingProvider>(
+        () => RatingProvider(getIt<IRatingService>()),
       );
     }
     // RoomProvider is per-session (created by the whiteboard shell with its

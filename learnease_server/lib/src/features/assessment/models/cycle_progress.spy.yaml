@@ -1,0 +1,9 @@
+# Per-child cycle progress dashboard (POC ch.7.3 / 4.8).
+class: CycleProgress
+fields:
+  cycleId: String
+  sessionsDone: int
+  sessionsLeft: int
+  attendancePct: double
+  takeHomePct: double
+  averageGrade: double

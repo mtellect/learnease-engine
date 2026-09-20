@@ -2,6 +2,11 @@ agent:
   - listSubjects:
   - listTiers:
   - submitApplication:
+assessment:
+  - getTakeHomeDetail:
+  - submitTakeHome:
+  - gradeTakeHome:
+  - getCycleProgress:
 authentication:
   - authenticate:
   - getProfile:
@@ -44,6 +49,10 @@ live:
   - sessionInfo:
   - muteParticipant:
   - removeParticipant:
+rating:
+  - submitRating:
+  - getTutorRatings:
+  - getClassRatings:
 tutor:
   - listSubjects:
   - listSlots:

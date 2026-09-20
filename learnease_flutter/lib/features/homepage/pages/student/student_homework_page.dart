@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 
 import '../../../../core/extensions/date_ext.dart';
 import '../../../../core/extensions/responsive_ext.dart';
+import '../../../../core/navigation/app_router.gr.dart';
 import '../../../../core/widgets/empty_state.dart';
 import '../../../../core/widgets/filter_chips.dart';
 import '../../../../core/widgets/home/take_home_card.dart';
@@ -126,7 +127,14 @@ class _StudentHomeworkPageState extends State<StudentHomeworkPage> {
               ...homework.map(
                 (th) => Padding(
                   padding: const EdgeInsets.only(bottom: 10),
-                  child: HoverLift(child: TakeHomeCard(takeHome: th)),
+                  child: HoverLift(
+                    child: TakeHomeCard(
+                      takeHome: th,
+                      onTap: () => context.router.push(
+                        TakeHomeDetailRoute(takeHomeId: th.id),
+                      ),
+                    ),
+                  ),
                 ),
               )
             else
@@ -137,7 +145,14 @@ class _StudentHomeworkPageState extends State<StudentHomeworkPage> {
                   ...grouped[bucket]!.map(
                     (th) => Padding(
                       padding: const EdgeInsets.only(bottom: 10),
-                      child: HoverLift(child: TakeHomeCard(takeHome: th)),
+                      child: HoverLift(
+                        child: TakeHomeCard(
+                          takeHome: th,
+                          onTap: () => context.router.push(
+                            TakeHomeDetailRoute(takeHomeId: th.id),
+                          ),
+                        ),
+                      ),
                     ),
                   ),
                   const SizedBox(height: 20),

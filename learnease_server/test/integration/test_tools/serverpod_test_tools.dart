@@ -21,6 +21,12 @@ import 'package:learnease_server/src/generated/features/agent/models/agent_seat_
     as _ie0aq5qf;
 import 'package:learnease_server/src/generated/features/agent/models/agent_subject_option.dart'
     as _ivoi0h9n;
+import 'package:learnease_server/src/generated/features/assessment/models/cycle_progress.dart'
+    as _i0vm3t10;
+import 'package:learnease_server/src/generated/features/assessment/models/take_home_detail.dart'
+    as _i9x6k0oe;
+import 'package:learnease_server/src/generated/features/assessment/models/take_home_submission.dart'
+    as _ielydgwm;
 import 'package:learnease_server/src/generated/features/auth/models/login_request.dart'
     as _ifjnv8bs;
 import 'package:learnease_server/src/generated/features/auth/models/login_result.dart'
@@ -75,6 +81,10 @@ import 'package:learnease_server/src/generated/features/live/models/live_session
     as _ilrow3r3;
 import 'package:learnease_server/src/generated/features/live/models/live_session_token.dart'
     as _irj1jz8g;
+import 'package:learnease_server/src/generated/features/rating/models/rating.dart'
+    as _ilqgpq5q;
+import 'package:learnease_server/src/generated/features/rating/models/rating_summary.dart'
+    as _iifnrqlj;
 import 'package:learnease_server/src/generated/features/tutor/models/tutor_application_request.dart'
     as _ilqyezys;
 import 'package:learnease_server/src/generated/features/tutor/models/tutor_application_result.dart'
@@ -225,6 +235,8 @@ void withServerpod(
 class TestEndpoints {
   late final _AgentEndpoint agent;
 
+  late final _AssessmentEndpoint assessment;
+
   late final _AuthenticationEndpoint authentication;
 
   late final _DemoEndpoint demo;
@@ -234,6 +246,8 @@ class TestEndpoints {
   late final _HomeEndpoint home;
 
   late final _LiveEndpoint live;
+
+  late final _RatingEndpoint rating;
 
   late final _TutorEndpoint tutor;
 
@@ -250,6 +264,10 @@ class _InternalTestEndpoints extends TestEndpoints
     _is.EndpointDispatch endpoints,
   ) {
     agent = _AgentEndpoint(
+      endpoints,
+      serializationManager,
+    );
+    assessment = _AssessmentEndpoint(
       endpoints,
       serializationManager,
     );
@@ -270,6 +288,10 @@ class _InternalTestEndpoints extends TestEndpoints
       serializationManager,
     );
     live = _LiveEndpoint(
+      endpoints,
+      serializationManager,
+    );
+    rating = _RatingEndpoint(
       endpoints,
       serializationManager,
     );
@@ -382,6 +404,153 @@ class _AgentEndpoint {
                   _localCallContext.arguments,
                 )
                 as _ida.Future<_io9610xg.AgentApplicationResult>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+}
+
+class _AssessmentEndpoint {
+  _AssessmentEndpoint(
+    this._endpointDispatch,
+    this._serializationManager,
+  );
+
+  final _is.EndpointDispatch _endpointDispatch;
+
+  final _is.SerializationManager _serializationManager;
+
+  _ida.Future<_i9x6k0oe.TakeHomeDetail> getTakeHomeDetail(
+    _ist.TestSessionBuilder sessionBuilder,
+    String takeHomeId,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'assessment',
+            method: 'getTakeHomeDetail',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'assessment',
+          methodName: 'getTakeHomeDetail',
+          parameters: _ist.testObjectToJson({'takeHomeId': takeHomeId}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_i9x6k0oe.TakeHomeDetail>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_ielydgwm.TakeHomeSubmission> submitTakeHome(
+    _ist.TestSessionBuilder sessionBuilder,
+    String takeHomeId,
+    List<int> answers,
+    String? uploadRef,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'assessment',
+            method: 'submitTakeHome',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'assessment',
+          methodName: 'submitTakeHome',
+          parameters: _ist.testObjectToJson({
+            'takeHomeId': takeHomeId,
+            'answers': answers,
+            'uploadRef': uploadRef,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_ielydgwm.TakeHomeSubmission>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_i3r5e79s.TakeHome> gradeTakeHome(
+    _ist.TestSessionBuilder sessionBuilder,
+    String takeHomeId,
+    int grade,
+    String feedback,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'assessment',
+            method: 'gradeTakeHome',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'assessment',
+          methodName: 'gradeTakeHome',
+          parameters: _ist.testObjectToJson({
+            'takeHomeId': takeHomeId,
+            'grade': grade,
+            'feedback': feedback,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_i3r5e79s.TakeHome>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_i0vm3t10.CycleProgress> getCycleProgress(
+    _ist.TestSessionBuilder sessionBuilder,
+    String cycleId,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'assessment',
+            method: 'getCycleProgress',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'assessment',
+          methodName: 'getCycleProgress',
+          parameters: _ist.testObjectToJson({'cycleId': cycleId}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_i0vm3t10.CycleProgress>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();
@@ -1663,6 +1832,110 @@ class _LiveEndpoint {
                   _localCallContext.arguments,
                 )
                 as _ida.Future<bool>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+}
+
+class _RatingEndpoint {
+  _RatingEndpoint(
+    this._endpointDispatch,
+    this._serializationManager,
+  );
+
+  final _is.EndpointDispatch _endpointDispatch;
+
+  final _is.SerializationManager _serializationManager;
+
+  _ida.Future<_ilqgpq5q.Rating> submitRating(
+    _ist.TestSessionBuilder sessionBuilder,
+    _ilqgpq5q.Rating rating,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'rating',
+            method: 'submitRating',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'rating',
+          methodName: 'submitRating',
+          parameters: _ist.testObjectToJson({'rating': rating}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_ilqgpq5q.Rating>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_iifnrqlj.RatingSummary> getTutorRatings(
+    _ist.TestSessionBuilder sessionBuilder,
+    String tutorId,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'rating',
+            method: 'getTutorRatings',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'rating',
+          methodName: 'getTutorRatings',
+          parameters: _ist.testObjectToJson({'tutorId': tutorId}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_iifnrqlj.RatingSummary>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_iifnrqlj.RatingSummary> getClassRatings(
+    _ist.TestSessionBuilder sessionBuilder,
+    String sessionId,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'rating',
+            method: 'getClassRatings',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'rating',
+          methodName: 'getClassRatings',
+          parameters: _ist.testObjectToJson({'sessionId': sessionId}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_iifnrqlj.RatingSummary>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();

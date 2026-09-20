@@ -1,0 +1,10 @@
+# A student's take-home submission; objective answers auto-grade (ch.7.1).
+class: TakeHomeSubmission
+fields:
+  id: String
+  takeHomeId: String
+  answers: List<int>
+  uploadRef: String?
+  autoGrade: int?
+  late: bool
+  submittedAt: DateTime

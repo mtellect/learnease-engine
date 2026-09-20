@@ -1,0 +1,5 @@
+# What is being rated: a single class or a whole cycle (POC ch.7.2).
+enum: RatingTarget
+values:
+  - classSession
+  - cycle

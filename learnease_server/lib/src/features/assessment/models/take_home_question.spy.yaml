@@ -1,0 +1,6 @@
+# An objective question (a/b/c/d/e) on a take-home (POC ch.7.1).
+class: TakeHomeQuestion
+fields:
+  id: String
+  prompt: String
+  options: List<String>

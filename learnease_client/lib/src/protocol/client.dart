@@ -20,6 +20,12 @@ import 'package:learnease_client/src/protocol/features/agent/models/agent_seat_t
     as _i9mj8qr7;
 import 'package:learnease_client/src/protocol/features/agent/models/agent_subject_option.dart'
     as _ivjldbjn;
+import 'package:learnease_client/src/protocol/features/assessment/models/cycle_progress.dart'
+    as _is4pdmas;
+import 'package:learnease_client/src/protocol/features/assessment/models/take_home_detail.dart'
+    as _i212g5xu;
+import 'package:learnease_client/src/protocol/features/assessment/models/take_home_submission.dart'
+    as _i54zhhyf;
 import 'package:learnease_client/src/protocol/features/auth/models/login_request.dart'
     as _i63plte6;
 import 'package:learnease_client/src/protocol/features/auth/models/login_result.dart'
@@ -74,6 +80,10 @@ import 'package:learnease_client/src/protocol/features/live/models/live_session_
     as _i8xbetcq;
 import 'package:learnease_client/src/protocol/features/live/models/live_session_token.dart'
     as _itxt62m3;
+import 'package:learnease_client/src/protocol/features/rating/models/rating.dart'
+    as _ijobd2zu;
+import 'package:learnease_client/src/protocol/features/rating/models/rating_summary.dart'
+    as _ik7bwwej;
 import 'package:learnease_client/src/protocol/features/tutor/models/tutor_application_request.dart'
     as _i23fx91q;
 import 'package:learnease_client/src/protocol/features/tutor/models/tutor_application_result.dart'
@@ -127,6 +137,61 @@ class EndpointAgent extends _isc.EndpointRef {
     'submitApplication',
     {'request': request},
   );
+}
+
+/// Take-home work and the cycle progress dashboard.
+/// {@category Endpoint}
+class EndpointAssessment extends _isc.EndpointRef {
+  EndpointAssessment(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'assessment';
+
+  /// A take-home with its objective questions and any submission (7.1).
+  _ida.Future<_i212g5xu.TakeHomeDetail> getTakeHomeDetail(String takeHomeId) =>
+      caller.callServerEndpoint<_i212g5xu.TakeHomeDetail>(
+        'assessment',
+        'getTakeHomeDetail',
+        {'takeHomeId': takeHomeId},
+      );
+
+  /// Submits a take-home; objective answers auto-grade, LATE is derived (7.1).
+  _ida.Future<_i54zhhyf.TakeHomeSubmission> submitTakeHome(
+    String takeHomeId,
+    List<int> answers,
+    String? uploadRef,
+  ) => caller.callServerEndpoint<_i54zhhyf.TakeHomeSubmission>(
+    'assessment',
+    'submitTakeHome',
+    {
+      'takeHomeId': takeHomeId,
+      'answers': answers,
+      'uploadRef': uploadRef,
+    },
+  );
+
+  /// Tutor grades a theory take-home at their discretion (7.1).
+  _ida.Future<_i3b2rg3n.TakeHome> gradeTakeHome(
+    String takeHomeId,
+    int grade,
+    String feedback,
+  ) => caller.callServerEndpoint<_i3b2rg3n.TakeHome>(
+    'assessment',
+    'gradeTakeHome',
+    {
+      'takeHomeId': takeHomeId,
+      'grade': grade,
+      'feedback': feedback,
+    },
+  );
+
+  /// Cycle dashboard: sessions, attendance %, take-home %, grades (7.3).
+  _ida.Future<_is4pdmas.CycleProgress> getCycleProgress(String cycleId) =>
+      caller.callServerEndpoint<_is4pdmas.CycleProgress>(
+        'assessment',
+        'getCycleProgress',
+        {'cycleId': cycleId},
+      );
 }
 
 /// {@category Endpoint}
@@ -563,6 +628,39 @@ class EndpointLive extends _isc.EndpointRef {
   );
 }
 
+/// Class and cycle ratings: submit + aggregates (raters hidden).
+/// {@category Endpoint}
+class EndpointRating extends _isc.EndpointRef {
+  EndpointRating(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'rating';
+
+  /// Records a class or cycle rating.
+  _ida.Future<_ijobd2zu.Rating> submitRating(_ijobd2zu.Rating rating) =>
+      caller.callServerEndpoint<_ijobd2zu.Rating>(
+        'rating',
+        'submitRating',
+        {'rating': rating},
+      );
+
+  /// Aggregate of a tutor's ratings (feeds assignment ranking).
+  _ida.Future<_ik7bwwej.RatingSummary> getTutorRatings(String tutorId) =>
+      caller.callServerEndpoint<_ik7bwwej.RatingSummary>(
+        'rating',
+        'getTutorRatings',
+        {'tutorId': tutorId},
+      );
+
+  /// Aggregate of ratings for one class session.
+  _ida.Future<_ik7bwwej.RatingSummary> getClassRatings(String sessionId) =>
+      caller.callServerEndpoint<_ik7bwwej.RatingSummary>(
+        'rating',
+        'getClassRatings',
+        {'sessionId': sessionId},
+      );
+}
+
 /// Tutor join flow: subjects, availability, application submission.
 /// {@category Endpoint}
 class EndpointTutor extends _isc.EndpointRef {
@@ -737,17 +835,21 @@ class Client extends _isc.ServerpodClientShared {
          httpClientOverride: httpClientOverride,
        ) {
     agent = EndpointAgent(this);
+    assessment = EndpointAssessment(this);
     authentication = EndpointAuthentication(this);
     demo = EndpointDemo(this);
     enrollment = EndpointEnrollment(this);
     home = EndpointHome(this);
     live = EndpointLive(this);
+    rating = EndpointRating(this);
     tutor = EndpointTutor(this);
     tutorManagement = EndpointTutorManagement(this);
     greeting = EndpointGreeting(this);
   }
 
   late final EndpointAgent agent;
+
+  late final EndpointAssessment assessment;
 
   late final EndpointAuthentication authentication;
 
@@ -759,6 +861,8 @@ class Client extends _isc.ServerpodClientShared {
 
   late final EndpointLive live;
 
+  late final EndpointRating rating;
+
   late final EndpointTutor tutor;
 
   late final EndpointTutorManagement tutorManagement;
@@ -768,11 +872,13 @@ class Client extends _isc.ServerpodClientShared {
   @override
   Map<String, _isc.EndpointRef> get endpointRefLookup => {
     'agent': agent,
+    'assessment': assessment,
     'authentication': authentication,
     'demo': demo,
     'enrollment': enrollment,
     'home': home,
     'live': live,
+    'rating': rating,
     'tutor': tutor,
     'tutorManagement': tutorManagement,
     'greeting': greeting,

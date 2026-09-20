@@ -66,6 +66,10 @@ class AppRouter extends RootStackRouter {
               page: TutorStudentsRoute.page,
               path: AppRoutePath.homeTutorStudents.path,
             ),
+            TransitionRoute.fadeIn(
+              page: TutorGradingRoute.page,
+              path: AppRoutePath.homeTutorGrading.path,
+            ),
             // Settings
             ...sharedSettingsRoutes,
           ],
@@ -175,6 +179,11 @@ class AppRouter extends RootStackRouter {
     TransitionRoute.fadeIn(
       page: CycleDetailRoute.page,
       path: AppRoutePath.cycleDetail.path,
+    ),
+    // Learning & assessment
+    TransitionRoute.fadeIn(
+      page: TakeHomeDetailRoute.page,
+      path: AppRoutePath.takeHomeDetail.path,
     ),
     // Tutor wizard shell + children
     TransitionRoute.fadeIn(

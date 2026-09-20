@@ -18,15 +18,19 @@ import 'package:learnease_server/src/generated/features/enrollment/models/resche
     as _i0jl8fap;
 import 'package:learnease_server/src/generated/features/live/models/live_join_request.dart'
     as _iagjd8us;
+import 'package:learnease_server/src/generated/features/rating/models/rating.dart'
+    as _ilqgpq5q;
 import 'package:learnease_server/src/generated/features/tutor/models/tutor_application_request.dart'
     as _ilqyezys;
 import 'package:serverpod/serverpod.dart' as _is;
 import '../features/agent/endpoints/agent_endpoint.dart' as _inr20sn6;
+import '../features/assessment/endpoints/assessment_endpoint.dart' as _i7h3gbdc;
 import '../features/auth/endpoints/authentication_endpoint.dart' as _i3vhwbq3;
 import '../features/demo/endpoints/demo_endpoint.dart' as _i4m24q7n;
 import '../features/enrollment/endpoints/enrollment_endpoint.dart' as _i1u3wd5m;
 import '../features/home/endpoints/home_endpoint.dart' as _i0mdzs76;
 import '../features/live/endpoints/live_endpoint.dart' as _ik6zlz2e;
+import '../features/rating/endpoints/rating_endpoint.dart' as _ilgc4sw1;
 import '../features/tutor/endpoints/tutor_endpoint.dart' as _i01o0ssn;
 import '../features/tutor_management/endpoints/tutor_management_endpoint.dart'
     as _it1l8w8c;
@@ -40,6 +44,12 @@ class Endpoints extends _is.EndpointDispatch {
         ..initialize(
           server,
           'agent',
+          null,
+        ),
+      'assessment': _i7h3gbdc.AssessmentEndpoint()
+        ..initialize(
+          server,
+          'assessment',
           null,
         ),
       'authentication': _i3vhwbq3.AuthenticationEndpoint()
@@ -70,6 +80,12 @@ class Endpoints extends _is.EndpointDispatch {
         ..initialize(
           server,
           'live',
+          null,
+        ),
+      'rating': _ilgc4sw1.RatingEndpoint()
+        ..initialize(
+          server,
+          'rating',
           null,
         ),
       'tutor': _i01o0ssn.TutorEndpoint()
@@ -133,6 +149,116 @@ class Endpoints extends _is.EndpointDispatch {
                     session,
                     params['request'],
                   ),
+        ),
+      },
+    );
+    connectors['assessment'] = _is.EndpointConnector(
+      name: 'assessment',
+      endpoint: endpoints['assessment']!,
+      methodConnectors: {
+        'getTakeHomeDetail': _is.MethodConnector(
+          name: 'getTakeHomeDetail',
+          params: {
+            'takeHomeId': _is.ParameterDescription(
+              name: 'takeHomeId',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['assessment'] as _i7h3gbdc.AssessmentEndpoint)
+                      .getTakeHomeDetail(
+                        session,
+                        params['takeHomeId'],
+                      ),
+        ),
+        'submitTakeHome': _is.MethodConnector(
+          name: 'submitTakeHome',
+          params: {
+            'takeHomeId': _is.ParameterDescription(
+              name: 'takeHomeId',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'answers': _is.ParameterDescription(
+              name: 'answers',
+              type: _is.getType<List<int>>(),
+              nullable: false,
+            ),
+            'uploadRef': _is.ParameterDescription(
+              name: 'uploadRef',
+              type: _is.getType<String?>(),
+              nullable: true,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['assessment'] as _i7h3gbdc.AssessmentEndpoint)
+                      .submitTakeHome(
+                        session,
+                        params['takeHomeId'],
+                        params['answers'],
+                        params['uploadRef'],
+                      ),
+        ),
+        'gradeTakeHome': _is.MethodConnector(
+          name: 'gradeTakeHome',
+          params: {
+            'takeHomeId': _is.ParameterDescription(
+              name: 'takeHomeId',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'grade': _is.ParameterDescription(
+              name: 'grade',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'feedback': _is.ParameterDescription(
+              name: 'feedback',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['assessment'] as _i7h3gbdc.AssessmentEndpoint)
+                      .gradeTakeHome(
+                        session,
+                        params['takeHomeId'],
+                        params['grade'],
+                        params['feedback'],
+                      ),
+        ),
+        'getCycleProgress': _is.MethodConnector(
+          name: 'getCycleProgress',
+          params: {
+            'cycleId': _is.ParameterDescription(
+              name: 'cycleId',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['assessment'] as _i7h3gbdc.AssessmentEndpoint)
+                      .getCycleProgress(
+                        session,
+                        params['cycleId'],
+                      ),
         ),
       },
     );
@@ -1006,6 +1132,69 @@ class Endpoints extends _is.EndpointDispatch {
                     session,
                     params['roomName'],
                     params['identity'],
+                  ),
+        ),
+      },
+    );
+    connectors['rating'] = _is.EndpointConnector(
+      name: 'rating',
+      endpoint: endpoints['rating']!,
+      methodConnectors: {
+        'submitRating': _is.MethodConnector(
+          name: 'submitRating',
+          params: {
+            'rating': _is.ParameterDescription(
+              name: 'rating',
+              type: _is.getType<_ilqgpq5q.Rating>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['rating'] as _ilgc4sw1.RatingEndpoint)
+                  .submitRating(
+                    session,
+                    params['rating'],
+                  ),
+        ),
+        'getTutorRatings': _is.MethodConnector(
+          name: 'getTutorRatings',
+          params: {
+            'tutorId': _is.ParameterDescription(
+              name: 'tutorId',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['rating'] as _ilgc4sw1.RatingEndpoint)
+                  .getTutorRatings(
+                    session,
+                    params['tutorId'],
+                  ),
+        ),
+        'getClassRatings': _is.MethodConnector(
+          name: 'getClassRatings',
+          params: {
+            'sessionId': _is.ParameterDescription(
+              name: 'sessionId',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['rating'] as _ilgc4sw1.RatingEndpoint)
+                  .getClassRatings(
+                    session,
+                    params['sessionId'],
                   ),
         ),
       },

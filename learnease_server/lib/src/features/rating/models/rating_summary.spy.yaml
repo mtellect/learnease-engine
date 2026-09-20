@@ -1,0 +1,7 @@
+# Aggregate ratings (raters hidden) (POC ch.7.2).
+# [distribution] holds 5 buckets, index 0 = 1 star ... index 4 = 5 stars.
+class: RatingSummary
+fields:
+  average: double
+  count: int
+  distribution: List<int>

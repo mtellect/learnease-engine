@@ -47,6 +47,10 @@ import 'features/agent/models/agent_application_request.dart' as _ixkygguu;
 import 'features/agent/models/agent_application_result.dart' as _i8blkfv7;
 import 'features/agent/models/agent_seat_tier.dart' as _iew8oidq;
 import 'features/agent/models/agent_subject_option.dart' as _i296sf7p;
+import 'features/assessment/models/cycle_progress.dart' as _iax7f0cx;
+import 'features/assessment/models/take_home_detail.dart' as _i0jqk96y;
+import 'features/assessment/models/take_home_question.dart' as _i58omcvk;
+import 'features/assessment/models/take_home_submission.dart' as _icx3inmw;
 import 'features/auth/models/login_request.dart' as _i95g2jxx;
 import 'features/auth/models/login_result.dart' as _inaxhzv8;
 import 'features/auth/models/user_profile.dart' as _ismk73gt;
@@ -94,6 +98,9 @@ import 'features/live/models/live_join_request.dart' as _iss4t8tq;
 import 'features/live/models/live_participant.dart' as _iazptsjq;
 import 'features/live/models/live_session_info.dart' as _iih2g80c;
 import 'features/live/models/live_session_token.dart' as _if466re2;
+import 'features/rating/models/rating.dart' as _i4kg7j8t;
+import 'features/rating/models/rating_summary.dart' as _ii1hncgn;
+import 'features/rating/models/rating_target.dart' as _iqsem742;
 import 'features/tutor/models/tutor_application_request.dart' as _i53im2ri;
 import 'features/tutor/models/tutor_application_result.dart' as _i5tole5j;
 import 'features/tutor/models/tutor_slot_option.dart' as _i3tfg0sf;
@@ -113,6 +120,10 @@ export 'features/agent/models/agent_application_request.dart';
 export 'features/agent/models/agent_application_result.dart';
 export 'features/agent/models/agent_seat_tier.dart';
 export 'features/agent/models/agent_subject_option.dart';
+export 'features/assessment/models/cycle_progress.dart';
+export 'features/assessment/models/take_home_detail.dart';
+export 'features/assessment/models/take_home_question.dart';
+export 'features/assessment/models/take_home_submission.dart';
 export 'features/auth/models/login_request.dart';
 export 'features/auth/models/login_result.dart';
 export 'features/auth/models/user_profile.dart';
@@ -160,6 +171,9 @@ export 'features/live/models/live_join_request.dart';
 export 'features/live/models/live_participant.dart';
 export 'features/live/models/live_session_info.dart';
 export 'features/live/models/live_session_token.dart';
+export 'features/rating/models/rating.dart';
+export 'features/rating/models/rating_summary.dart';
+export 'features/rating/models/rating_target.dart';
 export 'features/tutor/models/tutor_application_request.dart';
 export 'features/tutor/models/tutor_application_result.dart';
 export 'features/tutor/models/tutor_slot_option.dart';
@@ -224,6 +238,18 @@ class Protocol extends _is.DatabaseSerializationManager {
     }
     if (t == _i296sf7p.AgentSubjectOption) {
       return _i296sf7p.AgentSubjectOption.fromJson(data) as T;
+    }
+    if (t == _iax7f0cx.CycleProgress) {
+      return _iax7f0cx.CycleProgress.fromJson(data) as T;
+    }
+    if (t == _i0jqk96y.TakeHomeDetail) {
+      return _i0jqk96y.TakeHomeDetail.fromJson(data) as T;
+    }
+    if (t == _i58omcvk.TakeHomeQuestion) {
+      return _i58omcvk.TakeHomeQuestion.fromJson(data) as T;
+    }
+    if (t == _icx3inmw.TakeHomeSubmission) {
+      return _icx3inmw.TakeHomeSubmission.fromJson(data) as T;
     }
     if (t == _i95g2jxx.LoginRequest) {
       return _i95g2jxx.LoginRequest.fromJson(data) as T;
@@ -366,6 +392,15 @@ class Protocol extends _is.DatabaseSerializationManager {
     if (t == _if466re2.LiveSessionToken) {
       return _if466re2.LiveSessionToken.fromJson(data) as T;
     }
+    if (t == _i4kg7j8t.Rating) {
+      return _i4kg7j8t.Rating.fromJson(data) as T;
+    }
+    if (t == _ii1hncgn.RatingSummary) {
+      return _ii1hncgn.RatingSummary.fromJson(data) as T;
+    }
+    if (t == _iqsem742.RatingTarget) {
+      return _iqsem742.RatingTarget.fromJson(data) as T;
+    }
     if (t == _i53im2ri.TutorApplicationRequest) {
       return _i53im2ri.TutorApplicationRequest.fromJson(data) as T;
     }
@@ -426,6 +461,22 @@ class Protocol extends _is.DatabaseSerializationManager {
     }
     if (t == _is.getType<_i296sf7p.AgentSubjectOption?>()) {
       return (data != null ? _i296sf7p.AgentSubjectOption.fromJson(data) : null)
+          as T;
+    }
+    if (t == _is.getType<_iax7f0cx.CycleProgress?>()) {
+      return (data != null ? _iax7f0cx.CycleProgress.fromJson(data) : null)
+          as T;
+    }
+    if (t == _is.getType<_i0jqk96y.TakeHomeDetail?>()) {
+      return (data != null ? _i0jqk96y.TakeHomeDetail.fromJson(data) : null)
+          as T;
+    }
+    if (t == _is.getType<_i58omcvk.TakeHomeQuestion?>()) {
+      return (data != null ? _i58omcvk.TakeHomeQuestion.fromJson(data) : null)
+          as T;
+    }
+    if (t == _is.getType<_icx3inmw.TakeHomeSubmission?>()) {
+      return (data != null ? _icx3inmw.TakeHomeSubmission.fromJson(data) : null)
           as T;
     }
     if (t == _is.getType<_i95g2jxx.LoginRequest?>()) {
@@ -615,6 +666,16 @@ class Protocol extends _is.DatabaseSerializationManager {
       return (data != null ? _if466re2.LiveSessionToken.fromJson(data) : null)
           as T;
     }
+    if (t == _is.getType<_i4kg7j8t.Rating?>()) {
+      return (data != null ? _i4kg7j8t.Rating.fromJson(data) : null) as T;
+    }
+    if (t == _is.getType<_ii1hncgn.RatingSummary?>()) {
+      return (data != null ? _ii1hncgn.RatingSummary.fromJson(data) : null)
+          as T;
+    }
+    if (t == _is.getType<_iqsem742.RatingTarget?>()) {
+      return (data != null ? _iqsem742.RatingTarget.fromJson(data) : null) as T;
+    }
     if (t == _is.getType<_i53im2ri.TutorApplicationRequest?>()) {
       return (data != null
               ? _i53im2ri.TutorApplicationRequest.fromJson(data)
@@ -674,6 +735,15 @@ class Protocol extends _is.DatabaseSerializationManager {
     }
     if (t == List<String>) {
       return (data as List).map((e) => deserialize<String>(e)).toList() as T;
+    }
+    if (t == List<_i58omcvk.TakeHomeQuestion>) {
+      return (data as List)
+              .map((e) => deserialize<_i58omcvk.TakeHomeQuestion>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<int>) {
+      return (data as List).map((e) => deserialize<int>(e)).toList() as T;
     }
     if (t == List<_iutbwxrp.DemoTutorReason>) {
       return (data as List)
@@ -740,6 +810,9 @@ class Protocol extends _is.DatabaseSerializationManager {
               .map((e) => deserialize<_ie0aq5qf.AgentSeatTier>(e))
               .toList()
           as T;
+    }
+    if (t == List<int>) {
+      return (data as List).map((e) => deserialize<int>(e)).toList() as T;
     }
     if (t == List<_ia4f3gi1.DemoSubject>) {
       return (data as List)
@@ -829,6 +902,10 @@ class Protocol extends _is.DatabaseSerializationManager {
       _i8blkfv7.AgentApplicationResult => 'AgentApplicationResult',
       _iew8oidq.AgentSeatTier => 'AgentSeatTier',
       _i296sf7p.AgentSubjectOption => 'AgentSubjectOption',
+      _iax7f0cx.CycleProgress => 'CycleProgress',
+      _i0jqk96y.TakeHomeDetail => 'TakeHomeDetail',
+      _i58omcvk.TakeHomeQuestion => 'TakeHomeQuestion',
+      _icx3inmw.TakeHomeSubmission => 'TakeHomeSubmission',
       _i95g2jxx.LoginRequest => 'LoginRequest',
       _inaxhzv8.LoginResult => 'LoginResult',
       _ismk73gt.UserProfile => 'UserProfile',
@@ -876,6 +953,9 @@ class Protocol extends _is.DatabaseSerializationManager {
       _iazptsjq.LiveParticipant => 'LiveParticipant',
       _iih2g80c.LiveSessionInfo => 'LiveSessionInfo',
       _if466re2.LiveSessionToken => 'LiveSessionToken',
+      _i4kg7j8t.Rating => 'Rating',
+      _ii1hncgn.RatingSummary => 'RatingSummary',
+      _iqsem742.RatingTarget => 'RatingTarget',
       _i53im2ri.TutorApplicationRequest => 'TutorApplicationRequest',
       _i5tole5j.TutorApplicationResult => 'TutorApplicationResult',
       _i3tfg0sf.TutorSlotOption => 'TutorSlotOption',
@@ -912,6 +992,14 @@ class Protocol extends _is.DatabaseSerializationManager {
         return 'AgentSeatTier';
       case _i296sf7p.AgentSubjectOption():
         return 'AgentSubjectOption';
+      case _iax7f0cx.CycleProgress():
+        return 'CycleProgress';
+      case _i0jqk96y.TakeHomeDetail():
+        return 'TakeHomeDetail';
+      case _i58omcvk.TakeHomeQuestion():
+        return 'TakeHomeQuestion';
+      case _icx3inmw.TakeHomeSubmission():
+        return 'TakeHomeSubmission';
       case _i95g2jxx.LoginRequest():
         return 'LoginRequest';
       case _inaxhzv8.LoginResult():
@@ -1006,6 +1094,12 @@ class Protocol extends _is.DatabaseSerializationManager {
         return 'LiveSessionInfo';
       case _if466re2.LiveSessionToken():
         return 'LiveSessionToken';
+      case _i4kg7j8t.Rating():
+        return 'Rating';
+      case _ii1hncgn.RatingSummary():
+        return 'RatingSummary';
+      case _iqsem742.RatingTarget():
+        return 'RatingTarget';
       case _i53im2ri.TutorApplicationRequest():
         return 'TutorApplicationRequest';
       case _i5tole5j.TutorApplicationResult():
@@ -1059,6 +1153,18 @@ class Protocol extends _is.DatabaseSerializationManager {
     }
     if (dataClassName == 'AgentSubjectOption') {
       return deserialize<_i296sf7p.AgentSubjectOption>(data['data']);
+    }
+    if (dataClassName == 'CycleProgress') {
+      return deserialize<_iax7f0cx.CycleProgress>(data['data']);
+    }
+    if (dataClassName == 'TakeHomeDetail') {
+      return deserialize<_i0jqk96y.TakeHomeDetail>(data['data']);
+    }
+    if (dataClassName == 'TakeHomeQuestion') {
+      return deserialize<_i58omcvk.TakeHomeQuestion>(data['data']);
+    }
+    if (dataClassName == 'TakeHomeSubmission') {
+      return deserialize<_icx3inmw.TakeHomeSubmission>(data['data']);
     }
     if (dataClassName == 'LoginRequest') {
       return deserialize<_i95g2jxx.LoginRequest>(data['data']);
@@ -1200,6 +1306,15 @@ class Protocol extends _is.DatabaseSerializationManager {
     }
     if (dataClassName == 'LiveSessionToken') {
       return deserialize<_if466re2.LiveSessionToken>(data['data']);
+    }
+    if (dataClassName == 'Rating') {
+      return deserialize<_i4kg7j8t.Rating>(data['data']);
+    }
+    if (dataClassName == 'RatingSummary') {
+      return deserialize<_ii1hncgn.RatingSummary>(data['data']);
+    }
+    if (dataClassName == 'RatingTarget') {
+      return deserialize<_iqsem742.RatingTarget>(data['data']);
     }
     if (dataClassName == 'TutorApplicationRequest') {
       return deserialize<_i53im2ri.TutorApplicationRequest>(data['data']);

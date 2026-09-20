@@ -1,0 +1,6 @@
+# Full take-home view: assignment + questions + optional submission (ch.7.1).
+class: TakeHomeDetail
+fields:
+  takeHome: TakeHome
+  questions: List<TakeHomeQuestion>
+  submission: TakeHomeSubmission?

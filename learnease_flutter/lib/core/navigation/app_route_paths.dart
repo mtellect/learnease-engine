@@ -13,6 +13,7 @@ enum AppRoutePath {
   homeTutorEarnings('earnings'),
   homeTutorOffers('offers'),
   homeTutorStudents('students'),
+  homeTutorGrading('grading'),
   homeAgent('agent'),
   homeAgentLeads('leads'),
   homeAgentEnrollments('enrollments'),
@@ -31,6 +32,9 @@ enum AppRoutePath {
   // Cycles & enrollment
   enrollmentOffer('/offer/:offerId'),
   cycleDetail('/cycle/:cycleId'),
+
+  // Learning & assessment
+  takeHomeDetail('/take-home/:takeHomeId'),
 
   // Live class shell
   classSession('/class/:sessionId'),

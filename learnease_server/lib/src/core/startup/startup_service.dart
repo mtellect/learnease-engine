@@ -4,6 +4,8 @@ import 'package:serverpod/serverpod.dart';
 import 'package:learnease_server/src/core/startup/i_startup_service.dart';
 import 'package:learnease_server/src/features/agent/services/agent_service.dart';
 import 'package:learnease_server/src/features/agent/services/i_agent_service.dart';
+import 'package:learnease_server/src/features/assessment/services/assessment_service.dart';
+import 'package:learnease_server/src/features/assessment/services/i_assessment_service.dart';
 import 'package:learnease_server/src/features/auth/services/authentication_service.dart';
 import 'package:learnease_server/src/features/auth/services/i_authentication_service.dart';
 import 'package:learnease_server/src/features/demo/services/demo_service.dart';
@@ -14,6 +16,8 @@ import 'package:learnease_server/src/features/home/services/home_service.dart';
 import 'package:learnease_server/src/features/home/services/i_home_service.dart';
 import 'package:learnease_server/src/features/live/services/i_live_service.dart';
 import 'package:learnease_server/src/features/live/services/live_service.dart';
+import 'package:learnease_server/src/features/rating/services/i_rating_service.dart';
+import 'package:learnease_server/src/features/rating/services/rating_service.dart';
 import 'package:learnease_server/src/features/tutor/services/i_tutor_service.dart';
 import 'package:learnease_server/src/features/tutor/services/tutor_service.dart';
 import 'package:learnease_server/src/features/tutor_management/services/i_tutor_management_service.dart';
@@ -73,6 +77,14 @@ class StartupService implements IStartUpService {
       getIt.registerLazySingleton<ITutorManagementService>(
         TutorManagementService.new,
       );
+    }
+    if (!getIt.isRegistered<IAssessmentService>()) {
+      getIt.registerLazySingleton<IAssessmentService>(
+        () => AssessmentService(getIt<IEnrollmentService>()),
+      );
+    }
+    if (!getIt.isRegistered<IRatingService>()) {
+      getIt.registerLazySingleton<IRatingService>(RatingService.new);
     }
   }
 

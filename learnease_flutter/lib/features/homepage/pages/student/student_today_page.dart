@@ -16,6 +16,7 @@ import '../../../../core/widgets/load_error_views.dart';
 import '../../../../core/widgets/page_header.dart';
 import '../../../../core/widgets/section_label.dart';
 import '../../../../core/widgets/stat_card.dart';
+import '../../../rating/widgets/rate_class_dialog.dart';
 import '../../providers/student/student_home_provider.dart';
 
 @RoutePage()
@@ -76,6 +77,21 @@ class _StudentTodayPageState extends State<StudentTodayPage> {
               title: 'Today',
               subtitle:
                   '${_greeting()}, here is what is on your schedule today.',
+            ),
+            const SizedBox(height: 12),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: OutlinedButton.icon(
+                onPressed: () => showRateClassDialog(
+                  context,
+                  sessionId: todaySessions.isNotEmpty
+                      ? todaySessions.first.id
+                      : 'sess-001',
+                  tutorId: 'tutor-jane',
+                ),
+                icon: const Icon(Icons.star_border_rounded, size: 18),
+                label: const Text('Rate last class'),
+              ),
             ),
             if (liveSessions.isNotEmpty) ...[
               const SizedBox(height: 20),

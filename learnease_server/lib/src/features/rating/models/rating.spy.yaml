@@ -1,0 +1,12 @@
+# A class/cycle rating by a parent or student (POC ch.7.2).
+# Individual raters are hidden; only aggregates are exposed.
+class: Rating
+fields:
+  id: String
+  targetType: RatingTarget
+  targetId: String
+  tutorId: String
+  stars: int
+  comment: String?
+  raterRole: UserRole
+  createdAt: DateTime

@@ -10,6 +10,7 @@ import '../../../core/resources/app_text_styles.dart';
 import '../../../core/widgets/cta_button.dart';
 import '../../../core/widgets/empty_state.dart';
 import '../../../core/widgets/section_label.dart';
+import '../../assessment/providers/assessment_provider.dart';
 import '../providers/enrollment_provider.dart';
 
 /// Cycle detail: subject lines, lock state, attendance and lifecycle actions
@@ -30,6 +31,7 @@ class _CycleDetailPageState extends State<CycleDetailPage> {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       context.read<EnrollmentProvider>().loadCycle(widget.cycleId);
+      context.read<AssessmentProvider>().loadProgress(widget.cycleId);
     });
   }
 
@@ -92,6 +94,12 @@ class _CycleDetailPageState extends State<CycleDetailPage> {
                 ),
               ),
               const SizedBox(height: 8),
+              const SectionLabel('Progress'),
+              const SizedBox(height: 8),
+              _ProgressCard(
+                progress: context.watch<AssessmentProvider>().progress,
+              ),
+              const SizedBox(height: 16),
               const SectionLabel('Attendance'),
               const SizedBox(height: 8),
               _AttendanceSummary(records: provider.attendance),
@@ -277,6 +285,85 @@ class _AttendanceSummary extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// Cycle progress dashboard card (POC ch.7.3).
+class _ProgressCard extends StatelessWidget {
+  final CycleProgress? progress;
+
+  const _ProgressCard({required this.progress});
+
+  @override
+  Widget build(BuildContext context) {
+    final p = progress;
+    if (p == null) {
+      return Text('Loading progress…', style: AppTextStyles.tileMeta);
+    }
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: AppColors.surface,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppColors.line),
+      ),
+      child: Column(
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                '${p.sessionsDone} done · ${p.sessionsLeft} left',
+                style: AppTextStyles.tileTitle,
+              ),
+              Text(
+                'Avg ${p.averageGrade.toStringAsFixed(0)}%',
+                style: AppTextStyles.tileMeta,
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          _ProgressBar(label: 'Attendance', value: p.attendancePct),
+          const SizedBox(height: 8),
+          _ProgressBar(label: 'Take-homes', value: p.takeHomePct),
+        ],
+      ),
+    );
+  }
+}
+
+class _ProgressBar extends StatelessWidget {
+  final String label;
+  final double value;
+
+  const _ProgressBar({required this.label, required this.value});
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        SizedBox(
+          width: 90,
+          child: Text(label, style: AppTextStyles.tileMeta),
+        ),
+        Expanded(
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(999),
+            child: LinearProgressIndicator(
+              value: (value / 100).clamp(0, 1),
+              minHeight: 8,
+              backgroundColor: AppColors.line,
+              color: AppColors.deepGreen,
+            ),
+          ),
+        ),
+        const SizedBox(width: 12),
+        Text(
+          '${value.toStringAsFixed(0)}%',
+          style: AppTextStyles.label13,
+        ),
+      ],
     );
   }
 }
