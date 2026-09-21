@@ -22,6 +22,8 @@ import 'package:learnease_client/src/protocol/features/agent/models/agent_subjec
     as _ivjldbjn;
 import 'package:learnease_client/src/protocol/features/assessment/models/cycle_progress.dart'
     as _is4pdmas;
+import 'package:learnease_client/src/protocol/features/assessment/models/take_home_assign_request.dart'
+    as _imhidu30;
 import 'package:learnease_client/src/protocol/features/assessment/models/take_home_detail.dart'
     as _i212g5xu;
 import 'package:learnease_client/src/protocol/features/assessment/models/take_home_submission.dart'
@@ -76,6 +78,10 @@ import 'package:learnease_client/src/protocol/features/ledger/models/ledger_entr
     as _i95uah3b;
 import 'package:learnease_client/src/protocol/features/ledger/models/ledger_summary.dart'
     as _ioro57hf;
+import 'package:learnease_client/src/protocol/features/live/models/live_chat_message.dart'
+    as _igdmm618;
+import 'package:learnease_client/src/protocol/features/live/models/live_chat_request.dart'
+    as _iww0zyc6;
 import 'package:learnease_client/src/protocol/features/live/models/live_join_request.dart'
     as _imasz1yf;
 import 'package:learnease_client/src/protocol/features/live/models/live_participant.dart'
@@ -202,6 +208,24 @@ class EndpointAssessment extends _isc.EndpointRef {
         'getCycleProgress',
         {'cycleId': cycleId},
       );
+
+  /// Take-homes attached to one session (ch.8.1) — in-session handoff tab.
+  _ida.Future<List<_i3b2rg3n.TakeHome>> listSessionTakeHomes(
+    String sessionId,
+  ) => caller.callServerEndpoint<List<_i3b2rg3n.TakeHome>>(
+    'assessment',
+    'listSessionTakeHomes',
+    {'sessionId': sessionId},
+  );
+
+  /// Tutor assigns a take-home to a session (ch.8.1).
+  _ida.Future<_i3b2rg3n.TakeHome> assignTakeHome(
+    _imhidu30.TakeHomeAssignRequest request,
+  ) => caller.callServerEndpoint<_i3b2rg3n.TakeHome>(
+    'assessment',
+    'assignTakeHome',
+    {'request': request},
+  );
 }
 
 /// {@category Endpoint}
@@ -744,6 +768,24 @@ class EndpointLive extends _isc.EndpointRef {
       'roomName': roomName,
       'identity': identity,
     },
+  );
+
+  /// Room chat history, oldest first (POC ch.6.3).
+  _ida.Future<List<_igdmm618.LiveChatMessage>> listChatMessages(
+    String sessionId,
+  ) => caller.callServerEndpoint<List<_igdmm618.LiveChatMessage>>(
+    'live',
+    'listChatMessages',
+    {'sessionId': sessionId},
+  );
+
+  /// Post a chat message into the room (POC ch.6.3).
+  _ida.Future<_igdmm618.LiveChatMessage> sendChatMessage(
+    _iww0zyc6.LiveChatRequest request,
+  ) => caller.callServerEndpoint<_igdmm618.LiveChatMessage>(
+    'live',
+    'sendChatMessage',
+    {'request': request},
   );
 }
 

@@ -267,6 +267,95 @@ class LiveService implements ILiveService {
     );
   }
 
+  // ── Room chat (POC ch.6.3, mock-backed) ─────────────────────────
+  //
+  // Per-room in-memory history. Real impl persists these rows and pushes
+  // them over the LiveKit data channel; the shape stays identical.
+
+  final Map<String, List<LiveChatMessage>> _messages = {};
+
+  List<LiveChatMessage> _seed(String sessionId) => [
+    LiveChatMessage(
+      id: 'msg-$sessionId-1',
+      sessionId: sessionId,
+      authorIdentity: 'system',
+      authorName: 'Learnease',
+      authorRole: UserRole.admin,
+      text: 'Session started. Lesson recordings are available after class.',
+      sentAt: DateTime.now().subtract(const Duration(minutes: 3)),
+      isSystem: true,
+    ),
+    LiveChatMessage(
+      id: 'msg-$sessionId-2',
+      sessionId: sessionId,
+      authorIdentity: 'tutor-jane',
+      authorName: 'Jane',
+      authorRole: UserRole.tutor,
+      text: 'Welcome! We are starting with fractions today.',
+      sentAt: DateTime.now().subtract(const Duration(minutes: 2)),
+      isSystem: false,
+    ),
+  ];
+
+  @override
+  Future<List<LiveChatMessage>> listMessages(
+    Session session,
+    String sessionId,
+  ) async {
+    final room = _messages.putIfAbsent(sessionId, () => _seed(sessionId));
+    return List<LiveChatMessage>.unmodifiable(room);
+  }
+
+  @override
+  Future<LiveChatMessage> sendMessage(
+    Session session,
+    LiveChatRequest request,
+  ) async {
+    final room = _messages.putIfAbsent(
+      request.sessionId,
+      () => _seed(request.sessionId),
+    );
+    final trimmed = request.text.trim();
+    if (trimmed.isEmpty) {
+      throw ArgumentError('Chat message text must not be empty.');
+    }
+    final message = LiveChatMessage(
+      id: 'msg-${request.sessionId}-${room.length + 1}',
+      sessionId: request.sessionId,
+      authorIdentity: request.authorIdentity,
+      authorName: request.authorName,
+      authorRole: request.authorRole,
+      text: trimmed,
+      sentAt: DateTime.now(),
+      isSystem: false,
+    );
+    room.add(message);
+    return message;
+  }
+
+  /// Appends a room event (observer join, recording started) to the chat
+  /// history so the UI surfaces it without a second channel.
+  @override
+  Future<void> appendSystemMessage(
+    Session session,
+    String sessionId,
+    String text,
+  ) async {
+    final room = _messages.putIfAbsent(sessionId, () => _seed(sessionId));
+    room.add(
+      LiveChatMessage(
+        id: 'msg-$sessionId-${room.length + 1}',
+        sessionId: sessionId,
+        authorIdentity: 'system',
+        authorName: 'Learnease',
+        authorRole: UserRole.admin,
+        text: text,
+        sentAt: DateTime.now(),
+        isSystem: true,
+      ),
+    );
+  }
+
   Future<Map<String, dynamic>> _twirp(
     Session session,
     String authToken,

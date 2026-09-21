@@ -95,12 +95,56 @@ void main() {
         final removed = await endpoints.live.removeParticipant(
           sessionBuilder,
           'class-sess-1',
-          'tutor-jane',
+          'tutor-david',
         );
         // LiveKit is not running in tests → false, never throws.
         expect(muted, isFalse);
         expect(removed, isFalse);
       },
     );
+
+    test('chat history loads and sent messages appear in it', () async {
+      final before = await endpoints.live.listChatMessages(
+        sessionBuilder,
+        'sess-chat-1',
+      );
+
+      final sent = await endpoints.live.sendChatMessage(
+        sessionBuilder,
+        LiveChatRequest(
+          sessionId: 'sess-chat-1',
+          authorIdentity: 'student-adaeze',
+          authorName: 'Adaeze',
+          authorRole: UserRole.student,
+          text: '  Hello class!  ',
+        ),
+      );
+      expect(sent.text, 'Hello class!');
+      expect(sent.authorName, 'Adaeze');
+      expect(sent.isSystem, isFalse);
+
+      final after = await endpoints.live.listChatMessages(
+        sessionBuilder,
+        'sess-chat-1',
+      );
+      expect(after.length, before.length + 1);
+      expect(after.last.id, sent.id);
+    });
+
+    test('chat rejects empty messages', () async {
+      await expectLater(
+        endpoints.live.sendChatMessage(
+          sessionBuilder,
+          LiveChatRequest(
+            sessionId: 'sess-chat-1',
+            authorIdentity: 'student-adaeze',
+            authorName: 'Adaeze',
+            authorRole: UserRole.student,
+            text: '   ',
+          ),
+        ),
+        throwsArgumentError,
+      );
+    });
   });
 }

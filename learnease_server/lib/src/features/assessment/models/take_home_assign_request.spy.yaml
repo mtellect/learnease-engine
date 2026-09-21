@@ -1,0 +1,9 @@
+# Tutor assigns a take-home during/after a live session (POC ch.8.1).
+class: TakeHomeAssignRequest
+fields:
+  sessionId: String
+  subject: String
+  title: String
+  description: String
+  dueDate: DateTime
+  type: TakeHomeType

@@ -22,4 +22,16 @@ abstract class IRoomService {
 
   /// Transport adapter: mock today, real LiveKit SDK tomorrow.
   IRoomAdapter get roomAdapter;
+
+  /// Room chat history, oldest first (POC ch.6.3).
+  Future<List<LiveChatMessage>> listMessages(String sessionId);
+
+  /// Posts a chat message into the room (POC ch.6.3).
+  Future<LiveChatMessage> sendMessage({
+    required String sessionId,
+    required String authorIdentity,
+    required String authorName,
+    required UserRole authorRole,
+    required String text,
+  });
 }

@@ -1,0 +1,14 @@
+# A chat message in a live session room (POC ch.6.3).
+#
+# [isSystem] carries room events ("Observer joined", "Recording started") so
+# the same list renders announcements and participant messages.
+class: LiveChatMessage
+fields:
+  id: String
+  sessionId: String
+  authorIdentity: String
+  authorName: String
+  authorRole: UserRole
+  text: String
+  sentAt: DateTime
+  isSystem: bool

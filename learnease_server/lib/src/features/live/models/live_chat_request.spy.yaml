@@ -1,0 +1,8 @@
+# Request to post a chat message into a live session room (POC ch.6.3).
+class: LiveChatRequest
+fields:
+  sessionId: String
+  authorIdentity: String
+  authorName: String
+  authorRole: UserRole
+  text: String

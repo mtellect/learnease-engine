@@ -50,4 +50,16 @@ class LiveEndpoint extends Endpoint {
     String roomName,
     String identity,
   ) => _service.removeParticipant(session, roomName, identity);
+
+  /// Room chat history, oldest first (POC ch.6.3).
+  Future<List<LiveChatMessage>> listChatMessages(
+    Session session,
+    String sessionId,
+  ) => _service.listMessages(session, sessionId);
+
+  /// Post a chat message into the room (POC ch.6.3).
+  Future<LiveChatMessage> sendChatMessage(
+    Session session,
+    LiveChatRequest request,
+  ) => _service.sendMessage(session, request);
 }

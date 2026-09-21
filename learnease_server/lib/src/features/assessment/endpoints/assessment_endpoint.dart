@@ -39,4 +39,16 @@ class AssessmentEndpoint extends Endpoint {
   /// Cycle dashboard: sessions, attendance %, take-home %, grades (7.3).
   Future<CycleProgress> getCycleProgress(Session session, String cycleId) =>
       _service.getCycleProgress(session, cycleId);
+
+  /// Take-homes attached to one session (ch.8.1) — in-session handoff tab.
+  Future<List<TakeHome>> listSessionTakeHomes(
+    Session session,
+    String sessionId,
+  ) => _service.listSessionTakeHomes(session, sessionId);
+
+  /// Tutor assigns a take-home to a session (ch.8.1).
+  Future<TakeHome> assignTakeHome(
+    Session session,
+    TakeHomeAssignRequest request,
+  ) => _service.assignTakeHome(session, request);
 }

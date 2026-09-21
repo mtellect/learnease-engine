@@ -41,4 +41,30 @@ abstract class ILiveService {
     String roomName,
     String identity,
   );
+
+  /// Room chat history, oldest first (POC ch.6.3).
+  ///
+  /// Mock-backed in POC (per-room in-memory list). Real impl reads persisted
+  /// messages; the same list also carries `isSystem` room events such as
+  /// observer joins so the UI needs no second channel.
+  Future<List<LiveChatMessage>> listMessages(
+    Session session,
+    String sessionId,
+  );
+
+  /// Posts a chat message and returns the stored entry (POC ch.6.3).
+  Future<LiveChatMessage> sendMessage(
+    Session session,
+    LiveChatRequest request,
+  );
+
+  /// Appends a room event to the chat history (POC ch.6.5).
+  ///
+  /// Used for policy-visible notices such as "Observer joined" and
+  /// "Recording started" so the room surfaces them without a second channel.
+  Future<void> appendSystemMessage(
+    Session session,
+    String sessionId,
+    String text,
+  );
 }

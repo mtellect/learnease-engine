@@ -30,4 +30,18 @@ abstract class IAssessmentService {
 
   /// Cycle dashboard: sessions, attendance %, take-home %, grades (7.3).
   Future<CycleProgress> getCycleProgress(Session session, String cycleId);
+
+  /// Take-homes attached to one session, oldest first (ch.8.1).
+  ///
+  /// Drives the in-session handoff tab: tutor assigns, student reviews.
+  Future<List<TakeHome>> listSessionTakeHomes(
+    Session session,
+    String sessionId,
+  );
+
+  /// Tutor assigns a take-home to a session (ch.8.1, POC: in-memory mock).
+  Future<TakeHome> assignTakeHome(
+    Session session,
+    TakeHomeAssignRequest request,
+  );
 }

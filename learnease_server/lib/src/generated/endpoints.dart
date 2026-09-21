@@ -12,10 +12,14 @@
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 import 'package:learnease_server/src/generated/features/agent/models/agent_application_request.dart'
     as _i7q6fo5m;
+import 'package:learnease_server/src/generated/features/assessment/models/take_home_assign_request.dart'
+    as _i6g9vp4q;
 import 'package:learnease_server/src/generated/features/auth/models/login_request.dart'
     as _ifjnv8bs;
 import 'package:learnease_server/src/generated/features/enrollment/models/reschedule_request.dart'
     as _i0jl8fap;
+import 'package:learnease_server/src/generated/features/live/models/live_chat_request.dart'
+    as _idepigat;
 import 'package:learnease_server/src/generated/features/live/models/live_join_request.dart'
     as _iagjd8us;
 import 'package:learnease_server/src/generated/features/rating/models/rating.dart'
@@ -272,6 +276,46 @@ class Endpoints extends _is.EndpointDispatch {
                       .getCycleProgress(
                         session,
                         params['cycleId'],
+                      ),
+        ),
+        'listSessionTakeHomes': _is.MethodConnector(
+          name: 'listSessionTakeHomes',
+          params: {
+            'sessionId': _is.ParameterDescription(
+              name: 'sessionId',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['assessment'] as _i7h3gbdc.AssessmentEndpoint)
+                      .listSessionTakeHomes(
+                        session,
+                        params['sessionId'],
+                      ),
+        ),
+        'assignTakeHome': _is.MethodConnector(
+          name: 'assignTakeHome',
+          params: {
+            'request': _is.ParameterDescription(
+              name: 'request',
+              type: _is.getType<_i6g9vp4q.TakeHomeAssignRequest>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['assessment'] as _i7h3gbdc.AssessmentEndpoint)
+                      .assignTakeHome(
+                        session,
+                        params['request'],
                       ),
         ),
       },
@@ -1363,6 +1407,44 @@ class Endpoints extends _is.EndpointDispatch {
                     session,
                     params['roomName'],
                     params['identity'],
+                  ),
+        ),
+        'listChatMessages': _is.MethodConnector(
+          name: 'listChatMessages',
+          params: {
+            'sessionId': _is.ParameterDescription(
+              name: 'sessionId',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['live'] as _ik6zlz2e.LiveEndpoint)
+                  .listChatMessages(
+                    session,
+                    params['sessionId'],
+                  ),
+        ),
+        'sendChatMessage': _is.MethodConnector(
+          name: 'sendChatMessage',
+          params: {
+            'request': _is.ParameterDescription(
+              name: 'request',
+              type: _is.getType<_idepigat.LiveChatRequest>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['live'] as _ik6zlz2e.LiveEndpoint).sendChatMessage(
+                    session,
+                    params['request'],
                   ),
         ),
       },

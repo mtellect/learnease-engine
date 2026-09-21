@@ -31,4 +31,27 @@ class AssessmentService implements IAssessmentService {
   @override
   Future<CycleProgress> getCycleProgress(String cycleId) =>
       _assessment.getCycleProgress(cycleId);
+
+  @override
+  Future<List<TakeHome>> listSessionTakeHomes(String sessionId) =>
+      _assessment.listSessionTakeHomes(sessionId);
+
+  @override
+  Future<TakeHome> assignTakeHome({
+    required String sessionId,
+    required String subject,
+    required String title,
+    required String description,
+    required DateTime dueDate,
+    required TakeHomeType type,
+  }) => _assessment.assignTakeHome(
+    TakeHomeAssignRequest(
+      sessionId: sessionId,
+      subject: subject,
+      title: title,
+      description: description,
+      dueDate: dueDate,
+      type: type,
+    ),
+  );
 }

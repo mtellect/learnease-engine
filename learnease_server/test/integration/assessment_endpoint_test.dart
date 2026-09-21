@@ -1,6 +1,7 @@
 import 'package:test/test.dart';
 
 import 'package:learnease_server/src/core/startup/startup_service.dart';
+import 'package:learnease_server/src/generated/protocol.dart';
 
 // Import the generated test helper file, it contains everything you need.
 import 'test_tools/serverpod_test_tools.dart';
@@ -68,6 +69,51 @@ void main() {
       expect(progress.sessionsLeft, greaterThanOrEqualTo(0));
       expect(progress.attendancePct, inInclusiveRange(0, 100));
       expect(progress.takeHomePct, inInclusiveRange(0, 100));
+    });
+
+    test('assignTakeHome grows the session list', () async {
+      final before = await endpoints.assessment.listSessionTakeHomes(
+        sessionBuilder,
+        'sess-assign-1',
+      );
+
+      final created = await endpoints.assessment.assignTakeHome(
+        sessionBuilder,
+        TakeHomeAssignRequest(
+          sessionId: 'sess-assign-1',
+          subject: 'Mathematics',
+          title: 'Algebra worksheet',
+          description: 'Solve for x.',
+          dueDate: DateTime.now().add(const Duration(days: 3)),
+          type: TakeHomeType.theory,
+        ),
+      );
+      expect(created.title, 'Algebra worksheet');
+      expect(created.status, TakeHomeStatus.pending);
+
+      final after = await endpoints.assessment.listSessionTakeHomes(
+        sessionBuilder,
+        'sess-assign-1',
+      );
+      expect(after.length, before.length + 1);
+      expect(after.last.id, created.id);
+    });
+
+    test('assignTakeHome rejects an empty title', () async {
+      await expectLater(
+        endpoints.assessment.assignTakeHome(
+          sessionBuilder,
+          TakeHomeAssignRequest(
+            sessionId: 'sess-assign-1',
+            subject: 'Mathematics',
+            title: '  ',
+            description: 'Solve for x.',
+            dueDate: DateTime.now().add(const Duration(days: 3)),
+            type: TakeHomeType.theory,
+          ),
+        ),
+        throwsArgumentError,
+      );
     });
   });
 }

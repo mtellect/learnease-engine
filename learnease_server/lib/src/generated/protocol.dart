@@ -31,6 +31,8 @@ import 'package:learnease_server/src/generated/features/home/models/class_sessio
     as _imrfq3ad;
 import 'package:learnease_server/src/generated/features/home/models/take_home.dart'
     as _i3r5e79s;
+import 'package:learnease_server/src/generated/features/live/models/live_chat_message.dart'
+    as _inm03gsq;
 import 'package:learnease_server/src/generated/features/live/models/live_participant.dart'
     as _iyj4cxr4;
 import 'package:learnease_server/src/generated/features/tutor/models/tutor_slot_option.dart'
@@ -48,6 +50,7 @@ import 'features/agent/models/agent_application_result.dart' as _i8blkfv7;
 import 'features/agent/models/agent_seat_tier.dart' as _iew8oidq;
 import 'features/agent/models/agent_subject_option.dart' as _i296sf7p;
 import 'features/assessment/models/cycle_progress.dart' as _iax7f0cx;
+import 'features/assessment/models/take_home_assign_request.dart' as _iau1sbjm;
 import 'features/assessment/models/take_home_detail.dart' as _i0jqk96y;
 import 'features/assessment/models/take_home_question.dart' as _i58omcvk;
 import 'features/assessment/models/take_home_submission.dart' as _icx3inmw;
@@ -101,6 +104,8 @@ import 'features/ledger/models/ledger_posting.dart' as _ifa2ywel;
 import 'features/ledger/models/ledger_summary.dart' as _iv71ls99;
 import 'features/ledger/models/wallet_balance.dart' as _iq0yp2m5;
 import 'features/ledger/models/wallet_kind.dart' as _iwz3nsol;
+import 'features/live/models/live_chat_message.dart' as _iz8pipni;
+import 'features/live/models/live_chat_request.dart' as _iclq7rq5;
 import 'features/live/models/live_join_request.dart' as _iss4t8tq;
 import 'features/live/models/live_participant.dart' as _iazptsjq;
 import 'features/live/models/live_session_info.dart' as _iih2g80c;
@@ -132,6 +137,7 @@ export 'features/agent/models/agent_application_result.dart';
 export 'features/agent/models/agent_seat_tier.dart';
 export 'features/agent/models/agent_subject_option.dart';
 export 'features/assessment/models/cycle_progress.dart';
+export 'features/assessment/models/take_home_assign_request.dart';
 export 'features/assessment/models/take_home_detail.dart';
 export 'features/assessment/models/take_home_question.dart';
 export 'features/assessment/models/take_home_submission.dart';
@@ -185,6 +191,8 @@ export 'features/ledger/models/ledger_posting.dart';
 export 'features/ledger/models/ledger_summary.dart';
 export 'features/ledger/models/wallet_balance.dart';
 export 'features/ledger/models/wallet_kind.dart';
+export 'features/live/models/live_chat_message.dart';
+export 'features/live/models/live_chat_request.dart';
 export 'features/live/models/live_join_request.dart';
 export 'features/live/models/live_participant.dart';
 export 'features/live/models/live_session_info.dart';
@@ -263,6 +271,9 @@ class Protocol extends _is.DatabaseSerializationManager {
     }
     if (t == _iax7f0cx.CycleProgress) {
       return _iax7f0cx.CycleProgress.fromJson(data) as T;
+    }
+    if (t == _iau1sbjm.TakeHomeAssignRequest) {
+      return _iau1sbjm.TakeHomeAssignRequest.fromJson(data) as T;
     }
     if (t == _i0jqk96y.TakeHomeDetail) {
       return _i0jqk96y.TakeHomeDetail.fromJson(data) as T;
@@ -423,6 +434,12 @@ class Protocol extends _is.DatabaseSerializationManager {
     if (t == _iwz3nsol.WalletKind) {
       return _iwz3nsol.WalletKind.fromJson(data) as T;
     }
+    if (t == _iz8pipni.LiveChatMessage) {
+      return _iz8pipni.LiveChatMessage.fromJson(data) as T;
+    }
+    if (t == _iclq7rq5.LiveChatRequest) {
+      return _iclq7rq5.LiveChatRequest.fromJson(data) as T;
+    }
     if (t == _iss4t8tq.LiveJoinRequest) {
       return _iss4t8tq.LiveJoinRequest.fromJson(data) as T;
     }
@@ -520,6 +537,12 @@ class Protocol extends _is.DatabaseSerializationManager {
     }
     if (t == _is.getType<_iax7f0cx.CycleProgress?>()) {
       return (data != null ? _iax7f0cx.CycleProgress.fromJson(data) : null)
+          as T;
+    }
+    if (t == _is.getType<_iau1sbjm.TakeHomeAssignRequest?>()) {
+      return (data != null
+              ? _iau1sbjm.TakeHomeAssignRequest.fromJson(data)
+              : null)
           as T;
     }
     if (t == _is.getType<_i0jqk96y.TakeHomeDetail?>()) {
@@ -731,6 +754,14 @@ class Protocol extends _is.DatabaseSerializationManager {
     if (t == _is.getType<_iwz3nsol.WalletKind?>()) {
       return (data != null ? _iwz3nsol.WalletKind.fromJson(data) : null) as T;
     }
+    if (t == _is.getType<_iz8pipni.LiveChatMessage?>()) {
+      return (data != null ? _iz8pipni.LiveChatMessage.fromJson(data) : null)
+          as T;
+    }
+    if (t == _is.getType<_iclq7rq5.LiveChatRequest?>()) {
+      return (data != null ? _iclq7rq5.LiveChatRequest.fromJson(data) : null)
+          as T;
+    }
     if (t == _is.getType<_iss4t8tq.LiveJoinRequest?>()) {
       return (data != null ? _iss4t8tq.LiveJoinRequest.fromJson(data) : null)
           as T;
@@ -936,6 +967,12 @@ class Protocol extends _is.DatabaseSerializationManager {
     if (t == List<int>) {
       return (data as List).map((e) => deserialize<int>(e)).toList() as T;
     }
+    if (t == List<_i3r5e79s.TakeHome>) {
+      return (data as List)
+              .map((e) => deserialize<_i3r5e79s.TakeHome>(e))
+              .toList()
+          as T;
+    }
     if (t == List<_ia4f3gi1.DemoSubject>) {
       return (data as List)
               .map((e) => deserialize<_ia4f3gi1.DemoSubject>(e))
@@ -976,15 +1013,15 @@ class Protocol extends _is.DatabaseSerializationManager {
               .toList()
           as T;
     }
-    if (t == List<_i3r5e79s.TakeHome>) {
-      return (data as List)
-              .map((e) => deserialize<_i3r5e79s.TakeHome>(e))
-              .toList()
-          as T;
-    }
     if (t == List<_iyj4cxr4.LiveParticipant>) {
       return (data as List)
               .map((e) => deserialize<_iyj4cxr4.LiveParticipant>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_inm03gsq.LiveChatMessage>) {
+      return (data as List)
+              .map((e) => deserialize<_inm03gsq.LiveChatMessage>(e))
               .toList()
           as T;
     }
@@ -1025,6 +1062,7 @@ class Protocol extends _is.DatabaseSerializationManager {
       _iew8oidq.AgentSeatTier => 'AgentSeatTier',
       _i296sf7p.AgentSubjectOption => 'AgentSubjectOption',
       _iax7f0cx.CycleProgress => 'CycleProgress',
+      _iau1sbjm.TakeHomeAssignRequest => 'TakeHomeAssignRequest',
       _i0jqk96y.TakeHomeDetail => 'TakeHomeDetail',
       _i58omcvk.TakeHomeQuestion => 'TakeHomeQuestion',
       _icx3inmw.TakeHomeSubmission => 'TakeHomeSubmission',
@@ -1078,6 +1116,8 @@ class Protocol extends _is.DatabaseSerializationManager {
       _iv71ls99.LedgerSummary => 'LedgerSummary',
       _iq0yp2m5.WalletBalance => 'WalletBalance',
       _iwz3nsol.WalletKind => 'WalletKind',
+      _iz8pipni.LiveChatMessage => 'LiveChatMessage',
+      _iclq7rq5.LiveChatRequest => 'LiveChatRequest',
       _iss4t8tq.LiveJoinRequest => 'LiveJoinRequest',
       _iazptsjq.LiveParticipant => 'LiveParticipant',
       _iih2g80c.LiveSessionInfo => 'LiveSessionInfo',
@@ -1127,6 +1167,8 @@ class Protocol extends _is.DatabaseSerializationManager {
         return 'AgentSubjectOption';
       case _iax7f0cx.CycleProgress():
         return 'CycleProgress';
+      case _iau1sbjm.TakeHomeAssignRequest():
+        return 'TakeHomeAssignRequest';
       case _i0jqk96y.TakeHomeDetail():
         return 'TakeHomeDetail';
       case _i58omcvk.TakeHomeQuestion():
@@ -1233,6 +1275,10 @@ class Protocol extends _is.DatabaseSerializationManager {
         return 'WalletBalance';
       case _iwz3nsol.WalletKind():
         return 'WalletKind';
+      case _iz8pipni.LiveChatMessage():
+        return 'LiveChatMessage';
+      case _iclq7rq5.LiveChatRequest():
+        return 'LiveChatRequest';
       case _iss4t8tq.LiveJoinRequest():
         return 'LiveJoinRequest';
       case _iazptsjq.LiveParticipant():
@@ -1311,6 +1357,9 @@ class Protocol extends _is.DatabaseSerializationManager {
     }
     if (dataClassName == 'CycleProgress') {
       return deserialize<_iax7f0cx.CycleProgress>(data['data']);
+    }
+    if (dataClassName == 'TakeHomeAssignRequest') {
+      return deserialize<_iau1sbjm.TakeHomeAssignRequest>(data['data']);
     }
     if (dataClassName == 'TakeHomeDetail') {
       return deserialize<_i0jqk96y.TakeHomeDetail>(data['data']);
@@ -1470,6 +1519,12 @@ class Protocol extends _is.DatabaseSerializationManager {
     }
     if (dataClassName == 'WalletKind') {
       return deserialize<_iwz3nsol.WalletKind>(data['data']);
+    }
+    if (dataClassName == 'LiveChatMessage') {
+      return deserialize<_iz8pipni.LiveChatMessage>(data['data']);
+    }
+    if (dataClassName == 'LiveChatRequest') {
+      return deserialize<_iclq7rq5.LiveChatRequest>(data['data']);
     }
     if (dataClassName == 'LiveJoinRequest') {
       return deserialize<_iss4t8tq.LiveJoinRequest>(data['data']);

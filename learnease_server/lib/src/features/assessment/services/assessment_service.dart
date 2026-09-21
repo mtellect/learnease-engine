@@ -16,6 +16,9 @@ class AssessmentService implements IAssessmentService {
   static const _correctAnswers = [1, 0, 2, 1, 0];
   int _seq = 300;
 
+  /// Per-session take-homes assigned during class (mock store, ch.8.1).
+  final Map<String, List<TakeHome>> _sessionTakeHomes = {};
+
   String _nextId(String prefix) => '$prefix-${++_seq}';
 
   TakeHome _takeHome(String id) => TakeHome(
@@ -107,6 +110,54 @@ class AssessmentService implements IAssessmentService {
       grade: grade,
       feedback: feedback,
     );
+  }
+
+  @override
+  Future<List<TakeHome>> listSessionTakeHomes(
+    Session session,
+    String sessionId,
+  ) async {
+    // No assignments yet for this session → seed one so the tab is not empty.
+    final list = _sessionTakeHomes.putIfAbsent(
+      sessionId,
+      () => [
+        TakeHome(
+          id: _nextId('th'),
+          sessionId: sessionId,
+          subject: 'Mathematics',
+          title: 'Fractions practice',
+          description: '5 quick objective questions on fractions.',
+          dueDate: DateTime.now().add(const Duration(days: 1)),
+          type: TakeHomeType.objective,
+          status: TakeHomeStatus.pending,
+        ),
+      ],
+    );
+    return List<TakeHome>.unmodifiable(list);
+  }
+
+  @override
+  Future<TakeHome> assignTakeHome(
+    Session session,
+    TakeHomeAssignRequest request,
+  ) async {
+    final title = request.title.trim();
+    if (title.isEmpty) {
+      throw ArgumentError('Take-home title must not be empty.');
+    }
+    final list = _sessionTakeHomes.putIfAbsent(request.sessionId, () => []);
+    final takeHome = TakeHome(
+      id: _nextId('th'),
+      sessionId: request.sessionId,
+      subject: request.subject,
+      title: title,
+      description: request.description.trim(),
+      dueDate: request.dueDate,
+      type: request.type,
+      status: TakeHomeStatus.pending,
+    );
+    list.add(takeHome);
+    return takeHome;
   }
 
   @override

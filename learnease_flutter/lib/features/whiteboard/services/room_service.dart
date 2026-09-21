@@ -34,4 +34,25 @@ class RoomService implements IRoomService {
 
   @override
   IRoomAdapter get roomAdapter => adapter;
+
+  @override
+  Future<List<LiveChatMessage>> listMessages(String sessionId) =>
+      live.listChatMessages(sessionId);
+
+  @override
+  Future<LiveChatMessage> sendMessage({
+    required String sessionId,
+    required String authorIdentity,
+    required String authorName,
+    required UserRole authorRole,
+    required String text,
+  }) => live.sendChatMessage(
+    LiveChatRequest(
+      sessionId: sessionId,
+      authorIdentity: authorIdentity,
+      authorName: authorName,
+      authorRole: authorRole,
+      text: text,
+    ),
+  );
 }

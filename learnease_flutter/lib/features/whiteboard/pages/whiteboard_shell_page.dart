@@ -6,6 +6,9 @@ import 'package:provider/provider.dart';
 import '../../../../core/navigation/app_router.gr.dart';
 import '../../../../core/resources/app_colors.dart';
 import '../../../../core/startup/startup_service.dart';
+import '../../assessment/providers/session_take_home_provider.dart';
+import '../../assessment/services/i_assessment_service.dart';
+import '../providers/chat_provider.dart';
 import '../providers/room_provider.dart';
 import '../providers/whiteboard_provider.dart';
 import '../services/room_service.dart';
@@ -33,6 +36,10 @@ class WhiteboardShellPage extends StatelessWidget implements AutoRouteWrapper {
   @override
   Widget wrappedRoute(BuildContext context) {
     final service = getIt<IRoomService>();
+    final assessment = getIt<IAssessmentService>();
+    // Same POC identity the room joins with (see RoomProvider.join defaults);
+    // auth supplies the real profile later.
+    final authorRole = _isTutor ? UserRole.tutor : UserRole.student;
     return MultiProvider(
       providers: [
         ChangeNotifierProvider<RoomProvider>(
@@ -40,7 +47,7 @@ class WhiteboardShellPage extends StatelessWidget implements AutoRouteWrapper {
           create: (_) => RoomProvider(service)
             ..join(
               sessionId,
-              role: _isTutor ? UserRole.tutor : UserRole.student,
+              role: authorRole,
             ),
         ),
         ChangeNotifierProvider<WhiteboardProvider>(
@@ -49,6 +56,21 @@ class WhiteboardShellPage extends StatelessWidget implements AutoRouteWrapper {
             adapter: service.roomAdapter,
             isTutor: _isTutor,
           ),
+        ),
+        ChangeNotifierProvider<ChatProvider>(
+          lazy: false,
+          create: (_) => ChatProvider(
+            service,
+            sessionId: sessionId,
+            authorIdentity: 'student-adaeze',
+            authorName: 'Adaeze',
+            authorRole: authorRole,
+          )..load(),
+        ),
+        ChangeNotifierProvider<SessionTakeHomeProvider>(
+          lazy: false,
+          create: (_) =>
+              SessionTakeHomeProvider(assessment, sessionId: sessionId)..load(),
         ),
       ],
       child: this,

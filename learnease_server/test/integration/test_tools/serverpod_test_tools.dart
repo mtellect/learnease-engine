@@ -23,6 +23,8 @@ import 'package:learnease_server/src/generated/features/agent/models/agent_subje
     as _ivoi0h9n;
 import 'package:learnease_server/src/generated/features/assessment/models/cycle_progress.dart'
     as _i0vm3t10;
+import 'package:learnease_server/src/generated/features/assessment/models/take_home_assign_request.dart'
+    as _i6g9vp4q;
 import 'package:learnease_server/src/generated/features/assessment/models/take_home_detail.dart'
     as _i9x6k0oe;
 import 'package:learnease_server/src/generated/features/assessment/models/take_home_submission.dart'
@@ -77,6 +79,10 @@ import 'package:learnease_server/src/generated/features/ledger/models/ledger_ent
     as _i7x90pzt;
 import 'package:learnease_server/src/generated/features/ledger/models/ledger_summary.dart'
     as _iqe50lh0;
+import 'package:learnease_server/src/generated/features/live/models/live_chat_message.dart'
+    as _inm03gsq;
+import 'package:learnease_server/src/generated/features/live/models/live_chat_request.dart'
+    as _idepigat;
 import 'package:learnease_server/src/generated/features/live/models/live_join_request.dart'
     as _iagjd8us;
 import 'package:learnease_server/src/generated/features/live/models/live_participant.dart'
@@ -573,6 +579,68 @@ class _AssessmentEndpoint {
                   _localCallContext.arguments,
                 )
                 as _ida.Future<_i0vm3t10.CycleProgress>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<List<_i3r5e79s.TakeHome>> listSessionTakeHomes(
+    _ist.TestSessionBuilder sessionBuilder,
+    String sessionId,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'assessment',
+            method: 'listSessionTakeHomes',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'assessment',
+          methodName: 'listSessionTakeHomes',
+          parameters: _ist.testObjectToJson({'sessionId': sessionId}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<List<_i3r5e79s.TakeHome>>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_i3r5e79s.TakeHome> assignTakeHome(
+    _ist.TestSessionBuilder sessionBuilder,
+    _i6g9vp4q.TakeHomeAssignRequest request,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'assessment',
+            method: 'assignTakeHome',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'assessment',
+          methodName: 'assignTakeHome',
+          parameters: _ist.testObjectToJson({'request': request}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_i3r5e79s.TakeHome>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();
@@ -2120,6 +2188,68 @@ class _LiveEndpoint {
                   _localCallContext.arguments,
                 )
                 as _ida.Future<bool>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<List<_inm03gsq.LiveChatMessage>> listChatMessages(
+    _ist.TestSessionBuilder sessionBuilder,
+    String sessionId,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'live',
+            method: 'listChatMessages',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'live',
+          methodName: 'listChatMessages',
+          parameters: _ist.testObjectToJson({'sessionId': sessionId}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<List<_inm03gsq.LiveChatMessage>>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_inm03gsq.LiveChatMessage> sendChatMessage(
+    _ist.TestSessionBuilder sessionBuilder,
+    _idepigat.LiveChatRequest request,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'live',
+            method: 'sendChatMessage',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'live',
+          methodName: 'sendChatMessage',
+          parameters: _ist.testObjectToJson({'request': request}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_inm03gsq.LiveChatMessage>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();
