@@ -203,6 +203,27 @@ class AdminService implements IAdminService {
   }
 
   @override
+  Future<AuditLogEntry> recordAudit(
+    Session session,
+    String actorIdentity,
+    UserRole actorRole,
+    String action, {
+    String? targetType,
+    String? targetId,
+    String? detail,
+  }) async {
+    _audit(
+      actorIdentity: actorIdentity,
+      actorRole: actorRole,
+      action: action,
+      targetType: targetType,
+      targetId: targetId,
+      detail: detail,
+    );
+    return _auditLog.last;
+  }
+
+  @override
   Future<List<TutorApplication>> reviewQueue(
     Session session, {
     String? status,

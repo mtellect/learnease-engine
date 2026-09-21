@@ -49,6 +49,8 @@ import 'package:learnease_server/src/generated/features/auth/models/login_result
     as _iadkzjle;
 import 'package:learnease_server/src/generated/features/auth/models/user_profile.dart'
     as _ig956bp0;
+import 'package:learnease_server/src/generated/features/auth/models/user_role.dart'
+    as _i4qf92w5;
 import 'package:learnease_server/src/generated/features/demo/models/demo_assessment_view.dart'
     as _i6und4b1;
 import 'package:learnease_server/src/generated/features/demo/models/demo_booking.dart'
@@ -119,6 +121,16 @@ import 'package:learnease_server/src/generated/features/recording/models/recordi
     as _ivnmdvul;
 import 'package:learnease_server/src/generated/features/recording/models/recording_policy.dart'
     as _i44hlcrx;
+import 'package:learnease_server/src/generated/features/reporting/models/agent_report.dart'
+    as _icdqcxwb;
+import 'package:learnease_server/src/generated/features/reporting/models/csv_export.dart'
+    as _i3zgurlw;
+import 'package:learnease_server/src/generated/features/reporting/models/parent_report.dart'
+    as _iv9w3jhu;
+import 'package:learnease_server/src/generated/features/reporting/models/platform_report.dart'
+    as _if50jrx3;
+import 'package:learnease_server/src/generated/features/reporting/models/tutor_report.dart'
+    as _iwmadhsr;
 import 'package:learnease_server/src/generated/features/tutor/models/tutor_application_request.dart'
     as _ilqyezys;
 import 'package:learnease_server/src/generated/features/tutor/models/tutor_application_result.dart'
@@ -291,6 +303,8 @@ class TestEndpoints {
 
   late final _RecordingEndpoint recording;
 
+  late final _ReportingEndpoint reporting;
+
   late final _TutorEndpoint tutor;
 
   late final _TutorManagementEndpoint tutorManagement;
@@ -350,6 +364,10 @@ class _InternalTestEndpoints extends TestEndpoints
       serializationManager,
     );
     recording = _RecordingEndpoint(
+      endpoints,
+      serializationManager,
+    );
+    reporting = _ReportingEndpoint(
       endpoints,
       serializationManager,
     );
@@ -551,6 +569,49 @@ class _AdminEndpoint {
                   _localCallContext.arguments,
                 )
                 as _ida.Future<List<_isg0hs0q.AuditLogEntry>>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_isg0hs0q.AuditLogEntry> recordAudit(
+    _ist.TestSessionBuilder sessionBuilder,
+    String actorIdentity,
+    _i4qf92w5.UserRole actorRole,
+    String action, {
+    String? targetType,
+    String? targetId,
+    String? detail,
+  }) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'admin',
+            method: 'recordAudit',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'admin',
+          methodName: 'recordAudit',
+          parameters: _ist.testObjectToJson({
+            'actorIdentity': actorIdentity,
+            'actorRole': actorRole,
+            'action': action,
+            'targetType': targetType,
+            'targetId': targetId,
+            'detail': detail,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_isg0hs0q.AuditLogEntry>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();
@@ -3171,6 +3232,180 @@ class _RecordingEndpoint {
                   _localCallContext.arguments,
                 )
                 as _ida.Future<_ivv6srwb.Recording>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+}
+
+class _ReportingEndpoint {
+  _ReportingEndpoint(
+    this._endpointDispatch,
+    this._serializationManager,
+  );
+
+  final _is.EndpointDispatch _endpointDispatch;
+
+  final _is.SerializationManager _serializationManager;
+
+  _ida.Future<_iwmadhsr.TutorReport> tutorReport(
+    _ist.TestSessionBuilder sessionBuilder,
+    String tutorId,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'reporting',
+            method: 'tutorReport',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'reporting',
+          methodName: 'tutorReport',
+          parameters: _ist.testObjectToJson({'tutorId': tutorId}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_iwmadhsr.TutorReport>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_icdqcxwb.AgentReport> agentReport(
+    _ist.TestSessionBuilder sessionBuilder,
+    String agentId,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'reporting',
+            method: 'agentReport',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'reporting',
+          methodName: 'agentReport',
+          parameters: _ist.testObjectToJson({'agentId': agentId}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_icdqcxwb.AgentReport>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_if50jrx3.PlatformReport> platformReport(
+    _ist.TestSessionBuilder sessionBuilder,
+    _i4qf92w5.UserRole requesterRole,
+    String requesterIdentity,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'reporting',
+            method: 'platformReport',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'reporting',
+          methodName: 'platformReport',
+          parameters: _ist.testObjectToJson({
+            'requesterRole': requesterRole,
+            'requesterIdentity': requesterIdentity,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_if50jrx3.PlatformReport>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_iv9w3jhu.ParentReport> parentReport(
+    _ist.TestSessionBuilder sessionBuilder,
+    String childId,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'reporting',
+            method: 'parentReport',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'reporting',
+          methodName: 'parentReport',
+          parameters: _ist.testObjectToJson({'childId': childId}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_iv9w3jhu.ParentReport>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_i3zgurlw.CsvExport> exportCsv(
+    _ist.TestSessionBuilder sessionBuilder,
+    String role,
+    String id,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'reporting',
+            method: 'exportCsv',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'reporting',
+          methodName: 'exportCsv',
+          parameters: _ist.testObjectToJson({
+            'role': role,
+            'id': id,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_i3zgurlw.CsvExport>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();

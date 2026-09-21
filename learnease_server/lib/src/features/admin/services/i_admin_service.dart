@@ -42,6 +42,17 @@ abstract class IAdminService {
     int limit = 20,
   });
 
+  /// Records one audit trail entry (e.g. denied house-figure access).
+  Future<AuditLogEntry> recordAudit(
+    Session session,
+    String actorIdentity,
+    UserRole actorRole,
+    String action, {
+    String? targetType,
+    String? targetId,
+    String? detail,
+  });
+
   /// Tutor application review queue (delegates to tutor management).
   Future<List<TutorApplication>> reviewQueue(
     Session session, {

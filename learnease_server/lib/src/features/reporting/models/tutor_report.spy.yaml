@@ -1,0 +1,9 @@
+# Tutor role report: sessions, attendance, take-homes, earnings (ch.13.1).
+class: TutorReport
+fields:
+  tutorId: String
+  sessions: int
+  attendancePct: double
+  takeHomes: int
+  earnings: double
+  conversionPct: double

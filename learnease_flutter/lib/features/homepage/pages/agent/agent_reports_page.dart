@@ -1,26 +1,67 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:provider/provider.dart';
 
 import '../../../../core/extensions/responsive_ext.dart';
 import '../../../../core/resources/app_colors.dart';
 import '../../../../core/resources/app_shadows.dart';
 import '../../../../core/resources/app_text_styles.dart';
+import '../../../../core/utils/csv_download.dart';
 import '../../../../core/widgets/empty_state.dart';
 import '../../../../core/widgets/hover_lift.dart';
+import '../../../../core/widgets/load_error_views.dart';
 import '../../../../core/widgets/page_header.dart';
 import '../../../../core/widgets/stat_card.dart';
+import '../../providers/agent/agent_reports_provider.dart';
 
+/// Agent role report: enrollments, revenue, payouts, seats + tutor
+/// leaderboard, with CSV export (POC ch.13.1).
 @RoutePage()
-class AgentReportsPage extends StatelessWidget {
+class AgentReportsPage extends StatefulWidget {
   const AgentReportsPage({super.key});
 
   @override
+  State<AgentReportsPage> createState() => _AgentReportsPageState();
+}
+
+class _AgentReportsPageState extends State<AgentReportsPage> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      context.read<AgentReportsProvider>().load();
+    });
+  }
+
+  Future<void> _export() async {
+    final file = await context.read<AgentReportsProvider>().export();
+    if (!mounted || file == null) return;
+    await downloadCsv(filename: file.filename, content: file.content);
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text('Exported ${file.filename}.')),
+    );
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final provider = context.watch<AgentReportsProvider>();
+    final report = provider.report;
     final currencyFormat = NumberFormat.currency(
       symbol: '₦',
       decimalDigits: 0,
     );
+
+    if (provider.loading && report == null) {
+      return const LoadingView();
+    }
+    if (provider.error != null && report == null) {
+      return ErrorView(
+        message: provider.error!,
+        onRetry: () => context.read<AgentReportsProvider>().load(),
+      );
+    }
 
     return Align(
       alignment: Alignment.topCenter,
@@ -29,10 +70,18 @@ class AgentReportsPage extends StatelessWidget {
         child: ListView(
           padding: EdgeInsets.all(context.pagePadding),
           children: [
-            const PageHeader(
+            PageHeader(
               eyebrow: 'Analytics',
               title: 'Reports',
               subtitle: 'Agency performance and analytics',
+              bottom: Align(
+                alignment: Alignment.centerLeft,
+                child: OutlinedButton.icon(
+                  onPressed: _export,
+                  icon: const Icon(Icons.download_outlined, size: 18),
+                  label: const Text('Export CSV'),
+                ),
+              ),
             ),
             const SizedBox(height: 20),
             LayoutBuilder(
@@ -44,12 +93,12 @@ class AgentReportsPage extends StatelessWidget {
                   children: [
                     SizedBox(
                       width: cardWidth,
-                      child: const StatCard(
+                      child: StatCard(
                         icon: Icons.people_outlined,
                         iconBackground: AppColors.surfaceTint,
                         iconColor: AppColors.deepGreen,
-                        value: '24',
-                        label: 'Total Students',
+                        value: '${report?.enrollments ?? 0}',
+                        label: 'Enrollments',
                       ),
                     ),
                     const SizedBox(width: spacing),
@@ -59,19 +108,21 @@ class AgentReportsPage extends StatelessWidget {
                         icon: Icons.account_balance_wallet_outlined,
                         iconBackground: AppColors.infoBlueSoft,
                         iconColor: AppColors.infoBlueDeep,
-                        value: currencyFormat.format(856000),
+                        value: currencyFormat.format(
+                          report?.revenue ?? 0,
+                        ),
                         label: 'Revenue',
                       ),
                     ),
                     const SizedBox(width: spacing),
                     SizedBox(
                       width: cardWidth,
-                      child: const StatCard(
-                        icon: Icons.school_outlined,
+                      child: StatCard(
+                        icon: Icons.event_seat_outlined,
                         iconBackground: AppColors.goldSoft,
                         iconColor: AppColors.goldInk,
-                        value: '142',
-                        label: 'Sessions',
+                        value: '${report?.seats ?? 0}',
+                        label: 'Seats used',
                       ),
                     ),
                   ],
@@ -79,48 +130,27 @@ class AgentReportsPage extends StatelessWidget {
               },
             ),
             const SizedBox(height: 24),
-            HoverLift(
-              child: const _ReportCard(
-                title: 'Enrollment Trends',
-                subtitle: 'Student enrollment over the past 6 months',
-                icon: Icons.trending_up_outlined,
-                iconColor: AppColors.deepGreen,
-              ),
-            ),
+            Text('Tutor leaderboard', style: AppTextStyles.tileTitle),
             const SizedBox(height: 12),
-            HoverLift(
-              child: const _ReportCard(
-                title: 'Revenue Breakdown',
-                subtitle: 'Subject-wise revenue distribution',
-                icon: Icons.pie_chart_outline,
-                iconColor: AppColors.infoBlueDeep,
+            if (report == null || report.leaderboard.isEmpty)
+              const EmptyState(
+                icon: Icons.leaderboard_outlined,
+                title: 'No leaderboard yet',
+                message: 'Tutor activity will appear here.',
+              )
+            else
+              ...report.leaderboard.map(
+                (entry) => Padding(
+                  padding: const EdgeInsets.only(bottom: 12),
+                  child: HoverLift(
+                    child: _LeaderboardRow(
+                      name: entry.displayName,
+                      sessions: entry.sessions,
+                      earnings: currencyFormat.format(entry.earnings),
+                    ),
+                  ),
+                ),
               ),
-            ),
-            const SizedBox(height: 12),
-            HoverLift(
-              child: const _ReportCard(
-                title: 'Tutor Performance',
-                subtitle: 'Ratings and session completion rates',
-                icon: Icons.star_outline,
-                iconColor: AppColors.goldInk,
-              ),
-            ),
-            const SizedBox(height: 12),
-            HoverLift(
-              child: const _ReportCard(
-                title: 'Student Retention',
-                subtitle: 'Renewal and churn analysis',
-                icon: Icons.autorenew_outlined,
-                iconColor: AppColors.deepGreen,
-              ),
-            ),
-            const SizedBox(height: 16),
-            const EmptyState(
-              icon: Icons.analytics_outlined,
-              title: 'More reports coming soon',
-              message:
-                  'Detailed analytics will be available as your data grows.',
-            ),
           ],
         ),
       ),
@@ -128,17 +158,15 @@ class AgentReportsPage extends StatelessWidget {
   }
 }
 
-class _ReportCard extends StatelessWidget {
-  final String title;
-  final String subtitle;
-  final IconData icon;
-  final Color iconColor;
+class _LeaderboardRow extends StatelessWidget {
+  final String name;
+  final int sessions;
+  final String earnings;
 
-  const _ReportCard({
-    required this.title,
-    required this.subtitle,
-    required this.icon,
-    required this.iconColor,
+  const _LeaderboardRow({
+    required this.name,
+    required this.sessions,
+    required this.earnings,
   });
 
   @override
@@ -156,30 +184,30 @@ class _ReportCard extends StatelessWidget {
         ),
         child: Row(
           children: [
-            Container(
-              width: 44,
-              height: 44,
-              decoration: BoxDecoration(
-                color: iconColor.withValues(alpha: 0.10),
-                borderRadius: BorderRadius.circular(12),
+            CircleAvatar(
+              radius: 20,
+              backgroundColor: AppColors.deepGreen.withValues(alpha: 0.1),
+              child: Text(
+                name.isNotEmpty ? name[0] : '?',
+                style: AppTextStyles.buttonText.copyWith(
+                  fontSize: 16,
+                  color: AppColors.deepGreen,
+                ),
               ),
-              child: Icon(icon, color: iconColor, size: 22),
             ),
-            const SizedBox(width: 16),
+            const SizedBox(width: 12),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(title, style: AppTextStyles.tileTitle),
+                  Text(name, style: AppTextStyles.tileTitle),
                   const SizedBox(height: 2),
-                  Text(subtitle, style: AppTextStyles.tileMeta),
+                  Text(
+                    '$sessions sessions · $earnings earned',
+                    style: AppTextStyles.tileMeta,
+                  ),
                 ],
               ),
-            ),
-            const Icon(
-              Icons.chevron_right_rounded,
-              color: AppColors.muted,
-              size: 22,
             ),
           ],
         ),

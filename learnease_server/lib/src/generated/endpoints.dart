@@ -22,6 +22,8 @@ import 'package:learnease_server/src/generated/features/assessment/models/take_h
     as _i6g9vp4q;
 import 'package:learnease_server/src/generated/features/auth/models/login_request.dart'
     as _ifjnv8bs;
+import 'package:learnease_server/src/generated/features/auth/models/user_role.dart'
+    as _i4qf92w5;
 import 'package:learnease_server/src/generated/features/enrollment/models/reschedule_request.dart'
     as _i0jl8fap;
 import 'package:learnease_server/src/generated/features/live/models/live_chat_request.dart'
@@ -48,6 +50,7 @@ import '../features/notification/endpoints/notification_endpoint.dart'
     as _ih6qpdeq;
 import '../features/rating/endpoints/rating_endpoint.dart' as _ilgc4sw1;
 import '../features/recording/endpoints/recording_endpoint.dart' as _ir3ev2sb;
+import '../features/reporting/endpoints/reporting_endpoint.dart' as _i1e9ybuq;
 import '../features/tutor/endpoints/tutor_endpoint.dart' as _i01o0ssn;
 import '../features/tutor_management/endpoints/tutor_management_endpoint.dart'
     as _it1l8w8c;
@@ -127,6 +130,12 @@ class Endpoints extends _is.EndpointDispatch {
         ..initialize(
           server,
           'recording',
+          null,
+        ),
+      'reporting': _i1e9ybuq.ReportingEndpoint()
+        ..initialize(
+          server,
+          'reporting',
           null,
         ),
       'tutor': _i01o0ssn.TutorEndpoint()
@@ -290,6 +299,55 @@ class Endpoints extends _is.EndpointDispatch {
                     actorIdentity: params['actorIdentity'],
                     action: params['action'],
                     limit: params['limit'],
+                  ),
+        ),
+        'recordAudit': _is.MethodConnector(
+          name: 'recordAudit',
+          params: {
+            'actorIdentity': _is.ParameterDescription(
+              name: 'actorIdentity',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'actorRole': _is.ParameterDescription(
+              name: 'actorRole',
+              type: _is.getType<_i4qf92w5.UserRole>(),
+              nullable: false,
+            ),
+            'action': _is.ParameterDescription(
+              name: 'action',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'targetType': _is.ParameterDescription(
+              name: 'targetType',
+              type: _is.getType<String?>(),
+              nullable: true,
+            ),
+            'targetId': _is.ParameterDescription(
+              name: 'targetId',
+              type: _is.getType<String?>(),
+              nullable: true,
+            ),
+            'detail': _is.ParameterDescription(
+              name: 'detail',
+              type: _is.getType<String?>(),
+              nullable: true,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['admin'] as _ijznxplz.AdminEndpoint).recordAudit(
+                    session,
+                    params['actorIdentity'],
+                    params['actorRole'],
+                    params['action'],
+                    targetType: params['targetType'],
+                    targetId: params['targetId'],
+                    detail: params['detail'],
                   ),
         ),
         'reviewQueue': _is.MethodConnector(
@@ -2103,6 +2161,119 @@ class Endpoints extends _is.EndpointDispatch {
                   .processRecording(
                     session,
                     params['sessionId'],
+                  ),
+        ),
+      },
+    );
+    connectors['reporting'] = _is.EndpointConnector(
+      name: 'reporting',
+      endpoint: endpoints['reporting']!,
+      methodConnectors: {
+        'tutorReport': _is.MethodConnector(
+          name: 'tutorReport',
+          params: {
+            'tutorId': _is.ParameterDescription(
+              name: 'tutorId',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['reporting'] as _i1e9ybuq.ReportingEndpoint)
+                  .tutorReport(
+                    session,
+                    params['tutorId'],
+                  ),
+        ),
+        'agentReport': _is.MethodConnector(
+          name: 'agentReport',
+          params: {
+            'agentId': _is.ParameterDescription(
+              name: 'agentId',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['reporting'] as _i1e9ybuq.ReportingEndpoint)
+                  .agentReport(
+                    session,
+                    params['agentId'],
+                  ),
+        ),
+        'platformReport': _is.MethodConnector(
+          name: 'platformReport',
+          params: {
+            'requesterRole': _is.ParameterDescription(
+              name: 'requesterRole',
+              type: _is.getType<_i4qf92w5.UserRole>(),
+              nullable: false,
+            ),
+            'requesterIdentity': _is.ParameterDescription(
+              name: 'requesterIdentity',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['reporting'] as _i1e9ybuq.ReportingEndpoint)
+                  .platformReport(
+                    session,
+                    params['requesterRole'],
+                    params['requesterIdentity'],
+                  ),
+        ),
+        'parentReport': _is.MethodConnector(
+          name: 'parentReport',
+          params: {
+            'childId': _is.ParameterDescription(
+              name: 'childId',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['reporting'] as _i1e9ybuq.ReportingEndpoint)
+                  .parentReport(
+                    session,
+                    params['childId'],
+                  ),
+        ),
+        'exportCsv': _is.MethodConnector(
+          name: 'exportCsv',
+          params: {
+            'role': _is.ParameterDescription(
+              name: 'role',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'id': _is.ParameterDescription(
+              name: 'id',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['reporting'] as _i1e9ybuq.ReportingEndpoint)
+                  .exportCsv(
+                    session,
+                    params['role'],
+                    params['id'],
                   ),
         ),
       },

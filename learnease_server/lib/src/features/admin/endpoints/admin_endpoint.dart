@@ -61,6 +61,25 @@ class AdminEndpoint extends Endpoint {
     limit: limit,
   );
 
+  /// Records one audit trail entry (e.g. denied house-figure access).
+  Future<AuditLogEntry> recordAudit(
+    Session session,
+    String actorIdentity,
+    UserRole actorRole,
+    String action, {
+    String? targetType,
+    String? targetId,
+    String? detail,
+  }) => _service.recordAudit(
+    session,
+    actorIdentity,
+    actorRole,
+    action,
+    targetType: targetType,
+    targetId: targetId,
+    detail: detail,
+  );
+
   /// Tutor application review queue, optionally filtered by status.
   Future<List<TutorApplication>> reviewQueue(
     Session session, {

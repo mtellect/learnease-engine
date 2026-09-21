@@ -41,6 +41,28 @@ class _FakeRoomService implements IRoomService {
   @override
   Future<List<LiveParticipant>> participants(String sessionId) async =>
       const [];
+
+  @override
+  Future<List<LiveChatMessage>> listMessages(String sessionId) async =>
+      const [];
+
+  @override
+  Future<LiveChatMessage> sendMessage({
+    required String sessionId,
+    required String authorIdentity,
+    required String authorName,
+    required UserRole authorRole,
+    required String text,
+  }) async => LiveChatMessage(
+    id: 'msg-test-1',
+    sessionId: sessionId,
+    authorIdentity: authorIdentity,
+    authorName: authorName,
+    authorRole: authorRole,
+    text: text,
+    sentAt: DateTime.now(),
+    isSystem: false,
+  );
 }
 
 /// Mock adapter with camera permission denied; records `setCameraEnabled` calls.

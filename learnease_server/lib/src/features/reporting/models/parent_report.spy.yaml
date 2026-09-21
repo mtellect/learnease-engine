@@ -1,0 +1,8 @@
+# Parent role report: child progress, attendance, grades, payments (ch.13.1).
+class: ParentReport
+fields:
+  childId: String
+  progressPct: double
+  attendancePct: double
+  averageGrade: double
+  payments: double

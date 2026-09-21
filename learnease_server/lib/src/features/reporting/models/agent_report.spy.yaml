@@ -1,0 +1,9 @@
+# Agent role report: enrollments, revenue, payouts, seats (ch.13.1).
+class: AgentReport
+fields:
+  agentId: String
+  enrollments: int
+  revenue: double
+  payouts: double
+  seats: int
+  leaderboard: List<TutorLeaderboardEntry>

@@ -4,6 +4,7 @@ admin:
   - listUsers:
   - setUserStatus:
   - listAuditLog:
+  - recordAudit:
   - reviewQueue:
   - approveApplication:
   - rejectApplication:
@@ -90,6 +91,12 @@ recording:
   - startRecording:
   - stopRecording:
   - processRecording:
+reporting:
+  - tutorReport:
+  - agentReport:
+  - platformReport:
+  - parentReport:
+  - exportCsv:
 tutor:
   - listSubjects:
   - listSlots:

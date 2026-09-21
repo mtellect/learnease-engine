@@ -1,0 +1,6 @@
+# A generated CSV download: filename, content and row count (ch.13.1).
+class: CsvExport
+fields:
+  filename: String
+  content: String
+  rowCount: int

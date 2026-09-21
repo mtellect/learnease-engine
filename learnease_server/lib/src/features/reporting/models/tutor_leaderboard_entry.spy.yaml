@@ -1,0 +1,7 @@
+# One row of the agent's tutor leaderboard (ch.13.1).
+class: TutorLeaderboardEntry
+fields:
+  tutorId: String
+  displayName: String
+  sessions: int
+  earnings: double

@@ -24,6 +24,8 @@ import 'package:learnease_server/src/features/notification/services/i_notificati
 import 'package:learnease_server/src/features/notification/services/notification_service.dart';
 import 'package:learnease_server/src/features/rating/services/i_rating_service.dart';
 import 'package:learnease_server/src/features/rating/services/rating_service.dart';
+import 'package:learnease_server/src/features/reporting/services/i_reporting_service.dart';
+import 'package:learnease_server/src/features/reporting/services/reporting_service.dart';
 import 'package:learnease_server/src/features/recording/services/i_recording_service.dart';
 import 'package:learnease_server/src/features/recording/services/recording_service.dart';
 import 'package:learnease_server/src/features/tutor/services/i_tutor_service.dart';
@@ -114,6 +116,18 @@ class StartupService implements IStartUpService {
     }
     if (!getIt.isRegistered<IRecordingService>()) {
       getIt.registerLazySingleton<IRecordingService>(RecordingService.new);
+    }
+    if (!getIt.isRegistered<IReportingService>()) {
+      getIt.registerLazySingleton<IReportingService>(
+        () => ReportingService(
+          getIt<IHomeService>(),
+          getIt<IEnrollmentService>(),
+          getIt<ILedgerService>(),
+          getIt<ITutorManagementService>(),
+          getIt<IAssessmentService>(),
+          getIt<IAdminService>(),
+        ),
+      );
     }
   }
 

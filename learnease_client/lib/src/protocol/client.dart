@@ -48,6 +48,8 @@ import 'package:learnease_client/src/protocol/features/auth/models/login_result.
     as _i611kbla;
 import 'package:learnease_client/src/protocol/features/auth/models/user_profile.dart'
     as _iw5mu4bn;
+import 'package:learnease_client/src/protocol/features/auth/models/user_role.dart'
+    as _is8o864c;
 import 'package:learnease_client/src/protocol/features/demo/models/demo_assessment_view.dart'
     as _iqkozsng;
 import 'package:learnease_client/src/protocol/features/demo/models/demo_booking.dart'
@@ -118,6 +120,16 @@ import 'package:learnease_client/src/protocol/features/recording/models/recordin
     as _ixffkm8n;
 import 'package:learnease_client/src/protocol/features/recording/models/recording_policy.dart'
     as _irn84drv;
+import 'package:learnease_client/src/protocol/features/reporting/models/agent_report.dart'
+    as _id6zj10y;
+import 'package:learnease_client/src/protocol/features/reporting/models/csv_export.dart'
+    as _i8nfgrt1;
+import 'package:learnease_client/src/protocol/features/reporting/models/parent_report.dart'
+    as _i8e45tur;
+import 'package:learnease_client/src/protocol/features/reporting/models/platform_report.dart'
+    as _i0a0lb7p;
+import 'package:learnease_client/src/protocol/features/reporting/models/tutor_report.dart'
+    as _iujhqfhg;
 import 'package:learnease_client/src/protocol/features/tutor/models/tutor_application_request.dart'
     as _i23fx91q;
 import 'package:learnease_client/src/protocol/features/tutor/models/tutor_application_result.dart'
@@ -214,6 +226,27 @@ class EndpointAdmin extends _isc.EndpointRef {
       'actorIdentity': actorIdentity,
       'action': action,
       'limit': limit,
+    },
+  );
+
+  /// Records one audit trail entry (e.g. denied house-figure access).
+  _ida.Future<_ilq1gd7n.AuditLogEntry> recordAudit(
+    String actorIdentity,
+    _is8o864c.UserRole actorRole,
+    String action, {
+    String? targetType,
+    String? targetId,
+    String? detail,
+  }) => caller.callServerEndpoint<_ilq1gd7n.AuditLogEntry>(
+    'admin',
+    'recordAudit',
+    {
+      'actorIdentity': actorIdentity,
+      'actorRole': actorRole,
+      'action': action,
+      'targetType': targetType,
+      'targetId': targetId,
+      'detail': detail,
     },
   );
 
@@ -1133,6 +1166,66 @@ class EndpointRecording extends _isc.EndpointRef {
       );
 }
 
+/// Tutor / agent / platform / parent reports + CSV export.
+/// {@category Endpoint}
+class EndpointReporting extends _isc.EndpointRef {
+  EndpointReporting(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'reporting';
+
+  /// Tutor: sessions, attendance, take-homes, earnings, conversion %.
+  _ida.Future<_iujhqfhg.TutorReport> tutorReport(String tutorId) =>
+      caller.callServerEndpoint<_iujhqfhg.TutorReport>(
+        'reporting',
+        'tutorReport',
+        {'tutorId': tutorId},
+      );
+
+  /// Agent: enrollments, revenue, payouts, seats, tutor leaderboard.
+  _ida.Future<_id6zj10y.AgentReport> agentReport(String agentId) =>
+      caller.callServerEndpoint<_id6zj10y.AgentReport>(
+        'reporting',
+        'agentReport',
+        {'agentId': agentId},
+      );
+
+  /// Platform: agents, users, cycles, saas vs house_agent revenue.
+  /// Non-admin callers are denied (the attempt is audited).
+  _ida.Future<_i0a0lb7p.PlatformReport> platformReport(
+    _is8o864c.UserRole requesterRole,
+    String requesterIdentity,
+  ) => caller.callServerEndpoint<_i0a0lb7p.PlatformReport>(
+    'reporting',
+    'platformReport',
+    {
+      'requesterRole': requesterRole,
+      'requesterIdentity': requesterIdentity,
+    },
+  );
+
+  /// Parent: child progress, attendance, grades, payments.
+  _ida.Future<_i8e45tur.ParentReport> parentReport(String childId) =>
+      caller.callServerEndpoint<_i8e45tur.ParentReport>(
+        'reporting',
+        'parentReport',
+        {'childId': childId},
+      );
+
+  /// CSV download for a role report (role: tutor/agent/platform/parent).
+  _ida.Future<_i8nfgrt1.CsvExport> exportCsv(
+    String role,
+    String id,
+  ) => caller.callServerEndpoint<_i8nfgrt1.CsvExport>(
+    'reporting',
+    'exportCsv',
+    {
+      'role': role,
+      'id': id,
+    },
+  );
+}
+
 /// Tutor join flow: subjects, availability, application submission.
 /// {@category Endpoint}
 class EndpointTutor extends _isc.EndpointRef {
@@ -1318,6 +1411,7 @@ class Client extends _isc.ServerpodClientShared {
     notification = EndpointNotification(this);
     rating = EndpointRating(this);
     recording = EndpointRecording(this);
+    reporting = EndpointReporting(this);
     tutor = EndpointTutor(this);
     tutorManagement = EndpointTutorManagement(this);
     greeting = EndpointGreeting(this);
@@ -1347,6 +1441,8 @@ class Client extends _isc.ServerpodClientShared {
 
   late final EndpointRecording recording;
 
+  late final EndpointReporting reporting;
+
   late final EndpointTutor tutor;
 
   late final EndpointTutorManagement tutorManagement;
@@ -1367,6 +1463,7 @@ class Client extends _isc.ServerpodClientShared {
     'notification': notification,
     'rating': rating,
     'recording': recording,
+    'reporting': reporting,
     'tutor': tutor,
     'tutorManagement': tutorManagement,
     'greeting': greeting,

@@ -134,6 +134,12 @@ import 'features/recording/models/recording.dart' as _i5xwnemy;
 import 'features/recording/models/recording_list_response.dart' as _il69bd30;
 import 'features/recording/models/recording_policy.dart' as _ia7zywde;
 import 'features/recording/models/recording_status.dart' as _i0k5itu1;
+import 'features/reporting/models/agent_report.dart' as _im65mtx9;
+import 'features/reporting/models/csv_export.dart' as _iunr166o;
+import 'features/reporting/models/parent_report.dart' as _in7nptow;
+import 'features/reporting/models/platform_report.dart' as _i1tr56w3;
+import 'features/reporting/models/tutor_leaderboard_entry.dart' as _ihsnkixi;
+import 'features/reporting/models/tutor_report.dart' as _iolazqv3;
 import 'features/tutor/models/tutor_application_request.dart' as _i53im2ri;
 import 'features/tutor/models/tutor_application_result.dart' as _i5tole5j;
 import 'features/tutor/models/tutor_slot_option.dart' as _i3tfg0sf;
@@ -232,6 +238,12 @@ export 'features/recording/models/recording.dart';
 export 'features/recording/models/recording_list_response.dart';
 export 'features/recording/models/recording_policy.dart';
 export 'features/recording/models/recording_status.dart';
+export 'features/reporting/models/agent_report.dart';
+export 'features/reporting/models/csv_export.dart';
+export 'features/reporting/models/parent_report.dart';
+export 'features/reporting/models/platform_report.dart';
+export 'features/reporting/models/tutor_leaderboard_entry.dart';
+export 'features/reporting/models/tutor_report.dart';
 export 'features/tutor/models/tutor_application_request.dart';
 export 'features/tutor/models/tutor_application_result.dart';
 export 'features/tutor/models/tutor_slot_option.dart';
@@ -533,6 +545,24 @@ class Protocol extends _is.DatabaseSerializationManager {
     }
     if (t == _i0k5itu1.RecordingStatus) {
       return _i0k5itu1.RecordingStatus.fromJson(data) as T;
+    }
+    if (t == _im65mtx9.AgentReport) {
+      return _im65mtx9.AgentReport.fromJson(data) as T;
+    }
+    if (t == _iunr166o.CsvExport) {
+      return _iunr166o.CsvExport.fromJson(data) as T;
+    }
+    if (t == _in7nptow.ParentReport) {
+      return _in7nptow.ParentReport.fromJson(data) as T;
+    }
+    if (t == _i1tr56w3.PlatformReport) {
+      return _i1tr56w3.PlatformReport.fromJson(data) as T;
+    }
+    if (t == _ihsnkixi.TutorLeaderboardEntry) {
+      return _ihsnkixi.TutorLeaderboardEntry.fromJson(data) as T;
+    }
+    if (t == _iolazqv3.TutorReport) {
+      return _iolazqv3.TutorReport.fromJson(data) as T;
     }
     if (t == _i53im2ri.TutorApplicationRequest) {
       return _i53im2ri.TutorApplicationRequest.fromJson(data) as T;
@@ -914,6 +944,28 @@ class Protocol extends _is.DatabaseSerializationManager {
       return (data != null ? _i0k5itu1.RecordingStatus.fromJson(data) : null)
           as T;
     }
+    if (t == _is.getType<_im65mtx9.AgentReport?>()) {
+      return (data != null ? _im65mtx9.AgentReport.fromJson(data) : null) as T;
+    }
+    if (t == _is.getType<_iunr166o.CsvExport?>()) {
+      return (data != null ? _iunr166o.CsvExport.fromJson(data) : null) as T;
+    }
+    if (t == _is.getType<_in7nptow.ParentReport?>()) {
+      return (data != null ? _in7nptow.ParentReport.fromJson(data) : null) as T;
+    }
+    if (t == _is.getType<_i1tr56w3.PlatformReport?>()) {
+      return (data != null ? _i1tr56w3.PlatformReport.fromJson(data) : null)
+          as T;
+    }
+    if (t == _is.getType<_ihsnkixi.TutorLeaderboardEntry?>()) {
+      return (data != null
+              ? _ihsnkixi.TutorLeaderboardEntry.fromJson(data)
+              : null)
+          as T;
+    }
+    if (t == _is.getType<_iolazqv3.TutorReport?>()) {
+      return (data != null ? _iolazqv3.TutorReport.fromJson(data) : null) as T;
+    }
     if (t == _is.getType<_i53im2ri.TutorApplicationRequest?>()) {
       return (data != null
               ? _i53im2ri.TutorApplicationRequest.fromJson(data)
@@ -1058,6 +1110,12 @@ class Protocol extends _is.DatabaseSerializationManager {
     if (t == List<_i5xwnemy.Recording>) {
       return (data as List)
               .map((e) => deserialize<_i5xwnemy.Recording>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_ihsnkixi.TutorLeaderboardEntry>) {
+      return (data as List)
+              .map((e) => deserialize<_ihsnkixi.TutorLeaderboardEntry>(e))
               .toList()
           as T;
     }
@@ -1273,6 +1331,12 @@ class Protocol extends _is.DatabaseSerializationManager {
       _il69bd30.RecordingListResponse => 'RecordingListResponse',
       _ia7zywde.RecordingPolicy => 'RecordingPolicy',
       _i0k5itu1.RecordingStatus => 'RecordingStatus',
+      _im65mtx9.AgentReport => 'AgentReport',
+      _iunr166o.CsvExport => 'CsvExport',
+      _in7nptow.ParentReport => 'ParentReport',
+      _i1tr56w3.PlatformReport => 'PlatformReport',
+      _ihsnkixi.TutorLeaderboardEntry => 'TutorLeaderboardEntry',
+      _iolazqv3.TutorReport => 'TutorReport',
       _i53im2ri.TutorApplicationRequest => 'TutorApplicationRequest',
       _i5tole5j.TutorApplicationResult => 'TutorApplicationResult',
       _i3tfg0sf.TutorSlotOption => 'TutorSlotOption',
@@ -1467,6 +1531,18 @@ class Protocol extends _is.DatabaseSerializationManager {
         return 'RecordingPolicy';
       case _i0k5itu1.RecordingStatus():
         return 'RecordingStatus';
+      case _im65mtx9.AgentReport():
+        return 'AgentReport';
+      case _iunr166o.CsvExport():
+        return 'CsvExport';
+      case _in7nptow.ParentReport():
+        return 'ParentReport';
+      case _i1tr56w3.PlatformReport():
+        return 'PlatformReport';
+      case _ihsnkixi.TutorLeaderboardEntry():
+        return 'TutorLeaderboardEntry';
+      case _iolazqv3.TutorReport():
+        return 'TutorReport';
       case _i53im2ri.TutorApplicationRequest():
         return 'TutorApplicationRequest';
       case _i5tole5j.TutorApplicationResult():
@@ -1757,6 +1833,24 @@ class Protocol extends _is.DatabaseSerializationManager {
     }
     if (dataClassName == 'RecordingStatus') {
       return deserialize<_i0k5itu1.RecordingStatus>(data['data']);
+    }
+    if (dataClassName == 'AgentReport') {
+      return deserialize<_im65mtx9.AgentReport>(data['data']);
+    }
+    if (dataClassName == 'CsvExport') {
+      return deserialize<_iunr166o.CsvExport>(data['data']);
+    }
+    if (dataClassName == 'ParentReport') {
+      return deserialize<_in7nptow.ParentReport>(data['data']);
+    }
+    if (dataClassName == 'PlatformReport') {
+      return deserialize<_i1tr56w3.PlatformReport>(data['data']);
+    }
+    if (dataClassName == 'TutorLeaderboardEntry') {
+      return deserialize<_ihsnkixi.TutorLeaderboardEntry>(data['data']);
+    }
+    if (dataClassName == 'TutorReport') {
+      return deserialize<_iolazqv3.TutorReport>(data['data']);
     }
     if (dataClassName == 'TutorApplicationRequest') {
       return deserialize<_i53im2ri.TutorApplicationRequest>(data['data']);
