@@ -20,7 +20,9 @@ class AuthenticationProvider
   LoginResult? get result => value.result;
   UserProfile? get profile => value.profile;
   bool get loggedIn => value.result != null;
-  UserRole? get role => value.profile?.role ?? value.result?.role;
+  // To be uncommented
+  // UserRole? get role => value.profile?.role ?? value.result?.role;
+  UserRole? get role => UserRole.agent;
   bool get canSubmit =>
       (value.email?.isNotEmpty ?? false) &&
       (value.password?.isNotEmpty ?? false) &&
