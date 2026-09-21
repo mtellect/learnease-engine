@@ -1,0 +1,9 @@
+# A platform user row in the admin console (ch.12.1).
+class: ManagedUser
+fields:
+  identity: String
+  displayName: String
+  role: UserRole
+  status: UserStatus
+  agentId: String?
+  createdAt: DateTime

@@ -1,0 +1,8 @@
+# Platform-wide settings owned by the admin console (ch.12.1).
+class: PlatformSettings
+fields:
+  cycleLengthWeeks: int
+  demoDurationMinutes: int
+  recordingRetentionDays: int
+  agentFloorPct: double
+  withdrawalAutoApproveCap: double

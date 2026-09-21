@@ -12,6 +12,20 @@
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 import 'dart:async' as _ida;
 import 'package:http/http.dart' as _i85jenna;
+import 'package:learnease_client/src/protocol/features/admin/models/audit_log_entry.dart'
+    as _ilq1gd7n;
+import 'package:learnease_client/src/protocol/features/admin/models/discount_decision.dart'
+    as _iwfdycqj;
+import 'package:learnease_client/src/protocol/features/admin/models/managed_user.dart'
+    as _ij25r8b0;
+import 'package:learnease_client/src/protocol/features/admin/models/platform_settings.dart'
+    as _ilptsar4;
+import 'package:learnease_client/src/protocol/features/admin/models/sub_agent_grant.dart'
+    as _in48tofw;
+import 'package:learnease_client/src/protocol/features/admin/models/user_list_response.dart'
+    as _iaz6hm8v;
+import 'package:learnease_client/src/protocol/features/admin/models/user_status.dart'
+    as _if8t6azg;
 import 'package:learnease_client/src/protocol/features/agent/models/agent_application_request.dart'
     as _ikme5tsz;
 import 'package:learnease_client/src/protocol/features/agent/models/agent_application_result.dart'
@@ -90,6 +104,10 @@ import 'package:learnease_client/src/protocol/features/live/models/live_session_
     as _i8xbetcq;
 import 'package:learnease_client/src/protocol/features/live/models/live_session_token.dart'
     as _itxt62m3;
+import 'package:learnease_client/src/protocol/features/notification/models/notification_log_entry.dart'
+    as _i947fgr1;
+import 'package:learnease_client/src/protocol/features/notification/models/notification_preference.dart'
+    as _i3sexa07;
 import 'package:learnease_client/src/protocol/features/rating/models/rating.dart'
     as _ijobd2zu;
 import 'package:learnease_client/src/protocol/features/rating/models/rating_summary.dart'
@@ -120,6 +138,155 @@ import 'package:learnease_client/src/protocol/greetings/greeting.dart'
     as _ieutb3y9;
 import 'package:serverpod_client/serverpod_client.dart' as _isc;
 import 'protocol.dart' as _il2as5qe;
+
+/// Platform settings, users, audit trail, review queue and RBAC grants.
+/// {@category Endpoint}
+class EndpointAdmin extends _isc.EndpointRef {
+  EndpointAdmin(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'admin';
+
+  /// Platform settings (cycle length, demo duration, retention, floors).
+  _ida.Future<_ilptsar4.PlatformSettings> getSettings() =>
+      caller.callServerEndpoint<_ilptsar4.PlatformSettings>(
+        'admin',
+        'getSettings',
+        {},
+      );
+
+  /// Persists platform settings as [actorIdentity].
+  _ida.Future<_ilptsar4.PlatformSettings> updateSettings(
+    String actorIdentity,
+    _ilptsar4.PlatformSettings settings,
+  ) => caller.callServerEndpoint<_ilptsar4.PlatformSettings>(
+    'admin',
+    'updateSettings',
+    {
+      'actorIdentity': actorIdentity,
+      'settings': settings,
+    },
+  );
+
+  /// Users with optional role/status/search filter + paging.
+  _ida.Future<_iaz6hm8v.UserListResponse> listUsers({
+    String? role,
+    String? status,
+    String? search,
+    required int pageNo,
+    required int pageSize,
+  }) => caller.callServerEndpoint<_iaz6hm8v.UserListResponse>(
+    'admin',
+    'listUsers',
+    {
+      'role': role,
+      'status': status,
+      'search': search,
+      'pageNo': pageNo,
+      'pageSize': pageSize,
+    },
+  );
+
+  /// Freezes or reactivates an account as [actorIdentity].
+  _ida.Future<_ij25r8b0.ManagedUser> setUserStatus(
+    String actorIdentity,
+    String identity,
+    _if8t6azg.UserStatus status,
+  ) => caller.callServerEndpoint<_ij25r8b0.ManagedUser>(
+    'admin',
+    'setUserStatus',
+    {
+      'actorIdentity': actorIdentity,
+      'identity': identity,
+      'status': status,
+    },
+  );
+
+  /// Audit trail, newest first.
+  _ida.Future<List<_ilq1gd7n.AuditLogEntry>> listAuditLog({
+    String? actorIdentity,
+    String? action,
+    required int limit,
+  }) => caller.callServerEndpoint<List<_ilq1gd7n.AuditLogEntry>>(
+    'admin',
+    'listAuditLog',
+    {
+      'actorIdentity': actorIdentity,
+      'action': action,
+      'limit': limit,
+    },
+  );
+
+  /// Tutor application review queue, optionally filtered by status.
+  _ida.Future<List<_ijfczekv.TutorApplication>> reviewQueue({String? status}) =>
+      caller.callServerEndpoint<List<_ijfczekv.TutorApplication>>(
+        'admin',
+        'reviewQueue',
+        {'status': status},
+      );
+
+  /// Approves a tutor application as [actorIdentity].
+  _ida.Future<_ijfczekv.TutorApplication> approveApplication(
+    String actorIdentity,
+    String id,
+  ) => caller.callServerEndpoint<_ijfczekv.TutorApplication>(
+    'admin',
+    'approveApplication',
+    {
+      'actorIdentity': actorIdentity,
+      'id': id,
+    },
+  );
+
+  /// Rejects a tutor application as [actorIdentity].
+  _ida.Future<_ijfczekv.TutorApplication> rejectApplication(
+    String actorIdentity,
+    String id,
+  ) => caller.callServerEndpoint<_ijfczekv.TutorApplication>(
+    'admin',
+    'rejectApplication',
+    {
+      'actorIdentity': actorIdentity,
+      'id': id,
+    },
+  );
+
+  /// Scoped grants for one agent's sub-agents.
+  _ida.Future<List<_in48tofw.SubAgentGrant>> listSubAgents(String agentId) =>
+      caller.callServerEndpoint<List<_in48tofw.SubAgentGrant>>(
+        'admin',
+        'listSubAgents',
+        {'agentId': agentId},
+      );
+
+  /// Grants (or replaces) a sub-agent's scoped permissions.
+  _ida.Future<_in48tofw.SubAgentGrant> grantSubAgent(
+    String actorIdentity,
+    _in48tofw.SubAgentGrant grant,
+  ) => caller.callServerEndpoint<_in48tofw.SubAgentGrant>(
+    'admin',
+    'grantSubAgent',
+    {
+      'actorIdentity': actorIdentity,
+      'grant': grant,
+    },
+  );
+
+  /// Checks a sub-agent discount against their cap (blocked + routed if over).
+  _ida.Future<_iwfdycqj.DiscountDecision> evaluateDiscount(
+    String agentId,
+    String subAgentIdentity,
+    double discountPct,
+  ) => caller.callServerEndpoint<_iwfdycqj.DiscountDecision>(
+    'admin',
+    'evaluateDiscount',
+    {
+      'agentId': agentId,
+      'subAgentIdentity': subAgentIdentity,
+      'discountPct': discountPct,
+    },
+  );
+}
 
 /// Agent join flow: subjects, seat tiers, application submission.
 /// {@category Endpoint}
@@ -806,6 +973,67 @@ class EndpointLive extends _isc.EndpointRef {
   );
 }
 
+/// Preferences, sending, and the delivery log.
+/// {@category Endpoint}
+class EndpointNotification extends _isc.EndpointRef {
+  EndpointNotification(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'notification';
+
+  /// Preferences for [identity], seeded with the settings-page defaults.
+  _ida.Future<_i3sexa07.NotificationPreference> getPreferences(
+    String identity,
+  ) => caller.callServerEndpoint<_i3sexa07.NotificationPreference>(
+    'notification',
+    'getPreferences',
+    {'identity': identity},
+  );
+
+  /// Persists channel preferences for [identity].
+  _ida.Future<_i3sexa07.NotificationPreference> setPreferences(
+    _i3sexa07.NotificationPreference preference,
+  ) => caller.callServerEndpoint<_i3sexa07.NotificationPreference>(
+    'notification',
+    'setPreferences',
+    {'preference': preference},
+  );
+
+  /// Sends [event] and records every channel attempt.
+  _ida.Future<List<_i947fgr1.NotificationLogEntry>> send(
+    String event,
+    String recipientIdentity,
+    String title,
+    String body, {
+    required bool transactional,
+    required bool critical,
+  }) => caller.callServerEndpoint<List<_i947fgr1.NotificationLogEntry>>(
+    'notification',
+    'send',
+    {
+      'event': event,
+      'recipientIdentity': recipientIdentity,
+      'title': title,
+      'body': body,
+      'transactional': transactional,
+      'critical': critical,
+    },
+  );
+
+  /// Delivery log for [identity], newest first.
+  _ida.Future<List<_i947fgr1.NotificationLogEntry>> log(
+    String identity, {
+    required int limit,
+  }) => caller.callServerEndpoint<List<_i947fgr1.NotificationLogEntry>>(
+    'notification',
+    'log',
+    {
+      'identity': identity,
+      'limit': limit,
+    },
+  );
+}
+
 /// Class and cycle ratings: submit + aggregates (raters hidden).
 /// {@category Endpoint}
 class EndpointRating extends _isc.EndpointRef {
@@ -1078,6 +1306,7 @@ class Client extends _isc.ServerpodClientShared {
              disconnectStreamsOnLostInternetConnection,
          httpClientOverride: httpClientOverride,
        ) {
+    admin = EndpointAdmin(this);
     agent = EndpointAgent(this);
     assessment = EndpointAssessment(this);
     authentication = EndpointAuthentication(this);
@@ -1086,12 +1315,15 @@ class Client extends _isc.ServerpodClientShared {
     home = EndpointHome(this);
     ledger = EndpointLedger(this);
     live = EndpointLive(this);
+    notification = EndpointNotification(this);
     rating = EndpointRating(this);
     recording = EndpointRecording(this);
     tutor = EndpointTutor(this);
     tutorManagement = EndpointTutorManagement(this);
     greeting = EndpointGreeting(this);
   }
+
+  late final EndpointAdmin admin;
 
   late final EndpointAgent agent;
 
@@ -1109,6 +1341,8 @@ class Client extends _isc.ServerpodClientShared {
 
   late final EndpointLive live;
 
+  late final EndpointNotification notification;
+
   late final EndpointRating rating;
 
   late final EndpointRecording recording;
@@ -1121,6 +1355,7 @@ class Client extends _isc.ServerpodClientShared {
 
   @override
   Map<String, _isc.EndpointRef> get endpointRefLookup => {
+    'admin': admin,
     'agent': agent,
     'assessment': assessment,
     'authentication': authentication,
@@ -1129,6 +1364,7 @@ class Client extends _isc.ServerpodClientShared {
     'home': home,
     'ledger': ledger,
     'live': live,
+    'notification': notification,
     'rating': rating,
     'recording': recording,
     'tutor': tutor,

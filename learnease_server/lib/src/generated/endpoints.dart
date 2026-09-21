@@ -10,6 +10,12 @@
 // ignore_for_file: invalid_use_of_internal_member
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
+import 'package:learnease_server/src/generated/features/admin/models/platform_settings.dart'
+    as _isrhaaky;
+import 'package:learnease_server/src/generated/features/admin/models/sub_agent_grant.dart'
+    as _in9soix6;
+import 'package:learnease_server/src/generated/features/admin/models/user_status.dart'
+    as _iy5g0h19;
 import 'package:learnease_server/src/generated/features/agent/models/agent_application_request.dart'
     as _i7q6fo5m;
 import 'package:learnease_server/src/generated/features/assessment/models/take_home_assign_request.dart'
@@ -22,11 +28,14 @@ import 'package:learnease_server/src/generated/features/live/models/live_chat_re
     as _idepigat;
 import 'package:learnease_server/src/generated/features/live/models/live_join_request.dart'
     as _iagjd8us;
+import 'package:learnease_server/src/generated/features/notification/models/notification_preference.dart'
+    as _iffu7jy6;
 import 'package:learnease_server/src/generated/features/rating/models/rating.dart'
     as _ilqgpq5q;
 import 'package:learnease_server/src/generated/features/tutor/models/tutor_application_request.dart'
     as _ilqyezys;
 import 'package:serverpod/serverpod.dart' as _is;
+import '../features/admin/endpoints/admin_endpoint.dart' as _ijznxplz;
 import '../features/agent/endpoints/agent_endpoint.dart' as _inr20sn6;
 import '../features/assessment/endpoints/assessment_endpoint.dart' as _i7h3gbdc;
 import '../features/auth/endpoints/authentication_endpoint.dart' as _i3vhwbq3;
@@ -35,6 +44,8 @@ import '../features/enrollment/endpoints/enrollment_endpoint.dart' as _i1u3wd5m;
 import '../features/home/endpoints/home_endpoint.dart' as _i0mdzs76;
 import '../features/ledger/endpoints/ledger_endpoint.dart' as _ikjhnuxm;
 import '../features/live/endpoints/live_endpoint.dart' as _ik6zlz2e;
+import '../features/notification/endpoints/notification_endpoint.dart'
+    as _ih6qpdeq;
 import '../features/rating/endpoints/rating_endpoint.dart' as _ilgc4sw1;
 import '../features/recording/endpoints/recording_endpoint.dart' as _ir3ev2sb;
 import '../features/tutor/endpoints/tutor_endpoint.dart' as _i01o0ssn;
@@ -46,6 +57,12 @@ class Endpoints extends _is.EndpointDispatch {
   @override
   void initializeEndpoints(_is.Server server) {
     var endpoints = <String, _is.Endpoint>{
+      'admin': _ijznxplz.AdminEndpoint()
+        ..initialize(
+          server,
+          'admin',
+          null,
+        ),
       'agent': _inr20sn6.AgentEndpoint()
         ..initialize(
           server,
@@ -94,6 +111,12 @@ class Endpoints extends _is.EndpointDispatch {
           'live',
           null,
         ),
+      'notification': _ih6qpdeq.NotificationEndpoint()
+        ..initialize(
+          server,
+          'notification',
+          null,
+        ),
       'rating': _ilgc4sw1.RatingEndpoint()
         ..initialize(
           server,
@@ -125,6 +148,296 @@ class Endpoints extends _is.EndpointDispatch {
           null,
         ),
     };
+    connectors['admin'] = _is.EndpointConnector(
+      name: 'admin',
+      endpoint: endpoints['admin']!,
+      methodConnectors: {
+        'getSettings': _is.MethodConnector(
+          name: 'getSettings',
+          params: {},
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['admin'] as _ijznxplz.AdminEndpoint)
+                  .getSettings(session),
+        ),
+        'updateSettings': _is.MethodConnector(
+          name: 'updateSettings',
+          params: {
+            'actorIdentity': _is.ParameterDescription(
+              name: 'actorIdentity',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'settings': _is.ParameterDescription(
+              name: 'settings',
+              type: _is.getType<_isrhaaky.PlatformSettings>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['admin'] as _ijznxplz.AdminEndpoint)
+                  .updateSettings(
+                    session,
+                    params['actorIdentity'],
+                    params['settings'],
+                  ),
+        ),
+        'listUsers': _is.MethodConnector(
+          name: 'listUsers',
+          params: {
+            'role': _is.ParameterDescription(
+              name: 'role',
+              type: _is.getType<String?>(),
+              nullable: true,
+            ),
+            'status': _is.ParameterDescription(
+              name: 'status',
+              type: _is.getType<String?>(),
+              nullable: true,
+            ),
+            'search': _is.ParameterDescription(
+              name: 'search',
+              type: _is.getType<String?>(),
+              nullable: true,
+            ),
+            'pageNo': _is.ParameterDescription(
+              name: 'pageNo',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'pageSize': _is.ParameterDescription(
+              name: 'pageSize',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['admin'] as _ijznxplz.AdminEndpoint).listUsers(
+                    session,
+                    role: params['role'],
+                    status: params['status'],
+                    search: params['search'],
+                    pageNo: params['pageNo'],
+                    pageSize: params['pageSize'],
+                  ),
+        ),
+        'setUserStatus': _is.MethodConnector(
+          name: 'setUserStatus',
+          params: {
+            'actorIdentity': _is.ParameterDescription(
+              name: 'actorIdentity',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'identity': _is.ParameterDescription(
+              name: 'identity',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'status': _is.ParameterDescription(
+              name: 'status',
+              type: _is.getType<_iy5g0h19.UserStatus>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['admin'] as _ijznxplz.AdminEndpoint).setUserStatus(
+                    session,
+                    params['actorIdentity'],
+                    params['identity'],
+                    params['status'],
+                  ),
+        ),
+        'listAuditLog': _is.MethodConnector(
+          name: 'listAuditLog',
+          params: {
+            'actorIdentity': _is.ParameterDescription(
+              name: 'actorIdentity',
+              type: _is.getType<String?>(),
+              nullable: true,
+            ),
+            'action': _is.ParameterDescription(
+              name: 'action',
+              type: _is.getType<String?>(),
+              nullable: true,
+            ),
+            'limit': _is.ParameterDescription(
+              name: 'limit',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['admin'] as _ijznxplz.AdminEndpoint).listAuditLog(
+                    session,
+                    actorIdentity: params['actorIdentity'],
+                    action: params['action'],
+                    limit: params['limit'],
+                  ),
+        ),
+        'reviewQueue': _is.MethodConnector(
+          name: 'reviewQueue',
+          params: {
+            'status': _is.ParameterDescription(
+              name: 'status',
+              type: _is.getType<String?>(),
+              nullable: true,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['admin'] as _ijznxplz.AdminEndpoint).reviewQueue(
+                    session,
+                    status: params['status'],
+                  ),
+        ),
+        'approveApplication': _is.MethodConnector(
+          name: 'approveApplication',
+          params: {
+            'actorIdentity': _is.ParameterDescription(
+              name: 'actorIdentity',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'id': _is.ParameterDescription(
+              name: 'id',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['admin'] as _ijznxplz.AdminEndpoint)
+                  .approveApplication(
+                    session,
+                    params['actorIdentity'],
+                    params['id'],
+                  ),
+        ),
+        'rejectApplication': _is.MethodConnector(
+          name: 'rejectApplication',
+          params: {
+            'actorIdentity': _is.ParameterDescription(
+              name: 'actorIdentity',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'id': _is.ParameterDescription(
+              name: 'id',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['admin'] as _ijznxplz.AdminEndpoint)
+                  .rejectApplication(
+                    session,
+                    params['actorIdentity'],
+                    params['id'],
+                  ),
+        ),
+        'listSubAgents': _is.MethodConnector(
+          name: 'listSubAgents',
+          params: {
+            'agentId': _is.ParameterDescription(
+              name: 'agentId',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['admin'] as _ijznxplz.AdminEndpoint).listSubAgents(
+                    session,
+                    params['agentId'],
+                  ),
+        ),
+        'grantSubAgent': _is.MethodConnector(
+          name: 'grantSubAgent',
+          params: {
+            'actorIdentity': _is.ParameterDescription(
+              name: 'actorIdentity',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'grant': _is.ParameterDescription(
+              name: 'grant',
+              type: _is.getType<_in9soix6.SubAgentGrant>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['admin'] as _ijznxplz.AdminEndpoint).grantSubAgent(
+                    session,
+                    params['actorIdentity'],
+                    params['grant'],
+                  ),
+        ),
+        'evaluateDiscount': _is.MethodConnector(
+          name: 'evaluateDiscount',
+          params: {
+            'agentId': _is.ParameterDescription(
+              name: 'agentId',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'subAgentIdentity': _is.ParameterDescription(
+              name: 'subAgentIdentity',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'discountPct': _is.ParameterDescription(
+              name: 'discountPct',
+              type: _is.getType<double>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['admin'] as _ijznxplz.AdminEndpoint)
+                  .evaluateDiscount(
+                    session,
+                    params['agentId'],
+                    params['subAgentIdentity'],
+                    params['discountPct'],
+                  ),
+        ),
+      },
+    );
     connectors['agent'] = _is.EndpointConnector(
       name: 'agent',
       endpoint: endpoints['agent']!,
@@ -1477,6 +1790,128 @@ class Endpoints extends _is.EndpointDispatch {
                     session,
                     params['request'],
                   ),
+        ),
+      },
+    );
+    connectors['notification'] = _is.EndpointConnector(
+      name: 'notification',
+      endpoint: endpoints['notification']!,
+      methodConnectors: {
+        'getPreferences': _is.MethodConnector(
+          name: 'getPreferences',
+          params: {
+            'identity': _is.ParameterDescription(
+              name: 'identity',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['notification'] as _ih6qpdeq.NotificationEndpoint)
+                      .getPreferences(
+                        session,
+                        params['identity'],
+                      ),
+        ),
+        'setPreferences': _is.MethodConnector(
+          name: 'setPreferences',
+          params: {
+            'preference': _is.ParameterDescription(
+              name: 'preference',
+              type: _is.getType<_iffu7jy6.NotificationPreference>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['notification'] as _ih6qpdeq.NotificationEndpoint)
+                      .setPreferences(
+                        session,
+                        params['preference'],
+                      ),
+        ),
+        'send': _is.MethodConnector(
+          name: 'send',
+          params: {
+            'event': _is.ParameterDescription(
+              name: 'event',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'recipientIdentity': _is.ParameterDescription(
+              name: 'recipientIdentity',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'title': _is.ParameterDescription(
+              name: 'title',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'body': _is.ParameterDescription(
+              name: 'body',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'transactional': _is.ParameterDescription(
+              name: 'transactional',
+              type: _is.getType<bool>(),
+              nullable: false,
+            ),
+            'critical': _is.ParameterDescription(
+              name: 'critical',
+              type: _is.getType<bool>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['notification'] as _ih6qpdeq.NotificationEndpoint)
+                      .send(
+                        session,
+                        params['event'],
+                        params['recipientIdentity'],
+                        params['title'],
+                        params['body'],
+                        transactional: params['transactional'],
+                        critical: params['critical'],
+                      ),
+        ),
+        'log': _is.MethodConnector(
+          name: 'log',
+          params: {
+            'identity': _is.ParameterDescription(
+              name: 'identity',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'limit': _is.ParameterDescription(
+              name: 'limit',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['notification'] as _ih6qpdeq.NotificationEndpoint)
+                      .log(
+                        session,
+                        params['identity'],
+                        limit: params['limit'],
+                      ),
         ),
       },
     );

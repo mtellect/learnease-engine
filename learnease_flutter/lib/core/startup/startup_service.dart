@@ -15,11 +15,15 @@ import 'package:learnease_flutter/features/assessment/services/assessment_servic
 import 'package:learnease_flutter/features/assessment/providers/assessment_provider.dart';
 import 'package:learnease_flutter/features/rating/services/rating_service.dart';
 import 'package:learnease_flutter/features/rating/providers/rating_provider.dart';
+import 'package:learnease_flutter/features/notification/services/notification_service.dart';
+import 'package:learnease_flutter/features/notification/providers/notification_provider.dart';
 import 'package:learnease_flutter/features/ledger/services/ledger_service.dart';
 import 'package:learnease_flutter/features/ledger/providers/ledger_provider.dart';
 import 'package:learnease_flutter/features/tutor_management/services/tutor_management_service.dart';
 import 'package:learnease_flutter/features/tutor_management/providers/tutor_management_provider.dart';
 import 'package:learnease_flutter/features/homepage/services/home_service.dart';
+import 'package:learnease_flutter/features/homepage/services/admin_service.dart';
+import 'package:learnease_flutter/features/homepage/providers/admin/admin_provider.dart';
 import 'package:learnease_flutter/features/whiteboard/services/room_service.dart';
 import 'package:learnease_flutter/features/whiteboard/services/livekit_room_adapter.dart';
 import 'package:learnease_flutter/features/whiteboard/services/mock_room_adapter.dart';
@@ -137,6 +141,18 @@ class StartUpService implements IStartUpService {
         () => LedgerService(ledger: getIt<Client>().ledger),
       );
     }
+    if (!getIt.isRegistered<IAdminService>()) {
+      getIt.registerLazySingleton<IAdminService>(
+        () => AdminService(admin: getIt<Client>().admin),
+      );
+    }
+    if (!getIt.isRegistered<INotificationService>()) {
+      getIt.registerLazySingleton<INotificationService>(
+        () => NotificationService(
+          notification: getIt<Client>().notification,
+        ),
+      );
+    }
   }
 
   @override
@@ -199,6 +215,16 @@ class StartUpService implements IStartUpService {
     if (!getIt.isRegistered<LedgerProvider>()) {
       getIt.registerLazySingleton<LedgerProvider>(
         () => LedgerProvider(getIt<ILedgerService>()),
+      );
+    }
+    if (!getIt.isRegistered<NotificationProvider>()) {
+      getIt.registerLazySingleton<NotificationProvider>(
+        () => NotificationProvider(getIt<INotificationService>()),
+      );
+    }
+    if (!getIt.isRegistered<AdminProvider>()) {
+      getIt.registerLazySingleton<AdminProvider>(
+        () => AdminProvider(getIt<IAdminService>()),
       );
     }
     // RoomProvider is per-session (created by the whiteboard shell with its

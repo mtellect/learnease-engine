@@ -2,6 +2,8 @@ import 'package:get_it/get_it.dart';
 import 'package:serverpod/serverpod.dart';
 
 import 'package:learnease_server/src/core/startup/i_startup_service.dart';
+import 'package:learnease_server/src/features/admin/services/admin_service.dart';
+import 'package:learnease_server/src/features/admin/services/i_admin_service.dart';
 import 'package:learnease_server/src/features/agent/services/agent_service.dart';
 import 'package:learnease_server/src/features/agent/services/i_agent_service.dart';
 import 'package:learnease_server/src/features/assessment/services/assessment_service.dart';
@@ -18,6 +20,8 @@ import 'package:learnease_server/src/features/ledger/services/i_ledger_service.d
 import 'package:learnease_server/src/features/ledger/services/ledger_service.dart';
 import 'package:learnease_server/src/features/live/services/i_live_service.dart';
 import 'package:learnease_server/src/features/live/services/live_service.dart';
+import 'package:learnease_server/src/features/notification/services/i_notification_service.dart';
+import 'package:learnease_server/src/features/notification/services/notification_service.dart';
 import 'package:learnease_server/src/features/rating/services/i_rating_service.dart';
 import 'package:learnease_server/src/features/rating/services/rating_service.dart';
 import 'package:learnease_server/src/features/recording/services/i_recording_service.dart';
@@ -75,14 +79,29 @@ class StartupService implements IStartUpService {
       );
     }
     if (!getIt.isRegistered<IEnrollmentService>()) {
-      getIt.registerLazySingleton<IEnrollmentService>(EnrollmentService.new);
+      getIt.registerLazySingleton<IEnrollmentService>(
+        () => EnrollmentService(getIt<INotificationService>()),
+      );
     }
     if (!getIt.isRegistered<ILedgerService>()) {
       getIt.registerLazySingleton<ILedgerService>(LedgerService.new);
     }
+    if (!getIt.isRegistered<IAdminService>()) {
+      getIt.registerLazySingleton<IAdminService>(
+        () => AdminService(getIt<ITutorManagementService>()),
+      );
+    }
+    if (!getIt.isRegistered<INotificationService>()) {
+      getIt.registerLazySingleton<INotificationService>(
+        NotificationService.new,
+      );
+    }
     if (!getIt.isRegistered<ITutorManagementService>()) {
       getIt.registerLazySingleton<ITutorManagementService>(
-        () => TutorManagementService(getIt<ILedgerService>()),
+        () => TutorManagementService(
+          getIt<ILedgerService>(),
+          getIt<INotificationService>(),
+        ),
       );
     }
     if (!getIt.isRegistered<IAssessmentService>()) {

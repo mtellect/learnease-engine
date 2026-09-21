@@ -1,4 +1,5 @@
 import 'package:serverpod/serverpod.dart';
+import 'package:learnease_server/src/features/notification/services/i_notification_service.dart';
 import 'package:learnease_server/src/generated/protocol.dart';
 
 import 'i_enrollment_service.dart';
@@ -9,9 +10,11 @@ import 'i_enrollment_service.dart';
 /// State is held per server instance (mock); persisted logic replaces these
 /// bodies WITHOUT changing the signatures.
 class EnrollmentService implements IEnrollmentService {
-  EnrollmentService() {
+  EnrollmentService(this._notifications) {
     _seed();
   }
+
+  final INotificationService _notifications;
 
   final List<Enrollment> _enrollments = [];
   final List<Cycle> _cycles = [];
@@ -269,6 +272,15 @@ class EnrollmentService implements IEnrollmentService {
       createdAt: now,
     );
     _enrollments.add(enrollment);
+    // Transactional receipt for the paying parent (ch.10.1: unmutable).
+    await _notifications.send(
+      session,
+      'payment',
+      enrollment.parentId,
+      'Cycle payment confirmed',
+      '${enrollment.childName} is enrolled — cycle ${enrollment.cycleId} is now active.',
+      transactional: true,
+    );
     return enrollment;
   }
 

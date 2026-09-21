@@ -1,0 +1,5 @@
+# Account lifecycle state; frozen accounts keep history but lose access.
+enum: UserStatus
+values:
+  - active
+  - frozen

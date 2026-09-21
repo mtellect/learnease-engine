@@ -1,3 +1,15 @@
+admin:
+  - getSettings:
+  - updateSettings:
+  - listUsers:
+  - setUserStatus:
+  - listAuditLog:
+  - reviewQueue:
+  - approveApplication:
+  - rejectApplication:
+  - listSubAgents:
+  - grantSubAgent:
+  - evaluateDiscount:
 agent:
   - listSubjects:
   - listTiers:
@@ -62,6 +74,11 @@ live:
   - noteObserverEvent:
   - listChatMessages:
   - sendChatMessage:
+notification:
+  - getPreferences:
+  - setPreferences:
+  - send:
+  - log:
 rating:
   - submitRating:
   - getTutorRatings:

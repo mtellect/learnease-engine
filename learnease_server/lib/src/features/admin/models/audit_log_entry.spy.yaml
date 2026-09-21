@@ -1,0 +1,11 @@
+# One audit trail record: who did what to whom, when (ch.12.1, 14.2).
+class: AuditLogEntry
+fields:
+  id: String
+  actorIdentity: String
+  actorRole: UserRole
+  action: String
+  targetType: String?
+  targetId: String?
+  detail: String?
+  createdAt: DateTime

@@ -1,0 +1,7 @@
+# Scoped sub-agent permissions incl. the discount cap (ch.12.1 edge case).
+class: SubAgentGrant
+fields:
+  subAgentIdentity: String
+  agentId: String
+  canDiscountPct: double
+  scopes: List<String>

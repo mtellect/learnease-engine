@@ -1,5 +1,6 @@
 import 'package:serverpod/serverpod.dart';
 import 'package:learnease_server/src/features/ledger/services/i_ledger_service.dart';
+import 'package:learnease_server/src/features/notification/services/i_notification_service.dart';
 import 'package:learnease_server/src/generated/protocol.dart';
 
 import 'i_tutor_management_service.dart';
@@ -10,11 +11,12 @@ import 'i_tutor_management_service.dart';
 /// State is held per server instance (mock); persisted logic replaces these
 /// bodies WITHOUT changing the signatures.
 class TutorManagementService implements ITutorManagementService {
-  TutorManagementService(this._ledger) {
+  TutorManagementService(this._ledger, this._notifications) {
     _seed();
   }
 
   final ILedgerService _ledger;
+  final INotificationService _notifications;
 
   final List<TutorApplication> _applications = [];
   final List<TutorOffer> _offers = [];
@@ -255,6 +257,15 @@ class TutorManagementService implements ITutorManagementService {
       // Money actually leaves the tutor wallet for the gateway (ch.8.1).
       await _ledger.withdraw(session, 'acct-$tutorId', amount);
     }
+    // Transactional receipt for the tutor (ch.10.1: unmutable).
+    await _notifications.send(
+      session,
+      'withdrawal',
+      tutorId,
+      'Withdrawal ${status.name}',
+      message,
+      transactional: true,
+    );
     return WithdrawalResult(
       id: _nextId('wd'),
       amount: amount,

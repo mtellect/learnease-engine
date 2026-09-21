@@ -1,0 +1,6 @@
+# Outcome of a sub-agent discount authority check (ch.12.1 edge case).
+# Over-authority attempts are blocked and routed as audit entries.
+class: DiscountDecision
+fields:
+  allowed: bool
+  reason: String

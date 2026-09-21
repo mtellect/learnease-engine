@@ -1,0 +1,8 @@
+# Paginated admin user list (one round-trip).
+class: UserListResponse
+fields:
+  items: List<ManagedUser>
+  pageNo: int
+  pageSize: int
+  total: int
+  hasMore: bool
