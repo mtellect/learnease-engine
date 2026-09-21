@@ -1,0 +1,8 @@
+# The four wallets (plus an external gateway counter-account) — POC ch.8.1.
+enum: WalletKind
+values:
+  - parent
+  - agent
+  - tutor
+  - platform
+  - gateway

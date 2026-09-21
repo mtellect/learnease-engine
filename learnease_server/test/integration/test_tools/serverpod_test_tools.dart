@@ -73,6 +73,10 @@ import 'package:learnease_server/src/generated/features/home/models/tutor_studen
     as _ik564hhm;
 import 'package:learnease_server/src/generated/features/home/models/wallet.dart'
     as _i5oy7sv1;
+import 'package:learnease_server/src/generated/features/ledger/models/ledger_entry.dart'
+    as _i7x90pzt;
+import 'package:learnease_server/src/generated/features/ledger/models/ledger_summary.dart'
+    as _iqe50lh0;
 import 'package:learnease_server/src/generated/features/live/models/live_join_request.dart'
     as _iagjd8us;
 import 'package:learnease_server/src/generated/features/live/models/live_participant.dart'
@@ -245,6 +249,8 @@ class TestEndpoints {
 
   late final _HomeEndpoint home;
 
+  late final _LedgerEndpoint ledger;
+
   late final _LiveEndpoint live;
 
   late final _RatingEndpoint rating;
@@ -284,6 +290,10 @@ class _InternalTestEndpoints extends TestEndpoints
       serializationManager,
     );
     home = _HomeEndpoint(
+      endpoints,
+      serializationManager,
+    );
+    ledger = _LedgerEndpoint(
       endpoints,
       serializationManager,
     );
@@ -1658,6 +1668,272 @@ class _HomeEndpoint {
                   _localCallContext.arguments,
                 )
                 as _ida.Future<_ik564hhm.TutorStudentListResponse>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+}
+
+class _LedgerEndpoint {
+  _LedgerEndpoint(
+    this._endpointDispatch,
+    this._serializationManager,
+  );
+
+  final _is.EndpointDispatch _endpointDispatch;
+
+  final _is.SerializationManager _serializationManager;
+
+  _ida.Future<_iqe50lh0.LedgerSummary> summary(
+    _ist.TestSessionBuilder sessionBuilder, {
+    required int limit,
+  }) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'ledger',
+            method: 'summary',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'ledger',
+          methodName: 'summary',
+          parameters: _ist.testObjectToJson({'limit': limit}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_iqe50lh0.LedgerSummary>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_i7x90pzt.LedgerEntry> topUp(
+    _ist.TestSessionBuilder sessionBuilder,
+    String accountId,
+    double amount,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'ledger',
+            method: 'topUp',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'ledger',
+          methodName: 'topUp',
+          parameters: _ist.testObjectToJson({
+            'accountId': accountId,
+            'amount': amount,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_i7x90pzt.LedgerEntry>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_i7x90pzt.LedgerEntry> transfer(
+    _ist.TestSessionBuilder sessionBuilder,
+    String fromAccountId,
+    String toAccountId,
+    double amount,
+    String description, {
+    String? sourceTag,
+  }) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'ledger',
+            method: 'transfer',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'ledger',
+          methodName: 'transfer',
+          parameters: _ist.testObjectToJson({
+            'fromAccountId': fromAccountId,
+            'toAccountId': toAccountId,
+            'amount': amount,
+            'description': description,
+            'sourceTag': sourceTag,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_i7x90pzt.LedgerEntry>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_i7x90pzt.LedgerEntry> chargeCycleFee(
+    _ist.TestSessionBuilder sessionBuilder,
+    String parentAccountId,
+    String agentAccountId,
+    double amount,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'ledger',
+            method: 'chargeCycleFee',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'ledger',
+          methodName: 'chargeCycleFee',
+          parameters: _ist.testObjectToJson({
+            'parentAccountId': parentAccountId,
+            'agentAccountId': agentAccountId,
+            'amount': amount,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_i7x90pzt.LedgerEntry>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_i7x90pzt.LedgerEntry> postTutorEarning(
+    _ist.TestSessionBuilder sessionBuilder,
+    String agentAccountId,
+    String tutorAccountId,
+    double amount,
+    String sessionId,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'ledger',
+            method: 'postTutorEarning',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'ledger',
+          methodName: 'postTutorEarning',
+          parameters: _ist.testObjectToJson({
+            'agentAccountId': agentAccountId,
+            'tutorAccountId': tutorAccountId,
+            'amount': amount,
+            'sessionId': sessionId,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_i7x90pzt.LedgerEntry>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_i7x90pzt.LedgerEntry> chargeSeat(
+    _ist.TestSessionBuilder sessionBuilder,
+    String agentAccountId,
+    String tier,
+    double amount,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'ledger',
+            method: 'chargeSeat',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'ledger',
+          methodName: 'chargeSeat',
+          parameters: _ist.testObjectToJson({
+            'agentAccountId': agentAccountId,
+            'tier': tier,
+            'amount': amount,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_i7x90pzt.LedgerEntry>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_i7x90pzt.LedgerEntry> withdraw(
+    _ist.TestSessionBuilder sessionBuilder,
+    String tutorAccountId,
+    double amount,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'ledger',
+            method: 'withdraw',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'ledger',
+          methodName: 'withdraw',
+          parameters: _ist.testObjectToJson({
+            'tutorAccountId': tutorAccountId,
+            'amount': amount,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_i7x90pzt.LedgerEntry>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();

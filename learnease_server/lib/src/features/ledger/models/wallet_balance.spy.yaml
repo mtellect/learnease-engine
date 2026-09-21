@@ -1,0 +1,5 @@
+# Projected balance for a ledger account (POC ch.8.1).
+class: WalletBalance
+fields:
+  account: LedgerAccount
+  balance: double

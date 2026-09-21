@@ -35,7 +35,7 @@ class AgentHomePage extends StatelessWidget {
       icon: Icons.payments_outlined,
       selectedIcon: Icons.payments,
       label: 'Payments',
-      route: AgentPaymentsRoute(),
+      route: AgentPaymentsShellRoute(),
     ),
     NavRailDestination(
       icon: Icons.account_balance_outlined,
@@ -65,7 +65,7 @@ class AgentHomePage extends StatelessWidget {
         AgentLeadsRoute(),
         AgentEnrollmentsRoute(),
         AgentTutorsRoute(),
-        AgentPaymentsRoute(),
+        AgentPaymentsShellRoute(),
         AgentPayoutsRoute(),
         AgentReportsRoute(),
         SettingsShellRoute(),

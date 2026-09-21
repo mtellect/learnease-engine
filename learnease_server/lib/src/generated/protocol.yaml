@@ -43,6 +43,14 @@ home:
   - getStudentSessions:
   - getTutorStudents:
   - getAgentTutors:
+ledger:
+  - summary:
+  - topUp:
+  - transfer:
+  - chargeCycleFee:
+  - postTutorEarning:
+  - chargeSeat:
+  - withdraw:
 live:
   - sessionToken:
   - participants:

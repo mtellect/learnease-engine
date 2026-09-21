@@ -21,6 +21,7 @@ enum AppRoutePath {
   homeAgentEnrollments('enrollments'),
   homeAgentTutors('tutors'),
   homeAgentPayments('payments'),
+  homeAgentLedger('ledger'),
   homeAgentPayouts('payouts'),
   homeAgentReports('reports'),
   homeAdmin('admin'),

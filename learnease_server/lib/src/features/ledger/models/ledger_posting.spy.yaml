@@ -1,0 +1,6 @@
+# One side of a double-entry transaction (POC ch.8.1).
+class: LedgerPosting
+fields:
+  accountId: String
+  direction: LedgerDirection
+  amount: double

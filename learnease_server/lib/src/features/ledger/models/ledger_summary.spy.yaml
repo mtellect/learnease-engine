@@ -1,0 +1,5 @@
+# Ledger dashboard: projected balances + recent entries (POC ch.8.1).
+class: LedgerSummary
+fields:
+  balances: List<WalletBalance>
+  entries: List<LedgerEntry>

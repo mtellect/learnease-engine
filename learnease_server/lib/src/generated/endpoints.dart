@@ -29,6 +29,7 @@ import '../features/auth/endpoints/authentication_endpoint.dart' as _i3vhwbq3;
 import '../features/demo/endpoints/demo_endpoint.dart' as _i4m24q7n;
 import '../features/enrollment/endpoints/enrollment_endpoint.dart' as _i1u3wd5m;
 import '../features/home/endpoints/home_endpoint.dart' as _i0mdzs76;
+import '../features/ledger/endpoints/ledger_endpoint.dart' as _ikjhnuxm;
 import '../features/live/endpoints/live_endpoint.dart' as _ik6zlz2e;
 import '../features/rating/endpoints/rating_endpoint.dart' as _ilgc4sw1;
 import '../features/tutor/endpoints/tutor_endpoint.dart' as _i01o0ssn;
@@ -74,6 +75,12 @@ class Endpoints extends _is.EndpointDispatch {
         ..initialize(
           server,
           'home',
+          null,
+        ),
+      'ledger': _ikjhnuxm.LedgerEndpoint()
+        ..initialize(
+          server,
+          'ledger',
           null,
         ),
       'live': _ik6zlz2e.LiveEndpoint()
@@ -1019,6 +1026,223 @@ class Endpoints extends _is.EndpointDispatch {
                     pageSize: params['pageSize'],
                     orderBy: params['orderBy'],
                     ascending: params['ascending'],
+                  ),
+        ),
+      },
+    );
+    connectors['ledger'] = _is.EndpointConnector(
+      name: 'ledger',
+      endpoint: endpoints['ledger']!,
+      methodConnectors: {
+        'summary': _is.MethodConnector(
+          name: 'summary',
+          params: {
+            'limit': _is.ParameterDescription(
+              name: 'limit',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['ledger'] as _ikjhnuxm.LedgerEndpoint).summary(
+                    session,
+                    limit: params['limit'],
+                  ),
+        ),
+        'topUp': _is.MethodConnector(
+          name: 'topUp',
+          params: {
+            'accountId': _is.ParameterDescription(
+              name: 'accountId',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'amount': _is.ParameterDescription(
+              name: 'amount',
+              type: _is.getType<double>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['ledger'] as _ikjhnuxm.LedgerEndpoint).topUp(
+                    session,
+                    params['accountId'],
+                    params['amount'],
+                  ),
+        ),
+        'transfer': _is.MethodConnector(
+          name: 'transfer',
+          params: {
+            'fromAccountId': _is.ParameterDescription(
+              name: 'fromAccountId',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'toAccountId': _is.ParameterDescription(
+              name: 'toAccountId',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'amount': _is.ParameterDescription(
+              name: 'amount',
+              type: _is.getType<double>(),
+              nullable: false,
+            ),
+            'description': _is.ParameterDescription(
+              name: 'description',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'sourceTag': _is.ParameterDescription(
+              name: 'sourceTag',
+              type: _is.getType<String?>(),
+              nullable: true,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['ledger'] as _ikjhnuxm.LedgerEndpoint).transfer(
+                    session,
+                    params['fromAccountId'],
+                    params['toAccountId'],
+                    params['amount'],
+                    params['description'],
+                    sourceTag: params['sourceTag'],
+                  ),
+        ),
+        'chargeCycleFee': _is.MethodConnector(
+          name: 'chargeCycleFee',
+          params: {
+            'parentAccountId': _is.ParameterDescription(
+              name: 'parentAccountId',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'agentAccountId': _is.ParameterDescription(
+              name: 'agentAccountId',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'amount': _is.ParameterDescription(
+              name: 'amount',
+              type: _is.getType<double>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['ledger'] as _ikjhnuxm.LedgerEndpoint)
+                  .chargeCycleFee(
+                    session,
+                    params['parentAccountId'],
+                    params['agentAccountId'],
+                    params['amount'],
+                  ),
+        ),
+        'postTutorEarning': _is.MethodConnector(
+          name: 'postTutorEarning',
+          params: {
+            'agentAccountId': _is.ParameterDescription(
+              name: 'agentAccountId',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'tutorAccountId': _is.ParameterDescription(
+              name: 'tutorAccountId',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'amount': _is.ParameterDescription(
+              name: 'amount',
+              type: _is.getType<double>(),
+              nullable: false,
+            ),
+            'sessionId': _is.ParameterDescription(
+              name: 'sessionId',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['ledger'] as _ikjhnuxm.LedgerEndpoint)
+                  .postTutorEarning(
+                    session,
+                    params['agentAccountId'],
+                    params['tutorAccountId'],
+                    params['amount'],
+                    params['sessionId'],
+                  ),
+        ),
+        'chargeSeat': _is.MethodConnector(
+          name: 'chargeSeat',
+          params: {
+            'agentAccountId': _is.ParameterDescription(
+              name: 'agentAccountId',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'tier': _is.ParameterDescription(
+              name: 'tier',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'amount': _is.ParameterDescription(
+              name: 'amount',
+              type: _is.getType<double>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['ledger'] as _ikjhnuxm.LedgerEndpoint).chargeSeat(
+                    session,
+                    params['agentAccountId'],
+                    params['tier'],
+                    params['amount'],
+                  ),
+        ),
+        'withdraw': _is.MethodConnector(
+          name: 'withdraw',
+          params: {
+            'tutorAccountId': _is.ParameterDescription(
+              name: 'tutorAccountId',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'amount': _is.ParameterDescription(
+              name: 'amount',
+              type: _is.getType<double>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['ledger'] as _ikjhnuxm.LedgerEndpoint).withdraw(
+                    session,
+                    params['tutorAccountId'],
+                    params['amount'],
                   ),
         ),
       },

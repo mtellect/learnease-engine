@@ -1,0 +1,9 @@
+# A ledger account. Wallets are projections of these (POC ch.8.1).
+# [subledger] distinguishes the platform's `saas` vs `house_agent` books.
+class: LedgerAccount
+fields:
+  id: String
+  kind: WalletKind
+  ownerId: String
+  name: String
+  subledger: String?

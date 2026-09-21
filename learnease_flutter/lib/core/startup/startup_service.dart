@@ -15,6 +15,8 @@ import 'package:learnease_flutter/features/assessment/services/assessment_servic
 import 'package:learnease_flutter/features/assessment/providers/assessment_provider.dart';
 import 'package:learnease_flutter/features/rating/services/rating_service.dart';
 import 'package:learnease_flutter/features/rating/providers/rating_provider.dart';
+import 'package:learnease_flutter/features/ledger/services/ledger_service.dart';
+import 'package:learnease_flutter/features/ledger/providers/ledger_provider.dart';
 import 'package:learnease_flutter/features/tutor_management/services/tutor_management_service.dart';
 import 'package:learnease_flutter/features/tutor_management/providers/tutor_management_provider.dart';
 import 'package:learnease_flutter/features/homepage/services/home_service.dart';
@@ -130,6 +132,11 @@ class StartUpService implements IStartUpService {
         () => RatingService(rating: getIt<Client>().rating),
       );
     }
+    if (!getIt.isRegistered<ILedgerService>()) {
+      getIt.registerLazySingleton<ILedgerService>(
+        () => LedgerService(ledger: getIt<Client>().ledger),
+      );
+    }
   }
 
   @override
@@ -187,6 +194,11 @@ class StartUpService implements IStartUpService {
     if (!getIt.isRegistered<RatingProvider>()) {
       getIt.registerLazySingleton<RatingProvider>(
         () => RatingProvider(getIt<IRatingService>()),
+      );
+    }
+    if (!getIt.isRegistered<LedgerProvider>()) {
+      getIt.registerLazySingleton<LedgerProvider>(
+        () => LedgerProvider(getIt<ILedgerService>()),
       );
     }
     // RoomProvider is per-session (created by the whiteboard shell with its

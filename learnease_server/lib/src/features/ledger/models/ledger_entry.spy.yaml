@@ -1,0 +1,8 @@
+# An immutable double-entry transaction; postings must balance (ch.8.1).
+class: LedgerEntry
+fields:
+  id: String
+  description: String
+  sourceTag: String?
+  createdAt: DateTime
+  postings: List<LedgerPosting>

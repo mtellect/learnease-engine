@@ -14,6 +14,8 @@ import 'package:learnease_server/src/features/enrollment/services/enrollment_ser
 import 'package:learnease_server/src/features/enrollment/services/i_enrollment_service.dart';
 import 'package:learnease_server/src/features/home/services/home_service.dart';
 import 'package:learnease_server/src/features/home/services/i_home_service.dart';
+import 'package:learnease_server/src/features/ledger/services/i_ledger_service.dart';
+import 'package:learnease_server/src/features/ledger/services/ledger_service.dart';
 import 'package:learnease_server/src/features/live/services/i_live_service.dart';
 import 'package:learnease_server/src/features/live/services/live_service.dart';
 import 'package:learnease_server/src/features/rating/services/i_rating_service.dart';
@@ -85,6 +87,9 @@ class StartupService implements IStartUpService {
     }
     if (!getIt.isRegistered<IRatingService>()) {
       getIt.registerLazySingleton<IRatingService>(RatingService.new);
+    }
+    if (!getIt.isRegistered<ILedgerService>()) {
+      getIt.registerLazySingleton<ILedgerService>(LedgerService.new);
     }
   }
 

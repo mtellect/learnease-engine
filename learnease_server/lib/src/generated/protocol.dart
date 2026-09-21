@@ -94,6 +94,13 @@ import 'features/home/models/tutor_student.dart' as _ii2zclbg;
 import 'features/home/models/tutor_student_list_response.dart' as _ilvmchbw;
 import 'features/home/models/wallet.dart' as _ia432c4l;
 import 'features/home/models/wallet_transaction.dart' as _izby2yu8;
+import 'features/ledger/models/ledger_account.dart' as _iv8d7rug;
+import 'features/ledger/models/ledger_direction.dart' as _ijk0i9dt;
+import 'features/ledger/models/ledger_entry.dart' as _ijoxbek2;
+import 'features/ledger/models/ledger_posting.dart' as _ifa2ywel;
+import 'features/ledger/models/ledger_summary.dart' as _iv71ls99;
+import 'features/ledger/models/wallet_balance.dart' as _iq0yp2m5;
+import 'features/ledger/models/wallet_kind.dart' as _iwz3nsol;
 import 'features/live/models/live_join_request.dart' as _iss4t8tq;
 import 'features/live/models/live_participant.dart' as _iazptsjq;
 import 'features/live/models/live_session_info.dart' as _iih2g80c;
@@ -167,6 +174,13 @@ export 'features/home/models/tutor_student.dart';
 export 'features/home/models/tutor_student_list_response.dart';
 export 'features/home/models/wallet.dart';
 export 'features/home/models/wallet_transaction.dart';
+export 'features/ledger/models/ledger_account.dart';
+export 'features/ledger/models/ledger_direction.dart';
+export 'features/ledger/models/ledger_entry.dart';
+export 'features/ledger/models/ledger_posting.dart';
+export 'features/ledger/models/ledger_summary.dart';
+export 'features/ledger/models/wallet_balance.dart';
+export 'features/ledger/models/wallet_kind.dart';
 export 'features/live/models/live_join_request.dart';
 export 'features/live/models/live_participant.dart';
 export 'features/live/models/live_session_info.dart';
@@ -379,6 +393,27 @@ class Protocol extends _is.DatabaseSerializationManager {
     }
     if (t == _izby2yu8.WalletTransaction) {
       return _izby2yu8.WalletTransaction.fromJson(data) as T;
+    }
+    if (t == _iv8d7rug.LedgerAccount) {
+      return _iv8d7rug.LedgerAccount.fromJson(data) as T;
+    }
+    if (t == _ijk0i9dt.LedgerDirection) {
+      return _ijk0i9dt.LedgerDirection.fromJson(data) as T;
+    }
+    if (t == _ijoxbek2.LedgerEntry) {
+      return _ijoxbek2.LedgerEntry.fromJson(data) as T;
+    }
+    if (t == _ifa2ywel.LedgerPosting) {
+      return _ifa2ywel.LedgerPosting.fromJson(data) as T;
+    }
+    if (t == _iv71ls99.LedgerSummary) {
+      return _iv71ls99.LedgerSummary.fromJson(data) as T;
+    }
+    if (t == _iq0yp2m5.WalletBalance) {
+      return _iq0yp2m5.WalletBalance.fromJson(data) as T;
+    }
+    if (t == _iwz3nsol.WalletKind) {
+      return _iwz3nsol.WalletKind.fromJson(data) as T;
     }
     if (t == _iss4t8tq.LiveJoinRequest) {
       return _iss4t8tq.LiveJoinRequest.fromJson(data) as T;
@@ -650,6 +685,32 @@ class Protocol extends _is.DatabaseSerializationManager {
       return (data != null ? _izby2yu8.WalletTransaction.fromJson(data) : null)
           as T;
     }
+    if (t == _is.getType<_iv8d7rug.LedgerAccount?>()) {
+      return (data != null ? _iv8d7rug.LedgerAccount.fromJson(data) : null)
+          as T;
+    }
+    if (t == _is.getType<_ijk0i9dt.LedgerDirection?>()) {
+      return (data != null ? _ijk0i9dt.LedgerDirection.fromJson(data) : null)
+          as T;
+    }
+    if (t == _is.getType<_ijoxbek2.LedgerEntry?>()) {
+      return (data != null ? _ijoxbek2.LedgerEntry.fromJson(data) : null) as T;
+    }
+    if (t == _is.getType<_ifa2ywel.LedgerPosting?>()) {
+      return (data != null ? _ifa2ywel.LedgerPosting.fromJson(data) : null)
+          as T;
+    }
+    if (t == _is.getType<_iv71ls99.LedgerSummary?>()) {
+      return (data != null ? _iv71ls99.LedgerSummary.fromJson(data) : null)
+          as T;
+    }
+    if (t == _is.getType<_iq0yp2m5.WalletBalance?>()) {
+      return (data != null ? _iq0yp2m5.WalletBalance.fromJson(data) : null)
+          as T;
+    }
+    if (t == _is.getType<_iwz3nsol.WalletKind?>()) {
+      return (data != null ? _iwz3nsol.WalletKind.fromJson(data) : null) as T;
+    }
     if (t == _is.getType<_iss4t8tq.LiveJoinRequest?>()) {
       return (data != null ? _iss4t8tq.LiveJoinRequest.fromJson(data) : null)
           as T;
@@ -790,6 +851,24 @@ class Protocol extends _is.DatabaseSerializationManager {
     if (t == List<_izby2yu8.WalletTransaction>) {
       return (data as List)
               .map((e) => deserialize<_izby2yu8.WalletTransaction>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_ifa2ywel.LedgerPosting>) {
+      return (data as List)
+              .map((e) => deserialize<_ifa2ywel.LedgerPosting>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_iq0yp2m5.WalletBalance>) {
+      return (data as List)
+              .map((e) => deserialize<_iq0yp2m5.WalletBalance>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_ijoxbek2.LedgerEntry>) {
+      return (data as List)
+              .map((e) => deserialize<_ijoxbek2.LedgerEntry>(e))
               .toList()
           as T;
     }
@@ -949,6 +1028,13 @@ class Protocol extends _is.DatabaseSerializationManager {
       _ilvmchbw.TutorStudentListResponse => 'TutorStudentListResponse',
       _ia432c4l.Wallet => 'Wallet',
       _izby2yu8.WalletTransaction => 'WalletTransaction',
+      _iv8d7rug.LedgerAccount => 'LedgerAccount',
+      _ijk0i9dt.LedgerDirection => 'LedgerDirection',
+      _ijoxbek2.LedgerEntry => 'LedgerEntry',
+      _ifa2ywel.LedgerPosting => 'LedgerPosting',
+      _iv71ls99.LedgerSummary => 'LedgerSummary',
+      _iq0yp2m5.WalletBalance => 'WalletBalance',
+      _iwz3nsol.WalletKind => 'WalletKind',
       _iss4t8tq.LiveJoinRequest => 'LiveJoinRequest',
       _iazptsjq.LiveParticipant => 'LiveParticipant',
       _iih2g80c.LiveSessionInfo => 'LiveSessionInfo',
@@ -1086,6 +1172,20 @@ class Protocol extends _is.DatabaseSerializationManager {
         return 'Wallet';
       case _izby2yu8.WalletTransaction():
         return 'WalletTransaction';
+      case _iv8d7rug.LedgerAccount():
+        return 'LedgerAccount';
+      case _ijk0i9dt.LedgerDirection():
+        return 'LedgerDirection';
+      case _ijoxbek2.LedgerEntry():
+        return 'LedgerEntry';
+      case _ifa2ywel.LedgerPosting():
+        return 'LedgerPosting';
+      case _iv71ls99.LedgerSummary():
+        return 'LedgerSummary';
+      case _iq0yp2m5.WalletBalance():
+        return 'WalletBalance';
+      case _iwz3nsol.WalletKind():
+        return 'WalletKind';
       case _iss4t8tq.LiveJoinRequest():
         return 'LiveJoinRequest';
       case _iazptsjq.LiveParticipant():
@@ -1294,6 +1394,27 @@ class Protocol extends _is.DatabaseSerializationManager {
     }
     if (dataClassName == 'WalletTransaction') {
       return deserialize<_izby2yu8.WalletTransaction>(data['data']);
+    }
+    if (dataClassName == 'LedgerAccount') {
+      return deserialize<_iv8d7rug.LedgerAccount>(data['data']);
+    }
+    if (dataClassName == 'LedgerDirection') {
+      return deserialize<_ijk0i9dt.LedgerDirection>(data['data']);
+    }
+    if (dataClassName == 'LedgerEntry') {
+      return deserialize<_ijoxbek2.LedgerEntry>(data['data']);
+    }
+    if (dataClassName == 'LedgerPosting') {
+      return deserialize<_ifa2ywel.LedgerPosting>(data['data']);
+    }
+    if (dataClassName == 'LedgerSummary') {
+      return deserialize<_iv71ls99.LedgerSummary>(data['data']);
+    }
+    if (dataClassName == 'WalletBalance') {
+      return deserialize<_iq0yp2m5.WalletBalance>(data['data']);
+    }
+    if (dataClassName == 'WalletKind') {
+      return deserialize<_iwz3nsol.WalletKind>(data['data']);
     }
     if (dataClassName == 'LiveJoinRequest') {
       return deserialize<_iss4t8tq.LiveJoinRequest>(data['data']);

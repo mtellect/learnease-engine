@@ -116,9 +116,21 @@ class AppRouter extends RootStackRouter {
               page: AgentTutorsRoute.page,
               path: AppRoutePath.homeAgentTutors.path,
             ),
+            // Payments tab: revenue + ledger (nested tabs, nav stays).
             TransitionRoute.fadeIn(
-              page: AgentPaymentsRoute.page,
+              page: AgentPaymentsShellRoute.page,
               path: AppRoutePath.homeAgentPayments.path,
+              children: [
+                TransitionRoute.fadeIn(
+                  page: AgentPaymentsRoute.page,
+                  path: '',
+                  initial: true,
+                ),
+                TransitionRoute.fadeIn(
+                  page: LedgerRoute.page,
+                  path: AppRoutePath.homeAgentLedger.path,
+                ),
+              ],
             ),
             TransitionRoute.fadeIn(
               page: AgentPayoutsRoute.page,
@@ -204,6 +216,7 @@ class AppRouter extends RootStackRouter {
       page: CycleDetailRoute.page,
       path: AppRoutePath.cycleDetail.path,
     ),
+
     // Tutor wizard shell + children
     TransitionRoute.fadeIn(
       page: TutorWizardShellRoute.page,
@@ -269,6 +282,8 @@ class AppRouter extends RootStackRouter {
       page: SignUpRoute.page,
       path: AppRoutePath.signUp.path,
     ),
+    // Unknown/stale URLs fall back to the home shell.
+    RedirectRoute(path: '*', redirectTo: '/'),
   ];
 
   List<AutoRoute> get sharedSettingsRoutes => [

@@ -30,6 +30,15 @@ class AgentPaymentsPage extends StatelessWidget {
               title: 'Payments',
               subtitle: 'Revenue from student subscriptions',
             ),
+            const SizedBox(height: 16),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: OutlinedButton.icon(
+                onPressed: () => AutoTabsRouter.of(context).setActiveIndex(1),
+                icon: const Icon(Icons.account_balance, size: 18),
+                label: const Text('Open ledger'),
+              ),
+            ),
             const SizedBox(height: 20),
             LayoutBuilder(
               builder: (context, constraints) {

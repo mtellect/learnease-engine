@@ -72,6 +72,10 @@ import 'package:learnease_client/src/protocol/features/home/models/tutor_student
     as _i1o4peqx;
 import 'package:learnease_client/src/protocol/features/home/models/wallet.dart'
     as _ia8wbxze;
+import 'package:learnease_client/src/protocol/features/ledger/models/ledger_entry.dart'
+    as _i95uah3b;
+import 'package:learnease_client/src/protocol/features/ledger/models/ledger_summary.dart'
+    as _ioro57hf;
 import 'package:learnease_client/src/protocol/features/live/models/live_join_request.dart'
     as _imasz1yf;
 import 'package:learnease_client/src/protocol/features/live/models/live_participant.dart'
@@ -565,6 +569,115 @@ class EndpointHome extends _isc.EndpointRef {
   );
 }
 
+/// Ledger dashboard + money movements.
+/// {@category Endpoint}
+class EndpointLedger extends _isc.EndpointRef {
+  EndpointLedger(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'ledger';
+
+  /// Projected balances plus the most recent entries (newest first).
+  _ida.Future<_ioro57hf.LedgerSummary> summary({required int limit}) =>
+      caller.callServerEndpoint<_ioro57hf.LedgerSummary>(
+        'ledger',
+        'summary',
+        {'limit': limit},
+      );
+
+  /// Gateway top-up: external → account.
+  _ida.Future<_i95uah3b.LedgerEntry> topUp(
+    String accountId,
+    double amount,
+  ) => caller.callServerEndpoint<_i95uah3b.LedgerEntry>(
+    'ledger',
+    'topUp',
+    {
+      'accountId': accountId,
+      'amount': amount,
+    },
+  );
+
+  /// Generic double-entry movement between two accounts.
+  _ida.Future<_i95uah3b.LedgerEntry> transfer(
+    String fromAccountId,
+    String toAccountId,
+    double amount,
+    String description, {
+    String? sourceTag,
+  }) => caller.callServerEndpoint<_i95uah3b.LedgerEntry>(
+    'ledger',
+    'transfer',
+    {
+      'fromAccountId': fromAccountId,
+      'toAccountId': toAccountId,
+      'amount': amount,
+      'description': description,
+      'sourceTag': sourceTag,
+    },
+  );
+
+  /// Cycle fee: parent wallet → agent wallet (ch.4.3).
+  _ida.Future<_i95uah3b.LedgerEntry> chargeCycleFee(
+    String parentAccountId,
+    String agentAccountId,
+    double amount,
+  ) => caller.callServerEndpoint<_i95uah3b.LedgerEntry>(
+    'ledger',
+    'chargeCycleFee',
+    {
+      'parentAccountId': parentAccountId,
+      'agentAccountId': agentAccountId,
+      'amount': amount,
+    },
+  );
+
+  /// Per-session tutor accrual: agent wallet → tutor wallet (PND, ch.5.4).
+  _ida.Future<_i95uah3b.LedgerEntry> postTutorEarning(
+    String agentAccountId,
+    String tutorAccountId,
+    double amount,
+    String sessionId,
+  ) => caller.callServerEndpoint<_i95uah3b.LedgerEntry>(
+    'ledger',
+    'postTutorEarning',
+    {
+      'agentAccountId': agentAccountId,
+      'tutorAccountId': tutorAccountId,
+      'amount': amount,
+      'sessionId': sessionId,
+    },
+  );
+
+  /// Seat subscription: agent wallet → platform `saas` (ch.9.1).
+  _ida.Future<_i95uah3b.LedgerEntry> chargeSeat(
+    String agentAccountId,
+    String tier,
+    double amount,
+  ) => caller.callServerEndpoint<_i95uah3b.LedgerEntry>(
+    'ledger',
+    'chargeSeat',
+    {
+      'agentAccountId': agentAccountId,
+      'tier': tier,
+      'amount': amount,
+    },
+  );
+
+  /// Withdrawal: tutor wallet → external (ch.8.3).
+  _ida.Future<_i95uah3b.LedgerEntry> withdraw(
+    String tutorAccountId,
+    double amount,
+  ) => caller.callServerEndpoint<_i95uah3b.LedgerEntry>(
+    'ledger',
+    'withdraw',
+    {
+      'tutorAccountId': tutorAccountId,
+      'amount': amount,
+    },
+  );
+}
+
 /// Live classroom session data: tokens, roster and session info.
 /// {@category Endpoint}
 class EndpointLive extends _isc.EndpointRef {
@@ -840,6 +953,7 @@ class Client extends _isc.ServerpodClientShared {
     demo = EndpointDemo(this);
     enrollment = EndpointEnrollment(this);
     home = EndpointHome(this);
+    ledger = EndpointLedger(this);
     live = EndpointLive(this);
     rating = EndpointRating(this);
     tutor = EndpointTutor(this);
@@ -859,6 +973,8 @@ class Client extends _isc.ServerpodClientShared {
 
   late final EndpointHome home;
 
+  late final EndpointLedger ledger;
+
   late final EndpointLive live;
 
   late final EndpointRating rating;
@@ -877,6 +993,7 @@ class Client extends _isc.ServerpodClientShared {
     'demo': demo,
     'enrollment': enrollment,
     'home': home,
+    'ledger': ledger,
     'live': live,
     'rating': rating,
     'tutor': tutor,

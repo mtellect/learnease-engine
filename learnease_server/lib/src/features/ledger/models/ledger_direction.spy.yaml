@@ -1,0 +1,5 @@
+# Double-entry posting direction (POC ch.8.1).
+enum: LedgerDirection
+values:
+  - debit
+  - credit
