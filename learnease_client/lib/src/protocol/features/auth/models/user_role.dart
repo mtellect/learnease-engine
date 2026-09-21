@@ -16,7 +16,8 @@ enum UserRole implements _isc.SerializableModel {
   student,
   tutor,
   agent,
-  admin;
+  admin,
+  observer;
 
   static UserRole fromJson(String name) {
     switch (name) {
@@ -28,6 +29,8 @@ enum UserRole implements _isc.SerializableModel {
         return UserRole.agent;
       case 'admin':
         return UserRole.admin;
+      case 'observer':
+        return UserRole.observer;
       default:
         throw ArgumentError('Value "$name" cannot be converted to "UserRole"');
     }

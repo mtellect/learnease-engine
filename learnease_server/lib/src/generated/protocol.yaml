@@ -59,6 +59,7 @@ live:
   - sessionInfo:
   - muteParticipant:
   - removeParticipant:
+  - noteObserverEvent:
   - listChatMessages:
   - sendChatMessage:
 rating:

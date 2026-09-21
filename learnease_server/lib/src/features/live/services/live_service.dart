@@ -81,6 +81,8 @@ class LiveService implements ILiveService {
         request.role == UserRole.tutor ||
         request.role == UserRole.agent ||
         request.role == UserRole.admin;
+    // Drop-in observers are watch-only: no mic/cam (spec 6.5).
+    final isObserver = request.role == UserRole.observer;
 
     final jwt = JWT(
       {
@@ -88,13 +90,14 @@ class LiveService implements ILiveService {
         'video': {
           'room': roomName,
           'roomJoin': true,
-          'canPublish': true,
+          'canPublish': !isObserver,
           'canSubscribe': true,
           'canPublishData': true,
           'canUpdateOwnMetadata': true,
           // Students may publish camera + mic only: screen share is off by
           // default (spec 6.2), enforced at the token, not just the UI.
-          if (!isTutor) 'canPublishSources': ['camera', 'microphone'],
+          if (!isTutor && !isObserver)
+            'canPublishSources': ['camera', 'microphone'],
         },
         'attributes': {'role': request.role.name},
       },
@@ -331,6 +334,25 @@ class LiveService implements ILiveService {
     );
     room.add(message);
     return message;
+  }
+
+  /// Records a drop-in observer join/leave: visible in-room notice plus an
+  /// audit entry. Never silent, per the no-covert-observation policy (6.5).
+  @override
+  Future<bool> noteObserverEvent(
+    Session session,
+    String sessionId,
+    String displayName,
+    bool joined,
+  ) async {
+    final verb = joined ? 'joined as observer' : 'left the room';
+    session.log('Observer $verb: $displayName in $sessionId');
+    await appendSystemMessage(
+      session,
+      sessionId,
+      '👁 $displayName $verb',
+    );
+    return true;
   }
 
   /// Appends a room event (observer join, recording started) to the chat

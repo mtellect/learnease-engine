@@ -2195,6 +2195,43 @@ class _LiveEndpoint {
     });
   }
 
+  _ida.Future<bool> noteObserverEvent(
+    _ist.TestSessionBuilder sessionBuilder,
+    String sessionId,
+    String displayName,
+    bool joined,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'live',
+            method: 'noteObserverEvent',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'live',
+          methodName: 'noteObserverEvent',
+          parameters: _ist.testObjectToJson({
+            'sessionId': sessionId,
+            'displayName': displayName,
+            'joined': joined,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<bool>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
   _ida.Future<List<_inm03gsq.LiveChatMessage>> listChatMessages(
     _ist.TestSessionBuilder sessionBuilder,
     String sessionId,

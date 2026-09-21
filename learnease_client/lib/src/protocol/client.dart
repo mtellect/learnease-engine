@@ -770,6 +770,23 @@ class EndpointLive extends _isc.EndpointRef {
     },
   );
 
+  /// Logs a drop-in observer join/leave and announces it in the room (6.5).
+  ///
+  /// Always visible + timestamp-logged; covert observation is never built.
+  _ida.Future<bool> noteObserverEvent(
+    String sessionId,
+    String displayName,
+    bool joined,
+  ) => caller.callServerEndpoint<bool>(
+    'live',
+    'noteObserverEvent',
+    {
+      'sessionId': sessionId,
+      'displayName': displayName,
+      'joined': joined,
+    },
+  );
+
   /// Room chat history, oldest first (POC ch.6.3).
   _ida.Future<List<_igdmm618.LiveChatMessage>> listChatMessages(
     String sessionId,

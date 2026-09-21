@@ -67,4 +67,16 @@ abstract class ILiveService {
     String sessionId,
     String text,
   );
+
+  /// Logs a drop-in observer join/leave and announces it in the room (6.5).
+  ///
+  /// Covert observation is never built: every drop-in is VISIBLE (an
+  /// `isSystem` chat message with a timestamp) and audit-logged via
+  /// `session.log`. Returns true when the notice was recorded.
+  Future<bool> noteObserverEvent(
+    Session session,
+    String sessionId,
+    String displayName,
+    bool joined,
+  );
 }

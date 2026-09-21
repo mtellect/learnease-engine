@@ -146,5 +146,60 @@ void main() {
         throwsArgumentError,
       );
     });
+
+    test('observer token is watch-only (canPublish false)', () async {
+      final token = await endpoints.live.sessionToken(
+        sessionBuilder,
+        LiveJoinRequest(
+          sessionId: 'sess-42',
+          identity: 'parent-adaeze',
+          displayName: 'Adaeze (Observer)',
+          role: UserRole.observer,
+        ),
+      );
+
+      final jwt = JWT.verify(token.token, SecretKey('secret'));
+      final video = (jwt.payload as Map)['video'] as Map;
+      expect(video['roomJoin'], isTrue);
+      expect(video['canPublish'], isFalse);
+      expect(video['canSubscribe'], isTrue);
+      expect(video.containsKey('canPublishSources'), isFalse);
+
+      expect(
+        (jwt.payload as Map<String, dynamic>)['attributes']['role'],
+        'observer',
+      );
+    });
+
+    test('observer join/leave is announced visibly in the room', () async {
+      final noted = await endpoints.live.noteObserverEvent(
+        sessionBuilder,
+        'sess-dropin-1',
+        'Adaeze (Observer)',
+        true,
+      );
+      expect(noted, isTrue);
+
+      final history = await endpoints.live.listChatMessages(
+        sessionBuilder,
+        'sess-dropin-1',
+      );
+      final notice = history.last;
+      expect(notice.isSystem, isTrue);
+      expect(notice.text, contains('Adaeze (Observer)'));
+      expect(notice.text, contains('joined as observer'));
+
+      await endpoints.live.noteObserverEvent(
+        sessionBuilder,
+        'sess-dropin-1',
+        'Adaeze (Observer)',
+        false,
+      );
+      final afterLeave = await endpoints.live.listChatMessages(
+        sessionBuilder,
+        'sess-dropin-1',
+      );
+      expect(afterLeave.last.text, contains('left the room'));
+    });
   });
 }

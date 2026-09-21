@@ -44,7 +44,8 @@ class HomeShellPage extends StatelessWidget {
 
   int _roleToIndex(UserRole? role) {
     return switch (role) {
-      UserRole.student || null => 0,
+      // Observers land on the student home (view-only); they never publish.
+      UserRole.student || UserRole.observer || null => 0,
       UserRole.tutor => 1,
       UserRole.agent => 2,
       UserRole.admin => 3,

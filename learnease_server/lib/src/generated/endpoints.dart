@@ -1409,6 +1409,37 @@ class Endpoints extends _is.EndpointDispatch {
                     params['identity'],
                   ),
         ),
+        'noteObserverEvent': _is.MethodConnector(
+          name: 'noteObserverEvent',
+          params: {
+            'sessionId': _is.ParameterDescription(
+              name: 'sessionId',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'displayName': _is.ParameterDescription(
+              name: 'displayName',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'joined': _is.ParameterDescription(
+              name: 'joined',
+              type: _is.getType<bool>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['live'] as _ik6zlz2e.LiveEndpoint)
+                  .noteObserverEvent(
+                    session,
+                    params['sessionId'],
+                    params['displayName'],
+                    params['joined'],
+                  ),
+        ),
         'listChatMessages': _is.MethodConnector(
           name: 'listChatMessages',
           params: {

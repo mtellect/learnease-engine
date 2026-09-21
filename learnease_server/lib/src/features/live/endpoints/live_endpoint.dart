@@ -51,6 +51,16 @@ class LiveEndpoint extends Endpoint {
     String identity,
   ) => _service.removeParticipant(session, roomName, identity);
 
+  /// Logs a drop-in observer join/leave and announces it in the room (6.5).
+  ///
+  /// Always visible + timestamp-logged; covert observation is never built.
+  Future<bool> noteObserverEvent(
+    Session session,
+    String sessionId,
+    String displayName,
+    bool joined,
+  ) => _service.noteObserverEvent(session, sessionId, displayName, joined);
+
   /// Room chat history, oldest first (POC ch.6.3).
   Future<List<LiveChatMessage>> listChatMessages(
     Session session,

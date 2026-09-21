@@ -4,3 +4,5 @@ values:
   - tutor
   - agent
   - admin
+  # Drop-in classroom observer: watch-only, no mic/cam (POC ch.6.5).
+  - observer

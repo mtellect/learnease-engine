@@ -112,11 +112,13 @@ class _ParticipantTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final observer = participant.role == UserRole.observer;
     final view = this.view;
     if (view == null) {
       return _CameraPlaceholder(
         label: participant.displayName,
         active: participant.videoEnabled,
+        badge: observer ? 'Observer' : null,
       );
     }
     return ClipRRect(
@@ -128,7 +130,16 @@ class _ParticipantTile extends StatelessWidget {
           Positioned(
             left: 8,
             bottom: 8,
-            child: _NamePill(participant.displayName),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                _NamePill(participant.displayName),
+                if (observer) ...[
+                  const SizedBox(width: 6),
+                  _ObserverPill(),
+                ],
+              ],
+            ),
           ),
         ],
       ),
@@ -139,11 +150,17 @@ class _ParticipantTile extends StatelessWidget {
 class _CameraPlaceholder extends StatelessWidget {
   final String label;
   final bool active;
+  final String? badge;
 
-  const _CameraPlaceholder({required this.label, this.active = false});
+  const _CameraPlaceholder({
+    required this.label,
+    this.active = false,
+    this.badge,
+  });
 
   @override
   Widget build(BuildContext context) {
+    final badge = this.badge;
     return Container(
       decoration: BoxDecoration(
         color: AppColors.inkSoft,
@@ -168,6 +185,39 @@ class _CameraPlaceholder extends StatelessWidget {
           Text(
             label,
             style: AppTextStyles.label14Bold.copyWith(color: AppColors.surface),
+          ),
+          if (badge != null) ...[
+            const SizedBox(height: 6),
+            _ObserverPill(label: badge),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+/// Visible observer marker (spec 6.5): drop-ins are always identified.
+class _ObserverPill extends StatelessWidget {
+  final String label;
+
+  const _ObserverPill({this.label = 'Observer'});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+      decoration: BoxDecoration(
+        color: AppColors.gold,
+        borderRadius: BorderRadius.circular(999),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const Icon(Icons.visibility, size: 11, color: AppColors.ink),
+          const SizedBox(width: 4),
+          Text(
+            label,
+            style: AppTextStyles.label11Bold.copyWith(color: AppColors.ink),
           ),
         ],
       ),
