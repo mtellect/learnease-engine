@@ -1,0 +1,12 @@
+# One channel delivery attempt: the audit trail + retry input (ch.10.1).
+class: NotificationLogEntry
+fields:
+  id: String
+  event: String
+  recipientIdentity: String
+  channel: NotificationChannel
+  status: NotificationStatus
+  title: String
+  body: String
+  detail: String?
+  createdAt: DateTime

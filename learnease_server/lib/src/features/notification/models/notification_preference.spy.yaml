@@ -1,0 +1,11 @@
+# Per-user channel preferences, mirroring the settings toggles (ch.10.1).
+# Transactional events (payments, withdrawals) bypass these and always send.
+class: NotificationPreference
+fields:
+  identity: String
+  pushReminders: bool
+  pushMessages: bool
+  pushHomework: bool
+  emailDigest: bool
+  emailPayments: bool
+  emailMarketing: bool

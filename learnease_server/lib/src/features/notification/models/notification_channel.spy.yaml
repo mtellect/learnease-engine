@@ -1,0 +1,6 @@
+# Delivery channel (POC ch.10.1: email + push live, SMS stubbed).
+enum: NotificationChannel
+values:
+  - email
+  - push
+  - sms

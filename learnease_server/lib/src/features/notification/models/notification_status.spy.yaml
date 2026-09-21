@@ -1,0 +1,6 @@
+# Delivery outcome per channel attempt, surfaced in the delivery log (10.1).
+enum: NotificationStatus
+values:
+  - sent
+  - failed
+  - queued
