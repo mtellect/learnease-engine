@@ -32,6 +32,7 @@ import '../features/home/endpoints/home_endpoint.dart' as _i0mdzs76;
 import '../features/ledger/endpoints/ledger_endpoint.dart' as _ikjhnuxm;
 import '../features/live/endpoints/live_endpoint.dart' as _ik6zlz2e;
 import '../features/rating/endpoints/rating_endpoint.dart' as _ilgc4sw1;
+import '../features/recording/endpoints/recording_endpoint.dart' as _ir3ev2sb;
 import '../features/tutor/endpoints/tutor_endpoint.dart' as _i01o0ssn;
 import '../features/tutor_management/endpoints/tutor_management_endpoint.dart'
     as _it1l8w8c;
@@ -93,6 +94,12 @@ class Endpoints extends _is.EndpointDispatch {
         ..initialize(
           server,
           'rating',
+          null,
+        ),
+      'recording': _ir3ev2sb.RecordingEndpoint()
+        ..initialize(
+          server,
+          'recording',
           null,
         ),
       'tutor': _i01o0ssn.TutorEndpoint()
@@ -1417,6 +1424,135 @@ class Endpoints extends _is.EndpointDispatch {
                 Map<String, dynamic> params,
               ) async => (endpoints['rating'] as _ilgc4sw1.RatingEndpoint)
                   .getClassRatings(
+                    session,
+                    params['sessionId'],
+                  ),
+        ),
+      },
+    );
+    connectors['recording'] = _is.EndpointConnector(
+      name: 'recording',
+      endpoint: endpoints['recording']!,
+      methodConnectors: {
+        'retentionPolicy': _is.MethodConnector(
+          name: 'retentionPolicy',
+          params: {},
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['recording'] as _ir3ev2sb.RecordingEndpoint)
+                  .retentionPolicy(session),
+        ),
+        'listRecordings': _is.MethodConnector(
+          name: 'listRecordings',
+          params: {
+            'sessionId': _is.ParameterDescription(
+              name: 'sessionId',
+              type: _is.getType<String?>(),
+              nullable: true,
+            ),
+            'status': _is.ParameterDescription(
+              name: 'status',
+              type: _is.getType<String?>(),
+              nullable: true,
+            ),
+            'pageNo': _is.ParameterDescription(
+              name: 'pageNo',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'pageSize': _is.ParameterDescription(
+              name: 'pageSize',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['recording'] as _ir3ev2sb.RecordingEndpoint)
+                  .listRecordings(
+                    session,
+                    sessionId: params['sessionId'],
+                    status: params['status'],
+                    pageNo: params['pageNo'],
+                    pageSize: params['pageSize'],
+                  ),
+        ),
+        'getRecording': _is.MethodConnector(
+          name: 'getRecording',
+          params: {
+            'id': _is.ParameterDescription(
+              name: 'id',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['recording'] as _ir3ev2sb.RecordingEndpoint)
+                  .getRecording(
+                    session,
+                    params['id'],
+                  ),
+        ),
+        'startRecording': _is.MethodConnector(
+          name: 'startRecording',
+          params: {
+            'sessionId': _is.ParameterDescription(
+              name: 'sessionId',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['recording'] as _ir3ev2sb.RecordingEndpoint)
+                  .startRecording(
+                    session,
+                    params['sessionId'],
+                  ),
+        ),
+        'stopRecording': _is.MethodConnector(
+          name: 'stopRecording',
+          params: {
+            'sessionId': _is.ParameterDescription(
+              name: 'sessionId',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['recording'] as _ir3ev2sb.RecordingEndpoint)
+                  .stopRecording(
+                    session,
+                    params['sessionId'],
+                  ),
+        ),
+        'processRecording': _is.MethodConnector(
+          name: 'processRecording',
+          params: {
+            'sessionId': _is.ParameterDescription(
+              name: 'sessionId',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['recording'] as _ir3ev2sb.RecordingEndpoint)
+                  .processRecording(
                     session,
                     params['sessionId'],
                   ),

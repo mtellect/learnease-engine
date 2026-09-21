@@ -1,0 +1,5 @@
+# Platform-configured retention in days: ~30d demos, ~90d cycles (ch.6.4).
+class: RecordingPolicy
+fields:
+  demoRetentionDays: int
+  cycleRetentionDays: int

@@ -20,6 +20,8 @@ import 'package:learnease_server/src/features/live/services/i_live_service.dart'
 import 'package:learnease_server/src/features/live/services/live_service.dart';
 import 'package:learnease_server/src/features/rating/services/i_rating_service.dart';
 import 'package:learnease_server/src/features/rating/services/rating_service.dart';
+import 'package:learnease_server/src/features/recording/services/i_recording_service.dart';
+import 'package:learnease_server/src/features/recording/services/recording_service.dart';
 import 'package:learnease_server/src/features/tutor/services/i_tutor_service.dart';
 import 'package:learnease_server/src/features/tutor/services/tutor_service.dart';
 import 'package:learnease_server/src/features/tutor_management/services/i_tutor_management_service.dart';
@@ -75,9 +77,12 @@ class StartupService implements IStartUpService {
     if (!getIt.isRegistered<IEnrollmentService>()) {
       getIt.registerLazySingleton<IEnrollmentService>(EnrollmentService.new);
     }
+    if (!getIt.isRegistered<ILedgerService>()) {
+      getIt.registerLazySingleton<ILedgerService>(LedgerService.new);
+    }
     if (!getIt.isRegistered<ITutorManagementService>()) {
       getIt.registerLazySingleton<ITutorManagementService>(
-        TutorManagementService.new,
+        () => TutorManagementService(getIt<ILedgerService>()),
       );
     }
     if (!getIt.isRegistered<IAssessmentService>()) {
@@ -88,8 +93,8 @@ class StartupService implements IStartUpService {
     if (!getIt.isRegistered<IRatingService>()) {
       getIt.registerLazySingleton<IRatingService>(RatingService.new);
     }
-    if (!getIt.isRegistered<ILedgerService>()) {
-      getIt.registerLazySingleton<ILedgerService>(LedgerService.new);
+    if (!getIt.isRegistered<IRecordingService>()) {
+      getIt.registerLazySingleton<IRecordingService>(RecordingService.new);
     }
   }
 

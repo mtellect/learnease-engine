@@ -47,14 +47,22 @@ void main() {
     });
 
     test('topUp credits the account and debits the gateway', () async {
-      final before = await _balance(endpoints, sessionBuilder, 'acct-parent-adaeze');
+      final before = await _balance(
+        endpoints,
+        sessionBuilder,
+        'acct-parent-adaeze',
+      );
       final entry = await endpoints.ledger.topUp(
         sessionBuilder,
         'acct-parent-adaeze',
         5000,
       );
       expect(entry.sourceTag, 'top_up');
-      final after = await _balance(endpoints, sessionBuilder, 'acct-parent-adaeze');
+      final after = await _balance(
+        endpoints,
+        sessionBuilder,
+        'acct-parent-adaeze',
+      );
       expect(after - before, closeTo(5000, 0.0001));
     });
 
@@ -120,12 +128,10 @@ void main() {
 }
 
 Future<double> _balance(
-  dynamic endpoints,
-  dynamic sessionBuilder,
+  TestEndpoints endpoints,
+  TestSessionBuilder sessionBuilder,
   String accountId,
 ) async {
   final summary = await endpoints.ledger.summary(sessionBuilder, limit: 20);
-  return summary.balances
-      .firstWhere((b) => b.account.id == accountId)
-      .balance as double;
+  return summary.balances.firstWhere((b) => b.account.id == accountId).balance;
 }

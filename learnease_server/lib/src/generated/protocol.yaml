@@ -61,6 +61,13 @@ rating:
   - submitRating:
   - getTutorRatings:
   - getClassRatings:
+recording:
+  - retentionPolicy:
+  - listRecordings:
+  - getRecording:
+  - startRecording:
+  - stopRecording:
+  - processRecording:
 tutor:
   - listSubjects:
   - listSlots:

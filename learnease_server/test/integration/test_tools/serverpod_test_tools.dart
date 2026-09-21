@@ -89,6 +89,12 @@ import 'package:learnease_server/src/generated/features/rating/models/rating.dar
     as _ilqgpq5q;
 import 'package:learnease_server/src/generated/features/rating/models/rating_summary.dart'
     as _iifnrqlj;
+import 'package:learnease_server/src/generated/features/recording/models/recording.dart'
+    as _ivv6srwb;
+import 'package:learnease_server/src/generated/features/recording/models/recording_list_response.dart'
+    as _ivnmdvul;
+import 'package:learnease_server/src/generated/features/recording/models/recording_policy.dart'
+    as _i44hlcrx;
 import 'package:learnease_server/src/generated/features/tutor/models/tutor_application_request.dart'
     as _ilqyezys;
 import 'package:learnease_server/src/generated/features/tutor/models/tutor_application_result.dart'
@@ -255,6 +261,8 @@ class TestEndpoints {
 
   late final _RatingEndpoint rating;
 
+  late final _RecordingEndpoint recording;
+
   late final _TutorEndpoint tutor;
 
   late final _TutorManagementEndpoint tutorManagement;
@@ -302,6 +310,10 @@ class _InternalTestEndpoints extends TestEndpoints
       serializationManager,
     );
     rating = _RatingEndpoint(
+      endpoints,
+      serializationManager,
+    );
+    recording = _RecordingEndpoint(
       endpoints,
       serializationManager,
     );
@@ -2212,6 +2224,210 @@ class _RatingEndpoint {
                   _localCallContext.arguments,
                 )
                 as _ida.Future<_iifnrqlj.RatingSummary>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+}
+
+class _RecordingEndpoint {
+  _RecordingEndpoint(
+    this._endpointDispatch,
+    this._serializationManager,
+  );
+
+  final _is.EndpointDispatch _endpointDispatch;
+
+  final _is.SerializationManager _serializationManager;
+
+  _ida.Future<_i44hlcrx.RecordingPolicy> retentionPolicy(
+    _ist.TestSessionBuilder sessionBuilder,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'recording',
+            method: 'retentionPolicy',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'recording',
+          methodName: 'retentionPolicy',
+          parameters: _ist.testObjectToJson({}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_i44hlcrx.RecordingPolicy>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_ivnmdvul.RecordingListResponse> listRecordings(
+    _ist.TestSessionBuilder sessionBuilder, {
+    String? sessionId,
+    String? status,
+    required int pageNo,
+    required int pageSize,
+  }) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'recording',
+            method: 'listRecordings',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'recording',
+          methodName: 'listRecordings',
+          parameters: _ist.testObjectToJson({
+            'sessionId': sessionId,
+            'status': status,
+            'pageNo': pageNo,
+            'pageSize': pageSize,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_ivnmdvul.RecordingListResponse>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_ivv6srwb.Recording> getRecording(
+    _ist.TestSessionBuilder sessionBuilder,
+    String id,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'recording',
+            method: 'getRecording',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'recording',
+          methodName: 'getRecording',
+          parameters: _ist.testObjectToJson({'id': id}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_ivv6srwb.Recording>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_ivv6srwb.Recording> startRecording(
+    _ist.TestSessionBuilder sessionBuilder,
+    String sessionId,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'recording',
+            method: 'startRecording',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'recording',
+          methodName: 'startRecording',
+          parameters: _ist.testObjectToJson({'sessionId': sessionId}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_ivv6srwb.Recording>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_ivv6srwb.Recording> stopRecording(
+    _ist.TestSessionBuilder sessionBuilder,
+    String sessionId,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'recording',
+            method: 'stopRecording',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'recording',
+          methodName: 'stopRecording',
+          parameters: _ist.testObjectToJson({'sessionId': sessionId}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_ivv6srwb.Recording>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_ivv6srwb.Recording> processRecording(
+    _ist.TestSessionBuilder sessionBuilder,
+    String sessionId,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'recording',
+            method: 'processRecording',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'recording',
+          methodName: 'processRecording',
+          parameters: _ist.testObjectToJson({'sessionId': sessionId}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_ivv6srwb.Recording>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();

@@ -107,6 +107,10 @@ import 'features/live/models/live_session_token.dart' as _if466re2;
 import 'features/rating/models/rating.dart' as _i4kg7j8t;
 import 'features/rating/models/rating_summary.dart' as _ii1hncgn;
 import 'features/rating/models/rating_target.dart' as _iqsem742;
+import 'features/recording/models/recording.dart' as _i5xwnemy;
+import 'features/recording/models/recording_list_response.dart' as _il69bd30;
+import 'features/recording/models/recording_policy.dart' as _ia7zywde;
+import 'features/recording/models/recording_status.dart' as _i0k5itu1;
 import 'features/tutor/models/tutor_application_request.dart' as _i53im2ri;
 import 'features/tutor/models/tutor_application_result.dart' as _i5tole5j;
 import 'features/tutor/models/tutor_slot_option.dart' as _i3tfg0sf;
@@ -187,6 +191,10 @@ export 'features/live/models/live_session_token.dart';
 export 'features/rating/models/rating.dart';
 export 'features/rating/models/rating_summary.dart';
 export 'features/rating/models/rating_target.dart';
+export 'features/recording/models/recording.dart';
+export 'features/recording/models/recording_list_response.dart';
+export 'features/recording/models/recording_policy.dart';
+export 'features/recording/models/recording_status.dart';
 export 'features/tutor/models/tutor_application_request.dart';
 export 'features/tutor/models/tutor_application_result.dart';
 export 'features/tutor/models/tutor_slot_option.dart';
@@ -431,6 +439,18 @@ class Protocol extends _isc.SerializationManager {
     }
     if (t == _iqsem742.RatingTarget) {
       return _iqsem742.RatingTarget.fromJson(data) as T;
+    }
+    if (t == _i5xwnemy.Recording) {
+      return _i5xwnemy.Recording.fromJson(data) as T;
+    }
+    if (t == _il69bd30.RecordingListResponse) {
+      return _il69bd30.RecordingListResponse.fromJson(data) as T;
+    }
+    if (t == _ia7zywde.RecordingPolicy) {
+      return _ia7zywde.RecordingPolicy.fromJson(data) as T;
+    }
+    if (t == _i0k5itu1.RecordingStatus) {
+      return _i0k5itu1.RecordingStatus.fromJson(data) as T;
     }
     if (t == _i53im2ri.TutorApplicationRequest) {
       return _i53im2ri.TutorApplicationRequest.fromJson(data) as T;
@@ -733,6 +753,23 @@ class Protocol extends _isc.SerializationManager {
     if (t == _isc.getType<_iqsem742.RatingTarget?>()) {
       return (data != null ? _iqsem742.RatingTarget.fromJson(data) : null) as T;
     }
+    if (t == _isc.getType<_i5xwnemy.Recording?>()) {
+      return (data != null ? _i5xwnemy.Recording.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_il69bd30.RecordingListResponse?>()) {
+      return (data != null
+              ? _il69bd30.RecordingListResponse.fromJson(data)
+              : null)
+          as T;
+    }
+    if (t == _isc.getType<_ia7zywde.RecordingPolicy?>()) {
+      return (data != null ? _ia7zywde.RecordingPolicy.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_i0k5itu1.RecordingStatus?>()) {
+      return (data != null ? _i0k5itu1.RecordingStatus.fromJson(data) : null)
+          as T;
+    }
     if (t == _isc.getType<_i53im2ri.TutorApplicationRequest?>()) {
       return (data != null
               ? _i53im2ri.TutorApplicationRequest.fromJson(data)
@@ -865,6 +902,12 @@ class Protocol extends _isc.SerializationManager {
     if (t == List<_ijoxbek2.LedgerEntry>) {
       return (data as List)
               .map((e) => deserialize<_ijoxbek2.LedgerEntry>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_i5xwnemy.Recording>) {
+      return (data as List)
+              .map((e) => deserialize<_i5xwnemy.Recording>(e))
               .toList()
           as T;
     }
@@ -1035,6 +1078,10 @@ class Protocol extends _isc.SerializationManager {
       _i4kg7j8t.Rating => 'Rating',
       _ii1hncgn.RatingSummary => 'RatingSummary',
       _iqsem742.RatingTarget => 'RatingTarget',
+      _i5xwnemy.Recording => 'Recording',
+      _il69bd30.RecordingListResponse => 'RecordingListResponse',
+      _ia7zywde.RecordingPolicy => 'RecordingPolicy',
+      _i0k5itu1.RecordingStatus => 'RecordingStatus',
       _i53im2ri.TutorApplicationRequest => 'TutorApplicationRequest',
       _i5tole5j.TutorApplicationResult => 'TutorApplicationResult',
       _i3tfg0sf.TutorSlotOption => 'TutorSlotOption',
@@ -1193,6 +1240,14 @@ class Protocol extends _isc.SerializationManager {
         return 'RatingSummary';
       case _iqsem742.RatingTarget():
         return 'RatingTarget';
+      case _i5xwnemy.Recording():
+        return 'Recording';
+      case _il69bd30.RecordingListResponse():
+        return 'RecordingListResponse';
+      case _ia7zywde.RecordingPolicy():
+        return 'RecordingPolicy';
+      case _i0k5itu1.RecordingStatus():
+        return 'RecordingStatus';
       case _i53im2ri.TutorApplicationRequest():
         return 'TutorApplicationRequest';
       case _i5tole5j.TutorApplicationResult():
@@ -1425,6 +1480,18 @@ class Protocol extends _isc.SerializationManager {
     }
     if (dataClassName == 'RatingTarget') {
       return deserialize<_iqsem742.RatingTarget>(data['data']);
+    }
+    if (dataClassName == 'Recording') {
+      return deserialize<_i5xwnemy.Recording>(data['data']);
+    }
+    if (dataClassName == 'RecordingListResponse') {
+      return deserialize<_il69bd30.RecordingListResponse>(data['data']);
+    }
+    if (dataClassName == 'RecordingPolicy') {
+      return deserialize<_ia7zywde.RecordingPolicy>(data['data']);
+    }
+    if (dataClassName == 'RecordingStatus') {
+      return deserialize<_i0k5itu1.RecordingStatus>(data['data']);
     }
     if (dataClassName == 'TutorApplicationRequest') {
       return deserialize<_i53im2ri.TutorApplicationRequest>(data['data']);

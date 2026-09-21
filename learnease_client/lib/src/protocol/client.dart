@@ -88,6 +88,12 @@ import 'package:learnease_client/src/protocol/features/rating/models/rating.dart
     as _ijobd2zu;
 import 'package:learnease_client/src/protocol/features/rating/models/rating_summary.dart'
     as _ik7bwwej;
+import 'package:learnease_client/src/protocol/features/recording/models/recording.dart'
+    as _i2gjr5sb;
+import 'package:learnease_client/src/protocol/features/recording/models/recording_list_response.dart'
+    as _ixffkm8n;
+import 'package:learnease_client/src/protocol/features/recording/models/recording_policy.dart'
+    as _irn84drv;
 import 'package:learnease_client/src/protocol/features/tutor/models/tutor_application_request.dart'
     as _i23fx91q;
 import 'package:learnease_client/src/protocol/features/tutor/models/tutor_application_result.dart'
@@ -774,6 +780,72 @@ class EndpointRating extends _isc.EndpointRef {
       );
 }
 
+/// Recordings: list/get plus the mock record > process > replay transitions.
+/// {@category Endpoint}
+class EndpointRecording extends _isc.EndpointRef {
+  EndpointRecording(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'recording';
+
+  /// Platform-configured retention in days (30 demo / 90 cycle).
+  _ida.Future<_irn84drv.RecordingPolicy> retentionPolicy() =>
+      caller.callServerEndpoint<_irn84drv.RecordingPolicy>(
+        'recording',
+        'retentionPolicy',
+        {},
+      );
+
+  /// Recordings with optional session/status filter + paging.
+  _ida.Future<_ixffkm8n.RecordingListResponse> listRecordings({
+    String? sessionId,
+    String? status,
+    required int pageNo,
+    required int pageSize,
+  }) => caller.callServerEndpoint<_ixffkm8n.RecordingListResponse>(
+    'recording',
+    'listRecordings',
+    {
+      'sessionId': sessionId,
+      'status': status,
+      'pageNo': pageNo,
+      'pageSize': pageSize,
+    },
+  );
+
+  /// A single recording by id.
+  _ida.Future<_i2gjr5sb.Recording> getRecording(String id) =>
+      caller.callServerEndpoint<_i2gjr5sb.Recording>(
+        'recording',
+        'getRecording',
+        {'id': id},
+      );
+
+  /// Starts recording a live session (egress stubbed).
+  _ida.Future<_i2gjr5sb.Recording> startRecording(String sessionId) =>
+      caller.callServerEndpoint<_i2gjr5sb.Recording>(
+        'recording',
+        'startRecording',
+        {'sessionId': sessionId},
+      );
+
+  /// Stops the capture; the recording moves to `processing`.
+  _ida.Future<_i2gjr5sb.Recording> stopRecording(String sessionId) =>
+      caller.callServerEndpoint<_i2gjr5sb.Recording>(
+        'recording',
+        'stopRecording',
+        {'sessionId': sessionId},
+      );
+
+  /// Runs the processing job; on success the replay URL lands.
+  _ida.Future<_i2gjr5sb.Recording> processRecording(String sessionId) =>
+      caller.callServerEndpoint<_i2gjr5sb.Recording>(
+        'recording',
+        'processRecording',
+        {'sessionId': sessionId},
+      );
+}
+
 /// Tutor join flow: subjects, availability, application submission.
 /// {@category Endpoint}
 class EndpointTutor extends _isc.EndpointRef {
@@ -956,6 +1028,7 @@ class Client extends _isc.ServerpodClientShared {
     ledger = EndpointLedger(this);
     live = EndpointLive(this);
     rating = EndpointRating(this);
+    recording = EndpointRecording(this);
     tutor = EndpointTutor(this);
     tutorManagement = EndpointTutorManagement(this);
     greeting = EndpointGreeting(this);
@@ -979,6 +1052,8 @@ class Client extends _isc.ServerpodClientShared {
 
   late final EndpointRating rating;
 
+  late final EndpointRecording recording;
+
   late final EndpointTutor tutor;
 
   late final EndpointTutorManagement tutorManagement;
@@ -996,6 +1071,7 @@ class Client extends _isc.ServerpodClientShared {
     'ledger': ledger,
     'live': live,
     'rating': rating,
+    'recording': recording,
     'tutor': tutor,
     'tutorManagement': tutorManagement,
     'greeting': greeting,

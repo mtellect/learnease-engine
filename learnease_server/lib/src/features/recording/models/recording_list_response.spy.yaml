@@ -1,0 +1,8 @@
+# Paginated recording list (one round-trip).
+class: RecordingListResponse
+fields:
+  items: List<Recording>
+  pageNo: int
+  pageSize: int
+  total: int
+  hasMore: bool

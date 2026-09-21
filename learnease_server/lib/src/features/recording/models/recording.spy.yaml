@@ -1,0 +1,12 @@
+# A lesson recording with its replay URL and retention date (POC ch.6.4).
+class: Recording
+fields:
+  id: String
+  sessionId: String
+  subject: String
+  tutorName: String
+  status: RecordingStatus
+  url: String?
+  durationMinutes: int
+  recordedAt: DateTime
+  retentionUntil: DateTime?

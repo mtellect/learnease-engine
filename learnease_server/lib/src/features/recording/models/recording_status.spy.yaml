@@ -1,0 +1,7 @@
+# Lesson recording lifecycle: record > process > replay (POC ch.6.4).
+enum: RecordingStatus
+values:
+  - recording
+  - processing
+  - ready
+  - failed

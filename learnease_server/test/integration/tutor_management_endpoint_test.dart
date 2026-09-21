@@ -116,6 +116,12 @@ void main() {
     test(
       'requestWithdrawal auto-approves under the withdrawable balance',
       () async {
+        final balanceBefore = await _ledgerBalance(
+          endpoints,
+          sessionBuilder,
+          'acct-tutor-jane',
+        );
+
         final ok = await endpoints.tutorManagement.requestWithdrawal(
           sessionBuilder,
           'tutor-jane',
@@ -123,6 +129,25 @@ void main() {
         );
         expect(ok.status, WithdrawalStatus.autoApproved);
         expect(ok.amount, 1000);
+
+        // Auto-approval moves money tutor → gateway on the ledger (ch.8.1).
+        final balanceAfter = await _ledgerBalance(
+          endpoints,
+          sessionBuilder,
+          'acct-tutor-jane',
+        );
+        expect(
+          balanceBefore - balanceAfter,
+          closeTo(1000, 0.0001),
+        );
+        final summary = await endpoints.ledger.summary(
+          sessionBuilder,
+          limit: 20,
+        );
+        expect(
+          summary.entries.any((e) => e.sourceTag == 'withdrawal'),
+          isTrue,
+        );
 
         final over = await endpoints.tutorManagement.requestWithdrawal(
           sessionBuilder,
@@ -148,4 +173,14 @@ void main() {
       },
     );
   });
+}
+
+Future<double> _ledgerBalance(
+  TestEndpoints endpoints,
+  TestSessionBuilder sessionBuilder,
+  String accountId,
+) async {
+  // Mirrors ledger_endpoint_test's helper for reading a projected balance.
+  final summary = await endpoints.ledger.summary(sessionBuilder, limit: 50);
+  return summary.balances.firstWhere((b) => b.account.id == accountId).balance;
 }
