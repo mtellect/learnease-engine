@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_web_plugins/url_strategy.dart';
 import 'package:learnease_flutter/features/authentication/providers/authentication_provider.dart';
 import 'package:learnease_flutter/features/enrollment/providers/enrollment_provider.dart';
 import 'package:learnease_flutter/features/homepage/providers/agent/agent_home_provider.dart';
@@ -13,7 +12,6 @@ import 'package:learnease_flutter/features/homepage/providers/tutor/tutor_home_p
 import 'package:learnease_flutter/features/homepage/providers/reports_provider.dart';
 import 'package:learnease_flutter/features/kyc/providers/kyc_provider.dart';
 import 'package:learnease_flutter/features/curriculum/providers/curriculum_provider.dart';
-import 'package:livekit_client/livekit_client.dart';
 import 'package:provider/provider.dart';
 
 import 'core/navigation/app_router.dart';
@@ -22,16 +20,7 @@ import 'core/resources/theme.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  // Initialize the WebRTC plugin once (no-op on web). Safe when the app runs
-  // with the mock room adapter — the SDK is only used when USE_LIVEKIT=true.
-  await LiveKitClient.initialize();
-  // Path URLs (no hash): /demo resolves directly in debug, and /app/demo
-  // in the production serving (base-href /app/).
-  usePathUrlStrategy();
   await StartUpService.instance.initializeApp();
-  // If a previous login's token is stored, the server resolves who it
-  // belongs to and the AuthenticationGuard lets the home shell through.
-  await getIt<AuthenticationProvider>().restoreSession();
   runApp(MyApp());
 }
 
