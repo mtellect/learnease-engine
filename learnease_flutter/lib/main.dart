@@ -28,6 +28,9 @@ void main() async {
   // in the production serving (base-href /app/).
   usePathUrlStrategy();
   await StartUpService.instance.initializeApp();
+  // If a previous login's token is stored, the server resolves who it
+  // belongs to and the AuthenticationGuard lets the home shell through.
+  await getIt<AuthenticationProvider>().restoreSession();
   runApp(MyApp());
 }
 

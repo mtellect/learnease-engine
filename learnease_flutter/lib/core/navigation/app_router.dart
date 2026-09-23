@@ -1,5 +1,8 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:learnease_flutter/core/navigation/app_router.gr.dart';
+import 'package:learnease_flutter/core/navigation/authentication_guard.dart';
+
+export 'app_router.gr.dart';
 
 part 'app_route_paths.dart';
 part 'custom_routes.dart';
@@ -12,11 +15,12 @@ class AppRouter extends RootStackRouter {
 
   @override
   List<AutoRoute> get routes => [
-    // Home shell with role-based children
+    // Home shell with role-based children — requires a signed-in session.
     TransitionRoute.fadeIn(
       page: HomeShellRoute.page,
       path: AppRoutePath.home.path,
       initial: true,
+      guards: [AuthenticationGuard()],
       children: [
         // Student shell + children
         TransitionRoute.fadeIn(

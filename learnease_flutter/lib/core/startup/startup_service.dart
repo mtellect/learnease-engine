@@ -42,6 +42,8 @@ import 'package:learnease_flutter/features/kyc/services/i_kyc_service.dart';
 import 'package:learnease_flutter/features/kyc/providers/kyc_provider.dart';
 
 import 'package:serverpod_flutter/serverpod_flutter.dart';
+import '../services/i_localdb_service.dart';
+import '../services/localdb_service.dart';
 import 'i_startup_service.dart';
 
 final getIt = GetIt.instance;
@@ -178,6 +180,13 @@ class StartUpService implements IStartUpService {
         () => CurriculumService(curriculum: getIt<Client>().curriculum),
       );
     }
+    // Local persistence (auth token, etc.) — eager: init() is async, so the
+    // store is opened here and the service is registered ready to use.
+    if (!getIt.isRegistered<ILocaldbService>()) {
+      final localdb = LocaldbService();
+      await localdb.init();
+      getIt.registerSingleton<ILocaldbService>(localdb);
+    }
   }
 
   @override
@@ -199,7 +208,10 @@ class StartUpService implements IStartUpService {
     }
     if (!getIt.isRegistered<AuthenticationProvider>()) {
       getIt.registerLazySingleton<AuthenticationProvider>(
-        () => AuthenticationProvider(getIt<IAuthenticationService>()),
+        () => AuthenticationProvider(
+          authenticationService: getIt<IAuthenticationService>(),
+          localdbService: getIt<ILocaldbService>(),
+        ),
       );
     }
     if (!getIt.isRegistered<StudentHomeProvider>()) {
@@ -290,6 +302,10 @@ class StartUpService implements IStartUpService {
     await registerNetwork();
     await registerServices();
     await registerControllers();
+
+    // If a previous login's token is stored, the server resolves who it
+    // belongs to and the AuthenticationGuard lets the home shell through.
+    await getIt<AuthenticationProvider>().restoreSession();
   }
 
   /// Test-only: clears all registrations between tests.

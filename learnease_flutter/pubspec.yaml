@@ -48,6 +48,7 @@ dependencies:
   http: ^1.6.0
   toastification: ^3.2.0 
   file_picker: ^13.1.0  
+  shared_preferences: ^2.5.5
 
 dev_dependencies:
   # Used for agents to drive the app through the Dart MCP

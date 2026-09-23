@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:learnease_client/learnease_client.dart';
 
+import '../../../core/services/i_localdb_service.dart';
 import '../services/i_authentication_service.dart';
 import 'authentication_provider_state.dart';
 
@@ -8,10 +9,17 @@ export 'authentication_provider_state.dart';
 
 class AuthenticationProvider
     extends ValueNotifier<AuthenticationProviderState> {
-  final IAuthenticationService _service;
+  final IAuthenticationService _authenticationService;
 
-  AuthenticationProvider(this._service)
-    : super(const AuthenticationProviderState());
+  /// Local persistence for the login token so the session survives app
+  /// restarts (see [restoreSession]). Optional: providers created without
+  /// local db simply keep the session in memory.
+  final ILocaldbService? _localdbService;
+
+  AuthenticationProvider({
+    required this._authenticationService,
+    required this._localdbService,
+  }) : super(const AuthenticationProviderState());
 
   bool get loading => value.loading;
   String? get error => value.error;
@@ -44,14 +52,41 @@ class AuthenticationProvider
     if (!canSubmit) return;
     value = value.copyWith(loading: true, error: null);
     try {
-      final res = await _service.authenticate(
+      final res = await _authenticationService.authenticate(
         value.email!,
         value.password!,
       );
       value = value.copyWith(loading: false, result: res);
+      // Hold on to the token: presented on authenticated calls and used to
+      // restore the session on the next app launch.
+      await _localdbService?.saveAuthSession(token: res.token);
       await loadProfile();
     } catch (e) {
       value = value.copyWith(loading: false, error: e.toString());
+    }
+  }
+
+  /// On app launch: if a token from a previous login is stored, the server
+  /// tells us who it belongs to and the session is restored. Returns true
+  /// when a session was restored. A rejected token is cleared.
+  Future<bool> restoreSession() async {
+    final token = _localdbService?.authToken;
+    if (token == null || token.isEmpty) return false;
+    try {
+      final profile = await _authenticationService.getProfile(token);
+      value = value.copyWith(
+        result: LoginResult(
+          userId: profile.userId,
+          displayName: profile.displayName,
+          role: profile.role,
+          token: token,
+        ),
+        profile: profile,
+      );
+      return true;
+    } catch (_) {
+      await _localdbService?.clearSession();
+      return false;
     }
   }
 
@@ -61,12 +96,13 @@ class AuthenticationProvider
     final token = value.result?.token;
     if (token == null) return;
     try {
-      final profile = await _service.getProfile(token);
+      final profile = await _authenticationService.getProfile(token);
       value = value.copyWith(profile: profile);
     } catch (_) {}
   }
 
   void logout() {
+    _localdbService?.clearSession();
     value = const AuthenticationProviderState();
   }
 }
