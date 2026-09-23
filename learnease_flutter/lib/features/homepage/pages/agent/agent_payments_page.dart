@@ -1,5 +1,8 @@
 import 'package:auto_route/auto_route.dart';
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+
+import '../../../../core/navigation/app_router.gr.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../core/extensions/responsive_ext.dart';
@@ -34,7 +37,9 @@ class AgentPaymentsPage extends StatelessWidget {
             Align(
               alignment: Alignment.centerLeft,
               child: OutlinedButton.icon(
-                onPressed: () => AutoTabsRouter.of(context).setActiveIndex(1),
+                onPressed: () =>
+                    AutoTabsRouter.of(context).navigate(LedgerRoute()),
+                // onPressed: () => context.router.push(const LedgerRoute()),
                 icon: const Icon(Icons.account_balance, size: 18),
                 label: const Text('Open ledger'),
               ),

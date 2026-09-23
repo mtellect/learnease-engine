@@ -63,13 +63,6 @@ class TutorHomePage extends StatelessWidget {
     ),
   ];
 
-  static const _settingsDestination = NavRailDestination(
-    icon: Icons.settings_outlined,
-    selectedIcon: Icons.settings,
-    label: 'Settings',
-    route: SettingsShellRoute(),
-  );
-
   @override
   Widget build(BuildContext context) {
     return AutoTabsRouter(
@@ -91,12 +84,9 @@ class TutorHomePage extends StatelessWidget {
           destinations: _destinations,
           selectedIndex: tabsRouter.activeIndex,
           onDestinationSelected: tabsRouter.setActiveIndex,
-          mobileSettingsDestination: _settingsDestination,
           userName: 'Maugost',
           userRole: 'Tutor',
           userInitial: 'M',
-          isSettingsSelected: tabsRouter.activeIndex == _destinations.length,
-          onSettingsTap: () => tabsRouter.setActiveIndex(_destinations.length),
           appBar: AppBar(
             title: context.isMobile
                 ? Text('Learnease', style: AppTextStyles.topBarTitle)

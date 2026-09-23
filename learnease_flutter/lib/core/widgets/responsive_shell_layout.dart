@@ -1,3 +1,4 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 
 import '../extensions/responsive_ext.dart';
@@ -16,9 +17,6 @@ class ResponsiveShellLayout extends StatelessWidget {
   final String? userName;
   final String? userRole;
   final String? userInitial;
-  final bool isSettingsSelected;
-  final VoidCallback? onSettingsTap;
-  final NavRailDestination? mobileSettingsDestination;
 
   const ResponsiveShellLayout({
     super.key,
@@ -30,9 +28,6 @@ class ResponsiveShellLayout extends StatelessWidget {
     this.userName,
     this.userRole,
     this.userInitial,
-    this.isSettingsSelected = false,
-    this.onSettingsTap,
-    this.mobileSettingsDestination,
   });
 
   @override
@@ -41,10 +36,9 @@ class ResponsiveShellLayout extends StatelessWidget {
       return _MobileLayout(
         destinations: destinations,
         selectedIndex: selectedIndex,
-        onDestinationSelected: onDestinationSelected,
+        // onDestinationSelected: onDestinationSelected,
         appBar: appBar,
         body: body,
-        settingsDestination: mobileSettingsDestination,
       );
     }
     return _DesktopLayout(
@@ -54,8 +48,6 @@ class ResponsiveShellLayout extends StatelessWidget {
       userName: userName,
       userRole: userRole,
       userInitial: userInitial,
-      isSettingsSelected: isSettingsSelected,
-      onSettingsTap: onSettingsTap,
     );
   }
 }
@@ -65,25 +57,20 @@ class ResponsiveShellLayout extends StatelessWidget {
 class _MobileLayout extends StatelessWidget {
   final List<NavRailDestination> destinations;
   final int selectedIndex;
-  final ValueChanged<int> onDestinationSelected;
   final PreferredSizeWidget? appBar;
   final Widget body;
-  final NavRailDestination? settingsDestination;
 
   const _MobileLayout({
     required this.destinations,
     required this.selectedIndex,
-    required this.onDestinationSelected,
     this.appBar,
     required this.body,
-    this.settingsDestination,
   });
 
   @override
   Widget build(BuildContext context) {
     final allDestinations = [
       ...destinations,
-      if (settingsDestination != null) settingsDestination!,
     ];
 
     return Scaffold(
@@ -92,7 +79,8 @@ class _MobileLayout extends StatelessWidget {
       body: body,
       bottomNavigationBar: NavigationBar(
         selectedIndex: selectedIndex,
-        onDestinationSelected: onDestinationSelected,
+        onDestinationSelected: (index) =>
+            AutoTabsRouter.of(context).navigate(allDestinations[index].route),
         backgroundColor: AppColors.surface,
         elevation: 8,
         destinations: allDestinations
@@ -118,8 +106,6 @@ class _DesktopLayout extends StatelessWidget {
   final String? userName;
   final String? userRole;
   final String? userInitial;
-  final bool isSettingsSelected;
-  final VoidCallback? onSettingsTap;
 
   const _DesktopLayout({
     required this.destinations,
@@ -128,8 +114,6 @@ class _DesktopLayout extends StatelessWidget {
     this.userName,
     this.userRole,
     this.userInitial,
-    this.isSettingsSelected = false,
-    this.onSettingsTap,
   });
 
   @override
@@ -144,8 +128,6 @@ class _DesktopLayout extends StatelessWidget {
             userName: userName,
             userRole: userRole,
             userInitial: userInitial,
-            isSettingsSelected: isSettingsSelected,
-            onSettingsTap: onSettingsTap,
           ),
           // ── Main content area ──
           Expanded(

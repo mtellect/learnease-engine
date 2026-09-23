@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:learnease_flutter/core/navigation/app_router.gr.dart';
 
 import '../extensions/responsive_ext.dart';
 import '../resources/app_assets.dart';
@@ -52,8 +53,6 @@ class SideNavRail extends StatefulWidget {
   final String? userName;
   final String? userRole;
   final String? userInitial;
-  final bool isSettingsSelected;
-  final VoidCallback? onSettingsTap;
 
   const SideNavRail({
     super.key,
@@ -61,8 +60,6 @@ class SideNavRail extends StatefulWidget {
     this.userName,
     this.userRole,
     this.userInitial,
-    this.isSettingsSelected = false,
-    this.onSettingsTap,
   });
 
   @override
@@ -198,8 +195,6 @@ class _SideNavRailState extends State<SideNavRail> {
                   name: widget.userName!,
                   role: widget.userRole ?? '',
                   initial: widget.userInitial ?? '?',
-                  isSelected: widget.isSettingsSelected,
-                  onSettingsTap: widget.onSettingsTap,
                 ),
                 const SizedBox(height: 16),
               ] else
@@ -492,21 +487,20 @@ class _UserProfileFooter extends StatelessWidget {
   final String name;
   final String role;
   final String initial;
-  final bool isSelected;
-  final VoidCallback? onSettingsTap;
 
   const _UserProfileFooter({
     required this.isWide,
     required this.name,
     required this.role,
     required this.initial,
-    this.isSelected = false,
-    this.onSettingsTap,
   });
 
   @override
   Widget build(BuildContext context) {
     final isDesktop = isWide;
+    final isSelected = AutoTabsRouter.of(
+      context,
+    ).isRouteActive(SettingsShellRoute.name);
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 10),
@@ -516,12 +510,10 @@ class _UserProfileFooter extends StatelessWidget {
               role: role,
               initial: initial,
               isSelected: isSelected,
-              onSettingsTap: onSettingsTap,
             )
           : _TabletProfile(
               initial: initial,
               isSelected: isSelected,
-              onSettingsTap: onSettingsTap,
             ),
     );
   }
@@ -532,20 +524,18 @@ class _DesktopProfile extends StatelessWidget {
   final String role;
   final String initial;
   final bool isSelected;
-  final VoidCallback? onSettingsTap;
 
   const _DesktopProfile({
     required this.name,
     required this.role,
     required this.initial,
     this.isSelected = false,
-    this.onSettingsTap,
   });
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: onSettingsTap,
+      onTap: () => AutoTabsRouter.of(context).navigate(SettingsShellRoute()),
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 200),
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
@@ -585,7 +575,7 @@ class _DesktopProfile extends StatelessWidget {
                 children: [
                   Text(
                     name,
-                    style: AppTextStyles.label13Bold.copyWith(
+                    style: AppTextStyles.label14Bold.copyWith(
                       color: isSelected ? AppColors.deepGreen : AppColors.ink,
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -594,7 +584,7 @@ class _DesktopProfile extends StatelessWidget {
                     role,
                     style: AppTextStyles.label11Bold.copyWith(
                       color: AppColors.muted,
-                      fontSize: 9,
+                      fontSize: 13,
                     ),
                   ),
                 ],
@@ -615,18 +605,16 @@ class _DesktopProfile extends StatelessWidget {
 class _TabletProfile extends StatelessWidget {
   final String initial;
   final bool isSelected;
-  final VoidCallback? onSettingsTap;
 
   const _TabletProfile({
     required this.initial,
     this.isSelected = false,
-    this.onSettingsTap,
   });
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: onSettingsTap,
+      onTap: () => AutoTabsRouter.of(context).navigate(SettingsShellRoute()),
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 200),
         padding: const EdgeInsets.symmetric(vertical: 10),

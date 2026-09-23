@@ -15,7 +15,7 @@ class AgentPaymentsShellPage extends StatelessWidget {
       routes: const [
         AgentPaymentsRoute(),
         LedgerRoute(),
-        AgentReportsRoute(),
+        // AgentReportsRoute(),
       ],
       builder: (context, child) => child,
     );
