@@ -1,0 +1,9 @@
+# Curriculum track (POC ch.11).
+# Nigerian (NERDC / WAEC) for local students.
+# International tracks for expat / overseas students.
+enum: CurriculumTrack
+values:
+  - nigerian
+  - cambridge
+  - us
+  - australian

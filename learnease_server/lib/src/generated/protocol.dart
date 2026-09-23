@@ -20,6 +20,10 @@ import 'package:learnease_server/src/generated/features/agent/models/agent_seat_
     as _ie0aq5qf;
 import 'package:learnease_server/src/generated/features/agent/models/agent_subject_option.dart'
     as _ivoi0h9n;
+import 'package:learnease_server/src/generated/features/curriculum/models/topic.dart'
+    as _iyil0cls;
+import 'package:learnease_server/src/generated/features/curriculum/models/topic_node.dart'
+    as _ijs811ae;
 import 'package:learnease_server/src/generated/features/demo/models/demo_slot.dart'
     as _isjghmua;
 import 'package:learnease_server/src/generated/features/demo/models/demo_subject.dart'
@@ -76,6 +80,10 @@ import 'features/auth/models/login_request.dart' as _i95g2jxx;
 import 'features/auth/models/login_result.dart' as _inaxhzv8;
 import 'features/auth/models/user_profile.dart' as _ismk73gt;
 import 'features/auth/models/user_role.dart' as _ibzm4nkn;
+import 'features/curriculum/models/curriculum_plan.dart' as _izp1x4z5;
+import 'features/curriculum/models/curriculum_track.dart' as _ih7al68x;
+import 'features/curriculum/models/topic.dart' as _ivxoksk9;
+import 'features/curriculum/models/topic_node.dart' as _i5t2yaar;
 import 'features/demo/models/demo_assessment_view.dart' as _i8disqq0;
 import 'features/demo/models/demo_booking.dart' as _i170oo69;
 import 'features/demo/models/demo_slot.dart' as _izmkndlx;
@@ -182,6 +190,10 @@ export 'features/auth/models/login_request.dart';
 export 'features/auth/models/login_result.dart';
 export 'features/auth/models/user_profile.dart';
 export 'features/auth/models/user_role.dart';
+export 'features/curriculum/models/curriculum_plan.dart';
+export 'features/curriculum/models/curriculum_track.dart';
+export 'features/curriculum/models/topic.dart';
+export 'features/curriculum/models/topic_node.dart';
 export 'features/demo/models/demo_assessment_view.dart';
 export 'features/demo/models/demo_booking.dart';
 export 'features/demo/models/demo_slot.dart';
@@ -365,6 +377,18 @@ class Protocol extends _is.DatabaseSerializationManager {
     }
     if (t == _ibzm4nkn.UserRole) {
       return _ibzm4nkn.UserRole.fromJson(data) as T;
+    }
+    if (t == _izp1x4z5.CurriculumPlan) {
+      return _izp1x4z5.CurriculumPlan.fromJson(data) as T;
+    }
+    if (t == _ih7al68x.CurriculumTrack) {
+      return _ih7al68x.CurriculumTrack.fromJson(data) as T;
+    }
+    if (t == _ivxoksk9.Topic) {
+      return _ivxoksk9.Topic.fromJson(data) as T;
+    }
+    if (t == _i5t2yaar.TopicNode) {
+      return _i5t2yaar.TopicNode.fromJson(data) as T;
     }
     if (t == _i8disqq0.DemoAssessmentView) {
       return _i8disqq0.DemoAssessmentView.fromJson(data) as T;
@@ -700,6 +724,20 @@ class Protocol extends _is.DatabaseSerializationManager {
     }
     if (t == _is.getType<_ibzm4nkn.UserRole?>()) {
       return (data != null ? _ibzm4nkn.UserRole.fromJson(data) : null) as T;
+    }
+    if (t == _is.getType<_izp1x4z5.CurriculumPlan?>()) {
+      return (data != null ? _izp1x4z5.CurriculumPlan.fromJson(data) : null)
+          as T;
+    }
+    if (t == _is.getType<_ih7al68x.CurriculumTrack?>()) {
+      return (data != null ? _ih7al68x.CurriculumTrack.fromJson(data) : null)
+          as T;
+    }
+    if (t == _is.getType<_ivxoksk9.Topic?>()) {
+      return (data != null ? _ivxoksk9.Topic.fromJson(data) : null) as T;
+    }
+    if (t == _is.getType<_i5t2yaar.TopicNode?>()) {
+      return (data != null ? _i5t2yaar.TopicNode.fromJson(data) : null) as T;
     }
     if (t == _is.getType<_i8disqq0.DemoAssessmentView?>()) {
       return (data != null ? _i8disqq0.DemoAssessmentView.fromJson(data) : null)
@@ -1067,6 +1105,23 @@ class Protocol extends _is.DatabaseSerializationManager {
     if (t == List<int>) {
       return (data as List).map((e) => deserialize<int>(e)).toList() as T;
     }
+    if (t == Map<int, String>) {
+      return Map.fromEntries(
+            (data as List).map(
+              (e) => MapEntry(
+                deserialize<int>(e['k']),
+                deserialize<String>(e['v']),
+              ),
+            ),
+          )
+          as T;
+    }
+    if (t == List<_i5t2yaar.TopicNode>) {
+      return (data as List)
+              .map((e) => deserialize<_i5t2yaar.TopicNode>(e))
+              .toList()
+          as T;
+    }
     if (t == List<_iutbwxrp.DemoTutorReason>) {
       return (data as List)
               .map((e) => deserialize<_iutbwxrp.DemoTutorReason>(e))
@@ -1198,6 +1253,30 @@ class Protocol extends _is.DatabaseSerializationManager {
               .toList()
           as T;
     }
+    if (t == List<_iyil0cls.Topic>) {
+      return (data as List).map((e) => deserialize<_iyil0cls.Topic>(e)).toList()
+          as T;
+    }
+    if (t == List<_ijs811ae.TopicNode>) {
+      return (data as List)
+              .map((e) => deserialize<_ijs811ae.TopicNode>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<String>) {
+      return (data as List).map((e) => deserialize<String>(e)).toList() as T;
+    }
+    if (t == Map<int, String>) {
+      return Map.fromEntries(
+            (data as List).map(
+              (e) => MapEntry(
+                deserialize<int>(e['k']),
+                deserialize<String>(e['v']),
+              ),
+            ),
+          )
+          as T;
+    }
     if (t == List<_ia4f3gi1.DemoSubject>) {
       return (data as List)
               .map((e) => deserialize<_ia4f3gi1.DemoSubject>(e))
@@ -1284,9 +1363,6 @@ class Protocol extends _is.DatabaseSerializationManager {
           )
           as T;
     }
-    if (t == List<String>) {
-      return (data as List).map((e) => deserialize<String>(e)).toList() as T;
-    }
     if (t == List<_i3okxvsy.TutorSubjectOption>) {
       return (data as List)
               .map((e) => deserialize<_i3okxvsy.TutorSubjectOption>(e))
@@ -1333,6 +1409,10 @@ class Protocol extends _is.DatabaseSerializationManager {
       _inaxhzv8.LoginResult => 'LoginResult',
       _ismk73gt.UserProfile => 'UserProfile',
       _ibzm4nkn.UserRole => 'UserRole',
+      _izp1x4z5.CurriculumPlan => 'CurriculumPlan',
+      _ih7al68x.CurriculumTrack => 'CurriculumTrack',
+      _ivxoksk9.Topic => 'Topic',
+      _i5t2yaar.TopicNode => 'TopicNode',
       _i8disqq0.DemoAssessmentView => 'DemoAssessmentView',
       _i170oo69.DemoBooking => 'DemoBooking',
       _izmkndlx.DemoSlot => 'DemoSlot',
@@ -1472,6 +1552,14 @@ class Protocol extends _is.DatabaseSerializationManager {
         return 'UserProfile';
       case _ibzm4nkn.UserRole():
         return 'UserRole';
+      case _izp1x4z5.CurriculumPlan():
+        return 'CurriculumPlan';
+      case _ih7al68x.CurriculumTrack():
+        return 'CurriculumTrack';
+      case _ivxoksk9.Topic():
+        return 'Topic';
+      case _i5t2yaar.TopicNode():
+        return 'TopicNode';
       case _i8disqq0.DemoAssessmentView():
         return 'DemoAssessmentView';
       case _i170oo69.DemoBooking():
@@ -1715,6 +1803,18 @@ class Protocol extends _is.DatabaseSerializationManager {
     }
     if (dataClassName == 'UserRole') {
       return deserialize<_ibzm4nkn.UserRole>(data['data']);
+    }
+    if (dataClassName == 'CurriculumPlan') {
+      return deserialize<_izp1x4z5.CurriculumPlan>(data['data']);
+    }
+    if (dataClassName == 'CurriculumTrack') {
+      return deserialize<_ih7al68x.CurriculumTrack>(data['data']);
+    }
+    if (dataClassName == 'Topic') {
+      return deserialize<_ivxoksk9.Topic>(data['data']);
+    }
+    if (dataClassName == 'TopicNode') {
+      return deserialize<_i5t2yaar.TopicNode>(data['data']);
     }
     if (dataClassName == 'DemoAssessmentView') {
       return deserialize<_i8disqq0.DemoAssessmentView>(data['data']);
@@ -2009,5 +2109,57 @@ class Protocol extends _is.DatabaseSerializationManager {
       return _isp.Protocol().mapRecordToJson(record);
     } catch (_) {}
     throw Exception('Unsupported record type ${record.runtimeType}');
+  }
+
+  /// Maps container types (like [List], [Map], [Set]) containing
+  /// [Record]s or non-String-keyed [Map]s to their JSON representation.
+  ///
+  /// It should not be called for [SerializableModel] types. These
+  /// handle the "[Record] in container" mapping internally already.
+  ///
+  /// It is only supposed to be called from generated protocol code.
+  ///
+  /// Returns either a `List<dynamic>` (for List, Sets, and Maps with
+  /// non-String keys) or a `Map<String, dynamic>` in case the input was
+  /// a `Map<String, …>`.
+  Object? mapContainerToJson(Object obj) {
+    if (obj is! Iterable && obj is! Map) {
+      throw ArgumentError.value(
+        obj,
+        'obj',
+        'The object to serialize should be of type List, Map, or Set',
+      );
+    }
+
+    dynamic mapIfNeeded(Object? obj) {
+      return switch (obj) {
+        Record record => mapRecordToJson(record),
+        Iterable iterable => mapContainerToJson(iterable),
+        Map map => mapContainerToJson(map),
+        Object? value => value,
+      };
+    }
+
+    switch (obj) {
+      case Map<String, dynamic>():
+        return {
+          for (var entry in obj.entries) entry.key: mapIfNeeded(entry.value),
+        };
+      case Map():
+        return [
+          for (var entry in obj.entries)
+            {
+              'k': mapIfNeeded(entry.key),
+              'v': mapIfNeeded(entry.value),
+            },
+        ];
+
+      case Iterable():
+        return [
+          for (var e in obj) mapIfNeeded(e),
+        ];
+    }
+
+    return obj;
   }
 }

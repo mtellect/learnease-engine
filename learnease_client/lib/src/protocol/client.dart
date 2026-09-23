@@ -51,6 +51,14 @@ import 'package:learnease_client/src/protocol/features/auth/models/user_profile.
     as _iw5mu4bn;
 import 'package:learnease_client/src/protocol/features/auth/models/user_role.dart'
     as _is8o864c;
+import 'package:learnease_client/src/protocol/features/curriculum/models/curriculum_plan.dart'
+    as _iuv6chs1;
+import 'package:learnease_client/src/protocol/features/curriculum/models/curriculum_track.dart'
+    as _islqea6q;
+import 'package:learnease_client/src/protocol/features/curriculum/models/topic.dart'
+    as _ik5cxquu;
+import 'package:learnease_client/src/protocol/features/curriculum/models/topic_node.dart'
+    as _ih1mx4yb;
 import 'package:learnease_client/src/protocol/features/demo/models/demo_assessment_view.dart'
     as _iqkozsng;
 import 'package:learnease_client/src/protocol/features/demo/models/demo_booking.dart'
@@ -153,6 +161,7 @@ import 'package:learnease_client/src/protocol/features/tutor_management/models/w
     as _imoiln8u;
 import 'package:learnease_client/src/protocol/greetings/greeting.dart'
     as _ieutb3y9;
+import 'package:learnease_client/src/protocol/protocol.dart' as _iroxbj0d;
 import 'package:serverpod_client/serverpod_client.dart' as _isc;
 import 'protocol.dart' as _il2as5qe;
 
@@ -455,6 +464,77 @@ class EndpointAuthentication extends _isc.EndpointRef {
         'getProfile',
         {},
       );
+}
+
+/// Curriculum endpoint (POC ch.11).
+/// {@category Endpoint}
+class EndpointCurriculum extends _isc.EndpointRef {
+  EndpointCurriculum(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'curriculum';
+
+  /// All topics for a subject and track, flat list.
+  _ida.Future<List<_ik5cxquu.Topic>> getTopics(
+    String subjectCode,
+    _islqea6q.CurriculumTrack track,
+  ) => caller.callServerEndpoint<List<_ik5cxquu.Topic>>(
+    'curriculum',
+    'getTopics',
+    {
+      'subjectCode': subjectCode,
+      'track': track,
+    },
+  );
+
+  /// Hierarchical topic tree for a subject and track.
+  _ida.Future<List<_ih1mx4yb.TopicNode>> getTopicTree(
+    String subjectCode,
+    _islqea6q.CurriculumTrack track,
+  ) => caller.callServerEndpoint<List<_ih1mx4yb.TopicNode>>(
+    'curriculum',
+    'getTopicTree',
+    {
+      'subjectCode': subjectCode,
+      'track': track,
+    },
+  );
+
+  /// Get a curriculum plan by cycle + subject line.
+  _ida.Future<_iuv6chs1.CurriculumPlan?> getPlan(
+    String cycleId,
+    String subjectLineId,
+  ) => caller.callServerEndpoint<_iuv6chs1.CurriculumPlan?>(
+    'curriculum',
+    'getPlan',
+    {
+      'cycleId': cycleId,
+      'subjectLineId': subjectLineId,
+    },
+  );
+
+  /// Create or replace a curriculum plan for a subject line.
+  _ida.Future<_iuv6chs1.CurriculumPlan> createPlan(
+    String cycleId,
+    String subjectLineId,
+    String subjectCode,
+    _islqea6q.CurriculumTrack track,
+    List<String> topicIds,
+    Map<int, String> sessionTopicMap,
+  ) => caller.callServerEndpoint<_iuv6chs1.CurriculumPlan>(
+    'curriculum',
+    'createPlan',
+    {
+      'cycleId': cycleId,
+      'subjectLineId': subjectLineId,
+      'subjectCode': subjectCode,
+      'track': track,
+      'topicIds': topicIds,
+      'sessionTopicMap': _iroxbj0d.Protocol().mapContainerToJson(
+        sessionTopicMap,
+      ),
+    },
+  );
 }
 
 /// Step-1 demo funnel (free per-subject demos, tutor matching, booking).
@@ -1559,6 +1639,7 @@ class Client extends _isc.ServerpodClientShared {
     agent = EndpointAgent(this);
     assessment = EndpointAssessment(this);
     authentication = EndpointAuthentication(this);
+    curriculum = EndpointCurriculum(this);
     demo = EndpointDemo(this);
     enrollment = EndpointEnrollment(this);
     home = EndpointHome(this);
@@ -1582,6 +1663,8 @@ class Client extends _isc.ServerpodClientShared {
   late final EndpointAssessment assessment;
 
   late final EndpointAuthentication authentication;
+
+  late final EndpointCurriculum curriculum;
 
   late final EndpointDemo demo;
 
@@ -1617,6 +1700,7 @@ class Client extends _isc.ServerpodClientShared {
     'agent': agent,
     'assessment': assessment,
     'authentication': authentication,
+    'curriculum': curriculum,
     'demo': demo,
     'enrollment': enrollment,
     'home': home,

@@ -49,6 +49,12 @@ class AgentHomePage extends StatelessWidget {
       label: 'Reports',
       route: AgentReportsRoute(),
     ),
+    NavRailDestination(
+      icon: Icons.school_outlined,
+      selectedIcon: Icons.school,
+      label: 'Curriculum',
+      route: AgentCurriculumRoute(),
+    ),
   ];
 
   static const _settingsDestination = NavRailDestination(
@@ -68,6 +74,7 @@ class AgentHomePage extends StatelessWidget {
         AgentPaymentsShellRoute(),
         AgentPayoutsRoute(),
         AgentReportsRoute(),
+        AgentCurriculumRoute(),
         SettingsShellRoute(),
       ],
       builder: (context, child) {

@@ -10,6 +10,7 @@ enum AppRoutePath {
   homeStudentHomework('homework'),
   homeStudentTakeHome('take-home'),
   homeStudentProgress('progress'),
+  homeStudentCurriculum('curriculum'),
   homeTutor('tutor'),
   homeTutorSchedule('schedule'),
   homeTutorClasses('classes'),
@@ -18,6 +19,7 @@ enum AppRoutePath {
   homeTutorStudents('students'),
   homeTutorGrading('grading'),
   homeTutorReports('reports'),
+  homeTutorCurriculum('curriculum'),
   homeAgent('agent'),
   homeAgentLeads('leads'),
   homeAgentEnrollments('enrollments'),
@@ -26,6 +28,7 @@ enum AppRoutePath {
   homeAgentLedger('ledger'),
   homeAgentPayouts('payouts'),
   homeAgentReports('reports'),
+  homeAgentCurriculum('curriculum'),
   homeAdmin('admin'),
   homeAdminReports('reports'),
   homeAdminDashboard('dashboard'),
@@ -34,6 +37,7 @@ enum AppRoutePath {
   homeAdminEnrollments('enrollments'),
   homeAdminPayments('payments'),
   homeAdminSettings('settings'),
+  homeAdminCurriculum('curriculum'),
 
   // Cycles & enrollment (root — funnel / cross-shell)
   enrollmentOffer('/offer/:offerId'),
@@ -67,6 +71,9 @@ enum AppRoutePath {
   joinAgentSubjects('subjects'),
   joinAgentSeat('seat'),
   joinAgentSubmitted('/join/agent/submitted'),
+
+  // Curriculum browser
+  curriculum('/curriculum'),
 
   // Auth
   login('/login'),

@@ -25,6 +25,11 @@ assessment:
 authentication:
   - authenticate:
   - getProfile:
+curriculum:
+  - getTopics:
+  - getTopicTree:
+  - getPlan:
+  - createPlan:
 demo:
   - listSubjects:
   - myWards:

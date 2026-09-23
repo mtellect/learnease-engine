@@ -52,6 +52,14 @@ import 'package:learnease_server/src/generated/features/auth/models/user_profile
     as _ig956bp0;
 import 'package:learnease_server/src/generated/features/auth/models/user_role.dart'
     as _i4qf92w5;
+import 'package:learnease_server/src/generated/features/curriculum/models/curriculum_plan.dart'
+    as _ig8loba3;
+import 'package:learnease_server/src/generated/features/curriculum/models/curriculum_track.dart'
+    as _ius48lsc;
+import 'package:learnease_server/src/generated/features/curriculum/models/topic.dart'
+    as _iyil0cls;
+import 'package:learnease_server/src/generated/features/curriculum/models/topic_node.dart'
+    as _ijs811ae;
 import 'package:learnease_server/src/generated/features/demo/models/demo_assessment_view.dart'
     as _i6und4b1;
 import 'package:learnease_server/src/generated/features/demo/models/demo_booking.dart'
@@ -154,6 +162,7 @@ import 'package:learnease_server/src/generated/features/tutor_management/models/
     as _iiox2s5e;
 import 'package:learnease_server/src/generated/greetings/greeting.dart'
     as _ibff4hfp;
+import 'package:learnease_server/src/generated/protocol.dart' as _irsozodm;
 import 'package:serverpod/serverpod.dart' as _is;
 import 'package:serverpod_test/serverpod_test.dart' as _ist;
 import 'package:learnease_server/src/generated/protocol.dart';
@@ -292,6 +301,8 @@ class TestEndpoints {
 
   late final _AuthenticationEndpoint authentication;
 
+  late final _CurriculumEndpoint curriculum;
+
   late final _DemoEndpoint demo;
 
   late final _EnrollmentEndpoint enrollment;
@@ -341,6 +352,10 @@ class _InternalTestEndpoints extends TestEndpoints
       serializationManager,
     );
     authentication = _AuthenticationEndpoint(
+      endpoints,
+      serializationManager,
+    );
+    curriculum = _CurriculumEndpoint(
       endpoints,
       serializationManager,
     );
@@ -1216,6 +1231,167 @@ class _AuthenticationEndpoint {
                   _localCallContext.arguments,
                 )
                 as _ida.Future<_ig956bp0.UserProfile>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+}
+
+class _CurriculumEndpoint {
+  _CurriculumEndpoint(
+    this._endpointDispatch,
+    this._serializationManager,
+  );
+
+  final _is.EndpointDispatch _endpointDispatch;
+
+  final _is.SerializationManager _serializationManager;
+
+  _ida.Future<List<_iyil0cls.Topic>> getTopics(
+    _ist.TestSessionBuilder sessionBuilder,
+    String subjectCode,
+    _ius48lsc.CurriculumTrack track,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'curriculum',
+            method: 'getTopics',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'curriculum',
+          methodName: 'getTopics',
+          parameters: _ist.testObjectToJson({
+            'subjectCode': subjectCode,
+            'track': track,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<List<_iyil0cls.Topic>>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<List<_ijs811ae.TopicNode>> getTopicTree(
+    _ist.TestSessionBuilder sessionBuilder,
+    String subjectCode,
+    _ius48lsc.CurriculumTrack track,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'curriculum',
+            method: 'getTopicTree',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'curriculum',
+          methodName: 'getTopicTree',
+          parameters: _ist.testObjectToJson({
+            'subjectCode': subjectCode,
+            'track': track,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<List<_ijs811ae.TopicNode>>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_ig8loba3.CurriculumPlan?> getPlan(
+    _ist.TestSessionBuilder sessionBuilder,
+    String cycleId,
+    String subjectLineId,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'curriculum',
+            method: 'getPlan',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'curriculum',
+          methodName: 'getPlan',
+          parameters: _ist.testObjectToJson({
+            'cycleId': cycleId,
+            'subjectLineId': subjectLineId,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_ig8loba3.CurriculumPlan?>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_ig8loba3.CurriculumPlan> createPlan(
+    _ist.TestSessionBuilder sessionBuilder,
+    String cycleId,
+    String subjectLineId,
+    String subjectCode,
+    _ius48lsc.CurriculumTrack track,
+    List<String> topicIds,
+    Map<int, String> sessionTopicMap,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'curriculum',
+            method: 'createPlan',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'curriculum',
+          methodName: 'createPlan',
+          parameters: _ist.testObjectToJson({
+            'cycleId': cycleId,
+            'subjectLineId': subjectLineId,
+            'subjectCode': subjectCode,
+            'track': track,
+            'topicIds': topicIds,
+            'sessionTopicMap': _irsozodm.Protocol().mapContainerToJson(
+              sessionTopicMap,
+            ),
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_ig8loba3.CurriculumPlan>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();

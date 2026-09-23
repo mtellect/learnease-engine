@@ -1,0 +1,5 @@
+# A topic with its children — used for tree views (POC ch.11).
+class: TopicNode
+fields:
+  topic: Topic
+  children: List<TopicNode>

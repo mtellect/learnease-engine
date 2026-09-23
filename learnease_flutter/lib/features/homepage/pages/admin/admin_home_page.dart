@@ -4,6 +4,7 @@ import 'package:learnease_client/learnease_client.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../core/extensions/responsive_ext.dart';
+import '../../../../core/navigation/app_router.gr.dart';
 import '../../../../core/resources/app_assets.dart';
 import '../../../../core/resources/app_colors.dart';
 import '../../../../core/resources/app_text_styles.dart';
@@ -99,6 +100,26 @@ class _AdminHomePageState extends State<AdminHomePage> {
                   ),
                   const SizedBox(height: 20),
                   _OverviewCards(provider: provider),
+                  const SizedBox(height: 24),
+                  // Curriculum shortcut
+                  SizedBox(
+                    width: double.infinity,
+                    child: OutlinedButton.icon(
+                      onPressed: () => context.router.push(
+                        const AdminCurriculumRoute(),
+                      ),
+                      icon: const Icon(Icons.school_outlined),
+                      label: const Text('Manage Curriculum'),
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: AppColors.deepGreen,
+                        side: const BorderSide(color: AppColors.deepGreen),
+                        padding: const EdgeInsets.symmetric(vertical: 14),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                      ),
+                    ),
+                  ),
                   const SizedBox(height: 24),
                   const SectionLabel('Review queue'),
                   const SizedBox(height: 12),

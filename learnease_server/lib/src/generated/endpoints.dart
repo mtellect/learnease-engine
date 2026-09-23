@@ -25,6 +25,8 @@ import 'package:learnease_server/src/generated/features/auth/models/login_reques
     as _ifjnv8bs;
 import 'package:learnease_server/src/generated/features/auth/models/user_role.dart'
     as _i4qf92w5;
+import 'package:learnease_server/src/generated/features/curriculum/models/curriculum_track.dart'
+    as _ius48lsc;
 import 'package:learnease_server/src/generated/features/enrollment/models/reschedule_request.dart'
     as _i0jl8fap;
 import 'package:learnease_server/src/generated/features/live/models/live_chat_request.dart'
@@ -42,6 +44,7 @@ import '../features/admin/endpoints/admin_endpoint.dart' as _ijznxplz;
 import '../features/agent/endpoints/agent_endpoint.dart' as _inr20sn6;
 import '../features/assessment/endpoints/assessment_endpoint.dart' as _i7h3gbdc;
 import '../features/auth/endpoints/authentication_endpoint.dart' as _i3vhwbq3;
+import '../features/curriculum/endpoints/curriculum_endpoint.dart' as _isd3psz7;
 import '../features/demo/endpoints/demo_endpoint.dart' as _i4m24q7n;
 import '../features/enrollment/endpoints/enrollment_endpoint.dart' as _i1u3wd5m;
 import '../features/home/endpoints/home_endpoint.dart' as _i0mdzs76;
@@ -85,6 +88,12 @@ class Endpoints extends _is.EndpointDispatch {
         ..initialize(
           server,
           'authentication',
+          null,
+        ),
+      'curriculum': _isd3psz7.CurriculumEndpoint()
+        ..initialize(
+          server,
+          'curriculum',
           null,
         ),
       'demo': _i4m24q7n.DemoEndpoint()
@@ -742,6 +751,140 @@ class Endpoints extends _is.EndpointDispatch {
                   (endpoints['authentication']
                           as _i3vhwbq3.AuthenticationEndpoint)
                       .getProfile(session),
+        ),
+      },
+    );
+    connectors['curriculum'] = _is.EndpointConnector(
+      name: 'curriculum',
+      endpoint: endpoints['curriculum']!,
+      methodConnectors: {
+        'getTopics': _is.MethodConnector(
+          name: 'getTopics',
+          params: {
+            'subjectCode': _is.ParameterDescription(
+              name: 'subjectCode',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'track': _is.ParameterDescription(
+              name: 'track',
+              type: _is.getType<_ius48lsc.CurriculumTrack>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['curriculum'] as _isd3psz7.CurriculumEndpoint)
+                      .getTopics(
+                        session,
+                        params['subjectCode'],
+                        params['track'],
+                      ),
+        ),
+        'getTopicTree': _is.MethodConnector(
+          name: 'getTopicTree',
+          params: {
+            'subjectCode': _is.ParameterDescription(
+              name: 'subjectCode',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'track': _is.ParameterDescription(
+              name: 'track',
+              type: _is.getType<_ius48lsc.CurriculumTrack>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['curriculum'] as _isd3psz7.CurriculumEndpoint)
+                      .getTopicTree(
+                        session,
+                        params['subjectCode'],
+                        params['track'],
+                      ),
+        ),
+        'getPlan': _is.MethodConnector(
+          name: 'getPlan',
+          params: {
+            'cycleId': _is.ParameterDescription(
+              name: 'cycleId',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'subjectLineId': _is.ParameterDescription(
+              name: 'subjectLineId',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['curriculum'] as _isd3psz7.CurriculumEndpoint)
+                      .getPlan(
+                        session,
+                        params['cycleId'],
+                        params['subjectLineId'],
+                      ),
+        ),
+        'createPlan': _is.MethodConnector(
+          name: 'createPlan',
+          params: {
+            'cycleId': _is.ParameterDescription(
+              name: 'cycleId',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'subjectLineId': _is.ParameterDescription(
+              name: 'subjectLineId',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'subjectCode': _is.ParameterDescription(
+              name: 'subjectCode',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'track': _is.ParameterDescription(
+              name: 'track',
+              type: _is.getType<_ius48lsc.CurriculumTrack>(),
+              nullable: false,
+            ),
+            'topicIds': _is.ParameterDescription(
+              name: 'topicIds',
+              type: _is.getType<List<String>>(),
+              nullable: false,
+            ),
+            'sessionTopicMap': _is.ParameterDescription(
+              name: 'sessionTopicMap',
+              type: _is.getType<Map<int, String>>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['curriculum'] as _isd3psz7.CurriculumEndpoint)
+                      .createPlan(
+                        session,
+                        params['cycleId'],
+                        params['subjectLineId'],
+                        params['subjectCode'],
+                        params['track'],
+                        params['topicIds'],
+                        params['sessionTopicMap'],
+                      ),
         ),
       },
     );

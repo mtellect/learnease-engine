@@ -1,0 +1,11 @@
+# A topic in the curriculum tree (POC ch.11).
+# Topics form a hierarchy: subject → unit → lesson.
+class: Topic
+fields:
+  id: String
+  subjectCode: String
+  code: String
+  name: String
+  parentTopicId: String?
+  curriculumTrack: CurriculumTrack
+  order: int

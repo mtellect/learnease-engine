@@ -55,6 +55,12 @@ class TutorHomePage extends StatelessWidget {
       label: 'Reports',
       route: TutorReportsRoute(),
     ),
+    NavRailDestination(
+      icon: Icons.school_outlined,
+      selectedIcon: Icons.school,
+      label: 'Curriculum',
+      route: TutorCurriculumRoute(),
+    ),
   ];
 
   static const _settingsDestination = NavRailDestination(
@@ -75,6 +81,7 @@ class TutorHomePage extends StatelessWidget {
         TutorStudentsRoute(),
         TutorGradingRoute(),
         TutorReportsRoute(),
+        TutorCurriculumRoute(),
         SettingsShellRoute(),
       ],
       builder: (context, child) {

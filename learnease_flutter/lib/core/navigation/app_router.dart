@@ -65,6 +65,11 @@ class AppRouter extends RootStackRouter {
               page: StudentProgressRoute.page,
               path: AppRoutePath.homeStudentProgress.path,
             ),
+            // Curriculum
+            TransitionRoute.fadeIn(
+              page: StudentCurriculumRoute.page,
+              path: AppRoutePath.homeStudentCurriculum.path,
+            ),
             // Settings
             ...sharedSettingsRoutes,
           ],
@@ -102,6 +107,11 @@ class AppRouter extends RootStackRouter {
             TransitionRoute.fadeIn(
               page: TutorReportsRoute.page,
               path: AppRoutePath.homeTutorReports.path,
+            ),
+            // Curriculum
+            TransitionRoute.fadeIn(
+              page: TutorCurriculumRoute.page,
+              path: AppRoutePath.homeTutorCurriculum.path,
             ),
             // Settings
             ...sharedSettingsRoutes,
@@ -149,6 +159,11 @@ class AppRouter extends RootStackRouter {
               page: AgentReportsRoute.page,
               path: AppRoutePath.homeAgentReports.path,
             ),
+            // Curriculum
+            TransitionRoute.fadeIn(
+              page: AgentCurriculumRoute.page,
+              path: AppRoutePath.homeAgentCurriculum.path,
+            ),
             // Settings
             ...sharedSettingsRoutes,
           ],
@@ -161,6 +176,10 @@ class AppRouter extends RootStackRouter {
             TransitionRoute.fadeIn(
               page: PlatformReportsRoute.page,
               path: AppRoutePath.homeAdminReports.path,
+            ),
+            TransitionRoute.fadeIn(
+              page: AdminCurriculumRoute.page,
+              path: AppRoutePath.homeAdminCurriculum.path,
             ),
           ],
         ),
@@ -221,6 +240,11 @@ class AppRouter extends RootStackRouter {
     TransitionRoute.fadeIn(
       page: StrengthsRoute.page,
       path: AppRoutePath.demoResult.path,
+    ),
+    // Curriculum browser
+    TransitionRoute.fadeIn(
+      page: CurriculumRoute.page,
+      path: AppRoutePath.curriculum.path,
     ),
     // Cycles & enrollment
     TransitionRoute.fadeIn(

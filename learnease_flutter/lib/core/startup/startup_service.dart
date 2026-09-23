@@ -3,6 +3,9 @@ import 'package:learnease_client/learnease_client.dart';
 import 'package:learnease_flutter/core/navigation/app_router.dart';
 import 'package:learnease_flutter/core/services/i_storage_service.dart';
 import 'package:learnease_flutter/core/services/storage_service.dart';
+import 'package:learnease_flutter/features/curriculum/services/i_curriculum_service.dart';
+import 'package:learnease_flutter/features/curriculum/services/curriculum_service.dart';
+import 'package:learnease_flutter/features/curriculum/providers/curriculum_provider.dart';
 import 'package:learnease_flutter/features/onboarding/providers/demo/demo_wizard_provider.dart';
 import 'package:learnease_flutter/features/onboarding/providers/tutor/tutor_wizard_provider.dart';
 import 'package:learnease_flutter/features/onboarding/providers/agent/agent_wizard_provider.dart';
@@ -170,6 +173,11 @@ class StartUpService implements IStartUpService {
         () => StorageService(storage: getIt<Client>().storage),
       );
     }
+    if (!getIt.isRegistered<ICurriculumService>()) {
+      getIt.registerLazySingleton<ICurriculumService>(
+        () => CurriculumService(curriculum: getIt<Client>().curriculum),
+      );
+    }
   }
 
   @override
@@ -265,6 +273,11 @@ class StartUpService implements IStartUpService {
           kycService: getIt<IKycService>(),
           storageService: getIt<IStorageService>(),
         ),
+      );
+    }
+    if (!getIt.isRegistered<CurriculumProvider>()) {
+      getIt.registerLazySingleton<CurriculumProvider>(
+        () => CurriculumProvider(getIt<ICurriculumService>()),
       );
     }
     // RoomProvider is per-session (created by the whiteboard shell with its

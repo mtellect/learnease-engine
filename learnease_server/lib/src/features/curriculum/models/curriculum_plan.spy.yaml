@@ -1,0 +1,12 @@
+# A curriculum plan for a subject line within a cycle (POC ch.11).
+# Maps topics to sessions so the tutor knows what to teach each day.
+class: CurriculumPlan
+fields:
+  id: String
+  cycleId: String
+  subjectLineId: String
+  subjectCode: String
+  curriculumTrack: CurriculumTrack
+  topicIds: List<String>
+  sessionTopicMap: Map<int, String>
+  createdAt: DateTime
