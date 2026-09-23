@@ -3,6 +3,7 @@ import 'package:flutter_web_plugins/url_strategy.dart';
 import 'package:learnease_flutter/features/authentication/providers/authentication_provider.dart';
 import 'package:learnease_flutter/features/enrollment/providers/enrollment_provider.dart';
 import 'package:learnease_flutter/features/homepage/providers/agent/agent_home_provider.dart';
+import 'package:learnease_flutter/features/notification/providers/notification_provider.dart';
 import 'package:learnease_flutter/features/tutor_management/providers/tutor_management_provider.dart';
 import 'package:learnease_flutter/features/assessment/providers/assessment_provider.dart';
 import 'package:learnease_flutter/features/rating/providers/rating_provider.dart';
@@ -48,6 +49,7 @@ class MyApp extends StatelessWidget {
     return MultiProvider(
       providers: [
         ChangeNotifierProvider.value(value: getIt<AuthenticationProvider>()),
+        ChangeNotifierProvider.value(value: getIt<NotificationProvider>()),
         ChangeNotifierProvider.value(value: getIt<StudentHomeProvider>()),
         ChangeNotifierProvider.value(value: getIt<TutorHomeProvider>()),
         ChangeNotifierProvider.value(value: getIt<AgentHomeProvider>()),
