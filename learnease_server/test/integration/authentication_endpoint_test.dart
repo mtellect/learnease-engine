@@ -58,15 +58,88 @@ void main() {
       expect(res.token, isNotEmpty);
     });
 
-    test('getProfile reflects the last authenticated user', () async {
-      await endpoints.authentication.authenticate(
-        sessionBuilder,
-        LoginRequest(email: 'jane.tutor@example.com', password: 'secret'),
+    test('seeded mock users sign in per role', () async {
+      Future<UserProfile> signIn(String email, String password) async {
+        final res = await endpoints.authentication.authenticate(
+          sessionBuilder,
+          LoginRequest(email: email, password: password),
+        );
+        // The frontend holds the token; the server resolves the user from it.
+        return endpoints.authentication.getProfile(sessionBuilder, res.token);
+      }
+
+      expect(
+        (await signIn('student@learnease.test', 'student123')).role,
+        UserRole.student,
       );
-      final profile = await endpoints.authentication.getProfile(sessionBuilder);
-      expect(profile.displayName, 'jane.tutor');
-      expect(profile.email, 'jane.tutor@example.com');
+      expect(
+        (await signIn('tutor@learnease.test', 'tutor123')).role,
+        UserRole.tutor,
+      );
+      expect(
+        (await signIn('agent@learnease.test', 'agent123')).role,
+        UserRole.agent,
+      );
+      expect(
+        (await signIn('admin@learnease.test', 'admin123')).role,
+        UserRole.admin,
+      );
+      expect(
+        (await signIn('observer@learnease.test', 'observer123')).role,
+        UserRole.observer,
+      );
+    });
+
+    test('seeded user with a wrong password is rejected', () async {
+      await expectLater(
+        endpoints.authentication.authenticate(
+          sessionBuilder,
+          LoginRequest(
+            email: 'tutor@learnease.test',
+            password: 'not-my-password',
+          ),
+        ),
+        throwsA(isA<Exception>()),
+      );
+    });
+
+    test('getProfile resolves the user from the login token', () async {
+      final res = await endpoints.authentication.authenticate(
+        sessionBuilder,
+        LoginRequest(email: 'tutor@learnease.test', password: 'tutor123'),
+      );
+      final profile = await endpoints.authentication.getProfile(
+        sessionBuilder,
+        res.token,
+      );
+      expect(profile.displayName, 'Jane Adeyemi');
+      expect(profile.email, 'tutor@learnease.test');
       expect(profile.role, UserRole.tutor);
+      expect(profile.token, res.token);
+    });
+
+    test('seeded logins return their hardcoded token', () async {
+      final res = await endpoints.authentication.authenticate(
+        sessionBuilder,
+        LoginRequest(
+          email: 'student@learnease.test',
+          password: 'student123',
+        ),
+      );
+      expect(res.token, 'mock-token-student');
+      final profile = await endpoints.authentication.getProfile(
+        sessionBuilder,
+        'mock-token-student',
+      );
+      expect(profile.userId, 'usr-student-001');
+      expect(profile.role, UserRole.student);
+    });
+
+    test('getProfile rejects an unknown token', () async {
+      await expectLater(
+        endpoints.authentication.getProfile(sessionBuilder, 'stub_token_nope'),
+        throwsA(isA<Exception>()),
+      );
     });
   });
 }

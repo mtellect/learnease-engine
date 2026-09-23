@@ -1210,6 +1210,7 @@ class _AuthenticationEndpoint {
 
   _ida.Future<_ig956bp0.UserProfile> getProfile(
     _ist.TestSessionBuilder sessionBuilder,
+    String token,
   ) async {
     return _ist.callAwaitableFunctionAndHandleExceptions(() async {
       var _localUniqueSession =
@@ -1222,7 +1223,7 @@ class _AuthenticationEndpoint {
           createSessionCallback: (_) => _localUniqueSession,
           endpointPath: 'authentication',
           methodName: 'getProfile',
-          parameters: _ist.testObjectToJson({}),
+          parameters: _ist.testObjectToJson({'token': token}),
           serializationManager: _serializationManager,
         );
         var _localReturnValue =

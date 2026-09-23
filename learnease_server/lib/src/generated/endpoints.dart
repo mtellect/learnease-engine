@@ -742,7 +742,13 @@ class Endpoints extends _is.EndpointDispatch {
         ),
         'getProfile': _is.MethodConnector(
           name: 'getProfile',
-          params: {},
+          params: {
+            'token': _is.ParameterDescription(
+              name: 'token',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
           call:
               (
                 _is.Session session,
@@ -750,7 +756,10 @@ class Endpoints extends _is.EndpointDispatch {
               ) async =>
                   (endpoints['authentication']
                           as _i3vhwbq3.AuthenticationEndpoint)
-                      .getProfile(session),
+                      .getProfile(
+                        session,
+                        params['token'],
+                      ),
         ),
       },
     );

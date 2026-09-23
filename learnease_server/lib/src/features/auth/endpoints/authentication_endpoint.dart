@@ -19,7 +19,7 @@ class AuthenticationEndpoint extends Endpoint {
     LoginRequest request,
   ) => _service.authenticate(session, request);
 
-  /// The currently authenticated user's profile (`me`).
-  Future<UserProfile> getProfile(Session session) =>
-      _service.getProfile(session);
+  /// The profile for the bearer of [token].
+  Future<UserProfile> getProfile(Session session, String token) =>
+      _service.getProfile(session, token);
 }

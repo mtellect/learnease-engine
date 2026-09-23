@@ -20,9 +20,16 @@ class AuthenticationProvider
   LoginResult? get result => value.result;
   UserProfile? get profile => value.profile;
   bool get loggedIn => value.result != null;
-  // To be uncommented
-  // UserRole? get role => value.profile?.role ?? value.result?.role;
-  UserRole? get role => UserRole.agent;
+
+  /// The bearer token the server minted at login. The frontend holds it and
+  /// presents it on authenticated calls (e.g. [loadProfile]); the server
+  /// resolves the signed-in user from it.
+  String? get token => value.result?.token;
+
+  /// Signed-in role: profile first (richer), falling back to the login result.
+  /// Comes straight from the server response — nothing is decided client-side.
+  /// Drives [HomeShellPage]'s role tab selection.
+  UserRole? get role => value.profile?.role ?? value.result?.role;
   bool get canSubmit =>
       (value.email?.isNotEmpty ?? false) &&
       (value.password?.isNotEmpty ?? false) &&
@@ -48,11 +55,13 @@ class AuthenticationProvider
     }
   }
 
-  /// Fetches the signed-in user's profile (`me`). Best-effort: login stays
-  /// valid if the profile call fails.
+  /// Fetches the profile for the held token. Best-effort: login stays valid
+  /// if the profile call fails.
   Future<void> loadProfile() async {
+    final token = value.result?.token;
+    if (token == null) return;
     try {
-      final profile = await _service.getProfile();
+      final profile = await _service.getProfile(token);
       value = value.copyWith(profile: profile);
     } catch (_) {}
   }

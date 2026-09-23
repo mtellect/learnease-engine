@@ -9,9 +9,10 @@ abstract class IAuthenticationService {
   /// Authenticates a user and returns their session identity.
   Future<LoginResult> authenticate(Session session, LoginRequest request);
 
-  /// The currently authenticated user's profile (`me`).
+  /// The profile for the bearer of [token].
   ///
-  /// POC mock: returns the last authenticated user, falling back to a stub
-  /// identity. Real auth reads the caller from `session.authenticated`.
-  Future<UserProfile> getProfile(Session session);
+  /// POC mock: resolves the token minted at [authenticate] back to the user
+  /// who signed in. Throws when the token is unknown. Real auth validates the
+  /// token/JWT and reads the caller from `session.authenticated`.
+  Future<UserProfile> getProfile(Session session, String token);
 }

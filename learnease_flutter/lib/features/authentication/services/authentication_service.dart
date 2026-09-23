@@ -14,5 +14,5 @@ class AuthenticationService implements IAuthenticationService {
       _auth.authenticate(LoginRequest(email: email, password: password));
 
   @override
-  Future<UserProfile> getProfile() => _auth.getProfile();
+  Future<UserProfile> getProfile(String token) => _auth.getProfile(token);
 }

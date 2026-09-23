@@ -20,6 +20,7 @@ abstract class UserProfile
     required this.displayName,
     required this.email,
     required this.role,
+    this.token,
   });
 
   factory UserProfile({
@@ -27,6 +28,7 @@ abstract class UserProfile
     required String displayName,
     required String email,
     required _it1fawf0.UserRole role,
+    String? token,
   }) = _UserProfileImpl;
 
   factory UserProfile.fromJson(Map<String, dynamic> jsonSerialization) {
@@ -35,6 +37,7 @@ abstract class UserProfile
       displayName: jsonSerialization['displayName'] as String,
       email: jsonSerialization['email'] as String,
       role: _it1fawf0.UserRole.fromJson((jsonSerialization['role'] as String)),
+      token: jsonSerialization['token'] as String?,
     );
   }
 
@@ -46,6 +49,8 @@ abstract class UserProfile
 
   _it1fawf0.UserRole role;
 
+  String? token;
+
   /// Returns a shallow copy of this [UserProfile]
   /// with some or all fields replaced by the given arguments.
   @_isc.useResult
@@ -54,6 +59,7 @@ abstract class UserProfile
     String? displayName,
     String? email,
     _it1fawf0.UserRole? role,
+    String? token,
   });
   @override
   Map<String, dynamic> toJson() {
@@ -63,6 +69,7 @@ abstract class UserProfile
       'displayName': displayName,
       'email': email,
       'role': role.toJson(),
+      if (token != null) 'token': token,
     };
   }
 
@@ -74,6 +81,7 @@ abstract class UserProfile
       'displayName': displayName,
       'email': email,
       'role': role.toJson(),
+      if (token != null) 'token': token,
     };
   }
 
@@ -83,17 +91,21 @@ abstract class UserProfile
   }
 }
 
+class _Undefined {}
+
 class _UserProfileImpl extends UserProfile {
   _UserProfileImpl({
     required String userId,
     required String displayName,
     required String email,
     required _it1fawf0.UserRole role,
+    String? token,
   }) : super._(
          userId: userId,
          displayName: displayName,
          email: email,
          role: role,
+         token: token,
        );
 
   /// Returns a shallow copy of this [UserProfile]
@@ -105,12 +117,14 @@ class _UserProfileImpl extends UserProfile {
     String? displayName,
     String? email,
     _it1fawf0.UserRole? role,
+    Object? token = _Undefined,
   }) {
     return UserProfile(
       userId: userId ?? this.userId,
       displayName: displayName ?? this.displayName,
       email: email ?? this.email,
       role: role ?? this.role,
+      token: token is String? ? token : this.token,
     );
   }
 }

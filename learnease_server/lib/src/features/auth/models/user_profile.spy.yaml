@@ -4,3 +4,5 @@ fields:
   displayName: String
   email: String
   role: UserRole
+  # Set on profiles returned after a successful login; null otherwise.
+  token: String?

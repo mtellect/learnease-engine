@@ -457,12 +457,12 @@ class EndpointAuthentication extends _isc.EndpointRef {
     {'request': request},
   );
 
-  /// The currently authenticated user's profile (`me`).
-  _ida.Future<_iw5mu4bn.UserProfile> getProfile() =>
+  /// The profile for the bearer of [token].
+  _ida.Future<_iw5mu4bn.UserProfile> getProfile(String token) =>
       caller.callServerEndpoint<_iw5mu4bn.UserProfile>(
         'authentication',
         'getProfile',
-        {},
+        {'token': token},
       );
 }
 
