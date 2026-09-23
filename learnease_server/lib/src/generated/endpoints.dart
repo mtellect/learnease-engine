@@ -758,6 +758,26 @@ class Endpoints extends _is.EndpointDispatch {
       name: 'curriculum',
       endpoint: endpoints['curriculum']!,
       methodConnectors: {
+        'getSubjects': _is.MethodConnector(
+          name: 'getSubjects',
+          params: {
+            'track': _is.ParameterDescription(
+              name: 'track',
+              type: _is.getType<_ius48lsc.CurriculumTrack>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['curriculum'] as _isd3psz7.CurriculumEndpoint)
+                      .getSubjects(
+                        session,
+                        params['track'],
+                      ),
+        ),
         'getTopics': _is.MethodConnector(
           name: 'getTopics',
           params: {

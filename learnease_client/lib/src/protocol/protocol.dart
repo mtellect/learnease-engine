@@ -1249,6 +1249,9 @@ class Protocol extends _isc.SerializationManager {
               .toList()
           as T;
     }
+    if (t == List<String>) {
+      return (data as List).map((e) => deserialize<String>(e)).toList() as T;
+    }
     if (t == List<_ik5cxquu.Topic>) {
       return (data as List).map((e) => deserialize<_ik5cxquu.Topic>(e)).toList()
           as T;
@@ -1258,9 +1261,6 @@ class Protocol extends _isc.SerializationManager {
               .map((e) => deserialize<_ih1mx4yb.TopicNode>(e))
               .toList()
           as T;
-    }
-    if (t == List<String>) {
-      return (data as List).map((e) => deserialize<String>(e)).toList() as T;
     }
     if (t == Map<int, String>) {
       return Map.fromEntries(

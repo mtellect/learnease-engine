@@ -474,6 +474,14 @@ class EndpointCurriculum extends _isc.EndpointRef {
   @override
   String get name => 'curriculum';
 
+  /// Available subjects for a given track.
+  _ida.Future<List<String>> getSubjects(_islqea6q.CurriculumTrack track) =>
+      caller.callServerEndpoint<List<String>>(
+        'curriculum',
+        'getSubjects',
+        {'track': track},
+      );
+
   /// All topics for a subject and track, flat list.
   _ida.Future<List<_ik5cxquu.Topic>> getTopics(
     String subjectCode,

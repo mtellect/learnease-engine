@@ -1253,6 +1253,9 @@ class Protocol extends _is.DatabaseSerializationManager {
               .toList()
           as T;
     }
+    if (t == List<String>) {
+      return (data as List).map((e) => deserialize<String>(e)).toList() as T;
+    }
     if (t == List<_iyil0cls.Topic>) {
       return (data as List).map((e) => deserialize<_iyil0cls.Topic>(e)).toList()
           as T;
@@ -1262,9 +1265,6 @@ class Protocol extends _is.DatabaseSerializationManager {
               .map((e) => deserialize<_ijs811ae.TopicNode>(e))
               .toList()
           as T;
-    }
-    if (t == List<String>) {
-      return (data as List).map((e) => deserialize<String>(e)).toList() as T;
     }
     if (t == Map<int, String>) {
       return Map.fromEntries(

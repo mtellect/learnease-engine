@@ -2,6 +2,7 @@ import 'package:learnease_client/learnease_client.dart';
 
 /// Curriculum data contract (POC ch.11).
 abstract class ICurriculumService {
+  Future<List<String>> getSubjects(CurriculumTrack track);
   Future<List<Topic>> getTopics(String subjectCode, CurriculumTrack track);
   Future<List<TopicNode>> getTopicTree(
     String subjectCode,

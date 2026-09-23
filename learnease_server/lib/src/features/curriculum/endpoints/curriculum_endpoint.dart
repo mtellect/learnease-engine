@@ -8,6 +8,12 @@ import 'package:serverpod/serverpod.dart';
 class CurriculumEndpoint extends Endpoint {
   ICurriculumService get _service => GetIt.instance<ICurriculumService>();
 
+  /// Available subjects for a given track.
+  Future<List<String>> getSubjects(
+    Session session,
+    CurriculumTrack track,
+  ) => _service.getSubjects(session, track);
+
   /// All topics for a subject and track, flat list.
   Future<List<Topic>> getTopics(
     Session session,

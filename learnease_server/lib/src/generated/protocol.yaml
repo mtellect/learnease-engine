@@ -26,6 +26,7 @@ authentication:
   - authenticate:
   - getProfile:
 curriculum:
+  - getSubjects:
   - getTopics:
   - getTopicTree:
   - getPlan:

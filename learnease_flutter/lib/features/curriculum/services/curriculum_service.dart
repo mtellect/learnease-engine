@@ -10,6 +10,10 @@ class CurriculumService implements ICurriculumService {
     : _curriculum = curriculum;
 
   @override
+  Future<List<String>> getSubjects(CurriculumTrack track) =>
+      _curriculum.getSubjects(track);
+
+  @override
   Future<List<Topic>> getTopics(String subjectCode, CurriculumTrack track) =>
       _curriculum.getTopics(subjectCode, track);
 

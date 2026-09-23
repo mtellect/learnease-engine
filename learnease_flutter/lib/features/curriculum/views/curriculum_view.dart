@@ -21,12 +21,6 @@ class _CurriculumViewState extends State<CurriculumView> {
   String _selectedSubject = 'maths';
   CurriculumTrack _selectedTrack = CurriculumTrack.nigerian;
 
-  static const _subjects = [
-    ('maths', 'Mathematics'),
-    ('english', 'English'),
-    ('science', 'Science'),
-  ];
-
   static const _tracks = [
     (CurriculumTrack.nigerian, 'Nigerian (WAEC)'),
     (CurriculumTrack.cambridge, 'Cambridge (IGCSE)'),
@@ -34,9 +28,35 @@ class _CurriculumViewState extends State<CurriculumView> {
     (CurriculumTrack.australian, 'Australian (ACARA)'),
   ];
 
+  static const _subjectLabels = {
+    'maths': 'Mathematics',
+    'english': 'English',
+    'science': 'Science',
+    'physics': 'Physics',
+    'chemistry': 'Chemistry',
+    'biology': 'Biology',
+    'economics': 'Economics',
+    'civic': 'Civic Education',
+    'literature': 'Literature',
+    'agriculture': 'Agriculture',
+    'computer_science': 'Computer Science',
+    'history': 'History',
+    'geography': 'Geography',
+    'business': 'Business Studies',
+    'us_history': 'US History',
+    'world_history': 'World History',
+    'ict': 'ICT',
+    'design_technology': 'Design & Technology',
+  };
+
   @override
   void initState() {
     super.initState();
+    _loadSubjects();
+  }
+
+  void _loadSubjects() {
+    context.read<CurriculumProvider>().loadSubjects(_selectedTrack);
     _loadTree();
   }
 
@@ -73,7 +93,7 @@ class _CurriculumViewState extends State<CurriculumView> {
           const SizedBox(height: 20),
           _buildTrackSelector(),
           const SizedBox(height: 16),
-          _buildSubjectTabs(),
+          _buildSubjectTabs(provider.subjects),
           const SizedBox(height: 16),
           Expanded(
             child: provider.loading
@@ -125,8 +145,11 @@ class _CurriculumViewState extends State<CurriculumView> {
               .toList(),
           onChanged: (track) {
             if (track != null) {
-              setState(() => _selectedTrack = track);
-              _loadTree();
+              setState(() {
+                _selectedTrack = track;
+                _selectedSubject = 'maths';
+              });
+              _loadSubjects();
             }
           },
         ),
@@ -134,19 +157,24 @@ class _CurriculumViewState extends State<CurriculumView> {
     );
   }
 
-  Widget _buildSubjectTabs() {
-    return Row(
-      children: _subjects.map((s) {
-        final selected = s.$1 == _selectedSubject;
-        return Expanded(
-          child: GestureDetector(
+  Widget _buildSubjectTabs(List<String> subjects) {
+    return SizedBox(
+      height: 44,
+      child: ListView.separated(
+        scrollDirection: Axis.horizontal,
+        itemCount: subjects.length,
+        separatorBuilder: (_, __) => const SizedBox(width: 8),
+        itemBuilder: (context, index) {
+          final code = subjects[index];
+          final label = _subjectLabels[code] ?? code;
+          final selected = code == _selectedSubject;
+          return GestureDetector(
             onTap: () {
-              setState(() => _selectedSubject = s.$1);
+              setState(() => _selectedSubject = code);
               _loadTree();
             },
             child: Container(
-              margin: const EdgeInsets.symmetric(horizontal: 4),
-              padding: const EdgeInsets.symmetric(vertical: 12),
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
               decoration: BoxDecoration(
                 color: selected ? AppColors.deepGreen : AppColors.surfaceSoft,
                 borderRadius: BorderRadius.circular(10),
@@ -156,16 +184,16 @@ class _CurriculumViewState extends State<CurriculumView> {
               ),
               child: Center(
                 child: Text(
-                  s.$2,
+                  label,
                   style: AppTextStyles.label14Bold.copyWith(
                     color: selected ? Colors.white : AppColors.ink,
                   ),
                 ),
               ),
             ),
-          ),
-        );
-      }).toList(),
+          );
+        },
+      ),
     );
   }
 
