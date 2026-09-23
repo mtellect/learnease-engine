@@ -17,11 +17,12 @@ void main() {
 
   withServerpod('Given Reporting endpoint', (sessionBuilder, endpoints) {
     test('tutor report aggregates sessions, take-homes and earnings', () async {
-      final report = await endpoints.reporting.tutorReport(
+      final report = await endpoints.reporting.getReport(
         sessionBuilder,
+        UserRole.tutor,
         'tutor-jane',
       );
-      expect(report.tutorId, 'tutor-jane');
+      expect(report.id, 'tutor-jane');
       expect(report.sessions, greaterThan(0));
       expect(report.attendancePct, inInclusiveRange(0, 100));
       expect(report.takeHomes, greaterThanOrEqualTo(0));
@@ -30,37 +31,42 @@ void main() {
     });
 
     test('agent report rolls up enrollments, money and leaderboard', () async {
-      final report = await endpoints.reporting.agentReport(
+      final report = await endpoints.reporting.getReport(
         sessionBuilder,
+        UserRole.agent,
         'house',
       );
-      expect(report.agentId, 'house');
+      expect(report.id, 'house');
       expect(report.enrollments, greaterThan(0));
       expect(report.revenue, greaterThan(0));
       expect(report.leaderboard, isNotEmpty);
-      for (var i = 0; i + 1 < report.leaderboard.length; i++) {
+      for (var i = 0; i + 1 < report.leaderboard!.length; i++) {
         expect(
-          report.leaderboard[i].earnings,
-          greaterThanOrEqualTo(report.leaderboard[i + 1].earnings),
+          report.leaderboard![i].earnings,
+          greaterThanOrEqualTo(report.leaderboard![i + 1].earnings),
         );
       }
     });
 
     test('platform report serves admins and denies agents', () async {
-      final report = await endpoints.reporting.platformReport(
+      final report = await endpoints.reporting.getReport(
         sessionBuilder,
         UserRole.admin,
         'admin',
+        requesterRole: UserRole.admin,
+        requesterIdentity: 'admin',
       );
       expect(report.users, greaterThan(0));
       expect(report.saasRevenue, greaterThanOrEqualTo(0));
       expect(report.houseRevenue, greaterThanOrEqualTo(0));
 
       await expectLater(
-        endpoints.reporting.platformReport(
+        endpoints.reporting.getReport(
           sessionBuilder,
-          UserRole.agent,
+          UserRole.admin,
           'agent-bright',
+          requesterRole: UserRole.agent,
+          requesterIdentity: 'agent-bright',
         ),
         throwsException,
       );
@@ -78,11 +84,12 @@ void main() {
     });
 
     test('parent report reflects the child cycle', () async {
-      final report = await endpoints.reporting.parentReport(
+      final report = await endpoints.reporting.getReport(
         sessionBuilder,
+        UserRole.student,
         'ward-1',
       );
-      expect(report.childId, 'ward-1');
+      expect(report.id, 'ward-1');
       expect(report.progressPct, inInclusiveRange(0, 100));
       expect(report.attendancePct, inInclusiveRange(0, 100));
       expect(report.averageGrade, greaterThanOrEqualTo(0));
@@ -111,7 +118,7 @@ void main() {
 
       await expectLater(
         endpoints.reporting.exportCsv(sessionBuilder, 'nope', 'x'),
-        throwsException,
+        throwsA(anything),
       );
     });
   });

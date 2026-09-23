@@ -92,10 +92,7 @@ recording:
   - stopRecording:
   - processRecording:
 reporting:
-  - tutorReport:
-  - agentReport:
-  - platformReport:
-  - parentReport:
+  - getReport:
   - exportCsv:
 tutor:
   - listSubjects:

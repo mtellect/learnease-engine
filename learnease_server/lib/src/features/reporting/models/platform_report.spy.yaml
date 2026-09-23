@@ -1,9 +1,0 @@
-# Platform role report incl. split saas vs house_agent revenue (ch.13.1).
-# House figures are platform-only; agent-role requests are denied + audited.
-class: PlatformReport
-fields:
-  agents: int
-  users: int
-  cycles: int
-  saasRevenue: double
-  houseRevenue: double

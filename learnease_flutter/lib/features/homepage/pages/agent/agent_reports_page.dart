@@ -13,7 +13,7 @@ import '../../../../core/widgets/hover_lift.dart';
 import '../../../../core/widgets/load_error_views.dart';
 import '../../../../core/widgets/page_header.dart';
 import '../../../../core/widgets/stat_card.dart';
-import '../../providers/agent/agent_reports_provider.dart';
+import '../../providers/reports_provider.dart';
 
 /// Agent role report: enrollments, revenue, payouts, seats + tutor
 /// leaderboard, with CSV export (POC ch.13.1).
@@ -30,12 +30,12 @@ class _AgentReportsPageState extends State<AgentReportsPage> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      context.read<AgentReportsProvider>().load();
+      context.read<ReportsProvider>().load();
     });
   }
 
   Future<void> _export() async {
-    final file = await context.read<AgentReportsProvider>().export();
+    final file = await context.read<ReportsProvider>().export();
     if (!mounted || file == null) return;
     await downloadCsv(filename: file.filename, content: file.content);
     if (!mounted) return;
@@ -46,7 +46,7 @@ class _AgentReportsPageState extends State<AgentReportsPage> {
 
   @override
   Widget build(BuildContext context) {
-    final provider = context.watch<AgentReportsProvider>();
+    final provider = context.watch<ReportsProvider>();
     final report = provider.report;
     final currencyFormat = NumberFormat.currency(
       symbol: '₦',
@@ -59,7 +59,7 @@ class _AgentReportsPageState extends State<AgentReportsPage> {
     if (provider.error != null && report == null) {
       return ErrorView(
         message: provider.error!,
-        onRetry: () => context.read<AgentReportsProvider>().load(),
+        onRetry: provider.load,
       );
     }
 
@@ -108,9 +108,7 @@ class _AgentReportsPageState extends State<AgentReportsPage> {
                         icon: Icons.account_balance_wallet_outlined,
                         iconBackground: AppColors.infoBlueSoft,
                         iconColor: AppColors.infoBlueDeep,
-                        value: currencyFormat.format(
-                          report?.revenue ?? 0,
-                        ),
+                        value: currencyFormat.format(report?.revenue ?? 0),
                         label: 'Revenue',
                       ),
                     ),
@@ -132,14 +130,14 @@ class _AgentReportsPageState extends State<AgentReportsPage> {
             const SizedBox(height: 24),
             Text('Tutor leaderboard', style: AppTextStyles.tileTitle),
             const SizedBox(height: 12),
-            if (report == null || report.leaderboard.isEmpty)
+            if (report == null || (report.leaderboard ?? []).isEmpty)
               const EmptyState(
                 icon: Icons.leaderboard_outlined,
                 title: 'No leaderboard yet',
                 message: 'Tutor activity will appear here.',
               )
             else
-              ...report.leaderboard.map(
+              ...report.leaderboard!.map(
                 (entry) => Padding(
                   padding: const EdgeInsets.only(bottom: 12),
                   child: HoverLift(

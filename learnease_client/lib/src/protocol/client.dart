@@ -120,16 +120,10 @@ import 'package:learnease_client/src/protocol/features/recording/models/recordin
     as _ixffkm8n;
 import 'package:learnease_client/src/protocol/features/recording/models/recording_policy.dart'
     as _irn84drv;
-import 'package:learnease_client/src/protocol/features/reporting/models/agent_report.dart'
-    as _id6zj10y;
 import 'package:learnease_client/src/protocol/features/reporting/models/csv_export.dart'
     as _i8nfgrt1;
-import 'package:learnease_client/src/protocol/features/reporting/models/parent_report.dart'
-    as _i8e45tur;
-import 'package:learnease_client/src/protocol/features/reporting/models/platform_report.dart'
-    as _i0a0lb7p;
-import 'package:learnease_client/src/protocol/features/reporting/models/tutor_report.dart'
-    as _iujhqfhg;
+import 'package:learnease_client/src/protocol/features/reporting/models/report.dart'
+    as _i30nh7ax;
 import 'package:learnease_client/src/protocol/features/tutor/models/tutor_application_request.dart'
     as _i23fx91q;
 import 'package:learnease_client/src/protocol/features/tutor/models/tutor_application_result.dart'
@@ -1166,7 +1160,7 @@ class EndpointRecording extends _isc.EndpointRef {
       );
 }
 
-/// Tutor / agent / platform / parent reports + CSV export.
+/// Unified role report + CSV export.
 /// {@category Endpoint}
 class EndpointReporting extends _isc.EndpointRef {
   EndpointReporting(_isc.EndpointCaller caller) : super(caller);
@@ -1174,43 +1168,23 @@ class EndpointReporting extends _isc.EndpointRef {
   @override
   String get name => 'reporting';
 
-  /// Tutor: sessions, attendance, take-homes, earnings, conversion %.
-  _ida.Future<_iujhqfhg.TutorReport> tutorReport(String tutorId) =>
-      caller.callServerEndpoint<_iujhqfhg.TutorReport>(
-        'reporting',
-        'tutorReport',
-        {'tutorId': tutorId},
-      );
-
-  /// Agent: enrollments, revenue, payouts, seats, tutor leaderboard.
-  _ida.Future<_id6zj10y.AgentReport> agentReport(String agentId) =>
-      caller.callServerEndpoint<_id6zj10y.AgentReport>(
-        'reporting',
-        'agentReport',
-        {'agentId': agentId},
-      );
-
-  /// Platform: agents, users, cycles, saas vs house_agent revenue.
-  /// Non-admin callers are denied (the attempt is audited).
-  _ida.Future<_i0a0lb7p.PlatformReport> platformReport(
-    _is8o864c.UserRole requesterRole,
-    String requesterIdentity,
-  ) => caller.callServerEndpoint<_i0a0lb7p.PlatformReport>(
+  /// Returns a [Report] for the given [role] and [id].
+  /// Only the fields relevant to the role are populated.
+  _ida.Future<_i30nh7ax.Report> getReport(
+    _is8o864c.UserRole role,
+    String id, {
+    _is8o864c.UserRole? requesterRole,
+    String? requesterIdentity,
+  }) => caller.callServerEndpoint<_i30nh7ax.Report>(
     'reporting',
-    'platformReport',
+    'getReport',
     {
+      'role': role,
+      'id': id,
       'requesterRole': requesterRole,
       'requesterIdentity': requesterIdentity,
     },
   );
-
-  /// Parent: child progress, attendance, grades, payments.
-  _ida.Future<_i8e45tur.ParentReport> parentReport(String childId) =>
-      caller.callServerEndpoint<_i8e45tur.ParentReport>(
-        'reporting',
-        'parentReport',
-        {'childId': childId},
-      );
 
   /// CSV download for a role report (role: tutor/agent/platform/parent).
   _ida.Future<_i8nfgrt1.CsvExport> exportCsv(

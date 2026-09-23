@@ -2169,56 +2169,28 @@ class Endpoints extends _is.EndpointDispatch {
       name: 'reporting',
       endpoint: endpoints['reporting']!,
       methodConnectors: {
-        'tutorReport': _is.MethodConnector(
-          name: 'tutorReport',
+        'getReport': _is.MethodConnector(
+          name: 'getReport',
           params: {
-            'tutorId': _is.ParameterDescription(
-              name: 'tutorId',
-              type: _is.getType<String>(),
-              nullable: false,
-            ),
-          },
-          call:
-              (
-                _is.Session session,
-                Map<String, dynamic> params,
-              ) async => (endpoints['reporting'] as _i1e9ybuq.ReportingEndpoint)
-                  .tutorReport(
-                    session,
-                    params['tutorId'],
-                  ),
-        ),
-        'agentReport': _is.MethodConnector(
-          name: 'agentReport',
-          params: {
-            'agentId': _is.ParameterDescription(
-              name: 'agentId',
-              type: _is.getType<String>(),
-              nullable: false,
-            ),
-          },
-          call:
-              (
-                _is.Session session,
-                Map<String, dynamic> params,
-              ) async => (endpoints['reporting'] as _i1e9ybuq.ReportingEndpoint)
-                  .agentReport(
-                    session,
-                    params['agentId'],
-                  ),
-        ),
-        'platformReport': _is.MethodConnector(
-          name: 'platformReport',
-          params: {
-            'requesterRole': _is.ParameterDescription(
-              name: 'requesterRole',
+            'role': _is.ParameterDescription(
+              name: 'role',
               type: _is.getType<_i4qf92w5.UserRole>(),
               nullable: false,
             ),
+            'id': _is.ParameterDescription(
+              name: 'id',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'requesterRole': _is.ParameterDescription(
+              name: 'requesterRole',
+              type: _is.getType<_i4qf92w5.UserRole?>(),
+              nullable: true,
+            ),
             'requesterIdentity': _is.ParameterDescription(
               name: 'requesterIdentity',
-              type: _is.getType<String>(),
-              nullable: false,
+              type: _is.getType<String?>(),
+              nullable: true,
             ),
           },
           call:
@@ -2226,29 +2198,12 @@ class Endpoints extends _is.EndpointDispatch {
                 _is.Session session,
                 Map<String, dynamic> params,
               ) async => (endpoints['reporting'] as _i1e9ybuq.ReportingEndpoint)
-                  .platformReport(
+                  .getReport(
                     session,
-                    params['requesterRole'],
-                    params['requesterIdentity'],
-                  ),
-        ),
-        'parentReport': _is.MethodConnector(
-          name: 'parentReport',
-          params: {
-            'childId': _is.ParameterDescription(
-              name: 'childId',
-              type: _is.getType<String>(),
-              nullable: false,
-            ),
-          },
-          call:
-              (
-                _is.Session session,
-                Map<String, dynamic> params,
-              ) async => (endpoints['reporting'] as _i1e9ybuq.ReportingEndpoint)
-                  .parentReport(
-                    session,
-                    params['childId'],
+                    params['role'],
+                    params['id'],
+                    requesterRole: params['requesterRole'],
+                    requesterIdentity: params['requesterIdentity'],
                   ),
         ),
         'exportCsv': _is.MethodConnector(

@@ -30,6 +30,12 @@ class StudentHomePage extends StatelessWidget {
       label: 'Homework',
       route: StudentHomeworkShellRoute(),
     ),
+    NavRailDestination(
+      icon: Icons.analytics_outlined,
+      selectedIcon: Icons.analytics,
+      label: 'Progress',
+      route: StudentProgressRoute(),
+    ),
   ];
 
   static const _settingsDestination = NavRailDestination(
@@ -46,6 +52,7 @@ class StudentHomePage extends StatelessWidget {
         StudentTodayRoute(),
         StudentCoursesShellRoute(),
         StudentHomeworkShellRoute(),
+        StudentProgressRoute(),
         SettingsShellRoute(),
       ],
       builder: (context, child) {

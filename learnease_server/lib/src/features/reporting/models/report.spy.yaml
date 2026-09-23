@@ -1,0 +1,29 @@
+# Unified role report (POC ch.13.1).
+# One model, four roles: only the fields relevant to the current role are
+# populated; the rest stay null. Pages read only the fields they need.
+class: Report
+fields:
+  role: UserRole
+  id: String
+  # Agent fields
+  enrollments: int?
+  revenue: double?
+  payouts: double?
+  seats: int?
+  leaderboard: List<TutorLeaderboardEntry>?
+  # Tutor fields
+  sessions: int?
+  attendancePct: double?
+  takeHomes: int?
+  earnings: double?
+  conversionPct: double?
+  # Parent fields
+  progressPct: double?
+  averageGrade: double?
+  payments: double?
+  # Platform fields
+  agents: int?
+  users: int?
+  cycles: int?
+  saasRevenue: double?
+  houseRevenue: double?

@@ -60,6 +60,11 @@ class AppRouter extends RootStackRouter {
                 ),
               ],
             ),
+            // Progress tab (parent report)
+            TransitionRoute.fadeIn(
+              page: StudentProgressRoute.page,
+              path: AppRoutePath.homeStudentProgress.path,
+            ),
             // Settings
             ...sharedSettingsRoutes,
           ],
@@ -93,6 +98,10 @@ class AppRouter extends RootStackRouter {
             TransitionRoute.fadeIn(
               page: TutorGradingRoute.page,
               path: AppRoutePath.homeTutorGrading.path,
+            ),
+            TransitionRoute.fadeIn(
+              page: TutorReportsRoute.page,
+              path: AppRoutePath.homeTutorReports.path,
             ),
             // Settings
             ...sharedSettingsRoutes,
@@ -148,6 +157,12 @@ class AppRouter extends RootStackRouter {
         TransitionRoute.fadeIn(
           page: AdminHomeRoute.page,
           path: AppRoutePath.homeAdmin.path,
+          children: [
+            TransitionRoute.fadeIn(
+              page: PlatformReportsRoute.page,
+              path: AppRoutePath.homeAdminReports.path,
+            ),
+          ],
         ),
       ],
     ),

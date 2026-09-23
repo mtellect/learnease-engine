@@ -9,6 +9,7 @@ import 'package:learnease_flutter/features/rating/providers/rating_provider.dart
 import 'package:learnease_flutter/features/ledger/providers/ledger_provider.dart';
 import 'package:learnease_flutter/features/homepage/providers/student/student_home_provider.dart';
 import 'package:learnease_flutter/features/homepage/providers/tutor/tutor_home_provider.dart';
+import 'package:learnease_flutter/features/homepage/providers/reports_provider.dart';
 import 'package:livekit_client/livekit_client.dart';
 import 'package:provider/provider.dart';
 
@@ -50,6 +51,7 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider.value(value: getIt<AssessmentProvider>()),
         ChangeNotifierProvider.value(value: getIt<RatingProvider>()),
         ChangeNotifierProvider.value(value: getIt<LedgerProvider>()),
+        ChangeNotifierProvider.value(value: getIt<ReportsProvider>()),
       ],
       child: MaterialApp.router(
         title: 'Learnease',

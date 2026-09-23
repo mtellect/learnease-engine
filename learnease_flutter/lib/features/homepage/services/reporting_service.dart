@@ -11,16 +11,8 @@ class ReportingService implements IReportingService {
   ReportingService({required this._reporting});
 
   @override
-  Future<TutorReport> tutorReport(String tutorId) =>
-      _reporting.tutorReport(tutorId);
-
-  @override
-  Future<AgentReport> agentReport(String agentId) =>
-      _reporting.agentReport(agentId);
-
-  @override
-  Future<ParentReport> parentReport(String childId) =>
-      _reporting.parentReport(childId);
+  Future<Report> getReport(UserRole role, String id) =>
+      _reporting.getReport(role, id);
 
   @override
   Future<CsvExport> exportCsv(String role, String id) =>

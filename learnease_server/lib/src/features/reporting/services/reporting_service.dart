@@ -69,10 +69,24 @@ class ReportingService implements IReportingService {
   }
 
   @override
-  Future<TutorReport> tutorReport(
+  Future<Report> getReport(
     Session session,
-    String tutorId,
-  ) async {
+    UserRole role,
+    String id, {
+    UserRole? requesterRole,
+    String? requesterIdentity,
+  }) => switch (role) {
+    UserRole.tutor => _tutorReport(session, id),
+    UserRole.agent => _agentReport(session, id),
+    UserRole.admin => _platformReport(
+      session,
+      requesterRole ?? UserRole.admin,
+      requesterIdentity ?? 'admin',
+    ),
+    UserRole.student || UserRole.observer => _parentReport(session, id),
+  };
+
+  Future<Report> _tutorReport(Session session, String tutorId) async {
     final sessions = await _home.tutorSessions(session);
     final completed = sessions
         .where((s) => s.status == SessionStatus.completed)
@@ -84,8 +98,9 @@ class ReportingService implements IReportingService {
     } catch (_) {
       // Unknown tutor in the mock roster: report zeros, not an error.
     }
-    return TutorReport(
-      tutorId: tutorId,
+    return Report(
+      role: UserRole.tutor,
+      id: tutorId,
       sessions: sessions.length,
       attendancePct: sessions.isEmpty ? 0 : completed / sessions.length * 100,
       takeHomes: takeHomes.length,
@@ -94,8 +109,7 @@ class ReportingService implements IReportingService {
     );
   }
 
-  @override
-  Future<AgentReport> agentReport(Session session, String agentId) async {
+  Future<Report> _agentReport(Session session, String agentId) async {
     final enrollments = await _enrollment.listEnrollments(session);
     final ledger = await _ledger.summary(session, limit: 100);
     final roster = await _home.getAgentTutors(session);
@@ -123,8 +137,9 @@ class ReportingService implements IReportingService {
     }
     leaderboard.sort((a, b) => b.earnings.compareTo(a.earnings));
 
-    return AgentReport(
-      agentId: agentId,
+    return Report(
+      role: UserRole.agent,
+      id: agentId,
       enrollments: enrollments.total,
       revenue: _creditsFor(ledger.entries, sourceTag: 'cycle_fee'),
       payouts: _debitsFor(ledger.entries, sourceTag: 'withdrawal'),
@@ -133,8 +148,7 @@ class ReportingService implements IReportingService {
     );
   }
 
-  @override
-  Future<PlatformReport> platformReport(
+  Future<Report> _platformReport(
     Session session,
     UserRole requesterRole,
     String requesterIdentity,
@@ -155,7 +169,9 @@ class ReportingService implements IReportingService {
     final users = await _admin.listUsers(session);
     final enrollments = await _enrollment.listEnrollments(session);
     final ledger = await _ledger.summary(session, limit: 100);
-    return PlatformReport(
+    return Report(
+      role: UserRole.admin,
+      id: requesterIdentity,
       agents: agents.total,
       users: users.total,
       cycles: enrollments.total,
@@ -171,8 +187,7 @@ class ReportingService implements IReportingService {
     );
   }
 
-  @override
-  Future<ParentReport> parentReport(Session session, String childId) async {
+  Future<Report> _parentReport(Session session, String childId) async {
     final cycles = await _enrollment.listChildCycles(session, childId);
     if (cycles.isEmpty) throw Exception('No cycles for child $childId.');
     final progress = await _assessment.getCycleProgress(
@@ -182,8 +197,9 @@ class ReportingService implements IReportingService {
     final ledger = await _ledger.summary(session, limit: 100);
     final done = progress.sessionsDone;
     final total = done + progress.sessionsLeft;
-    return ParentReport(
-      childId: childId,
+    return Report(
+      role: UserRole.student,
+      id: childId,
       progressPct: total == 0 ? 0 : done / total * 100,
       attendancePct: progress.attendancePct,
       averageGrade: progress.averageGrade,
@@ -213,97 +229,94 @@ class ReportingService implements IReportingService {
     String role,
     String id,
   ) async {
-    switch (role) {
-      case 'tutor':
-        final r = await tutorReport(session, id);
-        return CsvExport(
-          filename: 'tutor-$id.csv',
-          content: _csv(
-            const [
-              'tutorId',
-              'sessions',
-              'attendancePct',
-              'takeHomes',
-              'earnings',
-              'conversionPct',
-            ],
+    final r = await getReport(
+      session,
+      UserRole.values.firstWhere((e) => e.name == role),
+      id,
+      requesterRole: UserRole.admin,
+      requesterIdentity: 'admin',
+    );
+    return switch (role) {
+      'tutor' => CsvExport(
+        filename: 'tutor-$id.csv',
+        content: _csv(
+          const [
+            'id',
+            'sessions',
+            'attendancePct',
+            'takeHomes',
+            'earnings',
+            'conversionPct',
+          ],
+          [
             [
-              [
-                r.tutorId,
-                '${r.sessions}',
-                '${r.attendancePct}',
-                '${r.takeHomes}',
-                '${r.earnings}',
-                '${r.conversionPct}',
-              ],
+              r.id,
+              '${r.sessions ?? 0}',
+              '${r.attendancePct ?? 0}',
+              '${r.takeHomes ?? 0}',
+              '${r.earnings ?? 0}',
+              '${r.conversionPct ?? 0}',
             ],
-          ),
-          rowCount: 1,
-        );
-      case 'agent':
-        final r = await agentReport(session, id);
-        final rows = r.leaderboard
-            .map(
-              (l) => [
-                l.tutorId,
-                l.displayName,
-                '${l.sessions}',
-                '${l.earnings}',
-              ],
-            )
-            .toList();
-        return CsvExport(
-          filename: 'agent-$id.csv',
-          content: _csv(
-            const ['tutorId', 'displayName', 'sessions', 'earnings'],
-            rows,
-          ),
-          rowCount: rows.length,
-        );
-      case 'platform':
-        final r = await platformReport(session, UserRole.admin, 'admin');
-        return CsvExport(
-          filename: 'platform.csv',
-          content: _csv(
-            const ['agents', 'users', 'cycles', 'saasRevenue', 'houseRevenue'],
+          ],
+        ),
+        rowCount: 1,
+      ),
+      'agent' => CsvExport(
+        filename: 'agent-$id.csv',
+        content: _csv(
+          const ['tutorId', 'displayName', 'sessions', 'earnings'],
+          (r.leaderboard ?? [])
+              .map(
+                (l) => [
+                  l.tutorId,
+                  l.displayName,
+                  '${l.sessions}',
+                  '${l.earnings}',
+                ],
+              )
+              .toList(),
+        ),
+        rowCount: r.leaderboard?.length ?? 0,
+      ),
+      'platform' => CsvExport(
+        filename: 'platform.csv',
+        content: _csv(
+          const ['agents', 'users', 'cycles', 'saasRevenue', 'houseRevenue'],
+          [
             [
-              [
-                '${r.agents}',
-                '${r.users}',
-                '${r.cycles}',
-                '${r.saasRevenue}',
-                '${r.houseRevenue}',
-              ],
+              '${r.agents ?? 0}',
+              '${r.users ?? 0}',
+              '${r.cycles ?? 0}',
+              '${r.saasRevenue ?? 0}',
+              '${r.houseRevenue ?? 0}',
             ],
-          ),
-          rowCount: 1,
-        );
-      case 'parent':
-        final r = await parentReport(session, id);
-        return CsvExport(
-          filename: 'parent-$id.csv',
-          content: _csv(
-            const [
-              'childId',
-              'progressPct',
-              'attendancePct',
-              'averageGrade',
-              'payments',
-            ],
+          ],
+        ),
+        rowCount: 1,
+      ),
+      'parent' => CsvExport(
+        filename: 'parent-$id.csv',
+        content: _csv(
+          const [
+            'childId',
+            'progressPct',
+            'attendancePct',
+            'averageGrade',
+            'payments',
+          ],
+          [
             [
-              [
-                r.childId,
-                '${r.progressPct}',
-                '${r.attendancePct}',
-                '${r.averageGrade}',
-                '${r.payments}',
-              ],
+              r.id,
+              '${r.progressPct ?? 0}',
+              '${r.attendancePct ?? 0}',
+              '${r.averageGrade ?? 0}',
+              '${r.payments ?? 0}',
             ],
-          ),
-          rowCount: 1,
-        );
-      default:
-        throw Exception('Unknown report role: $role.');
-    }
+          ],
+        ),
+        rowCount: 1,
+      ),
+      _ => throw Exception('Unknown report role: $role.'),
+    };
   }
 }

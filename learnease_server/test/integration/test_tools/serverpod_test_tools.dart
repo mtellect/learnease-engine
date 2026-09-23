@@ -121,16 +121,10 @@ import 'package:learnease_server/src/generated/features/recording/models/recordi
     as _ivnmdvul;
 import 'package:learnease_server/src/generated/features/recording/models/recording_policy.dart'
     as _i44hlcrx;
-import 'package:learnease_server/src/generated/features/reporting/models/agent_report.dart'
-    as _icdqcxwb;
 import 'package:learnease_server/src/generated/features/reporting/models/csv_export.dart'
     as _i3zgurlw;
-import 'package:learnease_server/src/generated/features/reporting/models/parent_report.dart'
-    as _iv9w3jhu;
-import 'package:learnease_server/src/generated/features/reporting/models/platform_report.dart'
-    as _if50jrx3;
-import 'package:learnease_server/src/generated/features/reporting/models/tutor_report.dart'
-    as _iwmadhsr;
+import 'package:learnease_server/src/generated/features/reporting/models/report.dart'
+    as _i6r35rnm;
 import 'package:learnease_server/src/generated/features/tutor/models/tutor_application_request.dart'
     as _ilqyezys;
 import 'package:learnease_server/src/generated/features/tutor/models/tutor_application_result.dart'
@@ -3250,85 +3244,27 @@ class _ReportingEndpoint {
 
   final _is.SerializationManager _serializationManager;
 
-  _ida.Future<_iwmadhsr.TutorReport> tutorReport(
+  _ida.Future<_i6r35rnm.Report> getReport(
     _ist.TestSessionBuilder sessionBuilder,
-    String tutorId,
-  ) async {
+    _i4qf92w5.UserRole role,
+    String id, {
+    _i4qf92w5.UserRole? requesterRole,
+    String? requesterIdentity,
+  }) async {
     return _ist.callAwaitableFunctionAndHandleExceptions(() async {
       var _localUniqueSession =
           (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
             endpoint: 'reporting',
-            method: 'tutorReport',
+            method: 'getReport',
           );
       try {
         var _localCallContext = await _endpointDispatch.getMethodCallContext(
           createSessionCallback: (_) => _localUniqueSession,
           endpointPath: 'reporting',
-          methodName: 'tutorReport',
-          parameters: _ist.testObjectToJson({'tutorId': tutorId}),
-          serializationManager: _serializationManager,
-        );
-        var _localReturnValue =
-            await (_localCallContext.method.call(
-                  _localUniqueSession,
-                  _localCallContext.arguments,
-                )
-                as _ida.Future<_iwmadhsr.TutorReport>);
-        return _localReturnValue;
-      } finally {
-        await _localUniqueSession.close();
-      }
-    });
-  }
-
-  _ida.Future<_icdqcxwb.AgentReport> agentReport(
-    _ist.TestSessionBuilder sessionBuilder,
-    String agentId,
-  ) async {
-    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
-      var _localUniqueSession =
-          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
-            endpoint: 'reporting',
-            method: 'agentReport',
-          );
-      try {
-        var _localCallContext = await _endpointDispatch.getMethodCallContext(
-          createSessionCallback: (_) => _localUniqueSession,
-          endpointPath: 'reporting',
-          methodName: 'agentReport',
-          parameters: _ist.testObjectToJson({'agentId': agentId}),
-          serializationManager: _serializationManager,
-        );
-        var _localReturnValue =
-            await (_localCallContext.method.call(
-                  _localUniqueSession,
-                  _localCallContext.arguments,
-                )
-                as _ida.Future<_icdqcxwb.AgentReport>);
-        return _localReturnValue;
-      } finally {
-        await _localUniqueSession.close();
-      }
-    });
-  }
-
-  _ida.Future<_if50jrx3.PlatformReport> platformReport(
-    _ist.TestSessionBuilder sessionBuilder,
-    _i4qf92w5.UserRole requesterRole,
-    String requesterIdentity,
-  ) async {
-    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
-      var _localUniqueSession =
-          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
-            endpoint: 'reporting',
-            method: 'platformReport',
-          );
-      try {
-        var _localCallContext = await _endpointDispatch.getMethodCallContext(
-          createSessionCallback: (_) => _localUniqueSession,
-          endpointPath: 'reporting',
-          methodName: 'platformReport',
+          methodName: 'getReport',
           parameters: _ist.testObjectToJson({
+            'role': role,
+            'id': id,
             'requesterRole': requesterRole,
             'requesterIdentity': requesterIdentity,
           }),
@@ -3339,38 +3275,7 @@ class _ReportingEndpoint {
                   _localUniqueSession,
                   _localCallContext.arguments,
                 )
-                as _ida.Future<_if50jrx3.PlatformReport>);
-        return _localReturnValue;
-      } finally {
-        await _localUniqueSession.close();
-      }
-    });
-  }
-
-  _ida.Future<_iv9w3jhu.ParentReport> parentReport(
-    _ist.TestSessionBuilder sessionBuilder,
-    String childId,
-  ) async {
-    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
-      var _localUniqueSession =
-          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
-            endpoint: 'reporting',
-            method: 'parentReport',
-          );
-      try {
-        var _localCallContext = await _endpointDispatch.getMethodCallContext(
-          createSessionCallback: (_) => _localUniqueSession,
-          endpointPath: 'reporting',
-          methodName: 'parentReport',
-          parameters: _ist.testObjectToJson({'childId': childId}),
-          serializationManager: _serializationManager,
-        );
-        var _localReturnValue =
-            await (_localCallContext.method.call(
-                  _localUniqueSession,
-                  _localCallContext.arguments,
-                )
-                as _ida.Future<_iv9w3jhu.ParentReport>);
+                as _ida.Future<_i6r35rnm.Report>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();

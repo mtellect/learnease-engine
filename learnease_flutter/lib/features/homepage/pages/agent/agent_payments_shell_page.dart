@@ -12,7 +12,11 @@ class AgentPaymentsShellPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AutoTabsRouter(
-      routes: const [AgentPaymentsRoute(), LedgerRoute()],
+      routes: const [
+        AgentPaymentsRoute(),
+        LedgerRoute(),
+        AgentReportsRoute(),
+      ],
       builder: (context, child) => child,
     );
   }

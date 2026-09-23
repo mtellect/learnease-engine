@@ -23,7 +23,7 @@ import 'package:learnease_flutter/features/tutor_management/services/tutor_manag
 import 'package:learnease_flutter/features/tutor_management/providers/tutor_management_provider.dart';
 import 'package:learnease_flutter/features/homepage/services/home_service.dart';
 import 'package:learnease_flutter/features/homepage/services/reporting_service.dart';
-import 'package:learnease_flutter/features/homepage/providers/agent/agent_reports_provider.dart';
+import 'package:learnease_flutter/features/homepage/providers/reports_provider.dart';
 import 'package:learnease_flutter/features/homepage/services/admin_service.dart';
 import 'package:learnease_flutter/features/homepage/providers/admin/admin_provider.dart';
 import 'package:learnease_flutter/features/whiteboard/services/room_service.dart';
@@ -224,9 +224,12 @@ class StartUpService implements IStartUpService {
         () => ReportingService(reporting: getIt<Client>().reporting),
       );
     }
-    if (!getIt.isRegistered<AgentReportsProvider>()) {
-      getIt.registerLazySingleton<AgentReportsProvider>(
-        () => AgentReportsProvider(getIt<IReportingService>()),
+    if (!getIt.isRegistered<ReportsProvider>()) {
+      getIt.registerLazySingleton<ReportsProvider>(
+        () => ReportsProvider(
+          getIt<IReportingService>(),
+          getIt<AuthenticationProvider>(),
+        ),
       );
     }
     if (!getIt.isRegistered<NotificationProvider>()) {
