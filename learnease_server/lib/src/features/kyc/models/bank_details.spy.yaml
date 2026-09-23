@@ -1,0 +1,12 @@
+# Bank account details for tutor payouts (POC ch.14.1).
+# Name must match the verified identity (name-match gate).
+class: BankDetails
+fields:
+  id: String
+  userId: String
+  bankName: String
+  accountNumber: String
+  holderName: String
+  holderNameMatchesId: bool
+  submittedAt: DateTime
+  verifiedAt: DateTime?

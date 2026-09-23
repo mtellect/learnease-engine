@@ -1,0 +1,15 @@
+# KYC document submission (POC ch.14.1).
+# Tracks what was uploaded, vendor verdict, and timestamps.
+class: KycSubmission
+fields:
+  id: String
+  userId: String
+  role: UserRole
+  documentType: String
+  documentUrl: String
+  selfieUrl: String
+  status: KycStatus
+  vendorRef: String?
+  submittedAt: DateTime
+  reviewedAt: DateTime?
+  expiresAt: DateTime?

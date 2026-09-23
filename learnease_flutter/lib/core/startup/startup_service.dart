@@ -1,6 +1,8 @@
 import 'package:get_it/get_it.dart';
 import 'package:learnease_client/learnease_client.dart';
 import 'package:learnease_flutter/core/navigation/app_router.dart';
+import 'package:learnease_flutter/core/services/i_storage_service.dart';
+import 'package:learnease_flutter/core/services/storage_service.dart';
 import 'package:learnease_flutter/features/onboarding/providers/demo/demo_wizard_provider.dart';
 import 'package:learnease_flutter/features/onboarding/providers/tutor/tutor_wizard_provider.dart';
 import 'package:learnease_flutter/features/onboarding/providers/agent/agent_wizard_provider.dart';
@@ -32,6 +34,9 @@ import 'package:learnease_flutter/features/whiteboard/services/mock_room_adapter
 import 'package:learnease_flutter/features/homepage/providers/student/student_home_provider.dart';
 import 'package:learnease_flutter/features/homepage/providers/tutor/tutor_home_provider.dart';
 import 'package:learnease_flutter/features/homepage/providers/agent/agent_home_provider.dart';
+import 'package:learnease_flutter/features/kyc/services/kyc_service.dart';
+import 'package:learnease_flutter/features/kyc/services/i_kyc_service.dart';
+import 'package:learnease_flutter/features/kyc/providers/kyc_provider.dart';
 
 import 'package:serverpod_flutter/serverpod_flutter.dart';
 import 'i_startup_service.dart';
@@ -155,6 +160,16 @@ class StartUpService implements IStartUpService {
         ),
       );
     }
+    if (!getIt.isRegistered<IKycService>()) {
+      getIt.registerLazySingleton<IKycService>(
+        () => KycService(kyc: getIt<Client>().kyc),
+      );
+    }
+    if (!getIt.isRegistered<IStorageService>()) {
+      getIt.registerLazySingleton<IStorageService>(
+        () => StorageService(storage: getIt<Client>().storage),
+      );
+    }
   }
 
   @override
@@ -240,6 +255,16 @@ class StartUpService implements IStartUpService {
     if (!getIt.isRegistered<AdminProvider>()) {
       getIt.registerLazySingleton<AdminProvider>(
         () => AdminProvider(getIt<IAdminService>()),
+      );
+    }
+
+    if (!getIt.isRegistered<KycProvider>()) {
+      getIt.registerLazySingleton<KycProvider>(
+        () => KycProvider(
+          auth: getIt<AuthenticationProvider>(),
+          kycService: getIt<IKycService>(),
+          storageService: getIt<IStorageService>(),
+        ),
       );
     }
     // RoomProvider is per-session (created by the whiteboard shell with its

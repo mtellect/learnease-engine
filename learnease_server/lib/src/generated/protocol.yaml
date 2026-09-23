@@ -58,6 +58,14 @@ home:
   - getStudentSessions:
   - getTutorStudents:
   - getAgentTutors:
+kyc:
+  - submitKyc:
+  - getStatus:
+  - verifyKyc:
+  - captureBank:
+  - getBankDetails:
+  - isKycValid:
+  - complianceLog:
 ledger:
   - summary:
   - topUp:
@@ -94,6 +102,12 @@ recording:
 reporting:
   - getReport:
   - exportCsv:
+storage:
+  - uploadFile:
+  - getPublicUrl:
+  - deleteFile:
+  - uploadFiles:
+  - getUploadUrls:
 tutor:
   - listSubjects:
   - listSlots:

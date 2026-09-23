@@ -15,6 +15,10 @@ dependencies:
   # LiveKit access-token minting (HS256 JWT) + server admin HTTP calls.
   dart_jsonwebtoken: ^3.4.1
   http: ^1.6.0
+  minio: ^3.5.8
+  mime: ^2.0.0
+  path: ^1.9.0
+  yaml: ^3.1.2
 
 dev_dependencies:
   lints: '>=3.0.0 <7.0.0'

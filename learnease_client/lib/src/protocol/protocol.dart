@@ -11,6 +11,7 @@
 // ignore_for_file: dead_code, unnecessary_type_check
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
+import 'dart:typed_data' as _idt;
 import 'package:learnease_client/src/protocol/features/admin/models/audit_log_entry.dart'
     as _ilq1gd7n;
 import 'package:learnease_client/src/protocol/features/admin/models/sub_agent_grant.dart'
@@ -35,12 +36,16 @@ import 'package:learnease_client/src/protocol/features/home/models/class_session
     as _i7ol5je3;
 import 'package:learnease_client/src/protocol/features/home/models/take_home.dart'
     as _i3b2rg3n;
+import 'package:learnease_client/src/protocol/features/kyc/models/compliance_log_entry.dart'
+    as _ixwrttk4;
 import 'package:learnease_client/src/protocol/features/live/models/live_chat_message.dart'
     as _igdmm618;
 import 'package:learnease_client/src/protocol/features/live/models/live_participant.dart'
     as _im2e4pv5;
 import 'package:learnease_client/src/protocol/features/notification/models/notification_log_entry.dart'
     as _i947fgr1;
+import 'package:learnease_client/src/protocol/features/storage/models/presigned_url_response.dart'
+    as _i7zpoz29;
 import 'package:learnease_client/src/protocol/features/tutor/models/tutor_slot_option.dart'
     as _ix4bn4pt;
 import 'package:learnease_client/src/protocol/features/tutor/models/tutor_subject_option.dart'
@@ -109,6 +114,9 @@ import 'features/home/models/tutor_student.dart' as _ii2zclbg;
 import 'features/home/models/tutor_student_list_response.dart' as _ilvmchbw;
 import 'features/home/models/wallet.dart' as _ia432c4l;
 import 'features/home/models/wallet_transaction.dart' as _izby2yu8;
+import 'features/kyc/models/bank_details.dart' as _ie6q8ijn;
+import 'features/kyc/models/compliance_log_entry.dart' as _iuh0bkq3;
+import 'features/kyc/models/kyc_submission.dart' as _i1t93d5i;
 import 'features/ledger/models/ledger_account.dart' as _iv8d7rug;
 import 'features/ledger/models/ledger_direction.dart' as _ijk0i9dt;
 import 'features/ledger/models/ledger_entry.dart' as _ijoxbek2;
@@ -136,6 +144,8 @@ import 'features/recording/models/recording_status.dart' as _i0k5itu1;
 import 'features/reporting/models/csv_export.dart' as _iunr166o;
 import 'features/reporting/models/report.dart' as _i5t961i9;
 import 'features/reporting/models/tutor_leaderboard_entry.dart' as _ihsnkixi;
+import 'features/storage/models/presigned_url_response.dart' as _i67zsl3t;
+import 'features/storage/models/storage_response.dart' as _iabmyljl;
 import 'features/tutor/models/tutor_application_request.dart' as _i53im2ri;
 import 'features/tutor/models/tutor_application_result.dart' as _i5tole5j;
 import 'features/tutor/models/tutor_slot_option.dart' as _i3tfg0sf;
@@ -210,6 +220,9 @@ export 'features/home/models/tutor_student.dart';
 export 'features/home/models/tutor_student_list_response.dart';
 export 'features/home/models/wallet.dart';
 export 'features/home/models/wallet_transaction.dart';
+export 'features/kyc/models/bank_details.dart';
+export 'features/kyc/models/compliance_log_entry.dart';
+export 'features/kyc/models/kyc_submission.dart';
 export 'features/ledger/models/ledger_account.dart';
 export 'features/ledger/models/ledger_direction.dart';
 export 'features/ledger/models/ledger_entry.dart';
@@ -237,6 +250,8 @@ export 'features/recording/models/recording_status.dart';
 export 'features/reporting/models/csv_export.dart';
 export 'features/reporting/models/report.dart';
 export 'features/reporting/models/tutor_leaderboard_entry.dart';
+export 'features/storage/models/presigned_url_response.dart';
+export 'features/storage/models/storage_response.dart';
 export 'features/tutor/models/tutor_application_request.dart';
 export 'features/tutor/models/tutor_application_result.dart';
 export 'features/tutor/models/tutor_slot_option.dart';
@@ -464,6 +479,15 @@ class Protocol extends _isc.SerializationManager {
     if (t == _izby2yu8.WalletTransaction) {
       return _izby2yu8.WalletTransaction.fromJson(data) as T;
     }
+    if (t == _ie6q8ijn.BankDetails) {
+      return _ie6q8ijn.BankDetails.fromJson(data) as T;
+    }
+    if (t == _iuh0bkq3.ComplianceLogEntry) {
+      return _iuh0bkq3.ComplianceLogEntry.fromJson(data) as T;
+    }
+    if (t == _i1t93d5i.KycSubmission) {
+      return _i1t93d5i.KycSubmission.fromJson(data) as T;
+    }
     if (t == _iv8d7rug.LedgerAccount) {
       return _iv8d7rug.LedgerAccount.fromJson(data) as T;
     }
@@ -544,6 +568,12 @@ class Protocol extends _isc.SerializationManager {
     }
     if (t == _ihsnkixi.TutorLeaderboardEntry) {
       return _ihsnkixi.TutorLeaderboardEntry.fromJson(data) as T;
+    }
+    if (t == _i67zsl3t.PresignedUrlResponse) {
+      return _i67zsl3t.PresignedUrlResponse.fromJson(data) as T;
+    }
+    if (t == _iabmyljl.StorageResponse) {
+      return _iabmyljl.StorageResponse.fromJson(data) as T;
     }
     if (t == _i53im2ri.TutorApplicationRequest) {
       return _i53im2ri.TutorApplicationRequest.fromJson(data) as T;
@@ -826,6 +856,17 @@ class Protocol extends _isc.SerializationManager {
       return (data != null ? _izby2yu8.WalletTransaction.fromJson(data) : null)
           as T;
     }
+    if (t == _isc.getType<_ie6q8ijn.BankDetails?>()) {
+      return (data != null ? _ie6q8ijn.BankDetails.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_iuh0bkq3.ComplianceLogEntry?>()) {
+      return (data != null ? _iuh0bkq3.ComplianceLogEntry.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_i1t93d5i.KycSubmission?>()) {
+      return (data != null ? _i1t93d5i.KycSubmission.fromJson(data) : null)
+          as T;
+    }
     if (t == _isc.getType<_iv8d7rug.LedgerAccount?>()) {
       return (data != null ? _iv8d7rug.LedgerAccount.fromJson(data) : null)
           as T;
@@ -935,6 +976,16 @@ class Protocol extends _isc.SerializationManager {
       return (data != null
               ? _ihsnkixi.TutorLeaderboardEntry.fromJson(data)
               : null)
+          as T;
+    }
+    if (t == _isc.getType<_i67zsl3t.PresignedUrlResponse?>()) {
+      return (data != null
+              ? _i67zsl3t.PresignedUrlResponse.fromJson(data)
+              : null)
+          as T;
+    }
+    if (t == _isc.getType<_iabmyljl.StorageResponse?>()) {
+      return (data != null ? _iabmyljl.StorageResponse.fromJson(data) : null)
           as T;
     }
     if (t == _isc.getType<_i53im2ri.TutorApplicationRequest?>()) {
@@ -1183,6 +1234,12 @@ class Protocol extends _isc.SerializationManager {
               .toList()
           as T;
     }
+    if (t == List<_ixwrttk4.ComplianceLogEntry>) {
+      return (data as List)
+              .map((e) => deserialize<_ixwrttk4.ComplianceLogEntry>(e))
+              .toList()
+          as T;
+    }
     if (t == List<_im2e4pv5.LiveParticipant>) {
       return (data as List)
               .map((e) => deserialize<_im2e4pv5.LiveParticipant>(e))
@@ -1200,6 +1257,31 @@ class Protocol extends _isc.SerializationManager {
               .map((e) => deserialize<_i947fgr1.NotificationLogEntry>(e))
               .toList()
           as T;
+    }
+    if (t == Map<String, String>) {
+      return (data as Map).map(
+            (k, v) => MapEntry(deserialize<String>(k), deserialize<String>(v)),
+          )
+          as T;
+    }
+    if (t == Map<String, _idt.ByteData>) {
+      return (data as Map).map(
+            (k, v) =>
+                MapEntry(deserialize<String>(k), deserialize<_idt.ByteData>(v)),
+          )
+          as T;
+    }
+    if (t == Map<String, _i7zpoz29.PresignedUrlResponse>) {
+      return (data as Map).map(
+            (k, v) => MapEntry(
+              deserialize<String>(k),
+              deserialize<_i7zpoz29.PresignedUrlResponse>(v),
+            ),
+          )
+          as T;
+    }
+    if (t == List<String>) {
+      return (data as List).map((e) => deserialize<String>(e)).toList() as T;
     }
     if (t == List<_ianvc5ui.TutorSubjectOption>) {
       return (data as List)
@@ -1283,6 +1365,9 @@ class Protocol extends _isc.SerializationManager {
       _ilvmchbw.TutorStudentListResponse => 'TutorStudentListResponse',
       _ia432c4l.Wallet => 'Wallet',
       _izby2yu8.WalletTransaction => 'WalletTransaction',
+      _ie6q8ijn.BankDetails => 'BankDetails',
+      _iuh0bkq3.ComplianceLogEntry => 'ComplianceLogEntry',
+      _i1t93d5i.KycSubmission => 'KycSubmission',
       _iv8d7rug.LedgerAccount => 'LedgerAccount',
       _ijk0i9dt.LedgerDirection => 'LedgerDirection',
       _ijoxbek2.LedgerEntry => 'LedgerEntry',
@@ -1310,6 +1395,8 @@ class Protocol extends _isc.SerializationManager {
       _iunr166o.CsvExport => 'CsvExport',
       _i5t961i9.Report => 'Report',
       _ihsnkixi.TutorLeaderboardEntry => 'TutorLeaderboardEntry',
+      _i67zsl3t.PresignedUrlResponse => 'PresignedUrlResponse',
+      _iabmyljl.StorageResponse => 'StorageResponse',
       _i53im2ri.TutorApplicationRequest => 'TutorApplicationRequest',
       _i5tole5j.TutorApplicationResult => 'TutorApplicationResult',
       _i3tfg0sf.TutorSlotOption => 'TutorSlotOption',
@@ -1456,6 +1543,12 @@ class Protocol extends _isc.SerializationManager {
         return 'Wallet';
       case _izby2yu8.WalletTransaction():
         return 'WalletTransaction';
+      case _ie6q8ijn.BankDetails():
+        return 'BankDetails';
+      case _iuh0bkq3.ComplianceLogEntry():
+        return 'ComplianceLogEntry';
+      case _i1t93d5i.KycSubmission():
+        return 'KycSubmission';
       case _iv8d7rug.LedgerAccount():
         return 'LedgerAccount';
       case _ijk0i9dt.LedgerDirection():
@@ -1510,6 +1603,10 @@ class Protocol extends _isc.SerializationManager {
         return 'Report';
       case _ihsnkixi.TutorLeaderboardEntry():
         return 'TutorLeaderboardEntry';
+      case _i67zsl3t.PresignedUrlResponse():
+        return 'PresignedUrlResponse';
+      case _iabmyljl.StorageResponse():
+        return 'StorageResponse';
       case _i53im2ri.TutorApplicationRequest():
         return 'TutorApplicationRequest';
       case _i5tole5j.TutorApplicationResult():
@@ -1725,6 +1822,15 @@ class Protocol extends _isc.SerializationManager {
     if (dataClassName == 'WalletTransaction') {
       return deserialize<_izby2yu8.WalletTransaction>(data['data']);
     }
+    if (dataClassName == 'BankDetails') {
+      return deserialize<_ie6q8ijn.BankDetails>(data['data']);
+    }
+    if (dataClassName == 'ComplianceLogEntry') {
+      return deserialize<_iuh0bkq3.ComplianceLogEntry>(data['data']);
+    }
+    if (dataClassName == 'KycSubmission') {
+      return deserialize<_i1t93d5i.KycSubmission>(data['data']);
+    }
     if (dataClassName == 'LedgerAccount') {
       return deserialize<_iv8d7rug.LedgerAccount>(data['data']);
     }
@@ -1805,6 +1911,12 @@ class Protocol extends _isc.SerializationManager {
     }
     if (dataClassName == 'TutorLeaderboardEntry') {
       return deserialize<_ihsnkixi.TutorLeaderboardEntry>(data['data']);
+    }
+    if (dataClassName == 'PresignedUrlResponse') {
+      return deserialize<_i67zsl3t.PresignedUrlResponse>(data['data']);
+    }
+    if (dataClassName == 'StorageResponse') {
+      return deserialize<_iabmyljl.StorageResponse>(data['data']);
     }
     if (dataClassName == 'TutorApplicationRequest') {
       return deserialize<_i53im2ri.TutorApplicationRequest>(data['data']);

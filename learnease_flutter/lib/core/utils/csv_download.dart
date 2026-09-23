@@ -13,7 +13,7 @@ Future<void> downloadCsv({
   required String content,
 }) async {
   if (kIsWeb) {
-    final blob = web.Blob( 
+    final blob = web.Blob(
       [content.toJS].toJS,
       web.BlobPropertyBag(type: 'text/csv'),
     );

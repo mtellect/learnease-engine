@@ -11,6 +11,7 @@
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 import 'dart:async' as _ida;
+import 'dart:typed_data' as _idt;
 import 'package:http/http.dart' as _i85jenna;
 import 'package:learnease_client/src/protocol/features/admin/models/audit_log_entry.dart'
     as _ilq1gd7n;
@@ -90,6 +91,12 @@ import 'package:learnease_client/src/protocol/features/home/models/tutor_student
     as _i1o4peqx;
 import 'package:learnease_client/src/protocol/features/home/models/wallet.dart'
     as _ia8wbxze;
+import 'package:learnease_client/src/protocol/features/kyc/models/bank_details.dart'
+    as _i8c4yi5c;
+import 'package:learnease_client/src/protocol/features/kyc/models/compliance_log_entry.dart'
+    as _ixwrttk4;
+import 'package:learnease_client/src/protocol/features/kyc/models/kyc_submission.dart'
+    as _ize44m1m;
 import 'package:learnease_client/src/protocol/features/ledger/models/ledger_entry.dart'
     as _i95uah3b;
 import 'package:learnease_client/src/protocol/features/ledger/models/ledger_summary.dart'
@@ -124,6 +131,10 @@ import 'package:learnease_client/src/protocol/features/reporting/models/csv_expo
     as _i8nfgrt1;
 import 'package:learnease_client/src/protocol/features/reporting/models/report.dart'
     as _i30nh7ax;
+import 'package:learnease_client/src/protocol/features/storage/models/presigned_url_response.dart'
+    as _i7zpoz29;
+import 'package:learnease_client/src/protocol/features/storage/models/storage_response.dart'
+    as _ixzx6ewk;
 import 'package:learnease_client/src/protocol/features/tutor/models/tutor_application_request.dart'
     as _i23fx91q;
 import 'package:learnease_client/src/protocol/features/tutor/models/tutor_application_result.dart'
@@ -793,6 +804,108 @@ class EndpointHome extends _isc.EndpointRef {
   );
 }
 
+/// KYC pipeline endpoint (POC ch.14.1).
+///
+/// Handles document submission, vendor verification stub, bank capture
+/// with name-match, and compliance log reads.
+/// {@category Endpoint}
+class EndpointKyc extends _isc.EndpointRef {
+  EndpointKyc(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'kyc';
+
+  /// Submit KYC documents (ID + selfie).
+  _ida.Future<_ize44m1m.KycSubmission> submitKyc(
+    String userId,
+    _is8o864c.UserRole role,
+    String documentType,
+    String documentUrl,
+    String selfieUrl,
+  ) => caller.callServerEndpoint<_ize44m1m.KycSubmission>(
+    'kyc',
+    'submitKyc',
+    {
+      'userId': userId,
+      'role': role,
+      'documentType': documentType,
+      'documentUrl': documentUrl,
+      'selfieUrl': selfieUrl,
+    },
+  );
+
+  /// Check KYC status for a user.
+  _ida.Future<_ize44m1m.KycSubmission?> getStatus(String userId) =>
+      caller.callServerEndpoint<_ize44m1m.KycSubmission?>(
+        'kyc',
+        'getStatus',
+        {'userId': userId},
+      );
+
+  /// Simulate vendor verification (POC stub).
+  _ida.Future<_ize44m1m.KycSubmission> verifyKyc(
+    String submissionId,
+    bool passed, {
+    String? vendorRef,
+  }) => caller.callServerEndpoint<_ize44m1m.KycSubmission>(
+    'kyc',
+    'verifyKyc',
+    {
+      'submissionId': submissionId,
+      'passed': passed,
+      'vendorRef': vendorRef,
+    },
+  );
+
+  /// Capture bank details with name-match validation.
+  _ida.Future<_i8c4yi5c.BankDetails> captureBank(
+    String userId,
+    String bankName,
+    String accountNumber,
+    String holderName,
+    String verifiedFullName,
+  ) => caller.callServerEndpoint<_i8c4yi5c.BankDetails>(
+    'kyc',
+    'captureBank',
+    {
+      'userId': userId,
+      'bankName': bankName,
+      'accountNumber': accountNumber,
+      'holderName': holderName,
+      'verifiedFullName': verifiedFullName,
+    },
+  );
+
+  /// Get bank details for a user.
+  _ida.Future<_i8c4yi5c.BankDetails?> getBankDetails(String userId) =>
+      caller.callServerEndpoint<_i8c4yi5c.BankDetails?>(
+        'kyc',
+        'getBankDetails',
+        {'userId': userId},
+      );
+
+  /// Check if KYC is valid (not expired).
+  _ida.Future<bool> isKycValid(String userId) =>
+      caller.callServerEndpoint<bool>(
+        'kyc',
+        'isKycValid',
+        {'userId': userId},
+      );
+
+  /// Read compliance log entries.
+  _ida.Future<List<_ixwrttk4.ComplianceLogEntry>> complianceLog({
+    String? userId,
+    required int limit,
+  }) => caller.callServerEndpoint<List<_ixwrttk4.ComplianceLogEntry>>(
+    'kyc',
+    'complianceLog',
+    {
+      'userId': userId,
+      'limit': limit,
+    },
+  );
+}
+
 /// Ledger dashboard + money movements.
 /// {@category Endpoint}
 class EndpointLedger extends _isc.EndpointRef {
@@ -1200,6 +1313,75 @@ class EndpointReporting extends _isc.EndpointRef {
   );
 }
 
+/// RPC Endpoint for file storage operations.
+/// Supports upload via server-side put or direct client-side presigned URLs.
+/// {@category Endpoint}
+class EndpointStorage extends _isc.EndpointRef {
+  EndpointStorage(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'storage';
+
+  /// Uploads a file to the configured storage provider and returns
+  /// both the internal path and the public-facing URL.
+  _ida.Future<_ixzx6ewk.StorageResponse> uploadFile(
+    String fileName,
+    _idt.ByteData bytes, {
+    String? folder,
+    String? contentType,
+  }) => caller.callServerEndpoint<_ixzx6ewk.StorageResponse>(
+    'storage',
+    'uploadFile',
+    {
+      'fileName': fileName,
+      'bytes': bytes,
+      'folder': folder,
+      'contentType': contentType,
+    },
+  );
+
+  /// Returns a public URL for a given storage path.
+  _ida.Future<String> getPublicUrl(String path) =>
+      caller.callServerEndpoint<String>(
+        'storage',
+        'getPublicUrl',
+        {'path': path},
+      );
+
+  /// Deletes a file from storage by its path key.
+  _ida.Future<bool> deleteFile(String path) => caller.callServerEndpoint<bool>(
+    'storage',
+    'deleteFile',
+    {'path': path},
+  );
+
+  /// Batch uploads files by key, returning key → url mapping.
+  _ida.Future<Map<String, String>> uploadFiles(
+    Map<String, _idt.ByteData> files, {
+    String? folder,
+  }) => caller.callServerEndpoint<Map<String, String>>(
+    'storage',
+    'uploadFiles',
+    {
+      'files': files,
+      'folder': folder,
+    },
+  );
+
+  /// Returns presigned URLs for direct client-side uploads.
+  _ida.Future<Map<String, _i7zpoz29.PresignedUrlResponse>> getUploadUrls(
+    List<String> fileNames, {
+    String? folder,
+  }) => caller.callServerEndpoint<Map<String, _i7zpoz29.PresignedUrlResponse>>(
+    'storage',
+    'getUploadUrls',
+    {
+      'fileNames': fileNames,
+      'folder': folder,
+    },
+  );
+}
+
 /// Tutor join flow: subjects, availability, application submission.
 /// {@category Endpoint}
 class EndpointTutor extends _isc.EndpointRef {
@@ -1380,12 +1562,14 @@ class Client extends _isc.ServerpodClientShared {
     demo = EndpointDemo(this);
     enrollment = EndpointEnrollment(this);
     home = EndpointHome(this);
+    kyc = EndpointKyc(this);
     ledger = EndpointLedger(this);
     live = EndpointLive(this);
     notification = EndpointNotification(this);
     rating = EndpointRating(this);
     recording = EndpointRecording(this);
     reporting = EndpointReporting(this);
+    storage = EndpointStorage(this);
     tutor = EndpointTutor(this);
     tutorManagement = EndpointTutorManagement(this);
     greeting = EndpointGreeting(this);
@@ -1405,6 +1589,8 @@ class Client extends _isc.ServerpodClientShared {
 
   late final EndpointHome home;
 
+  late final EndpointKyc kyc;
+
   late final EndpointLedger ledger;
 
   late final EndpointLive live;
@@ -1416,6 +1602,8 @@ class Client extends _isc.ServerpodClientShared {
   late final EndpointRecording recording;
 
   late final EndpointReporting reporting;
+
+  late final EndpointStorage storage;
 
   late final EndpointTutor tutor;
 
@@ -1432,12 +1620,14 @@ class Client extends _isc.ServerpodClientShared {
     'demo': demo,
     'enrollment': enrollment,
     'home': home,
+    'kyc': kyc,
     'ledger': ledger,
     'live': live,
     'notification': notification,
     'rating': rating,
     'recording': recording,
     'reporting': reporting,
+    'storage': storage,
     'tutor': tutor,
     'tutorManagement': tutorManagement,
     'greeting': greeting,

@@ -1,0 +1,12 @@
+# Audit log entry for compliance (POC ch.14.1).
+# Every KYC event is logged for lawful-request readiness.
+class: ComplianceLogEntry
+fields:
+  id: String
+  userId: String
+  action: String
+  detail: String?
+  idHash: String?
+  ipAddress: String?
+  deviceInfo: String?
+  timestamp: DateTime

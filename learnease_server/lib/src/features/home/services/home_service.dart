@@ -505,8 +505,18 @@ class HomeService implements IHomeService {
     ];
 
     List<TutorStudent> filtered = search != null && search.trim().isNotEmpty
-        ? all.where((t) => t.name.toLowerCase().contains(search.trim().toLowerCase()) ||
-            t.subjects.any((s) => s.toLowerCase().contains(search.trim().toLowerCase()))).toList()
+        ? all
+              .where(
+                (t) =>
+                    t.name.toLowerCase().contains(
+                      search.trim().toLowerCase(),
+                    ) ||
+                    t.subjects.any(
+                      (s) =>
+                          s.toLowerCase().contains(search.trim().toLowerCase()),
+                    ),
+              )
+              .toList()
         : all;
 
     int compare(TutorStudent a, TutorStudent b) {
@@ -573,8 +583,18 @@ class HomeService implements IHomeService {
     ];
 
     List<TutorStudent> filtered = search != null && search.trim().isNotEmpty
-        ? all.where((t) => t.name.toLowerCase().contains(search.trim().toLowerCase()) ||
-            t.subjects.any((s) => s.toLowerCase().contains(search.trim().toLowerCase()))).toList()
+        ? all
+              .where(
+                (t) =>
+                    t.name.toLowerCase().contains(
+                      search.trim().toLowerCase(),
+                    ) ||
+                    t.subjects.any(
+                      (s) =>
+                          s.toLowerCase().contains(search.trim().toLowerCase()),
+                    ),
+              )
+              .toList()
         : all;
 
     int compare(TutorStudent a, TutorStudent b) {

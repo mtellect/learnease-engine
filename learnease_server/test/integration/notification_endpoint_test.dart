@@ -178,7 +178,10 @@ void main() {
         limit: 20,
       );
       expect(entries.length, greaterThanOrEqualTo(2));
-      expect(entries.every((e) => e.recipientIdentity == 'parent-logged'), isTrue);
+      expect(
+        entries.every((e) => e.recipientIdentity == 'parent-logged'),
+        isTrue,
+      );
       for (var i = 0; i + 1 < entries.length; i++) {
         expect(
           entries[i].createdAt.isAfter(entries[i + 1].createdAt) ||
@@ -202,7 +205,8 @@ void main() {
       );
       expect(
         entries.any(
-          (e) => e.event == 'withdrawal' && e.channel == NotificationChannel.email,
+          (e) =>
+              e.event == 'withdrawal' && e.channel == NotificationChannel.email,
         ),
         isTrue,
       );

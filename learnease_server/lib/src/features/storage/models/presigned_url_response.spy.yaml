@@ -1,0 +1,5 @@
+class: PresignedUrlResponse
+fields:
+  path: String
+  uploadUrl: String
+  publicUrl: String

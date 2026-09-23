@@ -1,0 +1,4 @@
+class: StorageResponse
+fields:
+  path: String
+  publicUrl: String

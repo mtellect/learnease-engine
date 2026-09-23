@@ -28,8 +28,7 @@ class NotificationService implements INotificationService {
   /// Maps an event to the (push-topic, email-topic) preference gates.
   /// Unknown events default to both channels on so nothing is silently
   /// dropped; callers mark truly critical sends transactional instead.
-  (bool Function(NotificationPreference),
-      bool Function(NotificationPreference))
+  (bool Function(NotificationPreference), bool Function(NotificationPreference))
   _gatesFor(String event) {
     switch (event) {
       case 'reminder':

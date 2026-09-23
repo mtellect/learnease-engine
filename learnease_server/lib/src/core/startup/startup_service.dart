@@ -28,6 +28,8 @@ import 'package:learnease_server/src/features/reporting/services/i_reporting_ser
 import 'package:learnease_server/src/features/reporting/services/reporting_service.dart';
 import 'package:learnease_server/src/features/recording/services/i_recording_service.dart';
 import 'package:learnease_server/src/features/recording/services/recording_service.dart';
+import 'package:learnease_server/src/features/kyc/services/i_kyc_service.dart';
+import 'package:learnease_server/src/features/kyc/services/kyc_service.dart';
 import 'package:learnease_server/src/features/tutor/services/i_tutor_service.dart';
 import 'package:learnease_server/src/features/tutor/services/tutor_service.dart';
 import 'package:learnease_server/src/features/tutor_management/services/i_tutor_management_service.dart';
@@ -128,6 +130,9 @@ class StartupService implements IStartUpService {
           getIt<IAdminService>(),
         ),
       );
+    }
+    if (!getIt.isRegistered<IKycService>()) {
+      getIt.registerLazySingleton<IKycService>(KycService.new);
     }
   }
 

@@ -7,7 +7,10 @@ import 'package:learnease_flutter/features/onboarding/widgets/subject_card.dart'
 import 'package:learnease_flutter/features/onboarding/widgets/tutor_card.dart';
 
 Widget _wrap(Widget child) {
-  return MaterialApp(theme: buildTheme(Brightness.light), home: Scaffold(body: child));
+  return MaterialApp(
+    theme: buildTheme(Brightness.light),
+    home: Scaffold(body: child),
+  );
 }
 
 void main() {
@@ -17,7 +20,12 @@ void main() {
       await tester.pumpWidget(
         _wrap(
           SubjectCard(
-            subject: DemoSubject(code: 'maths', name: 'Mathematics', demosUsed: 1, demosMax: 3),
+            subject: DemoSubject(
+              code: 'maths',
+              name: 'Mathematics',
+              demosUsed: 1,
+              demosMax: 3,
+            ),
             selected: false,
             onSelect: () => selected = true,
           ),
@@ -32,13 +40,21 @@ void main() {
       await tester.pumpWidget(
         _wrap(
           SubjectCard(
-            subject: DemoSubject(code: 'science', name: 'Science', demosUsed: 3, demosMax: 3),
+            subject: DemoSubject(
+              code: 'science',
+              name: 'Science',
+              demosUsed: 3,
+              demosMax: 3,
+            ),
             selected: false,
             onSelect: () {},
           ),
         ),
       );
-      expect(find.text('Demo limit reached — pick another subject'), findsOneWidget);
+      expect(
+        find.text('Demo limit reached — pick another subject'),
+        findsOneWidget,
+      );
     });
   });
 
@@ -71,8 +87,19 @@ void main() {
       final booking = DemoBooking(
         id: 'demo-1',
         ward: DemoWard(id: 'ward-1', name: 'Kid 1'),
-        subject: DemoSubject(code: 'maths', name: 'Mathematics', demosUsed: 0, demosMax: 3),
-        tutor: DemoTutor(id: 'tutor-jane', name: 'Jane', subjectCodes: ['maths'], rating: 4.8, reasons: []),
+        subject: DemoSubject(
+          code: 'maths',
+          name: 'Mathematics',
+          demosUsed: 0,
+          demosMax: 3,
+        ),
+        tutor: DemoTutor(
+          id: 'tutor-jane',
+          name: 'Jane',
+          subjectCodes: ['maths'],
+          rating: 4.8,
+          reasons: [],
+        ),
         slot: DemoSlot(
           id: 'slot-1',
           tutorId: 'tutor-jane',

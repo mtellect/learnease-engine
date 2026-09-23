@@ -43,7 +43,8 @@ class LedgerEndpoint extends Endpoint {
     String parentAccountId,
     String agentAccountId,
     double amount,
-  ) => _service.chargeCycleFee(session, parentAccountId, agentAccountId, amount);
+  ) =>
+      _service.chargeCycleFee(session, parentAccountId, agentAccountId, amount);
 
   /// Per-session tutor accrual: agent wallet → tutor wallet (PND, ch.5.4).
   Future<LedgerEntry> postTutorEarning(

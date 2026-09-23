@@ -10,6 +10,7 @@
 // ignore_for_file: invalid_use_of_internal_member
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
+import 'dart:typed_data' as _idt;
 import 'package:learnease_server/src/generated/features/admin/models/platform_settings.dart'
     as _isrhaaky;
 import 'package:learnease_server/src/generated/features/admin/models/sub_agent_grant.dart'
@@ -44,6 +45,7 @@ import '../features/auth/endpoints/authentication_endpoint.dart' as _i3vhwbq3;
 import '../features/demo/endpoints/demo_endpoint.dart' as _i4m24q7n;
 import '../features/enrollment/endpoints/enrollment_endpoint.dart' as _i1u3wd5m;
 import '../features/home/endpoints/home_endpoint.dart' as _i0mdzs76;
+import '../features/kyc/endpoints/kyc_endpoint.dart' as _igqowdv2;
 import '../features/ledger/endpoints/ledger_endpoint.dart' as _ikjhnuxm;
 import '../features/live/endpoints/live_endpoint.dart' as _ik6zlz2e;
 import '../features/notification/endpoints/notification_endpoint.dart'
@@ -51,6 +53,7 @@ import '../features/notification/endpoints/notification_endpoint.dart'
 import '../features/rating/endpoints/rating_endpoint.dart' as _ilgc4sw1;
 import '../features/recording/endpoints/recording_endpoint.dart' as _ir3ev2sb;
 import '../features/reporting/endpoints/reporting_endpoint.dart' as _i1e9ybuq;
+import '../features/storage/endpoints/storage_endpoint.dart' as _iw3j6ci6;
 import '../features/tutor/endpoints/tutor_endpoint.dart' as _i01o0ssn;
 import '../features/tutor_management/endpoints/tutor_management_endpoint.dart'
     as _it1l8w8c;
@@ -102,6 +105,12 @@ class Endpoints extends _is.EndpointDispatch {
           'home',
           null,
         ),
+      'kyc': _igqowdv2.KycEndpoint()
+        ..initialize(
+          server,
+          'kyc',
+          null,
+        ),
       'ledger': _ikjhnuxm.LedgerEndpoint()
         ..initialize(
           server,
@@ -136,6 +145,12 @@ class Endpoints extends _is.EndpointDispatch {
         ..initialize(
           server,
           'reporting',
+          null,
+        ),
+      'storage': _iw3j6ci6.StorageEndpoint()
+        ..initialize(
+          server,
+          'storage',
           null,
         ),
       'tutor': _i01o0ssn.TutorEndpoint()
@@ -1452,6 +1467,207 @@ class Endpoints extends _is.EndpointDispatch {
         ),
       },
     );
+    connectors['kyc'] = _is.EndpointConnector(
+      name: 'kyc',
+      endpoint: endpoints['kyc']!,
+      methodConnectors: {
+        'submitKyc': _is.MethodConnector(
+          name: 'submitKyc',
+          params: {
+            'userId': _is.ParameterDescription(
+              name: 'userId',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'role': _is.ParameterDescription(
+              name: 'role',
+              type: _is.getType<_i4qf92w5.UserRole>(),
+              nullable: false,
+            ),
+            'documentType': _is.ParameterDescription(
+              name: 'documentType',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'documentUrl': _is.ParameterDescription(
+              name: 'documentUrl',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'selfieUrl': _is.ParameterDescription(
+              name: 'selfieUrl',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['kyc'] as _igqowdv2.KycEndpoint).submitKyc(
+                session,
+                params['userId'],
+                params['role'],
+                params['documentType'],
+                params['documentUrl'],
+                params['selfieUrl'],
+              ),
+        ),
+        'getStatus': _is.MethodConnector(
+          name: 'getStatus',
+          params: {
+            'userId': _is.ParameterDescription(
+              name: 'userId',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['kyc'] as _igqowdv2.KycEndpoint).getStatus(
+                session,
+                params['userId'],
+              ),
+        ),
+        'verifyKyc': _is.MethodConnector(
+          name: 'verifyKyc',
+          params: {
+            'submissionId': _is.ParameterDescription(
+              name: 'submissionId',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'passed': _is.ParameterDescription(
+              name: 'passed',
+              type: _is.getType<bool>(),
+              nullable: false,
+            ),
+            'vendorRef': _is.ParameterDescription(
+              name: 'vendorRef',
+              type: _is.getType<String?>(),
+              nullable: true,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['kyc'] as _igqowdv2.KycEndpoint).verifyKyc(
+                session,
+                params['submissionId'],
+                params['passed'],
+                vendorRef: params['vendorRef'],
+              ),
+        ),
+        'captureBank': _is.MethodConnector(
+          name: 'captureBank',
+          params: {
+            'userId': _is.ParameterDescription(
+              name: 'userId',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'bankName': _is.ParameterDescription(
+              name: 'bankName',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'accountNumber': _is.ParameterDescription(
+              name: 'accountNumber',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'holderName': _is.ParameterDescription(
+              name: 'holderName',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'verifiedFullName': _is.ParameterDescription(
+              name: 'verifiedFullName',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['kyc'] as _igqowdv2.KycEndpoint).captureBank(
+                    session,
+                    params['userId'],
+                    params['bankName'],
+                    params['accountNumber'],
+                    params['holderName'],
+                    params['verifiedFullName'],
+                  ),
+        ),
+        'getBankDetails': _is.MethodConnector(
+          name: 'getBankDetails',
+          params: {
+            'userId': _is.ParameterDescription(
+              name: 'userId',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['kyc'] as _igqowdv2.KycEndpoint).getBankDetails(
+                    session,
+                    params['userId'],
+                  ),
+        ),
+        'isKycValid': _is.MethodConnector(
+          name: 'isKycValid',
+          params: {
+            'userId': _is.ParameterDescription(
+              name: 'userId',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['kyc'] as _igqowdv2.KycEndpoint).isKycValid(
+                session,
+                params['userId'],
+              ),
+        ),
+        'complianceLog': _is.MethodConnector(
+          name: 'complianceLog',
+          params: {
+            'userId': _is.ParameterDescription(
+              name: 'userId',
+              type: _is.getType<String?>(),
+              nullable: true,
+            ),
+            'limit': _is.ParameterDescription(
+              name: 'limit',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['kyc'] as _igqowdv2.KycEndpoint).complianceLog(
+                    session,
+                    userId: params['userId'],
+                    limit: params['limit'],
+                  ),
+        ),
+      },
+    );
     connectors['ledger'] = _is.EndpointConnector(
       name: 'ledger',
       endpoint: endpoints['ledger']!,
@@ -2229,6 +2445,137 @@ class Endpoints extends _is.EndpointDispatch {
                     session,
                     params['role'],
                     params['id'],
+                  ),
+        ),
+      },
+    );
+    connectors['storage'] = _is.EndpointConnector(
+      name: 'storage',
+      endpoint: endpoints['storage']!,
+      methodConnectors: {
+        'uploadFile': _is.MethodConnector(
+          name: 'uploadFile',
+          params: {
+            'fileName': _is.ParameterDescription(
+              name: 'fileName',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'bytes': _is.ParameterDescription(
+              name: 'bytes',
+              type: _is.getType<_idt.ByteData>(),
+              nullable: false,
+            ),
+            'folder': _is.ParameterDescription(
+              name: 'folder',
+              type: _is.getType<String?>(),
+              nullable: true,
+            ),
+            'contentType': _is.ParameterDescription(
+              name: 'contentType',
+              type: _is.getType<String?>(),
+              nullable: true,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['storage'] as _iw3j6ci6.StorageEndpoint)
+                  .uploadFile(
+                    session,
+                    params['fileName'],
+                    params['bytes'],
+                    folder: params['folder'],
+                    contentType: params['contentType'],
+                  ),
+        ),
+        'getPublicUrl': _is.MethodConnector(
+          name: 'getPublicUrl',
+          params: {
+            'path': _is.ParameterDescription(
+              name: 'path',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['storage'] as _iw3j6ci6.StorageEndpoint)
+                  .getPublicUrl(
+                    session,
+                    params['path'],
+                  ),
+        ),
+        'deleteFile': _is.MethodConnector(
+          name: 'deleteFile',
+          params: {
+            'path': _is.ParameterDescription(
+              name: 'path',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['storage'] as _iw3j6ci6.StorageEndpoint)
+                  .deleteFile(
+                    session,
+                    params['path'],
+                  ),
+        ),
+        'uploadFiles': _is.MethodConnector(
+          name: 'uploadFiles',
+          params: {
+            'files': _is.ParameterDescription(
+              name: 'files',
+              type: _is.getType<Map<String, _idt.ByteData>>(),
+              nullable: false,
+            ),
+            'folder': _is.ParameterDescription(
+              name: 'folder',
+              type: _is.getType<String?>(),
+              nullable: true,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['storage'] as _iw3j6ci6.StorageEndpoint)
+                  .uploadFiles(
+                    session,
+                    params['files'],
+                    folder: params['folder'],
+                  ),
+        ),
+        'getUploadUrls': _is.MethodConnector(
+          name: 'getUploadUrls',
+          params: {
+            'fileNames': _is.ParameterDescription(
+              name: 'fileNames',
+              type: _is.getType<List<String>>(),
+              nullable: false,
+            ),
+            'folder': _is.ParameterDescription(
+              name: 'folder',
+              type: _is.getType<String?>(),
+              nullable: true,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['storage'] as _iw3j6ci6.StorageEndpoint)
+                  .getUploadUrls(
+                    session,
+                    params['fileNames'],
+                    folder: params['folder'],
                   ),
         ),
       },

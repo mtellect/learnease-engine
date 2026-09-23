@@ -13,6 +13,7 @@
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 import 'dart:async' as _ida;
 import 'dart:io' as _idi;
+import 'dart:typed_data' as _idt;
 import 'package:learnease_server/src/generated/features/admin/models/audit_log_entry.dart'
     as _isg0hs0q;
 import 'package:learnease_server/src/generated/features/admin/models/discount_decision.dart'
@@ -91,6 +92,12 @@ import 'package:learnease_server/src/generated/features/home/models/tutor_studen
     as _ik564hhm;
 import 'package:learnease_server/src/generated/features/home/models/wallet.dart'
     as _i5oy7sv1;
+import 'package:learnease_server/src/generated/features/kyc/models/bank_details.dart'
+    as _imnhfwoy;
+import 'package:learnease_server/src/generated/features/kyc/models/compliance_log_entry.dart'
+    as _iakx6io8;
+import 'package:learnease_server/src/generated/features/kyc/models/kyc_submission.dart'
+    as _i8vkjaw3;
 import 'package:learnease_server/src/generated/features/ledger/models/ledger_entry.dart'
     as _i7x90pzt;
 import 'package:learnease_server/src/generated/features/ledger/models/ledger_summary.dart'
@@ -125,6 +132,10 @@ import 'package:learnease_server/src/generated/features/reporting/models/csv_exp
     as _i3zgurlw;
 import 'package:learnease_server/src/generated/features/reporting/models/report.dart'
     as _i6r35rnm;
+import 'package:learnease_server/src/generated/features/storage/models/presigned_url_response.dart'
+    as _ic4ffy7x;
+import 'package:learnease_server/src/generated/features/storage/models/storage_response.dart'
+    as _i8hznmpa;
 import 'package:learnease_server/src/generated/features/tutor/models/tutor_application_request.dart'
     as _ilqyezys;
 import 'package:learnease_server/src/generated/features/tutor/models/tutor_application_result.dart'
@@ -287,6 +298,8 @@ class TestEndpoints {
 
   late final _HomeEndpoint home;
 
+  late final _KycEndpoint kyc;
+
   late final _LedgerEndpoint ledger;
 
   late final _LiveEndpoint live;
@@ -298,6 +311,8 @@ class TestEndpoints {
   late final _RecordingEndpoint recording;
 
   late final _ReportingEndpoint reporting;
+
+  late final _StorageEndpoint storage;
 
   late final _TutorEndpoint tutor;
 
@@ -341,6 +356,10 @@ class _InternalTestEndpoints extends TestEndpoints
       endpoints,
       serializationManager,
     );
+    kyc = _KycEndpoint(
+      endpoints,
+      serializationManager,
+    );
     ledger = _LedgerEndpoint(
       endpoints,
       serializationManager,
@@ -362,6 +381,10 @@ class _InternalTestEndpoints extends TestEndpoints
       serializationManager,
     );
     reporting = _ReportingEndpoint(
+      endpoints,
+      serializationManager,
+    );
+    storage = _StorageEndpoint(
       endpoints,
       serializationManager,
     );
@@ -2236,6 +2259,264 @@ class _HomeEndpoint {
   }
 }
 
+class _KycEndpoint {
+  _KycEndpoint(
+    this._endpointDispatch,
+    this._serializationManager,
+  );
+
+  final _is.EndpointDispatch _endpointDispatch;
+
+  final _is.SerializationManager _serializationManager;
+
+  _ida.Future<_i8vkjaw3.KycSubmission> submitKyc(
+    _ist.TestSessionBuilder sessionBuilder,
+    String userId,
+    _i4qf92w5.UserRole role,
+    String documentType,
+    String documentUrl,
+    String selfieUrl,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'kyc',
+            method: 'submitKyc',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'kyc',
+          methodName: 'submitKyc',
+          parameters: _ist.testObjectToJson({
+            'userId': userId,
+            'role': role,
+            'documentType': documentType,
+            'documentUrl': documentUrl,
+            'selfieUrl': selfieUrl,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_i8vkjaw3.KycSubmission>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_i8vkjaw3.KycSubmission?> getStatus(
+    _ist.TestSessionBuilder sessionBuilder,
+    String userId,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'kyc',
+            method: 'getStatus',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'kyc',
+          methodName: 'getStatus',
+          parameters: _ist.testObjectToJson({'userId': userId}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_i8vkjaw3.KycSubmission?>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_i8vkjaw3.KycSubmission> verifyKyc(
+    _ist.TestSessionBuilder sessionBuilder,
+    String submissionId,
+    bool passed, {
+    String? vendorRef,
+  }) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'kyc',
+            method: 'verifyKyc',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'kyc',
+          methodName: 'verifyKyc',
+          parameters: _ist.testObjectToJson({
+            'submissionId': submissionId,
+            'passed': passed,
+            'vendorRef': vendorRef,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_i8vkjaw3.KycSubmission>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_imnhfwoy.BankDetails> captureBank(
+    _ist.TestSessionBuilder sessionBuilder,
+    String userId,
+    String bankName,
+    String accountNumber,
+    String holderName,
+    String verifiedFullName,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'kyc',
+            method: 'captureBank',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'kyc',
+          methodName: 'captureBank',
+          parameters: _ist.testObjectToJson({
+            'userId': userId,
+            'bankName': bankName,
+            'accountNumber': accountNumber,
+            'holderName': holderName,
+            'verifiedFullName': verifiedFullName,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_imnhfwoy.BankDetails>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_imnhfwoy.BankDetails?> getBankDetails(
+    _ist.TestSessionBuilder sessionBuilder,
+    String userId,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'kyc',
+            method: 'getBankDetails',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'kyc',
+          methodName: 'getBankDetails',
+          parameters: _ist.testObjectToJson({'userId': userId}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_imnhfwoy.BankDetails?>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<bool> isKycValid(
+    _ist.TestSessionBuilder sessionBuilder,
+    String userId,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'kyc',
+            method: 'isKycValid',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'kyc',
+          methodName: 'isKycValid',
+          parameters: _ist.testObjectToJson({'userId': userId}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<bool>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<List<_iakx6io8.ComplianceLogEntry>> complianceLog(
+    _ist.TestSessionBuilder sessionBuilder, {
+    String? userId,
+    required int limit,
+  }) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'kyc',
+            method: 'complianceLog',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'kyc',
+          methodName: 'complianceLog',
+          parameters: _ist.testObjectToJson({
+            'userId': userId,
+            'limit': limit,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<List<_iakx6io8.ComplianceLogEntry>>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+}
+
 class _LedgerEndpoint {
   _LedgerEndpoint(
     this._endpointDispatch,
@@ -3311,6 +3592,188 @@ class _ReportingEndpoint {
                   _localCallContext.arguments,
                 )
                 as _ida.Future<_i3zgurlw.CsvExport>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+}
+
+class _StorageEndpoint {
+  _StorageEndpoint(
+    this._endpointDispatch,
+    this._serializationManager,
+  );
+
+  final _is.EndpointDispatch _endpointDispatch;
+
+  final _is.SerializationManager _serializationManager;
+
+  _ida.Future<_i8hznmpa.StorageResponse> uploadFile(
+    _ist.TestSessionBuilder sessionBuilder,
+    String fileName,
+    _idt.ByteData bytes, {
+    String? folder,
+    String? contentType,
+  }) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'storage',
+            method: 'uploadFile',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'storage',
+          methodName: 'uploadFile',
+          parameters: _ist.testObjectToJson({
+            'fileName': fileName,
+            'bytes': bytes,
+            'folder': folder,
+            'contentType': contentType,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_i8hznmpa.StorageResponse>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<String> getPublicUrl(
+    _ist.TestSessionBuilder sessionBuilder,
+    String path,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'storage',
+            method: 'getPublicUrl',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'storage',
+          methodName: 'getPublicUrl',
+          parameters: _ist.testObjectToJson({'path': path}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<String>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<bool> deleteFile(
+    _ist.TestSessionBuilder sessionBuilder,
+    String path,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'storage',
+            method: 'deleteFile',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'storage',
+          methodName: 'deleteFile',
+          parameters: _ist.testObjectToJson({'path': path}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<bool>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<Map<String, String>> uploadFiles(
+    _ist.TestSessionBuilder sessionBuilder,
+    Map<String, _idt.ByteData> files, {
+    String? folder,
+  }) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'storage',
+            method: 'uploadFiles',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'storage',
+          methodName: 'uploadFiles',
+          parameters: _ist.testObjectToJson({
+            'files': files,
+            'folder': folder,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<Map<String, String>>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<Map<String, _ic4ffy7x.PresignedUrlResponse>> getUploadUrls(
+    _ist.TestSessionBuilder sessionBuilder,
+    List<String> fileNames, {
+    String? folder,
+  }) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'storage',
+            method: 'getUploadUrls',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'storage',
+          methodName: 'getUploadUrls',
+          parameters: _ist.testObjectToJson({
+            'fileNames': fileNames,
+            'folder': folder,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<Map<String, _ic4ffy7x.PresignedUrlResponse>>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();

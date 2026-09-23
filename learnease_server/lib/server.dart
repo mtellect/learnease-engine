@@ -4,6 +4,7 @@ import 'package:serverpod_cloud_storage/serverpod_cloud_storage.dart';
 
 import 'src/cache_busting.dart';
 import 'src/core/startup/startup_service.dart';
+import 'src/features/storage/services/file_storage_service.dart';
 import 'src/generated/serverpod.dart';
 import 'src/web/routes/app_config_route.dart';
 import 'src/web/routes/landing.dart';
@@ -16,6 +17,9 @@ void run(List<String> args) async {
   // Initialize Serverpod. The generated Serverpod class is already connected
   // with your project's generated code.
   final pod = Serverpod(args);
+
+  // Initialize file storage (MinIO / S3 / local fallback).
+  await FileStorageService.initialize(pod);
 
   // Serve all files in the web/static relative directory under /web.
   // These are used by the default web page.

@@ -72,9 +72,27 @@ class LedgerService implements ILedgerService {
     ]);
 
     // Seed: top-up → cycle fee → tutor accrual.
-    _post('Wallet top-up', 'acct-external', 'acct-parent-adaeze', 100000, 'top_up');
-    _post('Cycle fee · Kid 1', 'acct-parent-adaeze', 'acct-agent-house', 72000, 'cycle_fee');
-    _post('Tutor accrual · sess-001', 'acct-agent-house', 'acct-tutor-jane', 3000, 'tutor_earning');
+    _post(
+      'Wallet top-up',
+      'acct-external',
+      'acct-parent-adaeze',
+      100000,
+      'top_up',
+    );
+    _post(
+      'Cycle fee · Kid 1',
+      'acct-parent-adaeze',
+      'acct-agent-house',
+      72000,
+      'cycle_fee',
+    );
+    _post(
+      'Tutor accrual · sess-001',
+      'acct-agent-house',
+      'acct-tutor-jane',
+      3000,
+      'tutor_earning',
+    );
   }
 
   LedgerEntry _post(
@@ -213,6 +231,12 @@ class LedgerService implements ILedgerService {
     double amount,
   ) async {
     _account(tutorAccountId);
-    return _post('Withdrawal', tutorAccountId, 'acct-external', amount, 'withdrawal');
+    return _post(
+      'Withdrawal',
+      tutorAccountId,
+      'acct-external',
+      amount,
+      'withdrawal',
+    );
   }
 }
