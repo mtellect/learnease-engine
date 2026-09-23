@@ -59,6 +59,10 @@ class StartUpService implements IStartUpService {
 
   @override
   Future<void> registerRoutes() async {
+    // Path URLs (no hash): /demo resolves directly in debug, and /app/demo
+    // in the production serving (base-href /app/).
+    usePathUrlStrategy();
+
     getIt.registerLazySingleton<AppRouter>(
       () => AppRouter(),
     );
@@ -303,9 +307,6 @@ class StartUpService implements IStartUpService {
     // Initialize the WebRTC plugin once (no-op on web). Safe when the app runs
     // with the mock room adapter — the SDK is only used when USE_LIVEKIT=true.
     await LiveKitClient.initialize();
-    // Path URLs (no hash): /demo resolves directly in debug, and /app/demo
-    // in the production serving (base-href /app/).
-    usePathUrlStrategy();
 
     await registerRoutes();
     await registerNetwork();
